@@ -1,0 +1,46 @@
+[
+  {
+    "id": "eredeti",
+    "name": "Eredeti magnószalag",
+    "description": "A vágatlan szalagon elválik az idegen jel és az emberi ismétlés."
+  },
+  {
+    "id": "korong",
+    "name": "Kettősen lyukasztott korong",
+    "description": "A két azonos házpecsét tanúsítja a szavazatszám manipulálását."
+  },
+  {
+    "id": "engedely",
+    "name": "Keltezett engedély",
+    "description": "Az adás kezdőideje több mint másfél órával megelőzi az engedélyt."
+  },
+  {
+    "id": "fazisrajz",
+    "name": "A két adó fázisrajza",
+    "description": "A két állomás kézi vezérlésének sorrendje.",
+    "modifiers": [
+      {
+        "stat": "muszer",
+        "delta": 2,
+        "nodeId": "kezi"
+      }
+    ]
+  },
+  {
+    "id": "tanuk",
+    "name": "Mai tanúk jegyzéke",
+    "description": "Jelen idejű döntések és szándékosan üresen hagyott rovatok.",
+    "modifiers": [
+      {
+        "stat": "dedukcio",
+        "delta": 2,
+        "nodeId": "vallomas"
+      }
+    ]
+  },
+  {
+    "id": "vetelkulcs",
+    "name": "Vételi kulcs",
+    "description": "A vételi kört a gépi nyugta indítása nélkül engedélyezi."
+  }
+]

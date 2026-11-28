@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "id": "orokolt-ejszaka",
+  "title": {
+    "hu": "Örökölt éjszaka",
+    "en": "Inherited Night"
+  },
+  "description": {
+    "hu": "Egy eltűnt gyerek, egy harminc éve elárasztott falu és egy földönkívüli adás, amely válasznak veszi a halottak hangját. Felnőtteknek szóló kozmikus horror.",
+    "en": "A missing child, a village drowned thirty years ago, and an alien transmission that mistakes the voices of the dead for consent. Cosmic horror for mature audiences."
+  },
+  "genre": {
+    "hu": "Kozmikus horror · nyomozás",
+    "en": "Cosmic horror · investigation"
+  },
+  "difficulty": "normal",
+  "minutes": 150,
+  "defaultLocale": "hu",
+  "statLabels": {
+    "dedukcio": {
+      "hu": "Dedukció",
+      "en": "Deduction"
+    },
+    "jelenlet": {
+      "hu": "Lélekjelenlét",
+      "en": "Nerve"
+    },
+    "muszer": {
+      "hu": "Műszerismeret",
+      "en": "Instrumentation"
+    }
+  },
+  "characterStatMap": {
+    "dedukcio": "knowledge",
+    "jelenlet": "resolve",
+    "muszer": "agility"
+  },
+  "theme": {
+    "background": "#11171b",
+    "surface": "#202c30",
+    "accent": "#e7bd89",
+    "text": "#eee9e0",
+    "font": "serif"
+  },
+  "characterMode": "both",
+  "cover": "images/cover.webp"
+}
