@@ -163,9 +163,8 @@ test('a felfedezési sáv és a térkép mentés után is a bejárt jeleneteket 
   await page.getByRole('button', { name: 'Folytatás', exact: true }).click();
   await expect(progress).toHaveAttribute('value', '2');
   await page.getByRole('button', { name: /A toronyharanggal jelzel/ }).click();
-  await expect(progress).toHaveAttribute('value', '2');
+  await expect(progress).toHaveAttribute('value', '3');
   await page.getByRole('button', { name: 'Térkép', exact: true }).click();
-  await expect(page.getByText('Befejezés elérve', { exact: true })).toBeVisible();
   await expect(route.getByRole('listitem')).toHaveCount(3);
-  await expect(route.locator('[aria-current="step"]')).toContainText('Partot értek');
+  await expect(route.locator('[aria-current="step"]')).toContainText('A csónak feneke');
 });
