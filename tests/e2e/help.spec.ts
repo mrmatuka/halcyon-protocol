@@ -12,6 +12,8 @@ test('a Súgó mobilon, magyarul és angolul is megnyitható játék közben', a
   await expect(help).toBeInViewport({ ratio: 1 });
   await help.getByText('Tájékozódás a felületen', { exact: true }).click();
   await expect(help.locator('dt', { hasText: 'Főmenü' }).locator('svg')).toBeVisible();
+  await help.getByText('Kaland keresése és indítása', { exact: true }).click();
+  await expect(help.getByText(/A Karakterválasztás kártyáin/)).toBeVisible();
   await help.getByText('Karakter létrehozása és hozzárendelése', { exact: true }).click();
   await expect(help.getByText('Összes kaland és mentés', { exact: true })).toBeVisible();
   await help.getByText('Kaland szerkesztése, importálása és megosztása', { exact: true }).click();
@@ -24,6 +26,8 @@ test('a Súgó mobilon, magyarul és angolul is megnyitható játék közben', a
   await page.getByRole('button', { name: 'Help', exact: true }).click();
   const englishHelp = page.getByRole('dialog', { name: 'Help' });
   await expect(englishHelp.getByText('Finding your way', { exact: true })).toBeVisible();
+  await englishHelp.getByText('Finding and starting an adventure', { exact: true }).click();
+  await expect(englishHelp.getByText(/The Choose a hero cards/)).toBeVisible();
   await englishHelp.getByText('Map and progress', { exact: true }).click();
   await expect(englishHelp.getByText('Saving your route', { exact: true })).toBeVisible();
   await page.keyboard.press('Escape');

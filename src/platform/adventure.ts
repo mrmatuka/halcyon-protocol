@@ -157,7 +157,7 @@ export function localizedLabel(label: { hu: string; en?: string }, locale: Local
 
 export function adventureFiles(adventure: Adventure): AdventureFiles {
   return {
-    manifest: adventure.manifest,
+    manifest: { ...adventure.manifest, characterMode: 'both' },
     heroes: adventure.content.heroes,
     items: adventure.content.items,
     nodes: adventure.content.story,

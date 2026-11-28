@@ -402,5 +402,15 @@
   "image.menedek.alt": "Lilla on the pier, with warm shore lights behind the ferry.",
   "image.kod.alt": "An abandoned brass lantern on a shingle beach at dawn.",
   "image.ket_feny.alt": "Two lighthouse beams at opposite ends of the foggy channel.",
-  "image.ures_revet.alt": "A flooded ferry landing with a lone lantern on the water."
+  "image.ures_revet.alt": "A flooded ferry landing with a lone lantern on the water.",
+  "hero.aron.name": "Áron",
+  "hero.aron.role": "Ferry apprentice",
+  "hero.aron.description": "He reads the current and the wakes to tell where a boat went.",
+  "card.vizolvasas.name": "Reading the water",
+  "card.vizolvasas.description": "Automatically pass one Awareness check.",
+  "hero.dorka.name": "Dorka",
+  "hero.dorka.role": "Harbor carpenter",
+  "hero.dorka.description": "She knows every rotten step in the harbor and always carries rope in case someone needs pulling out of the water.",
+  "card.szaraz_kotes.name": "Dry dressing",
+  "card.szaraz_kotes.description": "Restore 2 Health once."
 }

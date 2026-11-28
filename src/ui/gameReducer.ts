@@ -23,7 +23,8 @@ export type UiAction =
       type: 'START_GAME';
       content: Content;
       fallbackSeed: number;
-      customHero: Content['heroes'][number];
+      heroId: string;
+      customHero?: Content['heroes'][number];
       difficultyModifier?: number;
     }
   | { type: 'CHOOSE'; content: Content; choiceId: string; useCard?: boolean }
@@ -51,12 +52,12 @@ export function gameReducer(state: UiState, action: UiAction): UiState {
     case 'SET_SEED_INPUT':
       return { ...state, seedInput: action.seed };
     case 'START_GAME': {
-      const { customHero } = action;
+      const { content, customHero, heroId } = action;
       const gameState = createInitialState(
-        { ...action.content, heroes: [customHero] },
-        customHero.id,
+        customHero ? { ...content, heroes: [customHero] } : content,
+        heroId,
       );
-      gameState.customHero = customHero;
+      if (customHero) gameState.customHero = customHero;
       if (action.difficultyModifier) gameState.difficultyModifier = action.difficultyModifier;
       const seedValue =
         state.seedInput.trim() !== '' ? state.seedInput.trim() : action.fallbackSeed;

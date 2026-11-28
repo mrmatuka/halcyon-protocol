@@ -181,7 +181,7 @@ test('a vizuális szerkesztő és a ZIP ugyanazt a hordozható formátumot haszn
       .locator('article')
       .filter({ has: imported.getByRole('heading', { name: 'A titkos kapu' }) });
     await card.getByRole('button', { name: 'Kaland megnyitása' }).click();
-    await expect(imported.getByRole('button', { name: 'Új játék' })).toHaveCount(0);
+    await expect(imported.getByRole('button', { name: 'Új játék' })).toBeVisible();
     await imported.getByRole('button', { name: 'Saját karakter létrehozása' }).click();
     await imported.getByLabel('Név', { exact: true }).fill('Judit');
     await imported.getByRole('button', { name: 'Karakter mentése' }).click();
@@ -254,10 +254,19 @@ test('üres kezdőállapot, elkülönülő böngészőprofilok és menthető sze
       .locator('article')
       .filter({ has: page.getByRole('heading', { name: title, exact: true }) });
   await page.getByRole('button', { name: 'Könyvkaland', exact: true }).click();
-  for (const title of ['Csendes Jel', 'A ködlámpás őre']) {
+  for (const title of [
+    'Csendes Jel',
+    'A ködlámpás őre',
+    'A Háromszor Ellopott Óra',
+    'Örökölt éjszaka',
+  ]) {
     await card(title).getByRole('button', { name: 'Kaland megnyitása' }).click();
     await expect(page.getByRole('button', { name: 'Saját karakter létrehozása' })).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Új játék', exact: true })).toHaveCount(0);
+    await page.getByRole('button', { name: 'Új játék', exact: true }).click();
+    const heroes = page.getByRole('group', { name: 'Karakterválasztás' });
+    await expect(heroes.getByRole('button')).toHaveCount(3);
+    await expect(heroes.getByRole('button', { pressed: true })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Saját karakter létrehozása' })).toBeVisible();
     await page.getByRole('button', { name: 'Könyvkaland', exact: true }).click();
   }
   await card('Csendes Jel').getByRole('button', { name: 'Kaland megnyitása' }).click();
@@ -408,4 +417,32 @@ test('a mobil polc és olvasó elfér, a karakterlap nyitható, és az arculat n
 
   await page.setViewportSize({ width: 1280, height: 800 });
   await expect(reader.getByRole('region', { name: 'Choices' })).toBeVisible();
+});
+
+test('az Örökölt éjszaka kész hősei és a saját karakter együtt választhatók', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 720 });
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Könyvkaland', exact: true }).click();
+  const book = page.getByRole('article').filter({ hasText: 'Örökölt éjszaka' });
+  await book.getByRole('button', { name: 'Kaland megnyitása' }).click();
+  const start = page.getByRole('button', { name: 'Új játék', exact: true });
+  await start.click();
+  await page.getByRole('button', { name: 'Saját karakter létrehozása' }).click();
+  await page.getByLabel('Név', { exact: true }).fill('Juli');
+  await page.getByRole('button', { name: 'Karakter mentése' }).click();
+  await start.click();
+  const heroes = page.getByRole('group', { name: 'Karakterválasztás' });
+  await expect(heroes.getByRole('button', { name: /Juli/, pressed: true })).toBeVisible();
+  await expect(heroes.getByRole('button', { name: /Vékony Réka/ })).toBeVisible();
+  await expect(heroes.getByRole('button', { name: /Lantos Márk/ })).toBeVisible();
+  await heroes.getByRole('button', { name: /Németh Sára/ }).click();
+  await expect(heroes.getByRole('button', { name: /Németh Sára/, pressed: true })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+  await page.getByRole('button', { name: 'Kaland indítása' }).click();
+  await page.getByRole('button', { name: 'Napló megnyitása' }).click();
+  await expect(page.getByRole('region', { name: 'Karakterlap' })).toContainText('Tartalék levegő');
+  await page.reload();
+  await page.getByRole('button', { name: 'Folytatás', exact: true }).click();
+  await page.getByRole('button', { name: 'Napló megnyitása' }).click();
+  await expect(page.getByRole('region', { name: 'Karakterlap' })).toContainText('Németh Sára');
 });

@@ -70,8 +70,8 @@ export const helpTopics: readonly GuideTopic[] = [
       {
         title: ['Új játék', 'New game'],
         text: [
-          'Ha még nincs hozzárendelt karakter, válaszd a Saját karakter létrehozása gombot. Ha van, az Új játék képernyőn ellenőrizd a kijelölt karaktert, majd állítsd be a Játékmódot. A Könnyű +2-t ad, a Nehéz −2-t von le a próbák célszámából. Az opcionális Seed a véletlen dobások kezdőértéke. Koppints a Kaland indítása gombra.',
-          'If no character is assigned, select Create your character. Otherwise, select New game, check the assigned character, and choose a Difficulty mode. Easy adds 2 to check targets, and Hard subtracts 2. The optional Seed sets the starting point for random rolls. Select Start adventure.',
+          'A kaland adatlapján válaszd az Új játék gombot. A Karakterválasztás kártyáin láthatod a kaland hőseinek tulajdonságait és képességét. Válassz közülük vagy koppints a hozzárendelt saját karakteredre. A Saját karakter létrehozása megnyitja a generátort. Állítsd be a Játékmódot. A Könnyű +2-t ad, a Nehéz −2-t von le a próbák célszámából. Az opcionális Seed a véletlen dobások kezdőértéke. Koppints a Kaland indítása gombra.',
+          'Select New game on the adventure details page. The Choose a hero cards show each preset hero’s attributes and ability. Select a preset or your assigned custom character. Create your character opens the creator. Then choose a Difficulty mode. Easy adds 2 to check targets, and Hard subtracts 2. The optional Seed sets the starting point for random rolls. Select Start adventure.',
         ],
       },
     ],
@@ -103,8 +103,8 @@ export const helpTopics: readonly GuideTopic[] = [
       {
         title: ['Karaktertár', 'Character library'],
         text: [
-          'A kártyán a Szerkesztés, a Legyen alapértelmezett és a Törlés gombbal kezelheted a karaktert. A Kalandhoz rendelt karakterek listában kalandonként is választhatsz. Az egyedi hozzárendelés elsőbbséget élvez az új játék indításakor.',
-          'Use Edit, Make default, or Delete on a character card. Adventure assignments lets you choose a character for each adventure. Individual assignments take precedence when starting a new game.',
+          'A kártyán a Szerkesztés, a Legyen alapértelmezett és a Törlés gombbal kezelheted a karaktert. A Kalandhoz rendelt karakterek listában kalandonként is választhatsz. Az egyedi hozzárendelés adja az Új játék képernyőn alapból kijelölt saját karaktert. Itt egy előre megírt hősre is válthatsz.',
+          'Use Edit, Make default, or Delete on a character card. Adventure assignments lets you choose a character for each adventure. Your adventure assignment is selected by default on the New game screen. You can switch to a preset hero there.',
         ],
       },
     ],

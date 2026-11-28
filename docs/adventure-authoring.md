@@ -8,7 +8,7 @@ Készíts egy ZIP-et az alábbi fájlokkal közvetlenül az archívum gyökeréb
 
 | Fájl                 | Tartalom                                                                                                                                                                                                                                                                                                                          |
 | -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `manifest.json`      | `version: 1`, egyedi kisbetűs kötőjeles `id`, `title`, `description`, `genre`, `difficulty` (easy/normal/hard), pozitív egész `minutes`, `defaultLocale` (hu/en), `statLabels`, `theme`, `characterMode` (preset/custom/both). A nyelvi címkék alakja `{"hu":"…","en":"…"}`. Opcionális a `cover` mező, pl. `"images/cover.jpg"`. |
+| `manifest.json`      | `version: 1`, egyedi kisbetűs kötőjeles `id`, `title`, `description`, `genre`, `difficulty` (easy/normal/hard), pozitív egész `minutes`, `defaultLocale` (hu/en), `statLabels`, `theme`, `characterMode` (`"both"`). A nyelvi címkék alakja `{"hu":"…","en":"…"}`. Opcionális a `cover` mező, pl. `"images/cover.jpg"`. |
 | `heroes.json`        | Legalább egy hős vagy archetípus, kezdőértékekkel és egy képességkártyával. Minden szereplőnek legyen pozitív `eletero` értéke és minden manifestbeli tulajdonsághoz kezdőértéke.                                                                                                                                                 |
 | `items.json`         | Tárgyak listája. Tárgy nélküli történetnél az érték `[]`.                                                                                                                                                                                                                                                                         |
 | `nodes.json`         | `startNodeId`, `deathEndingId`, `nodes`. A jelenet (`kind: "scene"`) ad választásokat, a befejezés (`kind: "ending"`) típusa `victory` vagy `death`.                                                                                                                                                                              |
@@ -19,6 +19,8 @@ Készíts egy ZIP-et az alábbi fájlokkal közvetlenül az archívum gyökeréb
 A `theme` mezőben adj meg hatjegyű hex színt `background`, `surface`, `accent` és `text` kulcshoz, illetve `system`, `serif` vagy `mono` értéket `font`-ként. A szöveg és háttér kontrasztját ellenőrizd.
 
 ## Közös szabályok
+
+- A Kalandpolcon az előre megírt hősök és a saját karakter egyaránt választhatók. Új kalandhoz adj legalább egy névvel, leírással és képességgel rendelkező hőst, és állítsd a `characterMode` értékét `"both"`-ra. A régebbi csomagok is importálhatók.
 
 - A kalandazonosító lehet kötőjeles. A belső azonosítók kisbetűvel kezdődnek, és kisbetűt, számot, aláhúzást tartalmazhatnak. A szöveg fordításakor és javításakor az azonosítók maradjanak stabilak a korábbi mentések miatt.
 - Egyszerű választásnál `target` van. Próbánál `check: { "stat": "…" }` szerepel, külön `success` és `failure` célokkal. A dobás sikeres, ha a 2d6 összege legfeljebb a tulajdonság és a módosítók összege. Könnyű módban a célérték +2, nehézben −2.

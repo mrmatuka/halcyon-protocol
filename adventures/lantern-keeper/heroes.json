@@ -4,12 +4,65 @@
     "name": "Mira",
     "role": "Lámpásőr",
     "description": "A kikötő minden harangját felismeri a hangjáról.",
-    "stats": { "figyelem": 7, "batorsag": 8, "eletero": 6 },
+    "stats": {
+      "figyelem": 7,
+      "batorsag": 8,
+      "eletero": 6
+    },
     "card": {
       "id": "csend",
       "name": "Mély csend",
       "description": "Egy Figyelem-próbát újradobhatsz.",
-      "options": [{ "type": "reroll", "stats": ["figyelem"] }]
+      "options": [
+        {
+          "type": "reroll",
+          "stats": ["figyelem"]
+        }
+      ]
+    }
+  },
+  {
+    "id": "aron",
+    "name": "Áron",
+    "role": "Révészinas",
+    "description": "A sodrásból és az evezőnyomokból olvassa ki, merre ment el egy csónak.",
+    "stats": {
+      "figyelem": 9,
+      "batorsag": 6,
+      "eletero": 6
+    },
+    "card": {
+      "id": "vizolvasas",
+      "name": "Vízolvasás",
+      "description": "Egy Figyelem-próba biztosan sikerül.",
+      "options": [
+        {
+          "type": "autoSuccess",
+          "stats": ["figyelem"]
+        }
+      ]
+    }
+  },
+  {
+    "id": "dorka",
+    "name": "Dorka",
+    "role": "Kikötői ács",
+    "description": "Ismeri a kikötő minden korhadt lépcsőfokát. Ha valakit ki kell húzni a vízből, nála mindig akad kötél.",
+    "stats": {
+      "figyelem": 6,
+      "batorsag": 10,
+      "eletero": 8
+    },
+    "card": {
+      "id": "szaraz_kotes",
+      "name": "Száraz kötés",
+      "description": "Egyszer visszanyerhetsz 2 Életerőt.",
+      "options": [
+        {
+          "type": "heal",
+          "amount": 2
+        }
+      ]
     }
   }
 ]
