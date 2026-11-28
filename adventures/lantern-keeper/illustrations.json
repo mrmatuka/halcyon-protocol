@@ -1,0 +1,422 @@
+[
+  {
+    "nodeId": "part",
+    "file": "part.webp",
+    "alt": "Sötét világítótorony, üres móló és a ködbe sodródó halászcsónak."
+  },
+  {
+    "nodeId": "or",
+    "file": "or.webp",
+    "alt": "Bronzharang a ködös kikötő vize alatt."
+  },
+  {
+    "nodeId": "torony",
+    "file": "torony.webp",
+    "alt": "Sötét lencseszoba, olajosüveg a külső párkányon."
+  },
+  {
+    "nodeId": "n01_kapu",
+    "file": "n01_kapu.webp",
+    "alt": "A parton a hullám egy cölöpnek löki a csónakot."
+  },
+  {
+    "nodeId": "n01_a",
+    "file": "n01_a.webp",
+    "alt": "A csomóba három kagylóhéjat fűztek."
+  },
+  {
+    "nodeId": "n01_b",
+    "file": "n01_b.webp",
+    "alt": "Egy halbőrbe tekert mécses gurul a deszkákon."
+  },
+  {
+    "nodeId": "n01_veg",
+    "file": "n01_veg.webp",
+    "alt": "A csónak mellett friss evezőörvény fodrozza a vizet."
+  },
+  {
+    "nodeId": "n02_kapu",
+    "file": "n02_kapu.webp",
+    "alt": "A rév pontonja féloldalasan lebeg, a túloldali oszlop még áll."
+  },
+  {
+    "nodeId": "n02_a",
+    "file": "n02_a.webp",
+    "alt": "Az utolsó láncszem zsíros, és eltér a többitől."
+  },
+  {
+    "nodeId": "n02_b",
+    "file": "n02_b.webp",
+    "alt": "A járat alján friss csizmanyom vezet a túlpartra."
+  },
+  {
+    "nodeId": "n02_veg",
+    "file": "n02_veg.webp",
+    "alt": "A révház ablakában faggyúgyertya ég."
+  },
+  {
+    "nodeId": "n03_kapu",
+    "file": "n03_kapu.webp",
+    "alt": "Bori, az öreg révész, felismeri a kendőt."
+  },
+  {
+    "nodeId": "n03_a",
+    "file": "n03_a.webp",
+    "alt": "Bori fia is a halászok között van."
+  },
+  {
+    "nodeId": "n03_b",
+    "file": "n03_b.webp",
+    "alt": "A térkép a zátony alatt egy második kikötőt mutat."
+  },
+  {
+    "nodeId": "n03_veg",
+    "file": "n03_veg.webp",
+    "alt": "Bori a sómalmot ajánlja tájékozódási pontnak."
+  },
+  {
+    "nodeId": "n04_kapu",
+    "file": "n04_kapu.webp",
+    "alt": "A malom kereke az ár ellen forog."
+  },
+  {
+    "nodeId": "n04_a",
+    "file": "n04_a.webp",
+    "alt": "A lapátokat egy víz alá futó lánc húzza."
+  },
+  {
+    "nodeId": "n04_b",
+    "file": "n04_b.webp",
+    "alt": "A zsákon belül kemény sóhéj maradt."
+  },
+  {
+    "nodeId": "n04_veg",
+    "file": "n04_veg.webp",
+    "alt": "A malom kövén háromágú jel látszik."
+  },
+  {
+    "nodeId": "n05_kapu",
+    "file": "n05_kapu.webp",
+    "alt": "A malom mögött három zsiliprekesz áll."
+  },
+  {
+    "nodeId": "n05_a",
+    "file": "n05_a.webp",
+    "alt": "Az édesvíz egy repedt márványlépcsőn folyik át."
+  },
+  {
+    "nodeId": "n05_b",
+    "file": "n05_b.webp",
+    "alt": "A két tábla ugyanarra a tengelyre szorult."
+  },
+  {
+    "nodeId": "n05_veg",
+    "file": "n05_veg.webp",
+    "alt": "A falon friss nyíl mutat lefelé."
+  },
+  {
+    "nodeId": "n06_kapu",
+    "file": "n06_kapu.webp",
+    "alt": "A lépcső közepén kimosta a habarcsot a víz."
+  },
+  {
+    "nodeId": "n06_a",
+    "file": "n06_a.webp",
+    "alt": "A korlát tetején egy sirályfészek ül."
+  },
+  {
+    "nodeId": "n06_b",
+    "file": "n06_b.webp",
+    "alt": "A vájatban érdes betűket találsz a kőben."
+  },
+  {
+    "nodeId": "n06_veg",
+    "file": "n06_veg.webp",
+    "alt": "A lépcső alján utca kezdődik."
+  },
+  {
+    "nodeId": "n07_kapu",
+    "file": "n07_kapu.webp",
+    "alt": "Az iskola ajtaján belülről kréta serceg."
+  },
+  {
+    "nodeId": "n07_a",
+    "file": "n07_a.webp",
+    "alt": "A táblán egy kislány a saját nevét gyakorolja."
+  },
+  {
+    "nodeId": "n07_b",
+    "file": "n07_b.webp",
+    "alt": "A padok alá bújtatott jelenléti íven senki neve mellett nincs hiányzás."
+  },
+  {
+    "nodeId": "n07_veg",
+    "file": "n07_veg.webp",
+    "alt": "A katedrán két mondat maradt krétával."
+  },
+  {
+    "nodeId": "n08_kapu",
+    "file": "n08_kapu.webp",
+    "alt": "A sírkövek fölirata a tócsákban olvasható."
+  },
+  {
+    "nodeId": "n08_a",
+    "file": "n08_a.webp",
+    "alt": "A vízben azok neve áll, akikről a fenti kikötőben senki sem beszél."
+  },
+  {
+    "nodeId": "n08_b",
+    "file": "n08_b.webp",
+    "alt": "A koszorú virágai régi lámpásokból készültek."
+  },
+  {
+    "nodeId": "n08_veg",
+    "file": "n08_veg.webp",
+    "alt": "A sírkert végén alacsony torony áll."
+  },
+  {
+    "nodeId": "n09_kapu",
+    "file": "n09_kapu.webp",
+    "alt": "Két kis harang lóg vászonba tekerve."
+  },
+  {
+    "nodeId": "n09_a",
+    "file": "n09_a.webp",
+    "alt": "A csupasz harang hangjára a köd hátrál egy lépést."
+  },
+  {
+    "nodeId": "n09_b",
+    "file": "n09_b.webp",
+    "alt": "A kötél szálai fennakadtak a rakpart vasgyűrűjén."
+  },
+  {
+    "nodeId": "n09_veg",
+    "file": "n09_veg.webp",
+    "alt": "A gerenda nyilai a rakparti jeladóházra mutatnak."
+  },
+  {
+    "nodeId": "n10_kapu",
+    "file": "n10_kapu.webp",
+    "alt": "Lilla integet az ablakból."
+  },
+  {
+    "nodeId": "n10_a",
+    "file": "n10_a.webp",
+    "alt": "Miközben bekötözöd a bokáját, a halász a dokk sókocsiját ajánlja mentéshez."
+  },
+  {
+    "nodeId": "n10_b",
+    "file": "n10_b.webp",
+    "alt": "Lilla hármat üt a mécsesre."
+  },
+  {
+    "nodeId": "n10_veg",
+    "file": "n10_veg.webp",
+    "alt": "Lilla a sérülttel marad."
+  },
+  {
+    "nodeId": "n11_kapu",
+    "file": "n11_kapu.webp",
+    "alt": "A két halász a hajógerincen áll."
+  },
+  {
+    "nodeId": "n11_a",
+    "file": "n11_a.webp",
+    "alt": "Mindketten megkapaszkodnak."
+  },
+  {
+    "nodeId": "n11_b",
+    "file": "n11_b.webp",
+    "alt": "A fékbe szorult sót a sarkaddal töröd ki."
+  },
+  {
+    "nodeId": "n11_veg",
+    "file": "n11_veg.webp",
+    "alt": "A halászok biztonságban vannak."
+  },
+  {
+    "nodeId": "n12_kapu",
+    "file": "n12_kapu.webp",
+    "alt": "A harmadik harangnak nincs nyelve."
+  },
+  {
+    "nodeId": "n12_a",
+    "file": "n12_a.webp",
+    "alt": "A parti őrök még az áradás előtt kivették a nyelvet."
+  },
+  {
+    "nodeId": "n12_b",
+    "file": "n12_b.webp",
+    "alt": "A csavar új."
+  },
+  {
+    "nodeId": "n12_veg",
+    "file": "n12_veg.webp",
+    "alt": "Visszakíséred a halászokat."
+  },
+  {
+    "nodeId": "n13_kapu",
+    "file": "n13_kapu.webp",
+    "alt": "A hang szerint a torony fénye tartja fogva a régi kikötőt."
+  },
+  {
+    "nodeId": "n13_a",
+    "file": "n13_a.webp",
+    "alt": "A hang mindig ugyanott akad el, aztán halkabban kezdi újra."
+  },
+  {
+    "nodeId": "n13_b",
+    "file": "n13_b.webp",
+    "alt": "A tükörben csuromvizes őr áll."
+  },
+  {
+    "nodeId": "n13_veg",
+    "file": "n13_veg.webp",
+    "alt": "A köd elengedi a vasrácsot."
+  },
+  {
+    "nodeId": "n14_kapu",
+    "file": "n14_kapu.webp",
+    "alt": "A fölázott könyvek között egy száraz fiók maradt."
+  },
+  {
+    "nodeId": "n14_a",
+    "file": "n14_a.webp",
+    "alt": "Az árvíz idején az őr egyedül sorolta a kikötő neveit, hogy a többieknek ne kelljen felelniük."
+  },
+  {
+    "nodeId": "n14_b",
+    "file": "n14_b.webp",
+    "alt": "A két torony egymásnak felelt."
+  },
+  {
+    "nodeId": "n14_veg",
+    "file": "n14_veg.webp",
+    "alt": "Az ablak a régi toronyra néz."
+  },
+  {
+    "nodeId": "n15_kapu",
+    "file": "n15_kapu.webp",
+    "alt": "A lépcső eltűnt a víz alatt."
+  },
+  {
+    "nodeId": "n15_a",
+    "file": "n15_a.webp",
+    "alt": "Egy szeg kicsúszik."
+  },
+  {
+    "nodeId": "n15_b",
+    "file": "n15_b.webp",
+    "alt": "A halászok addig engednek, amíg a csizmád a régi rakodónyílás peremét éri."
+  },
+  {
+    "nodeId": "n15_veg",
+    "file": "n15_veg.webp",
+    "alt": "A szárazon maradt szekrényben három foglalat látszik."
+  },
+  {
+    "nodeId": "n16_kapu",
+    "file": "n16_kapu.webp",
+    "alt": "A kis kampón csónaklámpa függ."
+  },
+  {
+    "nodeId": "n16_a",
+    "file": "n16_a.webp",
+    "alt": "Az üveg kétfelé tereli a fényt."
+  },
+  {
+    "nodeId": "n16_b",
+    "file": "n16_b.webp",
+    "alt": "A kabáton még olvasható a név."
+  },
+  {
+    "nodeId": "n16_veg",
+    "file": "n16_veg.webp",
+    "alt": "A lámpával felmész a hídra."
+  },
+  {
+    "nodeId": "n17_kapu",
+    "file": "n17_kapu.webp",
+    "alt": "Bori a fiát keresi."
+  },
+  {
+    "nodeId": "n17_a",
+    "file": "n17_a.webp",
+    "alt": "A fiú a korlátra könyököl."
+  },
+  {
+    "nodeId": "n17_b",
+    "file": "n17_b.webp",
+    "alt": "Bori szétnyitja a kendőt."
+  },
+  {
+    "nodeId": "n17_veg",
+    "file": "n17_veg.webp",
+    "alt": "Bori mindhárom halászt felveszi a révbe."
+  },
+  {
+    "nodeId": "n18_kapu",
+    "file": "n18_kapu.webp",
+    "alt": "A két kerti harangot kihozták a rakpartra."
+  },
+  {
+    "nodeId": "n18_a",
+    "file": "n18_a.webp",
+    "alt": "A két száraz harang egymásnak felel."
+  },
+  {
+    "nodeId": "n18_b",
+    "file": "n18_b.webp",
+    "alt": "A kagylós harang a vízcseppek között még egyszer a dokk vasát üti, aztán kiszabadul."
+  },
+  {
+    "nodeId": "n18_veg",
+    "file": "n18_veg.webp",
+    "alt": "A három harangot felrakjátok a pillérekre."
+  },
+  {
+    "nodeId": "n19_kapu",
+    "file": "n19_kapu.webp",
+    "alt": "A halászok felszállnak."
+  },
+  {
+    "nodeId": "n19_a",
+    "file": "n19_a.webp",
+    "alt": "A lámpa megmutatja a csatorna két falát."
+  },
+  {
+    "nodeId": "n19_b",
+    "file": "n19_b.webp",
+    "alt": "A köd négyet üt."
+  },
+  {
+    "nodeId": "n19_veg",
+    "file": "n19_veg.webp",
+    "alt": "A rév megindul a felső part felé."
+  },
+  {
+    "nodeId": "vidor",
+    "file": "vidor.webp",
+    "alt": "Vidor a vízből kiemelkedő rakparton. Lilla kezében kikötőkötél."
+  },
+  {
+    "nodeId": "menedek",
+    "file": "menedek.webp",
+    "alt": "Lilla a mólón, a rév mögött meleg parti fények."
+  },
+  {
+    "nodeId": "kod",
+    "file": "kod.webp",
+    "alt": "Elhagyott rézlámpás a hajnali kavicsos parton."
+  },
+  {
+    "nodeId": "ket_feny",
+    "file": "ket_feny.webp",
+    "alt": "Két világítótorony fénye a ködös csatorna két végén."
+  },
+  {
+    "nodeId": "ures_revet",
+    "file": "ures_revet.webp",
+    "alt": "Elöntött révkikötő, a vízen magányos lámpás."
+  }
+]

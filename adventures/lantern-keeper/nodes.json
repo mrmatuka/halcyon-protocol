@@ -11,20 +11,46 @@
         {
           "id": "hang",
           "text": "Megkeresed a csengetés forrását",
-          "check": { "stat": "figyelem" },
-          "success": { "target": "or" },
-          "failure": { "target": "kod" }
+          "check": {
+            "stat": "figyelem"
+          },
+          "success": {
+            "target": "or"
+          },
+          "failure": {
+            "target": "or",
+            "effects": [
+              {
+                "type": "changeStat",
+                "stat": "eletero",
+                "delta": -1
+              }
+            ]
+          }
         },
-        { "id": "toronyba", "text": "Felfutsz a toronyba", "target": "torony" }
+        {
+          "id": "toronyba",
+          "text": "Felfutsz a toronyba",
+          "target": "torony"
+        }
       ]
     },
     {
       "id": "or",
       "kind": "scene",
       "title": "A köd őre",
-      "text": "A harang a víz alatt szól. A köd egy nevet kér cserébe a csónakért. A sajátodat mondod, és a harang elhallgat.",
+      "text": "A harang a víz alatt szól. Amikor megfogod a csónak kötelét, a köd egy nevet kér cserébe. A sajátodat mondod. A víz alól a húgod hangja ismétli meg, de a csónakban senki sem moccan.",
       "choices": [
-        { "id": "haza", "text": "A kötélnél fogva behúzod a csónakot", "target": "menedek" }
+        {
+          "id": "haza",
+          "text": "A kötéllel behúzod a csónakot",
+          "target": "n01_kapu"
+        },
+        {
+          "id": "or_torony",
+          "text": "A toronyból keresel biztos jelet",
+          "target": "torony"
+        }
       ]
     },
     {
@@ -36,19 +62,1533 @@
         {
           "id": "olaj",
           "text": "Kimászol érte a szélbe",
-          "check": { "stat": "batorsag" },
-          "success": { "target": "menedek" },
-          "failure": { "target": "kod" }
+          "check": {
+            "stat": "batorsag"
+          },
+          "success": {
+            "target": "n01_kapu"
+          },
+          "failure": {
+            "target": "n01_kapu",
+            "effects": [
+              {
+                "type": "changeStat",
+                "stat": "eletero",
+                "delta": -1
+              }
+            ]
+          }
         },
-        { "id": "jel", "text": "A toronyharanggal jelzel a csónaknak", "target": "menedek" }
+        {
+          "id": "jel",
+          "text": "A toronyharanggal jelzel a csónaknak",
+          "target": "n01_kapu"
+        }
+      ]
+    },
+    {
+      "id": "n01_kapu",
+      "title": "A csónak feneke",
+      "text": "A parton a hullám egy cölöpnek löki a csónakot. Üres. Lilla sárga kendőjét egy nádcsomóhoz kötötték. A derékpad alól zörgés hallatszik.",
+      "kind": "scene",
+      "choices": [
+        {
+          "id": "n01_kapu_a",
+          "text": "Szétbontod a nádcsomót",
+          "target": "n01_a"
+        },
+        {
+          "id": "n01_kapu_b",
+          "text": "Kihúzod a derékpadot",
+          "target": "n01_b"
+        }
+      ]
+    },
+    {
+      "id": "n01_a",
+      "title": "A kendő csomója",
+      "text": "A csomóba három kagylóhéjat fűztek. Ilyen jelet rakott a húgod gyerekkorotokban, amikor azt akarta, hogy kövesd.",
+      "kind": "scene",
+      "choices": [
+        {
+          "id": "n01_a_tovabb",
+          "text": "Továbbmész",
+          "target": "n01_veg"
+        },
+        {
+          "id": "n01_a_masik",
+          "text": "Kihúzod a derékpadot",
+          "target": "n01_b"
+        }
+      ]
+    },
+    {
+      "id": "n01_b",
+      "title": "A pad alatt",
+      "text": "Egy halbőrbe tekert mécses gurul a deszkákon. A húgod mindig egy piros fonállal jelölte a sajátját. Ezen is rajta van.",
+      "kind": "scene",
+      "choices": [
+        {
+          "id": "n01_b_tovabb",
+          "text": "Továbbmész",
+          "target": "n01_veg"
+        }
+      ]
+    },
+    {
+      "id": "n01_veg",
+      "title": "Friss evezőnyom",
+      "text": "A csónak mellett friss evezőörvény fodrozza a vizet. Aki itt járt, a régi rév felé tartott.",
+      "kind": "scene",
+      "choices": [
+        {
+          "id": "n01_veg_tovabb",
+          "text": "Azonnal továbbindulsz",
+          "target": "n02_kapu"
+        },
+        {
+          "id": "n01_veg_piheno",
+          "text": "A révház felől kerülöd meg a láncot",
+          "target": "n02_b"
+        }
+      ]
+    },
+    {
+      "id": "n02_kapu",
+      "title": "A rév lánca",
+      "text": "A rév pontonja féloldalasan lebeg, a túloldali oszlop még áll. A víz éppen annyira apadt le, hogy előbukkanjon a parti szervizjárat.",
+      "kind": "scene",
+      "choices": [
+        {
+          "id": "n02_kapu_a",
+          "text": "Áthúzod magad a láncon",
+          "check": {
+            "stat": "batorsag"
+          },
+          "success": {
+            "target": "n02_a"
+          },
+          "failure": {
+            "target": "n02_b",
+            "effects": [
+              {
+                "type": "changeStat",
+                "stat": "eletero",
+                "delta": -1
+              }
+            ]
+          }
+        },
+        {
+          "id": "n02_kapu_b",
+          "text": "Lemászol a szervizjáratba",
+          "target": "n02_b"
+        }
+      ]
+    },
+    {
+      "id": "n02_a",
+      "title": "Zsíros láncszem",
+      "text": "Az utolsó láncszem zsíros, és eltér a többitől. Valaki ma cserélte ki, hogy a rév még egyszer átmehessen.",
+      "kind": "scene",
+      "choices": [
+        {
+          "id": "n02_a_tovabb",
+          "text": "Továbbmész",
+          "target": "n02_veg"
+        },
+        {
+          "id": "n02_a_masik",
+          "text": "Lemászol a szervizjáratba",
+          "target": "n02_b"
+        }
+      ]
+    },
+    {
+      "id": "n02_b",
+      "title": "Cölöpök alatt",
+      "text": "A járat alján friss csizmanyom vezet a túlpartra. A bal sarkából hiányzik egy szög. A húgod csizmája ilyen.",
+      "kind": "scene",
+      "choices": [
+        {
+          "id": "n02_b_tovabb",
+          "text": "Továbbmész",
+          "target": "n02_veg"
+        },
+        {
+          "id": "n02_b_siet",
+          "text": "Kihagyod a megállót",
+          "target": "n03_kapu"
+        }
+      ]
+    },
+    {
+      "id": "n02_veg",
+      "title": "A révház",
+      "text": "A révház ablakában faggyúgyertya ég. Bent egy asszony száraz kendőbe csavar három hideg harangnyelvet.",
+      "kind": "scene",
+      "choices": [
+        {
+          "id": "n02_veg_tovabb",
+          "text": "Azonnal továbbindulsz",
+          "target": "n03_kapu"
+        }
+      ]
+    },
+    {
+      "id": "n03_kapu",
+      "title": "A révész vallomása",
+      "text": "Bori, az öreg révész, felismeri a kendőt. Azt mondja, Lilla a ködben rekedt halászok után indult. A helyükre egy árvizes térképen bök.",
+      "kind": "scene",
+      "choices": [
+        {
+          "id": "n03_kapu_a",
+          "text": "A halászokról kérdezed",
+          "target": "n03_a"
+        },
+        {
+          "id": "n03_kapu_b",
+          "text": "Megnézed az árvizes térképet",
+          "target": "n03_b"
+        }
+      ]
+    },
+    {
+      "id": "n03_a",
+      "title": "Bori adóssága",
+      "text": "Bori fia is a halászok között van. Fél, hogy ha a fiú nevét kiáltja a vízbe, a köd felel majd az ő hangján.",
+      "kind": "scene",
+      "choices": [
+        {
+          "id": "n03_a_tovabb",
+          "text": "Továbbmész",
+          "target": "n03_veg"
+        },
+        {
+          "id": "n03_a_masik",
+          "text": "Megnézed az árvizes térképet",
+          "target": "n03_b"
+        }
+      ]
+    },
+    {
+      "id": "n03_b",
+      "title": "Elöntött határ",
+      "text": "A térkép a zátony alatt egy második kikötőt mutat. A parti vízmérce szerint apálykor alig egy órára kerül elő.",
+      "kind": "scene",
+      "choices": [
+        {
+          "id": "n03_b_tovabb",
+          "text": "Továbbmész",
+          "target": "n03_veg"
+        }
+      ]
+    },
+    {
+      "id": "n03_veg",
+      "title": "A sómalom felé",
+      "text": "Bori a sómalmot ajánlja tájékozódási pontnak. A kerék fordulása mindig elárulja, merre folyik a víz a köd alatt.",
+      "kind": "scene",
+      "choices": [
+        {
+          "id": "n03_veg_tovabb",
+          "text": "Azonnal továbbindulsz",
+          "target": "n04_kapu"
+        },
+        {
+          "id": "n03_veg_piheno",
+          "text": "Elfogadod Bori forró teáját",
+          "target": "n04_kapu",
+          "effects": [
+            {
+              "type": "changeStat",
+              "stat": "eletero",
+              "delta": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n04_kapu",
+      "title": "A sómalom",
+      "text": "A malom kereke az ár ellen forog. A rakodóablak alatt víz csurog egy megfordított sózsákból.",
+      "kind": "scene",
+      "choices": [
+        {
+          "id": "n04_kapu_a",
+          "text": "Fölmész a fogaskerékhez",
+          "target": "n04_a"
+        },
+        {
+          "id": "n04_kapu_b",
+          "text": "Kibontod a rakodóablakot",
+          "target": "n04_b"
+        }
+      ]
+    },
+    {
+      "id": "n04_a",
+      "title": "A lánckerék",
+      "text": "A lapátokat egy víz alá futó lánc húzza. Minden rántásra a torony egykori alaphangja szól a tengelyből.",
+      "kind": "scene",
+      "choices": [
+        {
+          "id": "n04_a_tovabb",
+          "text": "Továbbmész",
+          "target": "n04_veg"
+        },
+        {
+          "id": "n04_a_masik",
+          "text": "Kibontod a rakodóablakot",
+          "target": "n04_b"
+        }
+      ]
+    },
+    {
+      "id": "n04_b",
+      "title": "A só kérge",
+      "text": "A zsákon belül kemény sóhéj maradt. Amikor megreped, mögötte egy keskeny tölgyfa lap bukkan elő.",
+      "kind": "scene",
+      "choices": [
+        {
+          "id": "n04_b_tovabb",
+          "text": "Továbbmész",
+          "target": "n04_veg"
+        },
+        {
+          "id": "n04_b_siet",
+          "text": "Kihagyod a megállót",
+          "target": "n05_kapu"
+        }
+      ]
+    },
+    {
+      "id": "n04_veg",
+      "title": "A tiltott kioldó",
+      "text": "A malom kövén háromágú jel látszik. Alatta kicsi nyíl mutat a régi kapcsolók felé.",
+      "kind": "scene",
+      "choices": [
+        {
+          "id": "n04_veg_tovabb",
+          "text": "Azonnal továbbindulsz",
+          "target": "n05_kapu"
+        },
+        {
+          "id": "n04_veg_piheno",
+          "text": "A háromágú jel nyomán a táblákhoz mész",
+          "target": "n05_b"
+        }
+      ]
+    },
+    {
+      "id": "n05_kapu",
+      "title": "A hármas zsilip",
+      "text": "A malom mögött három zsiliprekesz áll. Az egyikből édesvíz csörgedezik. A másik két tábla egyszerre rázkódik.",
+      "kind": "scene",
+      "choices": [
+        {
+          "id": "n05_kapu_a",
+          "text": "Követed az édesvizet",
+          "check": {
+            "stat": "figyelem"
+          },
+          "success": {
+            "target": "n05_a"
+          },
+          "failure": {
+            "target": "n05_b",
+            "effects": [
+              {
+                "type": "changeStat",
+                "stat": "eletero",
+                "delta": -1
+              }
+            ]
+          }
+        },
+        {
+          "id": "n05_kapu_b",
+          "text": "Megvizsgálod a remegő táblákat",
+          "target": "n05_b"
+        }
+      ]
+    },
+    {
+      "id": "n05_a",
+      "title": "A forrás küszöbe",
+      "text": "Az édesvíz egy repedt márványlépcsőn folyik át. Lefelé visz, ahol a levegőből egyszerre eltűnik a só íze.",
+      "kind": "scene",
+      "choices": [
+        {
+          "id": "n05_a_tovabb",
+          "text": "Továbbmész",
+          "target": "n05_veg"
+        },
+        {
+          "id": "n05_a_masik",
+          "text": "Megvizsgálod a remegő táblákat",
+          "target": "n05_b"
+        }
+      ]
+    },
+    {
+      "id": "n05_b",
+      "title": "Közös tengely",
+      "text": "A két tábla ugyanarra a tengelyre szorult. A csapágy mellé szorított nád még zöld. Nem maguktól álltak meg.",
+      "kind": "scene",
+      "choices": [
+        {
+          "id": "n05_b_tovabb",
+          "text": "Továbbmész",
+          "target": "n05_veg"
+        }
+      ]
+    },
+    {
+      "id": "n05_veg",
+      "title": "A vízjel",
+      "text": "A falon friss nyíl mutat lefelé. A húgod az utolsó vonást mindig balra húzta. Ezt is.",
+      "kind": "scene",
+      "choices": [
+        {
+          "id": "n05_veg_tovabb",
+          "text": "Azonnal továbbindulsz",
+          "target": "n06_kapu"
+        },
+        {
+          "id": "n05_veg_piheno",
+          "text": "Lilla nyilát követve az alagútba bújsz",
+          "target": "n06_b"
+        }
+      ]
+    },
+    {
+      "id": "n06_kapu",
+      "title": "A sirálylépcső",
+      "text": "A lépcső közepén kimosta a habarcsot a víz. A kőkorláton még át lehet jutni. A falban egy döngölt alagút szája ásít.",
+      "kind": "scene",
+      "choices": [
+        {
+          "id": "n06_kapu_a",
+          "text": "Átmész a kőkorláton",
+          "check": {
+            "stat": "batorsag"
+          },
+          "success": {
+            "target": "n06_a"
+          },
+          "failure": {
+            "target": "n06_b",
+            "effects": [
+              {
+                "type": "changeStat",
+                "stat": "eletero",
+                "delta": -1
+              }
+            ]
+          }
+        },
+        {
+          "id": "n06_kapu_b",
+          "text": "Átbújsz az alagúton",
+          "target": "n06_b"
+        }
+      ]
+    },
+    {
+      "id": "n06_a",
+      "title": "Az üres fészek",
+      "text": "A korlát tetején egy sirályfészek ül. Tollak helyett nedves cédulák bélelik, olyan nevekkel, amelyeket nem ismersz.",
+      "kind": "scene",
+      "choices": [
+        {
+          "id": "n06_a_tovabb",
+          "text": "Továbbmész",
+          "target": "n06_veg"
+        },
+        {
+          "id": "n06_a_masik",
+          "text": "Átbújsz az alagúton",
+          "target": "n06_b"
+        }
+      ]
+    },
+    {
+      "id": "n06_b",
+      "title": "Panasz a falon",
+      "text": "A vájatban érdes betűket találsz a kőben. Egy régi őr azért könyörgött, hogy legalább a csónakja nevét adják vissza.",
+      "kind": "scene",
+      "choices": [
+        {
+          "id": "n06_b_tovabb",
+          "text": "Továbbmész",
+          "target": "n06_veg"
+        },
+        {
+          "id": "n06_b_siet",
+          "text": "Kihagyod a megállót",
+          "target": "n07_kapu"
+        }
+      ]
+    },
+    {
+      "id": "n06_veg",
+      "title": "A víz alatti utca",
+      "text": "A lépcső alján utca kezdődik. Az ereszek alól apró halak csapódnak ki, ahogy a házak lecsöpögnek.",
+      "kind": "scene",
+      "choices": [
+        {
+          "id": "n06_veg_tovabb",
+          "text": "Azonnal továbbindulsz",
+          "target": "n07_kapu"
+        },
+        {
+          "id": "n06_veg_piheno",
+          "text": "Az iskola udvarán át leereszkedsz a pincébe",
+          "target": "n07_b"
+        }
+      ]
+    },
+    {
+      "id": "n07_kapu",
+      "title": "A lezárt iskola",
+      "text": "Az iskola ajtaján belülről kréta serceg. A tanterembe egy pincelépcső is levezet a hátsó udvarból.",
+      "kind": "scene",
+      "choices": [
+        {
+          "id": "n07_kapu_a",
+          "text": "Kopogsz az ajtón",
+          "target": "n07_a"
+        },
+        {
+          "id": "n07_kapu_b",
+          "text": "Lemész a hátsó lépcsőn",
+          "target": "n07_b"
+        }
+      ]
+    },
+    {
+      "id": "n07_a",
+      "title": "A hazaszólító név",
+      "text": "A táblán egy kislány a saját nevét gyakorolja. Minden szótag után az utcáról válaszol valaki. A kislány a szájára teszi az ujját.",
+      "kind": "scene",
+      "choices": [
+        {
+          "id": "n07_a_tovabb",
+          "text": "Továbbmész",
+          "target": "n07_veg"
+        },
+        {
+          "id": "n07_a_masik",
+          "text": "Lemész a hátsó lépcsőn",
+          "target": "n07_b"
+        }
+      ]
+    },
+    {
+      "id": "n07_b",
+      "title": "A néma jelenléti ív",
+      "text": "A padok alá bújtatott jelenléti íven senki neve mellett nincs hiányzás. A lap dátuma az iskola elöntésének napja.",
+      "kind": "scene",
+      "choices": [
+        {
+          "id": "n07_b_tovabb",
+          "text": "Továbbmész",
+          "target": "n07_veg"
+        },
+        {
+          "id": "n07_b_nyom",
+          "text": "Megjegyzed a névleckét",
+          "target": "n07_veg",
+          "effects": [
+            {
+              "type": "setFlag",
+              "flag": "nevek"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n07_veg",
+      "title": "Az utolsó lecke",
+      "text": "A katedrán két mondat maradt krétával. A köd kölcsönkapja a hangot. A válaszadó adja hozzá az utat.",
+      "kind": "scene",
+      "choices": [
+        {
+          "id": "n07_veg_tovabb",
+          "text": "Azonnal továbbindulsz",
+          "target": "n08_kapu"
+        }
+      ]
+    },
+    {
+      "id": "n08_kapu",
+      "title": "A fordított temető",
+      "text": "A sírkövek fölirata a tócsákban olvasható. A kapun fémkoszorú csörömpöl.",
+      "kind": "scene",
+      "choices": [
+        {
+          "id": "n08_kapu_a",
+          "text": "A tükröződést olvasod",
+          "target": "n08_a"
+        },
+        {
+          "id": "n08_kapu_b",
+          "text": "Megfogod a koszorút",
+          "target": "n08_b"
+        }
+      ]
+    },
+    {
+      "id": "n08_a",
+      "title": "Az eltűntek listája",
+      "text": "A vízben azok neve áll, akikről a fenti kikötőben senki sem beszél. A legkisebb sírkő előtt üresen maradt a víztükör.",
+      "kind": "scene",
+      "choices": [
+        {
+          "id": "n08_a_tovabb",
+          "text": "Továbbmész",
+          "target": "n08_veg"
+        },
+        {
+          "id": "n08_a_masik",
+          "text": "Megfogod a koszorút",
+          "target": "n08_b"
+        }
+      ]
+    },
+    {
+      "id": "n08_b",
+      "title": "A fémvirág",
+      "text": "A koszorú virágai régi lámpásokból készültek. Az egyik szirom még meleg.",
+      "kind": "scene",
+      "choices": [
+        {
+          "id": "n08_b_tovabb",
+          "text": "Továbbmész",
+          "target": "n08_veg"
+        },
+        {
+          "id": "n08_b_siet",
+          "text": "Kihagyod a megállót",
+          "target": "n09_kapu"
+        }
+      ]
+    },
+    {
+      "id": "n08_veg",
+      "title": "A harangkert",
+      "text": "A sírkert végén alacsony torony áll. Feszes kötelek futnak belőle a rakpart felé.",
+      "kind": "scene",
+      "choices": [
+        {
+          "id": "n08_veg_tovabb",
+          "text": "Azonnal továbbindulsz",
+          "target": "n09_kapu"
+        },
+        {
+          "id": "n08_veg_piheno",
+          "text": "Az elszakadt zsinór végéhez mész",
+          "target": "n09_b"
+        }
+      ]
+    },
+    {
+      "id": "n09_kapu",
+      "title": "Az elnémított harangok",
+      "text": "Két kis harang lóg vászonba tekerve. A harmadik helyén egy elvágott kötél leng.",
+      "kind": "scene",
+      "choices": [
+        {
+          "id": "n09_kapu_a",
+          "text": "Leveszed a vásznat",
+          "target": "n09_a"
+        },
+        {
+          "id": "n09_kapu_b",
+          "text": "Megnézed a kötelet",
+          "target": "n09_b"
+        }
+      ]
+    },
+    {
+      "id": "n09_a",
+      "title": "Az első csengés",
+      "text": "A csupasz harang hangjára a köd hátrál egy lépést.",
+      "kind": "scene",
+      "choices": [
+        {
+          "id": "n09_a_tovabb",
+          "text": "Továbbmész",
+          "target": "n09_veg"
+        },
+        {
+          "id": "n09_a_masik",
+          "text": "Megnézed a kötelet",
+          "target": "n09_b"
+        }
+      ]
+    },
+    {
+      "id": "n09_b",
+      "title": "A harmadik harang nyoma",
+      "text": "A kötél szálai fennakadtak a rakpart vasgyűrűjén. Arra vonszolták a harangot.",
+      "kind": "scene",
+      "choices": [
+        {
+          "id": "n09_b_tovabb",
+          "text": "Továbbmész",
+          "target": "n09_veg"
+        },
+        {
+          "id": "n09_b_nyom",
+          "text": "Megjegyzed a harang tiszta hangját",
+          "target": "n09_veg",
+          "effects": [
+            {
+              "type": "setFlag",
+              "flag": "harang"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n09_veg",
+      "title": "A jeladó helye",
+      "text": "A gerenda nyilai a rakparti jeladóházra mutatnak.",
+      "kind": "scene",
+      "choices": [
+        {
+          "id": "n09_veg_tovabb",
+          "text": "Azonnal továbbindulsz",
+          "target": "n10_kapu"
+        },
+        {
+          "id": "n09_veg_piheno",
+          "text": "A jeladóházban rögtön Lilla jelére figyelsz",
+          "target": "n10_b"
+        }
+      ]
+    },
+    {
+      "id": "n10_kapu",
+      "title": "A jeladóház",
+      "text": "Lilla integet az ablakból. Egy sérült halászt hozott ide. Ketten még a szárazdokkban várnak.",
+      "kind": "scene",
+      "choices": [
+        {
+          "id": "n10_kapu_a",
+          "text": "Ellátod a sérültet",
+          "target": "n10_a"
+        },
+        {
+          "id": "n10_kapu_b",
+          "text": "Végighallgatod Lillát",
+          "target": "n10_b"
+        }
+      ]
+    },
+    {
+      "id": "n10_a",
+      "title": "A törött boka",
+      "text": "Miközben bekötözöd a bokáját, a halász a dokk sókocsiját ajánlja mentéshez.",
+      "kind": "scene",
+      "choices": [
+        {
+          "id": "n10_a_tovabb",
+          "text": "Továbbmész",
+          "target": "n10_veg"
+        },
+        {
+          "id": "n10_a_masik",
+          "text": "Végighallgatod Lillát",
+          "target": "n10_b"
+        }
+      ]
+    },
+    {
+      "id": "n10_b",
+      "title": "Lilla ellenjele",
+      "text": "Lilla hármat üt a mécsesre. A dokk is ennyit felel. A köd az utolsót mindig megnyújtja.",
+      "kind": "scene",
+      "choices": [
+        {
+          "id": "n10_b_tovabb",
+          "text": "Továbbmész",
+          "target": "n10_veg"
+        }
+      ]
+    },
+    {
+      "id": "n10_veg",
+      "title": "Lilla terve",
+      "text": "Lilla a sérülttel marad. Rád bízza a dokkba szorultakat.",
+      "kind": "scene",
+      "choices": [
+        {
+          "id": "n10_veg_tovabb",
+          "text": "Azonnal továbbindulsz",
+          "target": "n11_kapu"
+        },
+        {
+          "id": "n10_veg_piheno",
+          "text": "Hagysz Lillának időt bekötni a horzsolásaidat",
+          "target": "n11_kapu",
+          "effects": [
+            {
+              "type": "changeStat",
+              "stat": "eletero",
+              "delta": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n11_kapu",
+      "title": "A szárazdokk",
+      "text": "A két halász a hajógerincen áll. A daru elér föléjük, a sókocsi sínje mellettük fut.",
+      "kind": "scene",
+      "choices": [
+        {
+          "id": "n11_kapu_a",
+          "text": "Leengeded a daruhorgot",
+          "check": {
+            "stat": "batorsag"
+          },
+          "success": {
+            "target": "n11_a"
+          },
+          "failure": {
+            "target": "n11_b",
+            "effects": [
+              {
+                "type": "changeStat",
+                "stat": "eletero",
+                "delta": -1
+              }
+            ]
+          }
+        },
+        {
+          "id": "n11_kapu_b",
+          "text": "Betolod a sókocsit",
+          "target": "n11_b"
+        }
+      ]
+    },
+    {
+      "id": "n11_a",
+      "title": "A billegő függeszték",
+      "text": "Mindketten megkapaszkodnak. A daru megreccsen, de megtartja őket.",
+      "kind": "scene",
+      "choices": [
+        {
+          "id": "n11_a_tovabb",
+          "text": "Továbbmész",
+          "target": "n11_veg"
+        },
+        {
+          "id": "n11_a_masik",
+          "text": "Betolod a sókocsit",
+          "target": "n11_b"
+        }
+      ]
+    },
+    {
+      "id": "n11_b",
+      "title": "A sókocsi fékje",
+      "text": "A fékbe szorult sót a sarkaddal töröd ki. A két halásszal együtt lökitek ki a kocsit.",
+      "kind": "scene",
+      "choices": [
+        {
+          "id": "n11_b_tovabb",
+          "text": "Továbbmész",
+          "target": "n11_veg"
+        }
+      ]
+    },
+    {
+      "id": "n11_veg",
+      "title": "A dokk ürege",
+      "text": "A halászok biztonságban vannak. A gerinc alatt a harmadik harang minden hullámnál megmozdul.",
+      "kind": "scene",
+      "choices": [
+        {
+          "id": "n11_veg_tovabb",
+          "text": "Azonnal továbbindulsz",
+          "target": "n12_kapu"
+        },
+        {
+          "id": "n11_veg_piheno",
+          "text": "Közelebb hajolsz a verődő bilincshez",
+          "target": "n12_b"
+        }
+      ]
+    },
+    {
+      "id": "n12_kapu",
+      "title": "A harmadik nyelv",
+      "text": "A harmadik harangnak nincs nyelve. Az oldalát a dokk bilincse veri.",
+      "kind": "scene",
+      "choices": [
+        {
+          "id": "n12_kapu_a",
+          "text": "Kikérdezed a halászt",
+          "target": "n12_a"
+        },
+        {
+          "id": "n12_kapu_b",
+          "text": "A bilincset vizsgálod",
+          "target": "n12_b"
+        }
+      ]
+    },
+    {
+      "id": "n12_a",
+      "title": "A torony pecsétje",
+      "text": "A parti őrök még az áradás előtt kivették a nyelvet. A halász felismeri a fenti torony kovácsjelét.",
+      "kind": "scene",
+      "choices": [
+        {
+          "id": "n12_a_tovabb",
+          "text": "Továbbmész",
+          "target": "n12_veg"
+        },
+        {
+          "id": "n12_a_masik",
+          "text": "A bilincset vizsgálod",
+          "target": "n12_b"
+        }
+      ]
+    },
+    {
+      "id": "n12_b",
+      "title": "A mozgó bilincs",
+      "text": "A csavar új. Valaki úgy állította be, hogy nagyjából minden harmadik hullámra üssön.",
+      "kind": "scene",
+      "choices": [
+        {
+          "id": "n12_b_tovabb",
+          "text": "Továbbmész",
+          "target": "n12_veg"
+        }
+      ]
+    },
+    {
+      "id": "n12_veg",
+      "title": "A jeladó küszöbe",
+      "text": "Visszakíséred a halászokat. A ház előtt valaki Lilla hangján kér bebocsátást. Lilla melletted áll.",
+      "kind": "scene",
+      "choices": [
+        {
+          "id": "n12_veg_tovabb",
+          "text": "Azonnal továbbindulsz",
+          "target": "n13_kapu"
+        },
+        {
+          "id": "n12_veg_piheno",
+          "text": "A küszöbön állva kivárod, mit mond a köd",
+          "target": "n13_a"
+        }
+      ]
+    },
+    {
+      "id": "n13_kapu",
+      "title": "A kölcsönhang",
+      "text": "A hang szerint a torony fénye tartja fogva a régi kikötőt. Lilla egy csorba tükröt csúsztat feléd.",
+      "kind": "scene",
+      "choices": [
+        {
+          "id": "n13_kapu_a",
+          "text": "Felelet nélkül hallgatod",
+          "target": "n13_a"
+        },
+        {
+          "id": "n13_kapu_b",
+          "text": "A tükörbe nézel",
+          "target": "n13_b"
+        }
+      ]
+    },
+    {
+      "id": "n13_a",
+      "title": "A megakadt mondat",
+      "text": "A hang mindig ugyanott akad el, aztán halkabban kezdi újra.",
+      "kind": "scene",
+      "choices": [
+        {
+          "id": "n13_a_tovabb",
+          "text": "Továbbmész",
+          "target": "n13_veg"
+        },
+        {
+          "id": "n13_a_masik",
+          "text": "A tükörbe nézel",
+          "target": "n13_b"
+        }
+      ]
+    },
+    {
+      "id": "n13_b",
+      "title": "A régi őr",
+      "text": "A tükörben csuromvizes őr áll. Tenyerében három harangnyelv helye látszik a rozsdán.",
+      "kind": "scene",
+      "choices": [
+        {
+          "id": "n13_b_tovabb",
+          "text": "Továbbmész",
+          "target": "n13_veg"
+        }
+      ]
+    },
+    {
+      "id": "n13_veg",
+      "title": "A jeltár kulcsa",
+      "text": "A köd elengedi a vasrácsot. Egy kulcs koppan a küszöbön. Lilla ráismer, ez nyitja a jeltárat.",
+      "kind": "scene",
+      "choices": [
+        {
+          "id": "n13_veg_tovabb",
+          "text": "Azonnal továbbindulsz",
+          "target": "n14_kapu"
+        },
+        {
+          "id": "n13_veg_piheno",
+          "text": "A jeltárban rögtön a kapcsolási rajzhoz lépsz",
+          "target": "n14_b"
+        }
+      ]
+    },
+    {
+      "id": "n14_kapu",
+      "title": "A jeltár",
+      "text": "A fölázott könyvek között egy száraz fiók maradt. Az asztalról kapcsolási rajz lóg le.",
+      "kind": "scene",
+      "choices": [
+        {
+          "id": "n14_kapu_a",
+          "text": "Kihúzod a fiókot",
+          "target": "n14_a"
+        },
+        {
+          "id": "n14_kapu_b",
+          "text": "Kiteríted a rajzot",
+          "target": "n14_b"
+        }
+      ]
+    },
+    {
+      "id": "n14_a",
+      "title": "A műszaknapló",
+      "text": "Az árvíz idején az őr egyedül sorolta a kikötő neveit, hogy a többieknek ne kelljen felelniük.",
+      "kind": "scene",
+      "choices": [
+        {
+          "id": "n14_a_tovabb",
+          "text": "Továbbmész",
+          "target": "n14_veg"
+        },
+        {
+          "id": "n14_a_masik",
+          "text": "Kiteríted a rajzot",
+          "target": "n14_b"
+        }
+      ]
+    },
+    {
+      "id": "n14_b",
+      "title": "A kétirányú jel",
+      "text": "A két torony egymásnak felelt. A régi csatorna csak akkor nyílt meg, ha mindkettő megszólalt.",
+      "kind": "scene",
+      "choices": [
+        {
+          "id": "n14_b_tovabb",
+          "text": "Továbbmész",
+          "target": "n14_veg"
+        },
+        {
+          "id": "n14_b_nyom",
+          "text": "Lerajzolod a csatorna jelrendjét",
+          "target": "n14_veg",
+          "effects": [
+            {
+              "type": "setFlag",
+              "flag": "csatorna"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n14_veg",
+      "title": "Az üres gerenda",
+      "text": "Az ablak a régi toronyra néz. Harang már nincs a gerendán. A víz a második lépcsőig ér.",
+      "kind": "scene",
+      "choices": [
+        {
+          "id": "n14_veg_tovabb",
+          "text": "Azonnal továbbindulsz",
+          "target": "n15_kapu"
+        },
+        {
+          "id": "n14_veg_piheno",
+          "text": "A vízhez hívod a halászokat a kötéllel",
+          "target": "n15_b"
+        }
+      ]
+    },
+    {
+      "id": "n15_kapu",
+      "title": "A régi torony",
+      "text": "A lépcső eltűnt a víz alatt. A falban vasszegek állnak. A halászok kötelet is hoztak.",
+      "kind": "scene",
+      "choices": [
+        {
+          "id": "n15_kapu_a",
+          "text": "A vasszegeken kelsz át",
+          "check": {
+            "stat": "batorsag"
+          },
+          "success": {
+            "target": "n15_a"
+          },
+          "failure": {
+            "target": "n15_b",
+            "effects": [
+              {
+                "type": "changeStat",
+                "stat": "eletero",
+                "delta": -1
+              }
+            ]
+          }
+        },
+        {
+          "id": "n15_kapu_b",
+          "text": "A halászokra bízod a biztosítást",
+          "target": "n15_b"
+        }
+      ]
+    },
+    {
+      "id": "n15_a",
+      "title": "A meglazult szeg",
+      "text": "Egy szeg kicsúszik. A következőt két kézzel fogva éred el a torony ablakát.",
+      "kind": "scene",
+      "choices": [
+        {
+          "id": "n15_a_tovabb",
+          "text": "Továbbmész",
+          "target": "n15_veg"
+        },
+        {
+          "id": "n15_a_masik",
+          "text": "A halászokra bízod a biztosítást",
+          "target": "n15_b"
+        }
+      ]
+    },
+    {
+      "id": "n15_b",
+      "title": "A kötél súlya",
+      "text": "A halászok addig engednek, amíg a csizmád a régi rakodónyílás peremét éri.",
+      "kind": "scene",
+      "choices": [
+        {
+          "id": "n15_b_tovabb",
+          "text": "Továbbmész",
+          "target": "n15_veg"
+        }
+      ]
+    },
+    {
+      "id": "n15_veg",
+      "title": "Az őr szekrénye",
+      "text": "A szárazon maradt szekrényben három foglalat látszik. Föléjük egy negyedik, apró kampót szögeltek.",
+      "kind": "scene",
+      "choices": [
+        {
+          "id": "n15_veg_tovabb",
+          "text": "Azonnal továbbindulsz",
+          "target": "n16_kapu"
+        },
+        {
+          "id": "n15_veg_piheno",
+          "text": "A szekrényben lógó régi kabátot fordítod ki",
+          "target": "n16_b"
+        }
+      ]
+    },
+    {
+      "id": "n16_kapu",
+      "title": "A negyedik fény",
+      "text": "A kis kampón csónaklámpa függ. Mellette régi szolgálati kabát lóg.",
+      "kind": "scene",
+      "choices": [
+        {
+          "id": "n16_kapu_a",
+          "text": "Megvizsgálod a lámpát",
+          "target": "n16_a"
+        },
+        {
+          "id": "n16_kapu_b",
+          "text": "Megnézed a hímzést",
+          "target": "n16_b"
+        }
+      ]
+    },
+    {
+      "id": "n16_a",
+      "title": "A lapos láng",
+      "text": "Az üveg kétfelé tereli a fényt. Egy keskeny csatorna mindkét falát megvilágítaná.",
+      "kind": "scene",
+      "choices": [
+        {
+          "id": "n16_a_tovabb",
+          "text": "Továbbmész",
+          "target": "n16_veg"
+        },
+        {
+          "id": "n16_a_masik",
+          "text": "Megnézed a hímzést",
+          "target": "n16_b"
+        }
+      ]
+    },
+    {
+      "id": "n16_b",
+      "title": "Az őr neve",
+      "text": "A kabáton még olvasható a név. Vidor. Alatta a révészek háromágú jele.",
+      "kind": "scene",
+      "choices": [
+        {
+          "id": "n16_b_tovabb",
+          "text": "Továbbmész",
+          "target": "n16_veg"
+        },
+        {
+          "id": "n16_b_nyom",
+          "text": "Megjegyzed Vidor nevét",
+          "target": "n16_veg",
+          "effects": [
+            {
+              "type": "setFlag",
+              "flag": "nev"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n16_veg",
+      "title": "A felső híd",
+      "text": "A lámpával felmész a hídra. Bori éppen a rakparthoz ér a révvel. Ölében ott a három harangnyelv.",
+      "kind": "scene",
+      "choices": [
+        {
+          "id": "n16_veg_tovabb",
+          "text": "Azonnal továbbindulsz",
+          "target": "n17_kapu"
+        },
+        {
+          "id": "n16_veg_piheno",
+          "text": "Közelebb hívod Borit, hogy átadja a harangnyelveket",
+          "target": "n17_b"
+        }
+      ]
+    },
+    {
+      "id": "n17_kapu",
+      "title": "Bori kiköt",
+      "text": "Bori a fiát keresi. Egyetlenegyszer sem mondja ki a nevét, pedig a köd megint válaszra vár.",
+      "kind": "scene",
+      "choices": [
+        {
+          "id": "n17_kapu_a",
+          "text": "Elvezeted a fiához",
+          "target": "n17_a"
+        },
+        {
+          "id": "n17_kapu_b",
+          "text": "Megkéred, adja át a nyelveket",
+          "target": "n17_b"
+        }
+      ]
+    },
+    {
+      "id": "n17_a",
+      "title": "Két kar a korláton",
+      "text": "A fiú a korlátra könyököl. Amikor meglátja Borit, átsegíti az utolsó száraz deszkára.",
+      "kind": "scene",
+      "choices": [
+        {
+          "id": "n17_a_tovabb",
+          "text": "Továbbmész",
+          "target": "n17_veg"
+        },
+        {
+          "id": "n17_a_masik",
+          "text": "Megkéred, adja át a nyelveket",
+          "target": "n17_b"
+        }
+      ]
+    },
+    {
+      "id": "n17_b",
+      "title": "A feltekert vászon",
+      "text": "Bori szétnyitja a kendőt. Az egyik nyelv megremeg a tenyerében. A harangkert felől válasz érkezik.",
+      "kind": "scene",
+      "choices": [
+        {
+          "id": "n17_b_tovabb",
+          "text": "Továbbmész",
+          "target": "n17_veg"
+        }
+      ]
+    },
+    {
+      "id": "n17_veg",
+      "title": "A feltámadó ár",
+      "text": "Bori mindhárom halászt felveszi a révbe. A harangnyelveket átadja Lillának.",
+      "kind": "scene",
+      "choices": [
+        {
+          "id": "n17_veg_tovabb",
+          "text": "Azonnal továbbindulsz",
+          "target": "n18_kapu"
+        },
+        {
+          "id": "n17_veg_piheno",
+          "text": "A rév fedett részében pihensz egy percet",
+          "target": "n18_kapu",
+          "effects": [
+            {
+              "type": "changeStat",
+              "stat": "eletero",
+              "delta": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n18_kapu",
+      "title": "A harangok visszaadása",
+      "text": "A két kerti harangot kihozták a rakpartra. A harmadikat a dokkban még veri a víz.",
+      "kind": "scene",
+      "choices": [
+        {
+          "id": "n18_kapu_a",
+          "text": "A két száraz harangot szereled fel",
+          "check": {
+            "stat": "batorsag"
+          },
+          "success": {
+            "target": "n18_a"
+          },
+          "failure": {
+            "target": "n18_b",
+            "effects": [
+              {
+                "type": "changeStat",
+                "stat": "eletero",
+                "delta": -1
+              }
+            ]
+          }
+        },
+        {
+          "id": "n18_kapu_b",
+          "text": "Kimented a harmadikat",
+          "target": "n18_b"
+        }
+      ]
+    },
+    {
+      "id": "n18_a",
+      "title": "Az első válasz",
+      "text": "A két száraz harang egymásnak felel. A harmadik hang helyén rés nyílik a ködben.",
+      "kind": "scene",
+      "choices": [
+        {
+          "id": "n18_a_tovabb",
+          "text": "Továbbmész",
+          "target": "n18_veg"
+        },
+        {
+          "id": "n18_a_masik",
+          "text": "Kimented a harmadikat",
+          "target": "n18_b"
+        }
+      ]
+    },
+    {
+      "id": "n18_b",
+      "title": "A vízből hozott harang",
+      "text": "A kagylós harang a vízcseppek között még egyszer a dokk vasát üti, aztán kiszabadul.",
+      "kind": "scene",
+      "choices": [
+        {
+          "id": "n18_b_tovabb",
+          "text": "Továbbmész",
+          "target": "n18_veg"
+        }
+      ]
+    },
+    {
+      "id": "n18_veg",
+      "title": "A három hang",
+      "text": "A három harangot felrakjátok a pillérekre. Lilla mindegyiknek visszaadja a maga nyelvét.",
+      "kind": "scene",
+      "choices": [
+        {
+          "id": "n18_veg_tovabb",
+          "text": "Azonnal továbbindulsz",
+          "target": "n19_kapu"
+        },
+        {
+          "id": "n18_veg_piheno",
+          "text": "A rév indulása előtt megadod a három hangot",
+          "target": "n19_b"
+        }
+      ]
+    },
+    {
+      "id": "n19_kapu",
+      "title": "Az utolsó rév",
+      "text": "A halászok felszállnak. A köd az érkezés jelét utánozza, pedig a rév még a rakparthoz van kötve.",
+      "kind": "scene",
+      "choices": [
+        {
+          "id": "n19_kapu_a",
+          "text": "Fölakasztod a csónaklámpát",
+          "target": "n19_a"
+        },
+        {
+          "id": "n19_kapu_b",
+          "text": "Megadod a három valódi hangot",
+          "target": "n19_b"
+        }
+      ]
+    },
+    {
+      "id": "n19_a",
+      "title": "Fény a víz szélén",
+      "text": "A lámpa megmutatja a csatorna két falát. Ahol Bori állt, oda a köd zátonyt próbált rajzolni.",
+      "kind": "scene",
+      "choices": [
+        {
+          "id": "n19_a_tovabb",
+          "text": "Továbbmész",
+          "target": "n19_veg"
+        },
+        {
+          "id": "n19_a_masik",
+          "text": "Megadod a három valódi hangot",
+          "target": "n19_b"
+        }
+      ]
+    },
+    {
+      "id": "n19_b",
+      "title": "Az elrontott negyedik ütés",
+      "text": "A köd négyet üt. Fentről három tiszta hang felel. Bori csónakjában egyszerre fordulnak az evezők.",
+      "kind": "scene",
+      "choices": [
+        {
+          "id": "n19_b_tovabb",
+          "text": "Továbbmész",
+          "target": "n19_veg"
+        }
+      ]
+    },
+    {
+      "id": "n19_veg",
+      "title": "A kötél vége",
+      "text": "A rév megindul a felső part felé. Lilla melletted marad. Vidor a csatorna kijáratánál áll, bokájáig ér a felszálló víz. Amíg tartja a rést, Lilla világítani tud a révnek. Ha elengedi, a köd a hajó után zárul.",
+      "kind": "scene",
+      "choices": [
+        {
+          "id": "n19_veg_tovabb",
+          "text": "Azonnal továbbindulsz",
+          "target": "vidor"
+        }
+      ]
+    },
+    {
+      "id": "vidor",
+      "title": "Az őr, aki maradt",
+      "text": "A régi őr Vidor néven mutatkozik be. A víz fölött a száraz kapura mutat. Ha most a rév után indulsz, Lillával még elérhetitek a partot. A régi őr helyén csak akkor gyulladhat újra fény, ha valaki őt is hazahívja. Lilla vállalja, hogy az utolsó harang mellett marad, amíg választ adsz.",
+      "kind": "scene",
+      "choices": [
+        {
+          "id": "vidor_part",
+          "text": "Lillával a rév után indulsz",
+          "target": "menedek"
+        },
+        {
+          "id": "vidor_nev",
+          "text": "Vidor nevét a három valódi hang után mondod ki",
+          "target": "ket_feny",
+          "condition": {
+            "type": "all",
+            "conditions": [
+              {
+                "type": "flag",
+                "flag": "nev"
+              },
+              {
+                "type": "any",
+                "conditions": [
+                  {
+                    "type": "flag",
+                    "flag": "csatorna"
+                  },
+                  {
+                    "type": "flag",
+                    "flag": "harang"
+                  },
+                  {
+                    "type": "flag",
+                    "flag": "nevek"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "vidor_feny",
+          "text": "Kimondod Vidor nevét, és emlékezetből megpróbálod visszaállítani a régi jelrendet",
+          "check": {
+            "stat": "figyelem"
+          },
+          "success": {
+            "target": "ket_feny"
+          },
+          "failure": {
+            "target": "ures_revet",
+            "effects": [
+              {
+                "type": "changeStat",
+                "stat": "eletero",
+                "delta": -1
+              }
+            ]
+          }
+        }
       ]
     },
     {
       "id": "menedek",
-      "kind": "ending",
-      "endingType": "victory",
       "title": "Partot értek",
-      "text": "A csónak orra súrolja a mólót. A húgod a partra ugrik, és csak akkor kezdi el mesélni, mi történt odaát, amikor már mindketten bent vagytok a fényben."
+      "text": "A rév orra súrolja a mólót. Lilla utánad ugrik a partra. Bori megszámolja a halászokat, majd a víznek fordítja a lámpását. A régi kikötő helyén már csak egyetlen, néma fény látszik.",
+      "kind": "ending",
+      "endingType": "victory"
     },
     {
       "id": "kod",
@@ -56,6 +1596,20 @@
       "endingType": "death",
       "title": "Néma harang",
       "text": "A harang hangja elsüllyed. Reggel a parton csak a lámpásodat találják meg."
+    },
+    {
+      "id": "ket_feny",
+      "title": "Két fény",
+      "text": "Vidor nevére a régi torony válaszol. Az őr fellép a rév utolsó lépcsőjére. Mire Bori kiköt, két fény áll a víz fölött. A három halász velük együtt számolja a hajnali ütéseket.",
+      "kind": "ending",
+      "endingType": "victory"
+    },
+    {
+      "id": "ures_revet",
+      "title": "Az utolsó őrség",
+      "text": "A régi rakpart a harmadik ütés előtt leszakad. Lilla a partról dob kötelet, de a víz lenyeli a végét. Reggel ugyanott egy új fény imbolyog.",
+      "kind": "ending",
+      "endingType": "death"
     }
   ]
 }
