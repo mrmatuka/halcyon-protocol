@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useReducer, useState } from 'react';
+import { useEffect, useMemo, useReducer, useState } from 'react';
 import { canUseCardOnChoice, getAvailableChoices } from '../engine/engine';
 import type { Content } from '../engine/validate';
 import { portraitUrl } from '../platform/portraits';
@@ -18,7 +18,7 @@ import { InventoryPanel } from './components/InventoryPanel';
 import { SaveLoadModal } from './components/SaveLoadModal';
 import { SceneView } from './components/SceneView';
 import { createInitialUiState, gameReducer } from './gameReducer';
-import { slotLabel } from './labels';
+import { fallbackStatLabel, slotLabel } from './labels';
 import { localizedLabel, type AdventureManifest } from '../platform/adventure';
 import { brandName } from '../platform/brand';
 import { useLanguage } from '../platform/language';
@@ -57,6 +57,14 @@ export function App({
     Object.fromEntries(
       Object.entries(manifest.statLabels).map(([id, label]) => [id, localizedLabel(label, locale)]),
     );
+  const [presetId, setPresetId] = useState<string>();
+  const selectedPreset = content.heroes.find((hero) => hero.id === presetId);
+  const selectedHero = selectedPreset ?? portableHero ?? content.heroes[0];
+  const customSelected = Boolean(portableHero && !selectedPreset);
+  const heroOptions = [
+    ...(portableHero ? [{ hero: portableHero, custom: true }] : []),
+    ...content.heroes.map((hero) => ({ hero, custom: false })),
+  ];
   const [gameDifficulty, setGameDifficulty] = useState(0);
   const repo = useMemo(() => saveRepository ?? new LocalStorageSaveRepository(), [saveRepository]);
   const [ui, dispatch] = useReducer(gameReducer, undefined, createInitialUiState);
@@ -70,16 +78,16 @@ export function App({
   const [loadError, setLoadError] = useState(false);
   const [modalMessage, setModalMessage] = useState<string | null>(null);
 
-  const refreshSlots = useCallback(async () => {
+  const refreshSlots = async () => {
     const list = await repo.listSlots();
     setSlots(list);
-  }, [repo]);
+  };
 
-  const openModal = useCallback(async () => {
+  const openModal = async () => {
     setModalMessage(null);
     await refreshSlots();
     setModalOpen(true);
-  }, [refreshSlots]);
+  };
 
   useEffect(() => {
     if (!initialSlot) return;
@@ -197,7 +205,7 @@ export function App({
               : t('Elágazó, interaktív kalandjáték.', 'An interactive branching adventure.')}
           </p>
           <div className="menu-screen__actions">
-            {portableHero ? (
+            {selectedHero && (
               <button
                 type="button"
                 className="btn btn--primary"
@@ -205,12 +213,11 @@ export function App({
               >
                 {t('Új játék', 'New game')}
               </button>
-            ) : (
-              onCreateCharacter && (
-                <button type="button" className="btn btn--primary" onClick={onCreateCharacter}>
-                  {t('Saját karakter létrehozása', 'Create your character')}
-                </button>
-              )
+            )}
+            {!portableHero && onCreateCharacter && (
+              <button type="button" className="btn btn--secondary" onClick={onCreateCharacter}>
+                {t('Saját karakter létrehozása', 'Create your character')}
+              </button>
             )}
             <button type="button" className="btn btn--secondary" onClick={openModal}>
               {t('Betöltés', 'Load')}
@@ -224,21 +231,50 @@ export function App({
         </main>
       )}
 
-      {ui.screen === 'heroSelect' && portableHero && (
+      {ui.screen === 'heroSelect' && (
         <main className="hero-screen">
           <h1>{t('Kaland előkészítése', 'Prepare adventure')}</h1>
-          {portableHero && (
-            <section className="platform-fields assigned-hero">
-              <div className="profile-title">
-                <img className="profile-portrait" src={portraitUrl(portableHero.portrait)} alt="" />
-                <div>
-                  <strong>{portableHero.name}</strong>
-                  <p>
-                    {portableHero.role} · {t('Kijelölt karakter', 'Assigned character')}
-                  </p>
-                </div>
-              </div>
-            </section>
+          <div
+            className="hero-grid"
+            role="group"
+            aria-label={t('Karakterválasztás', 'Choose a hero')}
+          >
+            {heroOptions.map(({ hero, custom }) => {
+              const selected = custom === customSelected && selectedHero?.id === hero.id;
+              return (
+                <button
+                  type="button"
+                  key={custom ? 'custom' : `preset:${hero.id}`}
+                  aria-pressed={selected}
+                  className={selected ? 'hero-card hero-card--selected' : 'hero-card'}
+                  onClick={() => setPresetId(custom ? undefined : hero.id)}
+                >
+                  {hero.portrait && (
+                    <img className="profile-portrait" src={portraitUrl(hero.portrait)} alt="" />
+                  )}
+                  <strong>{hero.name}</strong>
+                  <span className="hero-card__role">
+                    {custom && `${t('Saját karakter', 'Custom character')} · `}
+                    {hero.role}
+                  </span>
+                  {!custom && hero.description && <span>{hero.description}</span>}
+                  <span className="hero-card__stats">
+                    {Object.entries(hero.stats)
+                      .map(
+                        ([stat, value]) =>
+                          `${statLabels?.[stat] ?? fallbackStatLabel(stat, locale)} ${value}`,
+                      )
+                      .join(' · ')}
+                  </span>
+                  <span className="hero-card__stats">{hero.card.description}</span>
+                </button>
+              );
+            })}
+          </div>
+          {onCreateCharacter && (
+            <button type="button" className="btn btn--secondary" onClick={onCreateCharacter}>
+              {t('Saját karakter létrehozása', 'Create your character')}
+            </button>
           )}
           {manifest && (
             <label className="seed-row">
@@ -268,15 +304,18 @@ export function App({
             <button
               type="button"
               className="btn btn--primary"
-              onClick={() =>
+              disabled={!selectedHero}
+              onClick={() => {
+                if (!selectedHero) return;
                 dispatch({
                   type: 'START_GAME',
                   content,
                   fallbackSeed: Date.now(),
-                  customHero: portableHero,
+                  heroId: selectedHero.id,
+                  customHero: customSelected ? portableHero : undefined,
                   difficultyModifier: gameDifficulty,
-                })
-              }
+                });
+              }}
             >
               {t('Kaland indítása', 'Start adventure')}
             </button>

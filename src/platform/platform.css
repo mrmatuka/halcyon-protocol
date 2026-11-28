@@ -350,8 +350,7 @@
   object-fit: cover;
   background: var(--surface-elevated);
 }
-.character-form,
-.assigned-hero {
+.character-form {
   margin-block: 1rem;
 }
 .character-form h2 {

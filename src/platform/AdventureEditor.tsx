@@ -311,20 +311,6 @@ export function AdventureEditor({
               <option value="hard">{t('Nehéz', 'Hard')}</option>
             </select>
           </Field>
-          <Field label={t('Karakterválasztás', 'Character mode')}>
-            <select
-              value={manifest.characterMode}
-              onChange={(e) =>
-                updateManifest({
-                  characterMode: e.target.value as AdventureManifest['characterMode'],
-                })
-              }
-            >
-              <option value="both">{t('Mindkettő', 'Both')}</option>
-              <option value="preset">{t('Kész karakterek', 'Preset heroes')}</option>
-              <option value="custom">{t('Saját karakter', 'Custom character')}</option>
-            </select>
-          </Field>
           {Object.entries(manifest.statLabels)
             .filter(([id]) => id !== 'eletero')
             .map(([id, label]) => (
