@@ -343,7 +343,8 @@ test('a mobil polc és olvasó elfér, a karakterlap nyitható, és az arculat n
   await page.getByRole('button', { name: 'Új kaland' }).click();
   const shelf = page.getByRole('main');
   const books = shelf.getByRole('article');
-  await expect(books).toHaveCount(2);
+  await expect(books).toHaveCount(4);
+  await expect(books.filter({ hasText: 'Örökölt éjszaka' })).toBeVisible();
   const positions = await books.evaluateAll((cards) =>
     cards.map((card) => card.getBoundingClientRect().top),
   );
@@ -359,7 +360,7 @@ test('a mobil polc és olvasó elfér, a karakterlap nyitható, és az arculat n
   await expect(books).toHaveCount(1);
   await expect(books.first()).toContainText('A ködlámpás őre');
   await page.getByRole('button', { name: 'Keresés', exact: true }).click();
-  await expect(books).toHaveCount(2);
+  await expect(books).toHaveCount(4);
 
   const manifest = page.locator('link[rel="manifest"]');
   const huManifestPath = (await manifest.getAttribute('href'))!;

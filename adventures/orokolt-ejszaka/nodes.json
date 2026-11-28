@@ -1,0 +1,3629 @@
+{
+  "startNodeId": "j01_hely",
+  "deathEndingId": "vegszomj",
+  "nodes": [
+    {
+      "id": "j01_hely",
+      "kind": "scene",
+      "title": "I. Az eltűnt gyerek · A vezeték nélküli telefon",
+      "text": "1993 novemberében a berekfoki busz utolsó megállójában csörögni kezd egy leszerelt telefon. A készüléken át egy gyerek egy halott nő kabátját kéri. Amikor bemutatkozik, ugyanazt a nevet mondja, amely a reggeli eltűnési aktán áll.",
+      "choices": [
+        {
+          "id": "j01_hely_a",
+          "text": "A kagyló nyomába eredsz",
+          "target": "j01_a"
+        },
+        {
+          "id": "j01_hely_b",
+          "text": "A buszmenetlevél nyomába eredsz",
+          "target": "j01_b"
+        }
+      ]
+    },
+    {
+      "id": "j01_a",
+      "kind": "scene",
+      "title": "A kagyló",
+      "text": "A kagyló pattogása egybeesik a szélcsendben lengő telefonvezeték mozdulataival. A gyerek hangja a készülék belseje felől jön, a visszhang mégis olyan tág, mint egy uszodában.",
+      "choices": [
+        {
+          "id": "j01_a_b",
+          "text": "A másik nyomot is megvizsgálod: A buszmenetlevél",
+          "target": "j01_b"
+        },
+        {
+          "id": "j01_a_dontes",
+          "text": "Levonod a következtetést",
+          "target": "j01_dontes"
+        }
+      ]
+    },
+    {
+      "id": "j01_b",
+      "kind": "scene",
+      "title": "A buszmenetlevél",
+      "text": "A sofőr szerint a falu vezetékeit nyáron leszedték. A menetlevél szerint az utolsó járaton a gyerek ülése üres volt. A lapra mégis ráragadt egy nedves gyapjúszál.",
+      "choices": [
+        {
+          "id": "j01_b_dontes",
+          "text": "Levonod a következtetést",
+          "target": "j01_dontes"
+        }
+      ]
+    },
+    {
+      "id": "j01_dontes",
+      "kind": "scene",
+      "title": "A nyomok próbája",
+      "text": "A beszélő ismeri a keresett gyerek nevét. A kagylóban medenceszerű visszhang hallatszik. A falu réz telefonvonalát nyáron leszerelték.\n\nA hang valahogyan eljutott a megállóig. Melyik körülmény zárja ki, hogy egy közönséges távolsági hívást fogadtál?",
+      "choices": [
+        {
+          "id": "j01_dontes_igazol",
+          "text": "A telefon vezetéke fizikailag megszakadt.",
+          "target": "j01_ut"
+        },
+        {
+          "id": "j01_dontes_teved",
+          "text": "A kagylóban hallani a gyerek nevét.",
+          "target": "j01_hiba"
+        }
+      ]
+    },
+    {
+      "id": "j01_hiba",
+      "kind": "scene",
+      "title": "A téves nyom",
+      "text": "A gyerek neve önmagában semmit sem mond a csatornáról. A sofőr a kezedbe adja a leszakadt huzalvéget; a réz zöld és száraz.",
+      "choices": [
+        {
+          "id": "j01_hiba_ut",
+          "text": "A következő jelre figyelsz",
+          "target": "j01_ut"
+        }
+      ]
+    },
+    {
+      "id": "j01_ut",
+      "kind": "scene",
+      "title": "A következő jel",
+      "text": "A sofőr becsukja maga mögött a fülkét. Az üvegre belülről párásodik egy apró tenyér. A gyapjúszál színét felismeri. Ilyen sárga kabátban járt iskolába a gyerek.",
+      "choices": [
+        {
+          "id": "j01_ut_tovabb",
+          "text": "Folytatod a nyomozást",
+          "target": "j02_hely"
+        }
+      ]
+    },
+    {
+      "id": "j02_hely",
+      "kind": "scene",
+      "title": "Az üres pad",
+      "text": "Az iskola egyetlen osztálytermében huszonkét kabát lóg. Huszonegy gyerek van jelen. A tanító, Árvai Eszter, a hiányzó Janka padjához tesz egy darab almát. Mire feláll, a gyümölcs belülről barnulni kezd.",
+      "choices": [
+        {
+          "id": "j02_hely_a",
+          "text": "A rajz nyomába eredsz",
+          "target": "j02_a"
+        },
+        {
+          "id": "j02_hely_b",
+          "text": "A napló nyomába eredsz",
+          "target": "j02_b"
+        }
+      ]
+    },
+    {
+      "id": "j02_a",
+      "kind": "scene",
+      "title": "A rajz",
+      "text": "Janka vízfestménye két iskolát ábrázol egymás fölött. Az alsóban a tanító jobb kézzel ír. Eszter balkezes. A dátum három nappal korábbi az eltűnésnél.",
+      "choices": [
+        {
+          "id": "j02_a_b",
+          "text": "A másik nyomot is megvizsgálod: A napló",
+          "target": "j02_b"
+        },
+        {
+          "id": "j02_a_dontes",
+          "text": "Levonod a következtetést",
+          "target": "j02_dontes"
+        }
+      ]
+    },
+    {
+      "id": "j02_b",
+      "kind": "scene",
+      "title": "A napló",
+      "text": "Eszter megmutatja, hogyan igazolják a hiányzást. Minden meglévő gyerek mellé egy pont kerül, a hiányzóhoz üres kör. Az utolsó napon Janka mellé valaki két pontot tett, az egyiket még nedves tintával.",
+      "choices": [
+        {
+          "id": "j02_b_dontes",
+          "text": "Levonod a következtetést",
+          "target": "j02_dontes"
+        }
+      ]
+    },
+    {
+      "id": "j02_dontes",
+      "kind": "scene",
+      "title": "A nyomok próbája",
+      "text": "A festék megszáradt az eltűnés előtti rajzon. Eszter balkezes, az alsó iskola tanítója jobbkezes. A napló két pontja az utolsó napon jelent meg.\n\nMelyik nyom teszi valószínűvé, hogy a helyettesítés már az eltűnés előtt megkezdődött?",
+      "choices": [
+        {
+          "id": "j02_dontes_teved",
+          "text": "A gyerekek huszonegyen vannak jelen.",
+          "target": "j02_hiba"
+        },
+        {
+          "id": "j02_dontes_igazol",
+          "text": "A korábbi rajzon Eszter tükörképe tanít.",
+          "target": "j02_ut"
+        }
+      ]
+    },
+    {
+      "id": "j02_hiba",
+      "kind": "scene",
+      "title": "A téves nyom",
+      "text": "A létszám csak a mai állapotról szól. Eszter a lámpához tartja a rajz dátumát. A szélén már megkeményedett a festék.",
+      "choices": [
+        {
+          "id": "j02_hiba_ut",
+          "text": "A következő jelre figyelsz",
+          "target": "j02_ut"
+        }
+      ]
+    },
+    {
+      "id": "j02_ut",
+      "kind": "scene",
+      "title": "A következő jel",
+      "text": "A túloldalon valaki megforgatja az ajtó kulcsát. Eszter előveszi a sajátját a zsebéből. A folyosón a másik lépéssor ugyanakkor indul el, amikor ti.",
+      "choices": [
+        {
+          "id": "j02_ut_tovabb",
+          "text": "Folytatod a nyomozást",
+          "target": "j03_hely"
+        }
+      ]
+    },
+    {
+      "id": "j03_hely",
+      "kind": "scene",
+      "title": "A temetés tegnapja",
+      "text": "A ravatalozóban Simon Lídia koporsója áll. Harminc éve fulladt meg. A pap szerint ma reggel újra eltemették. A koszorún még ott a harmat, a sírnál azonban visszafelé fordulnak a nedves lábnyomok.",
+      "choices": [
+        {
+          "id": "j03_hely_a",
+          "text": "A távirat nyomába eredsz",
+          "target": "j03_a"
+        },
+        {
+          "id": "j03_hely_b",
+          "text": "A tenyérnyom nyomába eredsz",
+          "target": "j03_b"
+        }
+      ]
+    },
+    {
+      "id": "j03_a",
+      "kind": "scene",
+      "title": "A távirat",
+      "text": "Lídia bába volt. Az 1963-as vészjelzését a gát megnyitása előtt kézbesítették. Annak az órának a végén a víz még térdig sem ért a főtéren.",
+      "choices": [
+        {
+          "id": "j03_a_b",
+          "text": "A másik nyomot is megvizsgálod: A tenyérnyom",
+          "target": "j03_b"
+        },
+        {
+          "id": "j03_a_dontes",
+          "text": "Levonod a következtetést",
+          "target": "j03_dontes"
+        }
+      ]
+    },
+    {
+      "id": "j03_b",
+      "kind": "scene",
+      "title": "A tenyérnyom",
+      "text": "A koporsó fedelének üvegén belül nincs pára. A nedves tenyérnyom kívül van. Az egyik ujj helye éppen úgy hiányzik, mint a temetőt gondozó Gál Ottó bal kezén.",
+      "choices": [
+        {
+          "id": "j03_b_dontes",
+          "text": "Levonod a következtetést",
+          "target": "j03_dontes"
+        }
+      ]
+    },
+    {
+      "id": "j03_dontes",
+      "kind": "scene",
+      "title": "A nyomok próbája",
+      "text": "Lídia távirata 1963-as. A koporsó üvegének külső oldalán friss tenyérnyom van. Ottó bal kezéről ugyanaz az ujj hiányzik, mint a nyomról.\n\nMelyik nyom köti a mai temetési jelenetet egy élő emberhez?",
+      "choices": [
+        {
+          "id": "j03_dontes_igazol",
+          "text": "A hiányzó ujj helye Ottó tenyerével egyezik.",
+          "target": "j03_ut"
+        },
+        {
+          "id": "j03_dontes_teved",
+          "text": "A távirat Lídia nevét viseli.",
+          "target": "j03_hiba"
+        }
+      ]
+    },
+    {
+      "id": "j03_hiba",
+      "kind": "scene",
+      "title": "A téves nyom",
+      "text": "Az öreg távirat nem igazolja mai jelenlétet. Ottó zsebre vágja a kezét, de az üveghez éppen úgy tapad a félárnyék, mint az ujjatlan helyhez.",
+      "choices": [
+        {
+          "id": "j03_hiba_ut",
+          "text": "A következő jelre figyelsz",
+          "target": "j03_ut"
+        }
+      ]
+    },
+    {
+      "id": "j03_ut",
+      "kind": "scene",
+      "title": "A következő jel",
+      "text": "Ottó bevallja, hogy ma fölkeltette az ébresztőóra, felöltözött, aztán ösztönösen nekiállt ásni egy rég betemetett sírt. Tükörbe azóta sem mert nézni.",
+      "choices": [
+        {
+          "id": "j03_ut_tovabb",
+          "text": "Folytatod a nyomozást",
+          "target": "j04_hely"
+        }
+      ]
+    },
+    {
+      "id": "j04_hely",
+      "kind": "scene",
+      "title": "A mosoda tanúja",
+      "text": "A mosodában Torda Nóra a falnak fordulva alszik. Janka anyja három napja senki előtt sem mondja ki a férje, Ábel nevét. Mielőtt felébred, a mosógép üres dobjából két kis cipő kopogása hallatszik.",
+      "choices": [
+        {
+          "id": "j04_hely_a",
+          "text": "A hártya nyomába eredsz",
+          "target": "j04_a"
+        },
+        {
+          "id": "j04_hely_b",
+          "text": "Nóra emléke nyomába eredsz",
+          "target": "j04_b"
+        }
+      ]
+    },
+    {
+      "id": "j04_a",
+      "kind": "scene",
+      "title": "A hártya",
+      "text": "A mosóvíz felszínén átlátszó réteg úszik. Egy villához tapad, az üveghez nem. Ami a falon tükröződésnek látszik, megmozdul, amikor a villa a vízbe ér.",
+      "choices": [
+        {
+          "id": "j04_a_b",
+          "text": "A másik nyomot is megvizsgálod: Nóra emléke",
+          "target": "j04_b"
+        },
+        {
+          "id": "j04_a_dontes",
+          "text": "Levonod a következtetést",
+          "target": "j04_dontes"
+        }
+      ]
+    },
+    {
+      "id": "j04_b",
+      "kind": "scene",
+      "title": "Nóra emléke",
+      "text": "Nóra azt mondja, a férje évtizedekkel korábbi családi történetekkel tért haza. Egy dologban hibázott. Jankának csecsemőkorában olyan altatót énekelt, amelyet csak a születése után talált ki.",
+      "choices": [
+        {
+          "id": "j04_b_dontes",
+          "text": "Levonod a következtetést",
+          "target": "j04_dontes"
+        }
+      ]
+    },
+    {
+      "id": "j04_dontes",
+      "kind": "scene",
+      "title": "A nyomok próbája",
+      "text": "Nóra két időpontot tud igazolni. A férje által emlegetett alkalom Janka csecsemőkorára esett. Az altató csak később született.\n\nMi a legerősebb ellenőrizhető eltérés a férj viselkedésében?",
+      "choices": [
+        {
+          "id": "j04_dontes_teved",
+          "text": "Fejből idézi a család régi történeteit.",
+          "target": "j04_hiba"
+        },
+        {
+          "id": "j04_dontes_igazol",
+          "text": "Később szerzett emléket használ egy régebbi eseményhez.",
+          "target": "j04_ut"
+        }
+      ]
+    },
+    {
+      "id": "j04_hiba",
+      "kind": "scene",
+      "title": "A téves nyom",
+      "text": "A régi családi történeteket ismerhette. Nóra a főzésből hátramaradt konyhai naptáron mutatja meg az altató megírásának hónapját.",
+      "choices": [
+        {
+          "id": "j04_hiba_ut",
+          "text": "A következő jelre figyelsz",
+          "target": "j04_ut"
+        }
+      ]
+    },
+    {
+      "id": "j04_ut",
+      "kind": "scene",
+      "title": "A következő jel",
+      "text": "Nóra átad egy tekercs Super 8-as filmet. A férje egyszer kivágta belőle azt a részt, amelyen a falu határában a bába a bányába sétál. Nóra a kivágott csíkot visszaragasztotta.",
+      "choices": [
+        {
+          "id": "j04_ut_tovabb",
+          "text": "Folytatod a nyomozást",
+          "target": "j05_hely"
+        }
+      ]
+    },
+    {
+      "id": "j05_hely",
+      "kind": "scene",
+      "title": "A megálló vakablaka",
+      "text": "A régi buszmegálló reklámkerete mögött átvilágítható a filmszalag. Lídia háta mögött a bánya fölött nincs ég. Fekete, nedves felület látszik, amely minden képkockán egy kicsit közelebb kerül hozzá.",
+      "choices": [
+        {
+          "id": "j05_hely_a",
+          "text": "A film széle nyomába eredsz",
+          "target": "j05_a"
+        },
+        {
+          "id": "j05_hely_b",
+          "text": "Az útelágazás nyomába eredsz",
+          "target": "j05_b"
+        }
+      ]
+    },
+    {
+      "id": "j05_a",
+      "kind": "scene",
+      "title": "A film széle",
+      "text": "A perforáció melletti napszám és a tekercs többi képének száma folyamatos. A fekete felület jelenete ugyanazon az eredeti felvételen van, mint az előtte futó búcsú.",
+      "choices": [
+        {
+          "id": "j05_a_b",
+          "text": "A másik nyomot is megvizsgálod: Az útelágazás",
+          "target": "j05_b"
+        },
+        {
+          "id": "j05_a_dontes",
+          "text": "Levonod a következtetést",
+          "target": "j05_dontes"
+        }
+      ]
+    },
+    {
+      "id": "j05_b",
+      "kind": "scene",
+      "title": "Az útelágazás",
+      "text": "A képen tizenkét akáckaró áll a bánya felé. A film sorrendjében a hetedik kicsavarodik, a nyolcadik a földbe süllyed. A mai ösvényen ugyanott hiányzik két karó.",
+      "choices": [
+        {
+          "id": "j05_b_dontes",
+          "text": "Levonod a következtetést",
+          "target": "j05_dontes"
+        }
+      ]
+    },
+    {
+      "id": "j05_dontes",
+      "kind": "scene",
+      "title": "A nyomok próbája",
+      "text": "A film peremszámozásából a szalag folytonossága olvasható ki. A hetedik és nyolcadik karó helye a bányához vezető úton ma is üres.\n\nMelyik nyom alapján kötnéd a fekete felület észlelését ehhez a konkrét ösvényhez?",
+      "choices": [
+        {
+          "id": "j05_dontes_igazol",
+          "text": "A két hiányzó karó helyét a felvétel is rögzíti.",
+          "target": "j05_ut"
+        },
+        {
+          "id": "j05_dontes_teved",
+          "text": "A jelenet ugyanarra a filmszalagra került.",
+          "target": "j05_hiba"
+        }
+      ]
+    },
+    {
+      "id": "j05_hiba",
+      "kind": "scene",
+      "title": "A téves nyom",
+      "text": "A film anyaga nem mondja meg, hol forgatták. A megálló üvegén át a két karó tövénél ásott gödör még kivehető.",
+      "choices": [
+        {
+          "id": "j05_hiba_ut",
+          "text": "A következő jelre figyelsz",
+          "target": "j05_ut"
+        }
+      ]
+    },
+    {
+      "id": "j05_ut",
+      "kind": "scene",
+      "title": "A következő jel",
+      "text": "A bánya felől megszólal egy kürt. A hang fölött átúszik egy árnyék. Egyetlen felhő sincs az égen.\n\nNóra utolér a megállónál. A sárga kabát valaha Lídia bába ládájában volt, mondja. Janka a hónap elején kérte kölcsön. Az anyja akkor még azt hitte, a kabát lesz az egyetlen dolog, amire vigyázni kell.",
+      "choices": [
+        {
+          "id": "j05_ut_rend",
+          "text": "A kürt mögötti csendet is rögzíted",
+          "target": "j06_hely",
+          "effects": [
+            {
+              "type": "setFlag",
+              "flag": "hangminta"
+            }
+          ]
+        },
+        {
+          "id": "j05_ut_szunet",
+          "text": "Megállsz ellátni a sérüléseidet",
+          "target": "j06_hely",
+          "effects": [
+            {
+              "type": "changeStat",
+              "stat": "eletero",
+              "delta": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "j06_hely",
+      "kind": "scene",
+      "title": "II. A falu másik oldala · A bánya névsora",
+      "text": "A lezárt tárna kapujában egy sisak lebeg derékmagasságban. Alóla egy bányász hangja az aznapi névsort kéri. A hang elhallgat, amikor Eszter Janka nevét kezdené mondani.",
+      "choices": [
+        {
+          "id": "j06_hely_a",
+          "text": "A két dátum nyomába eredsz",
+          "target": "j06_a"
+        },
+        {
+          "id": "j06_hely_b",
+          "text": "Az állítókar nyomába eredsz",
+          "target": "j06_b"
+        }
+      ]
+    },
+    {
+      "id": "j06_a",
+      "kind": "scene",
+      "title": "A két dátum",
+      "text": "A bánya utolsó rendes műszakja szeptember 9-én volt. A kapunál letett névsor szeptember 10-i, és egyedül Jankát tünteti fel. A tintát ekkor még nem gyártották.",
+      "choices": [
+        {
+          "id": "j06_a_b",
+          "text": "A másik nyomot is megvizsgálod: Az állítókar",
+          "target": "j06_b"
+        },
+        {
+          "id": "j06_a_dontes",
+          "text": "Levonod a következtetést",
+          "target": "j06_dontes"
+        }
+      ]
+    },
+    {
+      "id": "j06_b",
+      "kind": "scene",
+      "title": "Az állítókar",
+      "text": "A belső reteszt egy bronz nyomólap mozgatja. Akkor old ki, ha a lapot terhelik. A hang után nincs elmozdulás, Eszter lépése után viszont igen.",
+      "choices": [
+        {
+          "id": "j06_b_dontes",
+          "text": "Levonod a következtetést",
+          "target": "j06_dontes"
+        }
+      ]
+    },
+    {
+      "id": "j06_dontes",
+      "kind": "scene",
+      "title": "A nyomok próbája",
+      "text": "Eszter lépésére megmozdult a reteszhez kötött lap. A hangra nem. A lezárt műszak névsorán Janka az egyetlen bejegyzés.\n\nHogyan nyitod ki az ajtót anélkül, hogy a sisaknak megadnád a nevet?",
+      "choices": [
+        {
+          "id": "j06_dontes_teved",
+          "text": "Visszamondod a műszak dátumát.",
+          "target": "j06_hiba",
+          "effects": [
+            {
+              "type": "changeStat",
+              "stat": "eletero",
+              "delta": -1
+            }
+          ]
+        },
+        {
+          "id": "j06_dontes_igazol",
+          "text": "Rálépsz a bronzlapra.",
+          "target": "j06_ut"
+        }
+      ]
+    },
+    {
+      "id": "j06_hiba",
+      "kind": "scene",
+      "title": "A téves nyom",
+      "text": "A hang helyetted is elmondja a dátumot. A sisak lejjebb lendül, és a szíj felsérti a füledet, mielőtt rálépsz a bronzlapra.",
+      "choices": [
+        {
+          "id": "j06_hiba_ut",
+          "text": "A következő jelre figyelsz",
+          "target": "j06_ut"
+        }
+      ]
+    },
+    {
+      "id": "j06_ut",
+      "kind": "scene",
+      "title": "A következő jel",
+      "text": "A túloldalon bányai szabadulófülkék sorakoznak. Egyszerre annyi zár kattan bennük, ahány jelenlévő ember van. Az utolsó fülkében mágnesszalag orsózik a sötétben.",
+      "choices": [
+        {
+          "id": "j06_ut_tovabb",
+          "text": "Folytatod a nyomozást",
+          "target": "j07_hely"
+        }
+      ]
+    },
+    {
+      "id": "j07_hely",
+      "kind": "scene",
+      "title": "A visszhangarchívum",
+      "text": "A szalagtárban minden polcon ugyanaz az óra jár. Ottó a bejáratnál vár. Megesküszik rá, hogy egy perce hazament. A kabátja száraz, az árnyéka alatt viszont tócsa terjed.",
+      "choices": [
+        {
+          "id": "j07_hely_a",
+          "text": "A vágatlan felvétel nyomába eredsz",
+          "target": "j07_a"
+        },
+        {
+          "id": "j07_hely_b",
+          "text": "A gyorsított másolat nyomába eredsz",
+          "target": "j07_b"
+        }
+      ]
+    },
+    {
+      "id": "j07_a",
+      "kind": "scene",
+      "title": "A vágatlan felvétel",
+      "text": "A felvételen Lídia háromszor mondatja ki a lakók nevét. Először száraz szobában, aztán a kút mellett, végül a víz alatt. Csak a harmadikra jön vissza egy hang, amely nem ugyanonnan indul.",
+      "choices": [
+        {
+          "id": "j07_a_b",
+          "text": "A másik nyomot is megvizsgálod: A gyorsított másolat",
+          "target": "j07_b"
+        },
+        {
+          "id": "j07_a_dontes",
+          "text": "Levonod a következtetést",
+          "target": "j07_dontes"
+        }
+      ]
+    },
+    {
+      "id": "j07_b",
+      "kind": "scene",
+      "title": "A gyorsított másolat",
+      "text": "A minisztériumi másolat három azonos visszhangot tartalmaz. A szalagon közvetlenül az első válasz előtt fehér vágásjel van. A másik kettő ugyanazt a háttérzajt ismétli.",
+      "choices": [
+        {
+          "id": "j07_b_dontes",
+          "text": "Levonod a következtetést",
+          "target": "j07_dontes"
+        }
+      ]
+    },
+    {
+      "id": "j07_dontes",
+      "kind": "scene",
+      "title": "A nyomok próbája",
+      "text": "A vágatlan szalag harmadik hangja eltér az első kettőtől. A másolaton a három visszhang alatt ugyanaz a zaj, előttük vágásjel van.\n\nMelyiket érdemes bizonyítékként megőrizni a szándékos vágás ellenére?",
+      "choices": [
+        {
+          "id": "j07_dontes_igazol",
+          "text": "Az eredetit, az eltérő harmadik hanggal.",
+          "target": "j07_ut",
+          "effects": [
+            {
+              "type": "addItem",
+              "itemId": "eredeti"
+            }
+          ]
+        },
+        {
+          "id": "j07_dontes_teved",
+          "text": "A minisztériumi másolatot, mert azon tiszta mindhárom hang.",
+          "target": "j07_hiba"
+        }
+      ]
+    },
+    {
+      "id": "j07_hiba",
+      "kind": "scene",
+      "title": "A téves nyom",
+      "text": "A három gépi visszhang közben ugyanaz a lélegzet ismétlődik. A vágott szalag beakad a fogaskerékbe. Amit kiválasztottál, már nem használható.",
+      "choices": [
+        {
+          "id": "j07_hiba_ut",
+          "text": "A következő jelre figyelsz",
+          "target": "j07_ut"
+        }
+      ]
+    },
+    {
+      "id": "j07_ut",
+      "kind": "scene",
+      "title": "A következő jel",
+      "text": "A szalag tokjában papírlap lapul. Három aláírás alatt a Válasz-program bélyegzője olvasható. A lap szélére Lídia odaírta, hogy a hang számlálni kezdett.",
+      "choices": [
+        {
+          "id": "j07_ut_tovabb",
+          "text": "Folytatod a nyomozást",
+          "target": "j08_hely"
+        },
+        {
+          "id": "j07_ut_dosszie",
+          "text": "A szalagtok fedelébe szorult lapot is megfejted",
+          "target": "fejlec"
+        }
+      ]
+    },
+    {
+      "id": "j08_hely",
+      "kind": "scene",
+      "title": "A szavazóharang",
+      "text": "A harang alsó pereme fölött keskeny palló fut. A fém olyan meleg, mint egy eleven tenyér. A fogaskerekek mellett öt rézkorong vár. Közülük egyet kétszer lyukasztottak át.",
+      "choices": [
+        {
+          "id": "j08_hely_a",
+          "text": "A kettős lyuk nyomába eredsz",
+          "target": "j08_a"
+        },
+        {
+          "id": "j08_hely_b",
+          "text": "A számláló nyomába eredsz",
+          "target": "j08_b"
+        }
+      ]
+    },
+    {
+      "id": "j08_a",
+      "kind": "scene",
+      "title": "A kettős lyuk",
+      "text": "A kifüggesztett szabály szerint minden háztartás egy igen vagy egy nem szavazatot adhatott. A kétszer lyukasztott szavazólap ugyanannak a háznak a pecsétjét mutatja mindkét lyuk mellett.",
+      "choices": [
+        {
+          "id": "j08_a_b",
+          "text": "A másik nyomot is megvizsgálod: A számláló",
+          "target": "j08_b"
+        },
+        {
+          "id": "j08_a_dontes",
+          "text": "Levonod a következtetést",
+          "target": "j08_dontes"
+        }
+      ]
+    },
+    {
+      "id": "j08_b",
+      "kind": "scene",
+      "title": "A számláló",
+      "text": "A kijelző öt igen szavazatot rögzített, a tálcán három tiszta igen, egy nem és egy kétszer igenre lyukasztott korong van. A számláló az igen lyukakat mérte, a háztartás pecsétjét nem olvasta.",
+      "choices": [
+        {
+          "id": "j08_b_dontes",
+          "text": "Levonod a következtetést",
+          "target": "j08_dontes"
+        }
+      ]
+    },
+    {
+      "id": "j08_dontes",
+      "kind": "scene",
+      "title": "A nyomok próbája",
+      "text": "Az öt kijelzett igenből kettőn ugyanaz a pecsét. Három másik igen van a tálcán, egy korong pedig nemet jelöl.\n\nMit támaszt alá az eltérés?",
+      "choices": [
+        {
+          "id": "j08_dontes_teved",
+          "text": "A teljes falu két egymást követő szavazást tartott.",
+          "target": "j08_hiba"
+        },
+        {
+          "id": "j08_dontes_igazol",
+          "text": "A számlálás nem bizonyít öt különálló beleegyezést.",
+          "target": "j08_ut",
+          "effects": [
+            {
+              "type": "addItem",
+              "itemId": "korong"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "j08_hiba",
+      "kind": "scene",
+      "title": "A téves nyom",
+      "text": "A két lyukhoz egy ház pecsétje tartozik. Mire közelről megmutatnád, a korongot egy tárna huzata kisöpri a tenyeredből.",
+      "choices": [
+        {
+          "id": "j08_hiba_ut",
+          "text": "A következő jelre figyelsz",
+          "target": "j08_ut"
+        }
+      ]
+    },
+    {
+      "id": "j08_ut",
+      "kind": "scene",
+      "title": "A következő jel",
+      "text": "A harang alatt retesz fordul. A réztáblán egy szó jelenik meg, mintha belülről égetnék elő. Résztvevők. A szót ugyanazzal a kezdetleges helyesírással írta valaki, ahogy Janka a füzetében.",
+      "choices": [
+        {
+          "id": "j08_ut_tovabb",
+          "text": "Folytatod a nyomozást",
+          "target": "j09_hely"
+        }
+      ]
+    },
+    {
+      "id": "j09_hely",
+      "kind": "scene",
+      "title": "A hegy uszodája",
+      "text": "A tárna egy csempézett uszodánál végződik. Sárga vonalak futnak a falig, aztán megszakadnak. A medence alján Janka arccal fölfelé lebeg, és a mellkasából fölfelé szálló buborékok egyszerre indulnak lefelé.",
+      "choices": [
+        {
+          "id": "j09_hely_a",
+          "text": "A vízfelszín nyomába eredsz",
+          "target": "j09_a"
+        },
+        {
+          "id": "j09_hely_b",
+          "text": "A nedves létra nyomába eredsz",
+          "target": "j09_b"
+        }
+      ]
+    },
+    {
+      "id": "j09_a",
+      "kind": "scene",
+      "title": "A vízfelszín",
+      "text": "A vízben Janka sárga sálja a bal vállára tekeredik. Amikor mellé engeded az iskolában hagyott sálját, a két szövet közötti távolság a vízfelszín egyik irányában nő, a másikban nem változik.",
+      "choices": [
+        {
+          "id": "j09_a_b",
+          "text": "A másik nyomot is megvizsgálod: A nedves létra",
+          "target": "j09_b"
+        },
+        {
+          "id": "j09_a_dontes",
+          "text": "Levonod a következtetést",
+          "target": "j09_dontes"
+        }
+      ]
+    },
+    {
+      "id": "j09_b",
+      "kind": "scene",
+      "title": "A nedves létra",
+      "text": "A létrán fölfelé vezetnek a nedves talpnyomok. Ugyanaz a háromszög hiányzik az egyik sarokból, mint Janka tornacipőjén. A nyomok a gépház szekrényéhez mennek.",
+      "choices": [
+        {
+          "id": "j09_b_dontes",
+          "text": "Levonod a következtetést",
+          "target": "j09_dontes"
+        }
+      ]
+    },
+    {
+      "id": "j09_dontes",
+      "kind": "scene",
+      "title": "A nyomok próbája",
+      "text": "A medence két sálja egymáshoz képest eltolódik. A gépházhoz vezető nedves nyom sarkán ugyanaz a háromszög hiányzik, mint Janka cipőjén.\n\nHol keresed először Jankát?",
+      "choices": [
+        {
+          "id": "j09_dontes_igazol",
+          "text": "A megkülönböztethető nyomok végén, a gépházban.",
+          "target": "j09_ut"
+        },
+        {
+          "id": "j09_dontes_teved",
+          "text": "A medence fenekén, mert ott látszik az arca.",
+          "target": "j09_hiba",
+          "effects": [
+            {
+              "type": "changeStat",
+              "stat": "eletero",
+              "delta": -1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "j09_hiba",
+      "kind": "scene",
+      "title": "A téves nyom",
+      "text": "A vízbe nyúlsz. A képmás úgy szorítja meg a csuklódat, mintha föl akarna mászni rajtad. Eszter kificamítja a létra egyik fokát, hogy elengedjen.",
+      "choices": [
+        {
+          "id": "j09_hiba_ut",
+          "text": "A következő jelre figyelsz",
+          "target": "j09_ut"
+        }
+      ]
+    },
+    {
+      "id": "j09_ut",
+      "kind": "scene",
+      "title": "A következő jel",
+      "text": "A gépház kulcsa belülről fordul. Janka ott ül a szekrényben. A tüdeje tele van levegővel, de háromszor kell nekifognia, mire kimondja a saját nevét. A medencéből addig valaki más számol helyette.",
+      "choices": [
+        {
+          "id": "j09_ut_tovabb",
+          "text": "Folytatod a nyomozást",
+          "target": "j10_hely"
+        }
+      ]
+    },
+    {
+      "id": "j10_hely",
+      "kind": "scene",
+      "title": "A víz alatti premier",
+      "text": "A Válasz-program vetítőtermében az elárasztás előtti falu látszik a vásznon. A képen egy ember késéssel fordítja el a fejét. A sor végén ülő Janka megszorítja Eszter kezét. A filmben is megmozdul két összetartozó ujj.",
+      "choices": [
+        {
+          "id": "j10_hely_a",
+          "text": "A lámpa próbája nyomába eredsz",
+          "target": "j10_a"
+        },
+        {
+          "id": "j10_hely_b",
+          "text": "A vetítési napló nyomába eredsz",
+          "target": "j10_b"
+        }
+      ]
+    },
+    {
+      "id": "j10_a",
+      "kind": "scene",
+      "title": "A lámpa próbája",
+      "text": "Elfordítod a vetítő lámpáját. A régi felvétel eltűnik a falról. Az összefont ujjak a sötétben tovább mozognak, amíg Janka el nem ereszti Esztert.",
+      "choices": [
+        {
+          "id": "j10_a_b",
+          "text": "A másik nyomot is megvizsgálod: A vetítési napló",
+          "target": "j10_b"
+        },
+        {
+          "id": "j10_a_dontes",
+          "text": "Levonod a következtetést",
+          "target": "j10_dontes"
+        }
+      ]
+    },
+    {
+      "id": "j10_b",
+      "kind": "scene",
+      "title": "A vetítési napló",
+      "text": "A vetítőgép mellett nincs mai filmtekercs. A gépben egyetlen 1963-as hurok van, amely 47 másodpercenként újrakezdődik. Janka közben a hatvanadik másodpercben szorítja meg újra Eszter kezét.",
+      "choices": [
+        {
+          "id": "j10_b_dontes",
+          "text": "Levonod a következtetést",
+          "target": "j10_dontes"
+        }
+      ]
+    },
+    {
+      "id": "j10_dontes",
+      "kind": "scene",
+      "title": "A nyomok próbája",
+      "text": "A film 47 másodperces. A vetítő lámpáját kikapcsoltad. Janka a hatvanadik másodpercben szorította meg Eszter kezét, a falon mégis mozgott egy kéz.\n\nMi az, amit a zárt filmhurok nem magyaráz meg?",
+      "choices": [
+        {
+          "id": "j10_dontes_teved",
+          "text": "A felvételen az elárasztás előtti falu látszik.",
+          "target": "j10_hiba"
+        },
+        {
+          "id": "j10_dontes_igazol",
+          "text": "A kép az éppen megtörtént mozdulatra válaszol.",
+          "target": "j10_ut"
+        }
+      ]
+    },
+    {
+      "id": "j10_hiba",
+      "kind": "scene",
+      "title": "A téves nyom",
+      "text": "Az eredeti kép valóban régi. A falon mozduló ujjak akkor is elszakadnak egymástól, amikor Janka most elengedi Esztert.",
+      "choices": [
+        {
+          "id": "j10_hiba_ut",
+          "text": "A következő jelre figyelsz",
+          "target": "j10_ut"
+        }
+      ]
+    },
+    {
+      "id": "j10_ut",
+      "kind": "scene",
+      "title": "A következő jel",
+      "text": "Janka azt kérdezi, miért áll a régi falu minden utcája egy torony felé. Eszter a vászon szélére húzza az ujját. Ott egy csillagvizsgáló körvonala látszik, amelyik a régi térképeken sosem szerepelt.\n\nEszter kiveszi Janka iskolatáskájából a keddi feladatfüzetet. A dátum helyét szabadon hagyta. Azt mondja, ha Janka egyszer házit akar írni, még mindig lesz hová beírni, milyen nap van.",
+      "choices": [
+        {
+          "id": "j10_ut_rend",
+          "text": "Jankát előreküldöd Eszterrel a felszín felé",
+          "target": "j11_hely",
+          "effects": [
+            {
+              "type": "setFlag",
+              "flag": "biztonsag"
+            }
+          ]
+        },
+        {
+          "id": "j10_ut_szunet",
+          "text": "Megállsz ellátni a sérüléseidet",
+          "target": "j11_hely",
+          "effects": [
+            {
+              "type": "changeStat",
+              "stat": "eletero",
+              "delta": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "j11_hely",
+      "kind": "scene",
+      "title": "III. Az engedély dátuma · A víz első ajtaja",
+      "text": "A csillagvizsgáló kupolája félrecsúszott. A meridiánkör mellett három kőkút áll. A padlómozaikon a Hold, a Nap és egy üres kör szerepel. Egy kútból ugyanolyan szag jön, mint Janka száraz iskolakabátjából.",
+      "choices": [
+        {
+          "id": "j11_hely_a",
+          "text": "A szegély rovatai nyomába eredsz",
+          "target": "j11_a"
+        },
+        {
+          "id": "j11_hely_b",
+          "text": "Lídia kulcsa nyomába eredsz",
+          "target": "j11_b"
+        }
+      ]
+    },
+    {
+      "id": "j11_a",
+      "kind": "scene",
+      "title": "A szegély rovatai",
+      "text": "A kútperemeken ugyanazok a jelek vannak, mint a mozaikon. Az üres kör alatt mész ül a kövön. A Hold alatt fekete iszap tapad. A Nap alatt a kő porzik.",
+      "choices": [
+        {
+          "id": "j11_a_b",
+          "text": "A másik nyomot is megvizsgálod: Lídia kulcsa",
+          "target": "j11_b"
+        },
+        {
+          "id": "j11_a_dontes",
+          "text": "Levonod a következtetést",
+          "target": "j11_dontes"
+        }
+      ]
+    },
+    {
+      "id": "j11_b",
+      "kind": "scene",
+      "title": "Lídia kulcsa",
+      "text": "A kupola karbantartási lapján Lídia kézírása áll. A fekete iszapos kút vezet az ég másik tükréhez. A meszes kút a gépházba visz, a száraz a régi mérőaknába.",
+      "choices": [
+        {
+          "id": "j11_b_dontes",
+          "text": "Levonod a következtetést",
+          "target": "j11_dontes"
+        }
+      ]
+    },
+    {
+      "id": "j11_dontes",
+      "kind": "scene",
+      "title": "A nyomok próbája",
+      "text": "A térképen a tükör útja fekete iszapos. A kútkáván a Hold alatt fekete iszap, az üres kör alatt fehér mész van.\n\nMelyik jelnél keresed az ég tükrét?",
+      "choices": [
+        {
+          "id": "j11_dontes_igazol",
+          "text": "A Holdnál, a fekete iszapos kútnál.",
+          "target": "j11_ut"
+        },
+        {
+          "id": "j11_dontes_teved",
+          "text": "Az üres körnél, ahol nem jelöltek égitestet.",
+          "target": "j11_hiba",
+          "effects": [
+            {
+              "type": "changeStat",
+              "stat": "eletero",
+              "delta": -1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "j11_hiba",
+      "kind": "scene",
+      "title": "A téves nyom",
+      "text": "A meszes kút gépház. Mire visszamászol a fekete iszaphoz, a kőperem felsérti a tenyeredet.",
+      "choices": [
+        {
+          "id": "j11_hiba_ut",
+          "text": "A következő jelre figyelsz",
+          "target": "j11_ut"
+        }
+      ]
+    },
+    {
+      "id": "j11_ut",
+      "kind": "scene",
+      "title": "A következő jel",
+      "text": "A kút mélyén ferdén áll egy keret. Janka a szája elé tartja a kezét. A keretben látható gyerek csak egy lélegzetvétellel később teszi meg ugyanezt.",
+      "choices": [
+        {
+          "id": "j11_ut_tovabb",
+          "text": "Folytatod a nyomozást",
+          "target": "j12_hely"
+        }
+      ]
+    },
+    {
+      "id": "j12_hely",
+      "kind": "scene",
+      "title": "A késő fény",
+      "text": "A tükörből halvány ibolyafény esik a kőre. Nóra a kútszájnál megáll. A tükörben mégis tovább jön lefelé, és a kezében olyan zseblámpa ég, amely az igazi Nóra zsebében kikapcsolva lapul.",
+      "choices": [
+        {
+          "id": "j12_hely_a",
+          "text": "A mérőszalag nyomába eredsz",
+          "target": "j12_a"
+        },
+        {
+          "id": "j12_hely_b",
+          "text": "Nóra lámpája nyomába eredsz",
+          "target": "j12_b"
+        }
+      ]
+    },
+    {
+      "id": "j12_a",
+      "kind": "scene",
+      "title": "A mérőszalag",
+      "text": "Egy villanás prizmán át visszaverve egyszerre ér vissza. A tükrön egyetlen lélegzetnyit késik. Második villanásra ugyanannyit, akkor is, ha kétszer olyan távolról indítod.",
+      "choices": [
+        {
+          "id": "j12_a_b",
+          "text": "A másik nyomot is megvizsgálod: Nóra lámpája",
+          "target": "j12_b"
+        },
+        {
+          "id": "j12_a_dontes",
+          "text": "Levonod a következtetést",
+          "target": "j12_dontes"
+        }
+      ]
+    },
+    {
+      "id": "j12_b",
+      "kind": "scene",
+      "title": "Nóra lámpája",
+      "text": "Az elem pólusai közé szigetelő papírt tettek. A lámpa itt nem kaphat áramot. A tükörben világító példány körül még a fal árnyékai is elfordulnak.",
+      "choices": [
+        {
+          "id": "j12_b_dontes",
+          "text": "Levonod a következtetést",
+          "target": "j12_dontes"
+        }
+      ]
+    },
+    {
+      "id": "j12_dontes",
+      "kind": "scene",
+      "title": "A nyomok próbája",
+      "text": "A tükrön ugyanannyi a késés bármelyik távolságból. Nóra zseblámpájában az elem szigetelt. A tükörbeli lámpa működik és árnyékot vet.\n\nMilyen magyarázatot zár ki az állandó késés és a különböző lámpaállapot együtt?",
+      "choices": [
+        {
+          "id": "j12_dontes_teved",
+          "text": "A tükörben látható tér önálló mozgását.",
+          "target": "j12_hiba"
+        },
+        {
+          "id": "j12_dontes_igazol",
+          "text": "A tükör egyszerű optikai visszaverődését.",
+          "target": "j12_ut"
+        }
+      ]
+    },
+    {
+      "id": "j12_hiba",
+      "kind": "scene",
+      "title": "A téves nyom",
+      "text": "A tükörben Nóra szembefordul veled. A valódi Nóra háttal áll. Nem ő mozdította meg a fényt.",
+      "choices": [
+        {
+          "id": "j12_hiba_ut",
+          "text": "A következő jelre figyelsz",
+          "target": "j12_ut"
+        }
+      ]
+    },
+    {
+      "id": "j12_ut",
+      "kind": "scene",
+      "title": "A következő jel",
+      "text": "Nóra a keret sárgaréz díszében felismeri a templom orgonájának egyik üres helyét. Az ibolyafény kialszik. A vízen még egy percig látszik a bekapcsolt lámpa.",
+      "choices": [
+        {
+          "id": "j12_ut_tovabb",
+          "text": "Folytatod a nyomozást",
+          "target": "j13_hely"
+        }
+      ]
+    },
+    {
+      "id": "j13_hely",
+      "kind": "scene",
+      "title": "Az orgona alatti lépcső",
+      "text": "A domboldali templomban a pedál egyedül mozog. A padsorok alatt áll a víz. A sekrestye ajtajára Lídia a vésett jelek sorrendjét csak egy szokatlan dallammal merte rábízni.",
+      "choices": [
+        {
+          "id": "j13_hely_a",
+          "text": "A kottatöredék nyomába eredsz",
+          "target": "j13_a"
+        },
+        {
+          "id": "j13_hely_b",
+          "text": "A négy kallantyú nyomába eredsz",
+          "target": "j13_b"
+        }
+      ]
+    },
+    {
+      "id": "j13_a",
+      "kind": "scene",
+      "title": "A kottatöredék",
+      "text": "A kotta négy hangja mellé az atya odajegyezte a jelképeket. Harang, kút, harang, csillag. Az utolsó ütem fölött egy áthúzott kéz van: ott meg kell állni.",
+      "choices": [
+        {
+          "id": "j13_a_b",
+          "text": "A másik nyomot is megvizsgálod: A négy kallantyú",
+          "target": "j13_b"
+        },
+        {
+          "id": "j13_a_dontes",
+          "text": "Levonod a következtetést",
+          "target": "j13_dontes"
+        }
+      ]
+    },
+    {
+      "id": "j13_b",
+      "kind": "scene",
+      "title": "A négy kallantyú",
+      "text": "Az ajtó bronzkilincse négy jelből áll. Harang, csillag, kút és hold. A kallantyúk visszaugranak, ha egymás után kétszer ugyanazt az állást erőlteted.",
+      "choices": [
+        {
+          "id": "j13_b_dontes",
+          "text": "Levonod a következtetést",
+          "target": "j13_dontes"
+        }
+      ]
+    },
+    {
+      "id": "j13_dontes",
+      "kind": "scene",
+      "title": "A nyomok próbája",
+      "text": "A kottán a megállás jeléig harang, kút, harang, csillag áll. Az ajtón van egy holdas állás is, amely a kottán nem szerepel.\n\nMilyen sorrendben adod meg a jeleket?",
+      "choices": [
+        {
+          "id": "j13_dontes_igazol",
+          "text": "Harang, kút, harang, csillag.",
+          "target": "j13_ut"
+        },
+        {
+          "id": "j13_dontes_teved",
+          "text": "Harang, kút, csillag, hold.",
+          "target": "j13_hiba"
+        }
+      ]
+    },
+    {
+      "id": "j13_hiba",
+      "kind": "scene",
+      "title": "A téves nyom",
+      "text": "A holdnál elakad a retesz. Az orgona hangja hosszan megül a padok között. Eszter a négy kottajelre bök, és újrakezdi.",
+      "choices": [
+        {
+          "id": "j13_hiba_ut",
+          "text": "A következő jelre figyelsz",
+          "target": "j13_ut"
+        }
+      ]
+    },
+    {
+      "id": "j13_ut",
+      "kind": "scene",
+      "title": "A következő jel",
+      "text": "A szekrény mögött megnyílik az orgona szervizlépcsője. Legalul még köriratot visel egy korlát. A szöveg szerint ide csak az jöhet le, akinek a másik oldal már kölcsönadott egy hangot.",
+      "choices": [
+        {
+          "id": "j13_ut_tovabb",
+          "text": "Folytatod a nyomozást",
+          "target": "j14_hely"
+        },
+        {
+          "id": "j13_ut_tukor",
+          "text": "Megforgatod a visszafelé számozott tárcsát is",
+          "target": "tukortarcsa"
+        }
+      ]
+    },
+    {
+      "id": "j14_hely",
+      "kind": "scene",
+      "title": "A sürgöny széljegyzete",
+      "text": "A templom alatti rádiószobában Várkonyi Ilona, a Válasz-program egykori mérnöke vár. A nő szerint idegen segítséggel megmentették volna a völgyet. A saját kézírásával jelölt dossziéfedelet mégis a szék lába alá rúgja.",
+      "choices": [
+        {
+          "id": "j14_hely_a",
+          "text": "A vételi sáv nyomába eredsz",
+          "target": "j14_a"
+        },
+        {
+          "id": "j14_hely_b",
+          "text": "Az utólagos engedély nyomába eredsz",
+          "target": "j14_b"
+        }
+      ]
+    },
+    {
+      "id": "j14_a",
+      "kind": "scene",
+      "title": "A vételi sáv",
+      "text": "A napló szerint az első hangot csak passzívan vették. A második sorban az adóteljesítmény ötszörösére nő. Az ezt követő percben már olyan nevet rögzítettek, amelyet korábban senki nem mondott a mikrofonba.",
+      "choices": [
+        {
+          "id": "j14_a_b",
+          "text": "A másik nyomot is megvizsgálod: Az utólagos engedély",
+          "target": "j14_b"
+        },
+        {
+          "id": "j14_a_dontes",
+          "text": "Levonod a következtetést",
+          "target": "j14_dontes"
+        }
+      ]
+    },
+    {
+      "id": "j14_b",
+      "kind": "scene",
+      "title": "Az utólagos engedély",
+      "text": "A kísérleti adás kezdete 14:11. A felhatalmazást engedélyező órabélyegző 15:42-t mutat. Az utólagos engedélyt ugyanaz a tiszt írta alá, aki az eltérő szalag kivágását kérte.",
+      "choices": [
+        {
+          "id": "j14_b_dontes",
+          "text": "Levonod a következtetést",
+          "target": "j14_dontes"
+        }
+      ]
+    },
+    {
+      "id": "j14_dontes",
+      "kind": "scene",
+      "title": "A nyomok próbája",
+      "text": "Az első vételen nincs jeladás. Az adás 14:11-kor indult, az engedélyt 15:42-kor pecsételték le.\n\nMelyik adat bizonyít engedély nélküli adást?",
+      "choices": [
+        {
+          "id": "j14_dontes_teved",
+          "text": "Az adásban egy addig ismeretlen név hangzott el.",
+          "target": "j14_hiba"
+        },
+        {
+          "id": "j14_dontes_igazol",
+          "text": "Az adás másfél órával megelőzte az engedélyt.",
+          "target": "j14_ut",
+          "effects": [
+            {
+              "type": "addItem",
+              "itemId": "engedely"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "j14_hiba",
+      "kind": "scene",
+      "title": "A téves nyom",
+      "text": "Az ismeretlen név a vételről szól. Ilona az engedélyért nyúl, és az asztal lámpájánál letépi a keltezett sarkot.",
+      "choices": [
+        {
+          "id": "j14_hiba_ut",
+          "text": "A következő jelre figyelsz",
+          "target": "j14_ut"
+        }
+      ]
+    },
+    {
+      "id": "j14_ut",
+      "kind": "scene",
+      "title": "A következő jel",
+      "text": "Ilona a dosszié száraz listáján megmutatja a saját falusi nevét. A neve után két karakter áll, ugyanúgy, mint Janka jelenléti ívén. Egy halvány és egy friss.",
+      "choices": [
+        {
+          "id": "j14_ut_tovabb",
+          "text": "Folytatod a nyomozást",
+          "target": "j15_hely"
+        }
+      ]
+    },
+    {
+      "id": "j15_hely",
+      "kind": "scene",
+      "title": "A tizenegyedik edény",
+      "text": "A sziklacsarnokban tizenegy medence áll körben. A víz felett mindegyikhez ugyanaz a gerjesztőhurok fut. Janka az egyik mellett megáll, és azt mondja, ott ülnek valakik, akik éjjel nem tanultak meg levegőt venni.",
+      "choices": [
+        {
+          "id": "j15_hely_a",
+          "text": "A kör számai nyomába eredsz",
+          "target": "j15_a"
+        },
+        {
+          "id": "j15_hely_b",
+          "text": "A száraz próba nyomába eredsz",
+          "target": "j15_b"
+        }
+      ]
+    },
+    {
+      "id": "j15_a",
+      "kind": "scene",
+      "title": "A kör számai",
+      "text": "A számozás sorban fut egytől tizenegyig. Az első öt medence kivezetése a felszín felé megy. A következő öt ugyanennek a tükörpárja. A tizenegyedik ága teljesen külön áll.",
+      "choices": [
+        {
+          "id": "j15_a_b",
+          "text": "A másik nyomot is megvizsgálod: A száraz próba",
+          "target": "j15_b"
+        },
+        {
+          "id": "j15_a_dontes",
+          "text": "Levonod a következtetést",
+          "target": "j15_dontes"
+        }
+      ]
+    },
+    {
+      "id": "j15_b",
+      "kind": "scene",
+      "title": "A száraz próba",
+      "text": "A napló szerint a száraz próba minden emberi oldali medencében ugyanazt a bányazajt rögzítette. A tizenegyedik saját, ritka ütemet küldött akkor is, amikor mind a tíz másikat egyszerre elnémították.",
+      "choices": [
+        {
+          "id": "j15_b_dontes",
+          "text": "Levonod a következtetést",
+          "target": "j15_dontes"
+        }
+      ]
+    },
+    {
+      "id": "j15_dontes",
+      "kind": "scene",
+      "title": "A nyomok próbája",
+      "text": "Tíz köri vezetéket lekapcsoltak egyszerre. A felszíni ágak tükörpárjai is elnémultak. A külön bekötött medence ritmusa tovább járt.\n\nMelyik csatornán keresel a helyi rendszertől független forrást?",
+      "choices": [
+        {
+          "id": "j15_dontes_igazol",
+          "text": "A tizenegyedik, leválasztott körön.",
+          "target": "j15_ut",
+          "effects": [
+            {
+              "type": "setFlag",
+              "flag": "forras"
+            }
+          ]
+        },
+        {
+          "id": "j15_dontes_teved",
+          "text": "Az elsőn, mert az vezet a felszínre.",
+          "target": "j15_hiba"
+        }
+      ]
+    },
+    {
+      "id": "j15_hiba",
+      "kind": "scene",
+      "title": "A téves nyom",
+      "text": "Az első medence emberi ágra fut. A kövek közül most csak a tizenegyedik köre rezdül, pedig az elsőt kikapcsoltad.",
+      "choices": [
+        {
+          "id": "j15_hiba_ut",
+          "text": "A következő jelre figyelsz",
+          "target": "j15_ut"
+        }
+      ]
+    },
+    {
+      "id": "j15_ut",
+      "kind": "scene",
+      "title": "A következő jel",
+      "text": "A külön álló víztükörben egy egész utca felgyullad. A házak ablakai alatt nedves cipők sorakoznak. A talpuk egyetlen irányba áll, a mélyebb víz felé.\n\nIlona magával hozta a program fényképét. A sor végén Lídia már akkor elfordult a kamerától. Ilona most visszahajtja a fényképet a tokjába, úgy, hogy egyedül Lídia keze maradjon látható.",
+      "choices": [
+        {
+          "id": "j15_ut_rend",
+          "text": "Kréta jelekkel rögzíted a visszautat",
+          "target": "j16_hely",
+          "effects": [
+            {
+              "type": "setFlag",
+              "flag": "visszaut"
+            }
+          ]
+        },
+        {
+          "id": "j15_ut_szunet",
+          "text": "Megállsz ellátni a sérüléseidet",
+          "target": "j16_hely",
+          "effects": [
+            {
+              "type": "changeStat",
+              "stat": "eletero",
+              "delta": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "j16_hely",
+      "kind": "scene",
+      "title": "IV. A Lélegző Tenger · A házak alatt",
+      "text": "A medencén túl az elöntött falu konyhái állnak. A mennyezetükön lassan folyik végig a kút vize. Egy asztalnál a harminc éve halott Lídia egyetlen gyereknek szed levest. A gyerek helyén Eszter széke nyikorog.",
+      "choices": [
+        {
+          "id": "j16_hely_a",
+          "text": "A kihűlt tál nyomába eredsz",
+          "target": "j16_a"
+        },
+        {
+          "id": "j16_hely_b",
+          "text": "Az üres szék nyomába eredsz",
+          "target": "j16_b"
+        }
+      ]
+    },
+    {
+      "id": "j16_a",
+      "kind": "scene",
+      "title": "A kihűlt tál",
+      "text": "A tál alján az áradás évében bontott porcelángyár jele áll. A leves állandóan párolog, mégis jéghideg. A kanál minduntalan ugyanott zörren a peremhez.",
+      "choices": [
+        {
+          "id": "j16_a_b",
+          "text": "A másik nyomot is megvizsgálod: Az üres szék",
+          "target": "j16_b"
+        },
+        {
+          "id": "j16_a_dontes",
+          "text": "Levonod a következtetést",
+          "target": "j16_dontes"
+        }
+      ]
+    },
+    {
+      "id": "j16_b",
+      "kind": "scene",
+      "title": "Az üres szék",
+      "text": "Eszter az üres szék elé áll. Lídia egy kanállal többet tesz le, mint az előző ismétlésben. Egyedül a belépőkre reagál, a konyha többi részén semmi se változik.",
+      "choices": [
+        {
+          "id": "j16_b_dontes",
+          "text": "Levonod a következtetést",
+          "target": "j16_dontes"
+        }
+      ]
+    },
+    {
+      "id": "j16_dontes",
+      "kind": "scene",
+      "title": "A nyomok próbája",
+      "text": "A porcelánjel és a visszatérő koccanás korábban is ott volt. Az új kanál Eszter belépése után jelent meg.\n\nMelyik jel mutatja, hogy az emléktöredék új adatot is fölvesz?",
+      "choices": [
+        {
+          "id": "j16_dontes_teved",
+          "text": "A tál egy lebontott gyárból származik.",
+          "target": "j16_hiba"
+        },
+        {
+          "id": "j16_dontes_igazol",
+          "text": "A belépő Eszter miatt más lesz a teríték.",
+          "target": "j16_ut"
+        }
+      ]
+    },
+    {
+      "id": "j16_hiba",
+      "kind": "scene",
+      "title": "A téves nyom",
+      "text": "A gyár jele állandó. A plusz kanál viszont a jöttöd előtt nem volt ott. Lídia kérés nélkül elteszi a tányért Eszter elől.",
+      "choices": [
+        {
+          "id": "j16_hiba_ut",
+          "text": "A következő jelre figyelsz",
+          "target": "j16_ut"
+        }
+      ]
+    },
+    {
+      "id": "j16_ut",
+      "kind": "scene",
+      "title": "A következő jel",
+      "text": "Lídia a levesre hajol, és halkan azt mondja, hogy ő csak akkor látja a gyereket, amikor a gyerekből valaki rá válaszol. Az ujja mutatja, hová vezették a házak telefonkábeleit.",
+      "choices": [
+        {
+          "id": "j16_ut_tovabb",
+          "text": "Folytatod a nyomozást",
+          "target": "j17_hely"
+        }
+      ]
+    },
+    {
+      "id": "j17_hely",
+      "kind": "scene",
+      "title": "A központ",
+      "text": "Régi telefonközpont terpeszkedik egy tükörsima tó mellett. Minden háznál lámpa villog a táblán, még a temetőnél is. A falu részéről érkező hívásokhoz három csatornát jegyeztek fel: vétel, adás és napló.",
+      "choices": [
+        {
+          "id": "j17_hely_a",
+          "text": "A két szalag nyomába eredsz",
+          "target": "j17_a"
+        },
+        {
+          "id": "j17_hely_b",
+          "text": "A tiszta vezeték nyomába eredsz",
+          "target": "j17_b"
+        }
+      ]
+    },
+    {
+      "id": "j17_a",
+      "kind": "scene",
+      "title": "A két szalag",
+      "text": "A vételi csatornán jött az első idegen hang. Az adó bekapcsolása után kezdett el a házakból eltűnni egy-egy ember. A napló leállításakor sem az adás, sem a vétel nem változott.",
+      "choices": [
+        {
+          "id": "j17_a_b",
+          "text": "A másik nyomot is megvizsgálod: A tiszta vezeték",
+          "target": "j17_b"
+        },
+        {
+          "id": "j17_a_dontes",
+          "text": "Levonod a következtetést",
+          "target": "j17_dontes"
+        }
+      ]
+    },
+    {
+      "id": "j17_b",
+      "kind": "scene",
+      "title": "A tiszta vezeték",
+      "text": "A vételi rész forgatása csak azt állítja, mit hallasz. Az adó közös megszakítója minden házi lámpánál egy fekete vezetékre fut. A napló kábele csak a szalagmotorhoz megy.",
+      "choices": [
+        {
+          "id": "j17_b_dontes",
+          "text": "Levonod a következtetést",
+          "target": "j17_dontes"
+        }
+      ]
+    },
+    {
+      "id": "j17_dontes",
+      "kind": "scene",
+      "title": "A nyomok próbája",
+      "text": "A vétel külön szabályozható. A napló kábele a szalagmotoré. A fekete közös ágon fut az adó.\n\nMit különítesz el ahhoz, hogy a vétel megmaradjon, de a faluból ne menjen új jel?",
+      "choices": [
+        {
+          "id": "j17_dontes_igazol",
+          "text": "Az adás közös megszakítóját.",
+          "target": "j17_ut",
+          "effects": [
+            {
+              "type": "setFlag",
+              "flag": "levalasztas"
+            }
+          ]
+        },
+        {
+          "id": "j17_dontes_teved",
+          "text": "A szalagmotor naplóvezetékét.",
+          "target": "j17_hiba"
+        }
+      ]
+    },
+    {
+      "id": "j17_hiba",
+      "kind": "scene",
+      "title": "A téves nyom",
+      "text": "A napló leáll, az adó tovább jár. Ilona a fekete vezetékre mutat, és második próbálkozásra kézzel bontja az áramkört.",
+      "choices": [
+        {
+          "id": "j17_hiba_ut",
+          "text": "A következő jelre figyelsz",
+          "target": "j17_ut"
+        }
+      ]
+    },
+    {
+      "id": "j17_ut",
+      "kind": "scene",
+      "title": "A következő jel",
+      "text": "Egy percre elsötétül a kapcsolótábla. Ilona fölírja a megszakító vezetékszámát a csuklójára. Aztán három új lámpa gyullad a tábla külsején, ott, ahol nincs foglalat.",
+      "choices": [
+        {
+          "id": "j17_ut_tovabb",
+          "text": "Folytatod a nyomozást",
+          "target": "j18_hely"
+        }
+      ]
+    },
+    {
+      "id": "j18_hely",
+      "kind": "scene",
+      "title": "A mintakamra",
+      "text": "Egy rézboltozat alatt emberi mellkas negatívja fekszik. A tüdő helyén fénypontok villódznak. Ottó egyik keze nekifeszül a saját kabátjának, közben a falon álló árnyéka olyan kézzel veszi le a sapkáját, amelyről nem hiányzik ujj.",
+      "choices": [
+        {
+          "id": "j18_hely_a",
+          "text": "A teljes kéz nyomába eredsz",
+          "target": "j18_a"
+        },
+        {
+          "id": "j18_hely_b",
+          "text": "Az öntvény kora nyomába eredsz",
+          "target": "j18_b"
+        }
+      ]
+    },
+    {
+      "id": "j18_a",
+      "kind": "scene",
+      "title": "A teljes kéz",
+      "text": "Ottó az ujját húsz éve vesztette el. A telefonos jelenléti gyűjtés legkorábbi fényképe előttről származó negatív viszont még ép kézzel ábrázolja.",
+      "choices": [
+        {
+          "id": "j18_a_b",
+          "text": "A másik nyomot is megvizsgálod: Az öntvény kora",
+          "target": "j18_b"
+        },
+        {
+          "id": "j18_a_dontes",
+          "text": "Levonod a következtetést",
+          "target": "j18_dontes"
+        }
+      ]
+    },
+    {
+      "id": "j18_b",
+      "kind": "scene",
+      "title": "Az öntvény kora",
+      "text": "A rézkeretbe az elárasztás előtti évszámot verték. Belül az egyik tüdő hegszélén olyan műtéti jelölés áll, amely Ottó tíz évvel későbbi kórházi lapján szerepel.",
+      "choices": [
+        {
+          "id": "j18_b_dontes",
+          "text": "Levonod a következtetést",
+          "target": "j18_dontes"
+        }
+      ]
+    },
+    {
+      "id": "j18_dontes",
+      "kind": "scene",
+      "title": "A nyomok próbája",
+      "text": "A keret elárasztás előtti. Az ép kéz régi fényképen látszik. A műtéti jelölést csak évekkel később jegyezték fel.\n\nMi következik az eltérő korú nyomokból?",
+      "choices": [
+        {
+          "id": "j18_dontes_teved",
+          "text": "A másolat csak az elárasztás előtti pillanatot rögzíti.",
+          "target": "j18_hiba"
+        },
+        {
+          "id": "j18_dontes_igazol",
+          "text": "A másolat több időpontból gyűjtött adatot illeszt össze.",
+          "target": "j18_ut"
+        }
+      ]
+    },
+    {
+      "id": "j18_hiba",
+      "kind": "scene",
+      "title": "A téves nyom",
+      "text": "Az öntvény műtéti jele későbbi a keretnél. Ottó letörli a párát a saját neve mellől és megmutatja a második dátumot.",
+      "choices": [
+        {
+          "id": "j18_hiba_ut",
+          "text": "A következő jelre figyelsz",
+          "target": "j18_ut"
+        }
+      ]
+    },
+    {
+      "id": "j18_ut",
+      "kind": "scene",
+      "title": "A következő jel",
+      "text": "Ottó elveszi a sapkáját az árnyéktól. A szövet két ember tenyerében recseg. Végül ő mondja ki először, hogy a másolat talán nem érti, melyikük élete folytatódott.",
+      "choices": [
+        {
+          "id": "j18_ut_tovabb",
+          "text": "Folytatod a nyomozást",
+          "target": "j19_hely"
+        }
+      ]
+    },
+    {
+      "id": "j19_hely",
+      "kind": "scene",
+      "title": "A fehér konyha",
+      "text": "Egy színtelen konyhában Janka asztala áll. Az ablakon túl csillagok mozognak, de egyik sem kel fel. Négy kép világít a falon: száj, fül, kéz és egy üres szék. A szülői hangon beszélő rádió minden kérdést ugyanazzal a felszólítással zár.",
+      "choices": [
+        {
+          "id": "j19_hely_a",
+          "text": "Az előbb beszélő nyomába eredsz",
+          "target": "j19_a"
+        },
+        {
+          "id": "j19_hely_b",
+          "text": "Az üres hely nyomába eredsz",
+          "target": "j19_b"
+        }
+      ]
+    },
+    {
+      "id": "j19_a",
+      "kind": "scene",
+      "title": "Az előbb beszélő",
+      "text": "A száj jelére egy hang felszólít, hogy ismételd meg a neved. A fül jelénél a hang kivár egy lélegzetet, majd újra felteszi a kérdést. A kéz jelére az ajtó belülről szorosabbra zár.",
+      "choices": [
+        {
+          "id": "j19_a_b",
+          "text": "A másik nyomot is megvizsgálod: Az üres hely",
+          "target": "j19_b"
+        },
+        {
+          "id": "j19_a_dontes",
+          "text": "Levonod a következtetést",
+          "target": "j19_dontes"
+        }
+      ]
+    },
+    {
+      "id": "j19_b",
+      "kind": "scene",
+      "title": "Az üres hely",
+      "text": "Janka szerint az üres szék jele akkor gyulladt föl először, amikor elaludt és semmire sem válaszolt. Az ajtó akkor egy ujjnyira magától kinyílt.",
+      "choices": [
+        {
+          "id": "j19_b_dontes",
+          "text": "Levonod a következtetést",
+          "target": "j19_dontes"
+        }
+      ]
+    },
+    {
+      "id": "j19_dontes",
+      "kind": "scene",
+      "title": "A nyomok próbája",
+      "text": "A kéz jelére összezárt az ajtó. Janka elalvásakor senki sem válaszolt, az üres szék fénye felgyulladt, a retesz elengedett.\n\nMelyik jel és viselkedés jár együtt az ajtó nyílásával?",
+      "choices": [
+        {
+          "id": "j19_dontes_igazol",
+          "text": "Az üres szék és a teljes válaszszünet.",
+          "target": "j19_ut",
+          "effects": [
+            {
+              "type": "setFlag",
+              "flag": "szunet"
+            }
+          ]
+        },
+        {
+          "id": "j19_dontes_teved",
+          "text": "A kéz jele és a név hangos elismétlése.",
+          "target": "j19_hiba",
+          "effects": [
+            {
+              "type": "changeStat",
+              "stat": "eletero",
+              "delta": -1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "j19_hiba",
+      "kind": "scene",
+      "title": "A téves nyom",
+      "text": "A retesz megszorul vendég és árnyék között. Janka beleszámol a teljes szünetbe. A küszöb csak az ötödik néma számnál enged el.",
+      "choices": [
+        {
+          "id": "j19_hiba_ut",
+          "text": "A következő jelre figyelsz",
+          "target": "j19_ut"
+        }
+      ]
+    },
+    {
+      "id": "j19_ut",
+      "kind": "scene",
+      "title": "A következő jel",
+      "text": "A küszöb mögött az egész szoba oldalra fordul. Janka belekapaszkodik Nóra kabátjába. A réseken át valami lélegzetenként akkora árnyékot vet, mint az egész hegy.",
+      "choices": [
+        {
+          "id": "j19_ut_tovabb",
+          "text": "Folytatod a nyomozást",
+          "target": "j20_hely"
+        }
+      ]
+    },
+    {
+      "id": "j20_hely",
+      "kind": "scene",
+      "title": "A Lélegző Tenger",
+      "text": "A falon át egy jég alatti óceán látszik. Egy kontinensnyi szervezet szűri benne a fényt. A szíve helyén apró válaszok lobbannak föl. A másolatok mögött valaki két külön ütemet tanul újra meg újra szétválasztani.",
+      "choices": [
+        {
+          "id": "j20_hely_a",
+          "text": "A kérő ütem nyomába eredsz",
+          "target": "j20_a"
+        },
+        {
+          "id": "j20_hely_b",
+          "text": "A visszajátszó ütem nyomába eredsz",
+          "target": "j20_b"
+        }
+      ]
+    },
+    {
+      "id": "j20_a",
+      "kind": "scene",
+      "title": "A kérő ütem",
+      "text": "Az első ütem négy hosszú jelből áll. Mindenki némán marad rá, mégis kivár. Az ötödik ütem helyén minden alkalommal egy mély, nyitott szünet marad.",
+      "choices": [
+        {
+          "id": "j20_a_b",
+          "text": "A másik nyomot is megvizsgálod: A visszajátszó ütem",
+          "target": "j20_b"
+        },
+        {
+          "id": "j20_a_dontes",
+          "text": "Levonod a következtetést",
+          "target": "j20_dontes"
+        }
+      ]
+    },
+    {
+      "id": "j20_b",
+      "kind": "scene",
+      "title": "A visszajátszó ütem",
+      "text": "A második ütem a minisztériumi vágás ugyanazon alapzajával tér vissza. A gép minden csendet magától kitölt a korábban rögzített nevekkel. A víz a névre nyit utat, akárki mondta ki.",
+      "choices": [
+        {
+          "id": "j20_b_dontes",
+          "text": "Levonod a következtetést",
+          "target": "j20_dontes"
+        }
+      ]
+    },
+    {
+      "id": "j20_dontes",
+      "kind": "scene",
+      "title": "A nyomok próbája",
+      "text": "Az egyik adásban négy hosszú jel után üres az ötödik ütem. A másik felvett nevekkel tölti ki ugyanazt a helyet.\n\nMelyik jel mutatja, hogy az idegen forrás képes várni az ember válaszára?",
+      "choices": [
+        {
+          "id": "j20_dontes_teved",
+          "text": "A gép által újramondott nevek ritmusa.",
+          "target": "j20_hiba"
+        },
+        {
+          "id": "j20_dontes_igazol",
+          "text": "A négy hosszú jel után üresen hagyott ütem.",
+          "target": "j20_ut",
+          "effects": [
+            {
+              "type": "setFlag",
+              "flag": "elo_jel"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "j20_hiba",
+      "kind": "scene",
+      "title": "A téves nyom",
+      "text": "Az ismétlő sosem vár. Ilona leemeli róla a fejhallgatót. A másik vonalon ugyanaz a szünet még mindig tart.",
+      "choices": [
+        {
+          "id": "j20_hiba_ut",
+          "text": "A következő jelre figyelsz",
+          "target": "j20_ut"
+        }
+      ]
+    },
+    {
+      "id": "j20_ut",
+      "kind": "scene",
+      "title": "A következő jel",
+      "text": "A szünetben egyetlen emberi mondat áll össze a vízből. „Nem tudtuk, hogy a másodikat ti külditek.” Ilona először látja külön villanni az élő kérdést és a saját programja automatikus nyugtáját.\n\nA következő szünetben a víz egy bányász temetésének zajait adja vissza. Ottó leveszi a sapkáját. Egy perc múlva fölteszi, mert a másik oldalon a földet csak nem kezdik el rádobni a koporsóra.",
+      "choices": [
+        {
+          "id": "j20_ut_rend",
+          "text": "Megkéred Ilonát, hogy eskü alatt vállalja a vallomást",
+          "target": "j21_hely",
+          "effects": [
+            {
+              "type": "setFlag",
+              "flag": "ilona"
+            }
+          ]
+        },
+        {
+          "id": "j20_ut_szunet",
+          "text": "Megállsz ellátni a sérüléseidet",
+          "target": "j21_hely",
+          "effects": [
+            {
+              "type": "changeStat",
+              "stat": "eletero",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "id": "j20_ut_abra",
+          "text": "Elolvasod a tenger válaszának rajzát is",
+          "target": "szetvalasztas"
+        }
+      ]
+    },
+    {
+      "id": "j21_hely",
+      "kind": "scene",
+      "title": "V. A szavazás · A fényes főtér",
+      "text": "A felszínen összehívják a falut. Fent az ég egyik sarka olyan lassan hajlik meg, hogy először csak az utcai lámpák fényéből látszik. A tanácselnök, Fekete Sándor a tömegen keresztül tolja a régi szavazógépet.",
+      "choices": [
+        {
+          "id": "j21_hely_a",
+          "text": "Az előretöltött nevek nyomába eredsz",
+          "target": "j21_a"
+        },
+        {
+          "id": "j21_hely_b",
+          "text": "A lezárt jegyzőkönyv nyomába eredsz",
+          "target": "j21_b"
+        }
+      ]
+    },
+    {
+      "id": "j21_a",
+      "kind": "scene",
+      "title": "Az előretöltött nevek",
+      "text": "A szavazógépben előre ott fut a hiányzók névsora. A készülék még áram nélkül is lök egyet az igen számlálón, ha valaki odasúgja egy eltűnt ember nevét.",
+      "choices": [
+        {
+          "id": "j21_a_b",
+          "text": "A másik nyomot is megvizsgálod: A lezárt jegyzőkönyv",
+          "target": "j21_b"
+        },
+        {
+          "id": "j21_a_dontes",
+          "text": "Levonod a következtetést",
+          "target": "j21_dontes"
+        }
+      ]
+    },
+    {
+      "id": "j21_b",
+      "kind": "scene",
+      "title": "A lezárt jegyzőkönyv",
+      "text": "Sándor dossziéjában megvan Lídia utolsó tanúvallomása. Megtagadta, hogy a halottak üres rovatait élőként pipálják ki. A feljegyzését lezárt borítékban tartották.",
+      "choices": [
+        {
+          "id": "j21_b_dontes",
+          "text": "Levonod a következtetést",
+          "target": "j21_dontes"
+        }
+      ]
+    },
+    {
+      "id": "j21_dontes",
+      "kind": "scene",
+      "title": "A nyomok próbája",
+      "text": "Egy suttogott névtől áram nélkül is nő az igenek száma. A bába tiltakozott, amikor a halottak rovatait élőként akarták kitölteni.\n\nMilyen kérdést teszel föl Sándornak a falu előtt?",
+      "choices": [
+        {
+          "id": "j21_dontes_igazol",
+          "text": "Hogyan ellenőrizte, hogy az igeneket élők adták le?",
+          "target": "j21_ut"
+        },
+        {
+          "id": "j21_dontes_teved",
+          "text": "Ki vágta le a gép tápkábelét?",
+          "target": "j21_hiba"
+        }
+      ]
+    },
+    {
+      "id": "j21_hiba",
+      "kind": "scene",
+      "title": "A téves nyom",
+      "text": "A gép kihúzva is számol. A tömeg ezt maga is látja. Sándor a kérdés alatt eltünteti a lezárt borítékot.",
+      "choices": [
+        {
+          "id": "j21_hiba_ut",
+          "text": "A következő jelre figyelsz",
+          "target": "j21_ut"
+        }
+      ]
+    },
+    {
+      "id": "j21_ut",
+      "kind": "scene",
+      "title": "A következő jel",
+      "text": "A téren elhallgat az egyik ember, aztán a mellette álló folytatja a mondatát. Eszter szétszórja a szavazólapokat a levegőbe. A másolatok mind ugyanarra a papírra fordulnak.",
+      "choices": [
+        {
+          "id": "j21_ut_tovabb",
+          "text": "Folytatod a nyomozást",
+          "target": "j22_hely"
+        }
+      ]
+    },
+    {
+      "id": "j22_hely",
+      "kind": "scene",
+      "title": "A villamos, amely nem jár",
+      "text": "A tér végén áll egy villamos, sín nélkül. Ottó megszámolja az ablakokat, aztán még egyszer, és más számot mond. Az egyetlen vörös ülés fölött a következő megálló nevét Janka írta fel gyerekbetűkkel.",
+      "choices": [
+        {
+          "id": "j22_hely_a",
+          "text": "A visszahajló térkép nyomába eredsz",
+          "target": "j22_a"
+        },
+        {
+          "id": "j22_hely_b",
+          "text": "A jegylyukasztó nyomába eredsz",
+          "target": "j22_b"
+        }
+      ]
+    },
+    {
+      "id": "j22_a",
+      "kind": "scene",
+      "title": "A visszahajló térkép",
+      "text": "A vonalrajzon három megálló van: Főtér, Víztorony és Iskola. A Víztorony és az Iskola között oda-vissza nyíl látszik. A Főtér felől egyetlen irány engedélyezett, a Víztorony felé.",
+      "choices": [
+        {
+          "id": "j22_a_b",
+          "text": "A másik nyomot is megvizsgálod: A jegylyukasztó",
+          "target": "j22_b"
+        },
+        {
+          "id": "j22_a_dontes",
+          "text": "Levonod a következtetést",
+          "target": "j22_dontes"
+        }
+      ]
+    },
+    {
+      "id": "j22_b",
+      "kind": "scene",
+      "title": "A jegylyukasztó",
+      "text": "A jegy második lyuka újra a Főtér mellé kerülne, ha a kocsi visszafordulna. Az Iskola mellett nincs lyuk, a megálló mégis újra és újra megjelenik az ablakban.",
+      "choices": [
+        {
+          "id": "j22_b_dontes",
+          "text": "Levonod a következtetést",
+          "target": "j22_dontes"
+        }
+      ]
+    },
+    {
+      "id": "j22_dontes",
+      "kind": "scene",
+      "title": "A nyomok próbája",
+      "text": "A tér térképén mindössze egy kifelé mutató nyíl van, a Víztorony felé. Az utastérben az Iskola ablakképe ismétlődik.\n\nMelyik megálló az első valódi kijárat a Főtérről?",
+      "choices": [
+        {
+          "id": "j22_dontes_teved",
+          "text": "Az Iskola, mert többször látni az ablakból.",
+          "target": "j22_hiba"
+        },
+        {
+          "id": "j22_dontes_igazol",
+          "text": "A Víztorony, ahová az egyirányú nyíl vezet.",
+          "target": "j22_ut"
+        }
+      ]
+    },
+    {
+      "id": "j22_hiba",
+      "kind": "scene",
+      "title": "A téves nyom",
+      "text": "Az iskola képe olyan sűrűn tér vissza, hogy a szakadt térképre vetül. Ottó az egyirányú nyíl mentén húzza az ajtókarját.",
+      "choices": [
+        {
+          "id": "j22_hiba_ut",
+          "text": "A következő jelre figyelsz",
+          "target": "j22_ut"
+        }
+      ]
+    },
+    {
+      "id": "j22_ut",
+      "kind": "scene",
+      "title": "A következő jel",
+      "text": "A kocsi a víztorony tövében áll meg. Nóra a köd mögül kétszer füttyent. A villamos ablakai egymás után beroppannak, de semmi nem esik a padlóra.",
+      "choices": [
+        {
+          "id": "j22_ut_tovabb",
+          "text": "Folytatod a nyomozást",
+          "target": "j23_hely"
+        }
+      ]
+    },
+    {
+      "id": "j23_hely",
+      "kind": "scene",
+      "title": "A harmadik kötél",
+      "text": "A víztorony mellett a régi vészharang lóistállónyi tornya áll. Három kötele eltűnik a repedt kőpadlóban. A padlón apró vízcseppek ugrálnak, mintha valaki odalent próbálná a harangot.",
+      "choices": [
+        {
+          "id": "j23_hely_a",
+          "text": "A csiga nyomába eredsz",
+          "target": "j23_a"
+        },
+        {
+          "id": "j23_hely_b",
+          "text": "A figyelmeztető jel nyomába eredsz",
+          "target": "j23_b"
+        }
+      ]
+    },
+    {
+      "id": "j23_a",
+      "kind": "scene",
+      "title": "A csiga",
+      "text": "Az első kötelet közvetlenül a nagy haranghoz vezették. A másodikat az adóasztal kapcsolójához. A harmadik egy faajtó ellensúlyát tartja.",
+      "choices": [
+        {
+          "id": "j23_a_b",
+          "text": "A másik nyomot is megvizsgálod: A figyelmeztető jel",
+          "target": "j23_b"
+        },
+        {
+          "id": "j23_a_dontes",
+          "text": "Levonod a következtetést",
+          "target": "j23_dontes"
+        }
+      ]
+    },
+    {
+      "id": "j23_b",
+      "kind": "scene",
+      "title": "A figyelmeztető jel",
+      "text": "A vészlajstrom a harangot egyszeri riasztásra engedi. A második kötél az ismétlőre ad új impulzust. A föld alatti ellensúly rögzítésénél semmilyen vezeték sincs.",
+      "choices": [
+        {
+          "id": "j23_b_dontes",
+          "text": "Levonod a következtetést",
+          "target": "j23_dontes"
+        }
+      ]
+    },
+    {
+      "id": "j23_dontes",
+      "kind": "scene",
+      "title": "A nyomok próbája",
+      "text": "Az első kötél a harangot mozdítja. A második az ismétlőt kapcsolja. Egyedül a harmadik fut vezeték nélküli ellensúlyhoz.\n\nMelyik kötelet húzod meg, hogy jeladás nélkül nyíljon meg az átjáró?",
+      "choices": [
+        {
+          "id": "j23_dontes_igazol",
+          "text": "A harmadikat, az ajtó ellensúlyáét.",
+          "target": "j23_ut"
+        },
+        {
+          "id": "j23_dontes_teved",
+          "text": "A másodikat, mert egyetlen impulzussal működik.",
+          "target": "j23_hiba",
+          "effects": [
+            {
+              "type": "changeStat",
+              "stat": "eletero",
+              "delta": -1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "j23_hiba",
+      "kind": "scene",
+      "title": "A téves nyom",
+      "text": "A gépi impulzus megrántja a padlót. A kő vállon üt, aztán Nóra a harmadik kötél végével emeli meg az ellensúlyt.",
+      "choices": [
+        {
+          "id": "j23_hiba_ut",
+          "text": "A következő jelre figyelsz",
+          "target": "j23_ut"
+        }
+      ]
+    },
+    {
+      "id": "j23_ut",
+      "kind": "scene",
+      "title": "A következő jel",
+      "text": "A vészajtón át látni az adókocsit. A tetejére fekete hó hull. A pelyhek földet érve mozdulatlanul állnak a gumiabroncs mellett.",
+      "choices": [
+        {
+          "id": "j23_ut_tovabb",
+          "text": "Folytatod a nyomozást",
+          "target": "j24_hely"
+        }
+      ]
+    },
+    {
+      "id": "j24_hely",
+      "kind": "scene",
+      "title": "A mozgó adó",
+      "text": "Az adókocsi vezetőülésében egy képmás ül Sándor kabátjában. Sándor épp melletted lohol. A képmás megmutatja a táskáját, feltartja a két kezét, és közben egy harmadik kéz elsüllyeszti a tartalék szalagot az ülés mellett.",
+      "choices": [
+        {
+          "id": "j24_hely_a",
+          "text": "A közös fázis nyomába eredsz",
+          "target": "j24_a"
+        },
+        {
+          "id": "j24_hely_b",
+          "text": "A kézi üzem nyomába eredsz",
+          "target": "j24_b"
+        }
+      ]
+    },
+    {
+      "id": "j24_a",
+      "kind": "scene",
+      "title": "A közös fázis",
+      "text": "A kocsi adója és a bányai adó azonos ütemre van állítva. Ha csak az egyik marad bekapcsolva, a vezérlés automatikusan arra teszi át mindkét csatornát.",
+      "choices": [
+        {
+          "id": "j24_a_b",
+          "text": "A másik nyomot is megvizsgálod: A kézi üzem",
+          "target": "j24_b"
+        },
+        {
+          "id": "j24_a_dontes",
+          "text": "Levonod a következtetést",
+          "target": "j24_dontes"
+        }
+      ]
+    },
+    {
+      "id": "j24_b",
+      "kind": "scene",
+      "title": "A kézi üzem",
+      "text": "Az átadási rajz szerint két kezelő kell a közös automata mód kikapcsolásához. Az egyik a kocsinál rögzíti a kézi állást, a másik ezt a bányai konzolon nyugtázza.",
+      "choices": [
+        {
+          "id": "j24_b_dontes",
+          "text": "Levonod a következtetést",
+          "target": "j24_dontes"
+        }
+      ]
+    },
+    {
+      "id": "j24_dontes",
+      "kind": "scene",
+      "title": "A nyomok próbája",
+      "text": "Egyetlen működő adó automatikusan átveszi mindkét csatornát. A kézi módot a kocsinál rögzítik és a bányában nyugtázzák.\n\nMelyik terv akadályozza meg az automatikus újraindulást?",
+      "choices": [
+        {
+          "id": "j24_dontes_teved",
+          "text": "Kihúzod a kocsi biztosítékát, és magára hagyod a bányai oldalt.",
+          "target": "j24_hiba"
+        },
+        {
+          "id": "j24_dontes_igazol",
+          "text": "Mindkét kezelőhelyen egyeztetve rögzítitek a kézi üzemet.",
+          "target": "j24_ut",
+          "effects": [
+            {
+              "type": "addItem",
+              "itemId": "fazisrajz"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "j24_hiba",
+      "kind": "scene",
+      "title": "A téves nyom",
+      "text": "A kocsi elnémul, odalent megduplázódik az adás. Ilona a rajzon mutatja meg, hová tette át az automata a két csatornát.",
+      "choices": [
+        {
+          "id": "j24_hiba_ut",
+          "text": "A következő jelre figyelsz",
+          "target": "j24_ut"
+        }
+      ]
+    },
+    {
+      "id": "j24_ut",
+      "kind": "scene",
+      "title": "A következő jel",
+      "text": "Ilona lekapja az ülésről a szalagot. A címkén az Örökölt éjszaka műveletnév és másnap hajnali időpont áll. A címke alatt az alsó állomás fekvőbeteg-nyilvántartása lapul.",
+      "choices": [
+        {
+          "id": "j24_ut_tovabb",
+          "text": "Folytatod a nyomozást",
+          "target": "j25_hely"
+        }
+      ]
+    },
+    {
+      "id": "j25_hely",
+      "kind": "scene",
+      "title": "A megyei pince",
+      "text": "Az alsó állomás egy hajdani rendelő pincéje. A függönyök mögött olyan emberek ülnek, akiket az 1963-as temetésen eltemettek. Egyikük vizes kendőn át lélegzik. A kartonokon a döntésre várók jelzése áll.",
+      "choices": [
+        {
+          "id": "j25_hely_a",
+          "text": "A kórházi kérdés nyomába eredsz",
+          "target": "j25_a"
+        },
+        {
+          "id": "j25_hely_b",
+          "text": "A helyettes lista nyomába eredsz",
+          "target": "j25_b"
+        }
+      ]
+    },
+    {
+      "id": "j25_a",
+      "kind": "scene",
+      "title": "A kórházi kérdés",
+      "text": "A szolgálatban lévő Fodor Klára doktornő név helyett két kérdést tesz föl: érti-e, hová kerülne, és akar-e menni. Aki nem tud válaszolni, annak szabadon hagyja a döntés rovatát.",
+      "choices": [
+        {
+          "id": "j25_a_b",
+          "text": "A másik nyomot is megvizsgálod: A helyettes lista",
+          "target": "j25_b"
+        },
+        {
+          "id": "j25_a_dontes",
+          "text": "Levonod a következtetést",
+          "target": "j25_dontes"
+        }
+      ]
+    },
+    {
+      "id": "j25_b",
+      "kind": "scene",
+      "title": "A helyettes lista",
+      "text": "Sándor listáján a régi lakosság mindegyike mellett igen áll. Nincs rajta mai időpont, a mai páciensek közül hárman sincsenek fölsorolva.",
+      "choices": [
+        {
+          "id": "j25_b_dontes",
+          "text": "Levonod a következtetést",
+          "target": "j25_dontes"
+        }
+      ]
+    },
+    {
+      "id": "j25_dontes",
+      "kind": "scene",
+      "title": "A nyomok próbája",
+      "text": "A régi lista nem tartalmazza mind a mai betegeket. A doktornő a saját és megértett válaszokat rögzíti, a bizonytalan rovatok üresek.\n\nMelyik megoldás őrzi meg azok döntési jogát is, akik ma nem tudnak beszélni?",
+      "choices": [
+        {
+          "id": "j25_dontes_igazol",
+          "text": "Csak a saját, megértett mai válaszokat rögzíted; a többi rovatot nyitva hagyod.",
+          "target": "j25_ut",
+          "effects": [
+            {
+              "type": "addItem",
+              "itemId": "tanuk"
+            }
+          ]
+        },
+        {
+          "id": "j25_dontes_teved",
+          "text": "A régi listán jelzett igennel minden mai rovatot lezársz.",
+          "target": "j25_hiba"
+        }
+      ]
+    },
+    {
+      "id": "j25_hiba",
+      "kind": "scene",
+      "title": "A téves nyom",
+      "text": "Fodor doktornő visszaveszi a listát, mielőtt átmásolnád. A szobában mindenki látja, hogy az egyik ki nem töltött lap már kint volt az ágy lábánál.",
+      "choices": [
+        {
+          "id": "j25_hiba_ut",
+          "text": "A következő jelre figyelsz",
+          "target": "j25_ut"
+        }
+      ]
+    },
+    {
+      "id": "j25_ut",
+      "kind": "scene",
+      "title": "A következő jel",
+      "text": "Fodor doktornő a közös folyosóra húzza az ágyakat. A függöny mögött két másolat visszafogja a lélegzetét, hogy a mellettük fekvő idős asszony végre elmondhassa, mit akar.\n\nAz egyik ágy végén egy férfi Nórának fordítja a fénybe a felesége arcát. A nevét jól mondja. Azt már külön megkérdezi tőle, akarja-e, hogy rögtön hazavigye. Fél percig senki nem felel a nő helyett.",
+      "choices": [
+        {
+          "id": "j25_ut_rend",
+          "text": "Megkéred Ottót, hogy segítsen kivinni a betegeket",
+          "target": "j26_hely",
+          "effects": [
+            {
+              "type": "setFlag",
+              "flag": "otto"
+            }
+          ]
+        },
+        {
+          "id": "j25_ut_szunet",
+          "text": "Megállsz ellátni a sérüléseidet",
+          "target": "j26_hely",
+          "effects": [
+            {
+              "type": "changeStat",
+              "stat": "eletero",
+              "delta": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "j26_hely",
+      "kind": "scene",
+      "title": "VI. Az élők válasza · A falu kiürítése",
+      "text": "Berekfok utcáin már kialudtak az ablakok. A csillagok fénye nagy, sötét gyűrűvé áll össze. Janka a kórházi takarót húzza maga után, és megmutatja, melyik járda maradt ugyanott, amikor pislogott.",
+      "choices": [
+        {
+          "id": "j26_hely_a",
+          "text": "A földre tett lámpák nyomába eredsz",
+          "target": "j26_a"
+        },
+        {
+          "id": "j26_hely_b",
+          "text": "A vizes mérőléc nyomába eredsz",
+          "target": "j26_b"
+        }
+      ]
+    },
+    {
+      "id": "j26_a",
+      "kind": "scene",
+      "title": "A földre tett lámpák",
+      "text": "A gyalogutat alacsony, földre tett lámpák jelzik. Mindegyiken másfél méterenként látszik a zsaluk árnyéka. A túloldali út mentén a lámpák lógnak, de nincs alattuk semmi, ami árnyékot vetne.",
+      "choices": [
+        {
+          "id": "j26_a_b",
+          "text": "A másik nyomot is megvizsgálod: A vizes mérőléc",
+          "target": "j26_b"
+        },
+        {
+          "id": "j26_a_dontes",
+          "text": "Levonod a következtetést",
+          "target": "j26_dontes"
+        }
+      ]
+    },
+    {
+      "id": "j26_b",
+      "kind": "scene",
+      "title": "A vizes mérőléc",
+      "text": "A függő lámpák útján két lábujjnyit emelkedik a vízszint minden percben. A földlámpák útján a krétajel magassága változatlan, pedig öt perce tetted oda.",
+      "choices": [
+        {
+          "id": "j26_b_dontes",
+          "text": "Levonod a következtetést",
+          "target": "j26_dontes"
+        }
+      ]
+    },
+    {
+      "id": "j26_dontes",
+      "kind": "scene",
+      "title": "A nyomok próbája",
+      "text": "A magas lámpák alatt percenként nő a víz. A földre tett lámpák útján a krétajel öt perce ugyanott van.\n\nMelyik útvonalat jelölöd ki az ágyak és a gyerekek számára?",
+      "choices": [
+        {
+          "id": "j26_dontes_teved",
+          "text": "A függő lámpák útját, mert messzebbről is világítanak.",
+          "target": "j26_hiba",
+          "effects": [
+            {
+              "type": "changeStat",
+              "stat": "eletero",
+              "delta": -1
+            }
+          ]
+        },
+        {
+          "id": "j26_dontes_igazol",
+          "text": "A rögzített földlámpák útját, ahol nem emelkedik a víz.",
+          "target": "j26_ut",
+          "effects": [
+            {
+              "type": "setFlag",
+              "flag": "lampak"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "j26_hiba",
+      "kind": "scene",
+      "title": "A téves nyom",
+      "text": "A függő lámpák alatt eltűnik az első járólap. Visszarántasz egy ágyat a víz széléről; a rozsdás váz belevág az alkarodba.",
+      "choices": [
+        {
+          "id": "j26_hiba_ut",
+          "text": "A következő jelre figyelsz",
+          "target": "j26_ut"
+        }
+      ]
+    },
+    {
+      "id": "j26_ut",
+      "kind": "scene",
+      "title": "A következő jel",
+      "text": "Janka egy lámpát a takarója szélére köt, hogy ő legyen az utolsó, akit a sorban látni lehet. A hegy belseje felel az adókocsi ütemére. Ilona az órájára néz, aztán ledobja a földre.",
+      "choices": [
+        {
+          "id": "j26_ut_tovabb",
+          "text": "Folytatod a nyomozást",
+          "target": "j27_hely"
+        }
+      ]
+    },
+    {
+      "id": "j27_hely",
+      "kind": "scene",
+      "title": "A két kezelő",
+      "text": "A bányakonzol egy hasadék túlpartján áll. Ilona jelez a kocsiból. A rendszer szerint az egyik oldalon négy másodpercre kell rögzíteni a kapcsolót, a másik oldalon ezen belül kell nyugtázni.",
+      "choices": [
+        {
+          "id": "j27_hely_a",
+          "text": "A késleltetés nyomába eredsz",
+          "target": "j27_a"
+        },
+        {
+          "id": "j27_hely_b",
+          "text": "A próbajel nyomába eredsz",
+          "target": "j27_b"
+        }
+      ]
+    },
+    {
+      "id": "j27_a",
+      "kind": "scene",
+      "title": "A késleltetés",
+      "text": "Ilona a kézilámpa villanása után egy másodperccel tudja lenyomni a kapcsolót. Egy másodperccel később ér vissza a konzol saját zöld nyugtázófénye.",
+      "choices": [
+        {
+          "id": "j27_a_b",
+          "text": "A másik nyomot is megvizsgálod: A próbajel",
+          "target": "j27_b"
+        },
+        {
+          "id": "j27_a_dontes",
+          "text": "Levonod a következtetést",
+          "target": "j27_dontes"
+        }
+      ]
+    },
+    {
+      "id": "j27_b",
+      "kind": "scene",
+      "title": "A próbajel",
+      "text": "A próba alatt a négyes ablak a kapcsoló lenyomásától számít, nem a villanástól. A két őrszoba közül csak a bányában van működő visszajelző gomb.",
+      "choices": [
+        {
+          "id": "j27_b_dontes",
+          "text": "Levonod a következtetést",
+          "target": "j27_dontes"
+        }
+      ]
+    },
+    {
+      "id": "j27_dontes",
+      "kind": "scene",
+      "title": "A nyomok próbája",
+      "text": "Villanáskor nulla a számláló. Az első másodpercnél Ilona lenyomja a kapcsolót. A másodiknál zöld visszajelzés érkezik. Négy másodperce van tartani.\n\nMikor nyugtázol, hogy mindkét kezelő a közös kézi ablakban legyen?",
+      "choices": [
+        {
+          "id": "j27_dontes_igazol",
+          "text": "A zöld visszajelzés után azonnal, a második másodpercben.",
+          "target": "j27_ut",
+          "effects": [
+            {
+              "type": "setFlag",
+              "flag": "idoszak"
+            }
+          ]
+        },
+        {
+          "id": "j27_dontes_teved",
+          "text": "Már a jelzővillanás előtt, hogy legyen tartalékidő.",
+          "target": "j27_hiba"
+        }
+      ]
+    },
+    {
+      "id": "j27_hiba",
+      "kind": "scene",
+      "title": "A téves nyom",
+      "text": "A gomb visszadobja a nyugtát. Az üres műszakjel néhány fokkal visszafordul, Ilona pedig újabb villanást kér.",
+      "choices": [
+        {
+          "id": "j27_hiba_ut",
+          "text": "A következő jelre figyelsz",
+          "target": "j27_ut"
+        }
+      ]
+    },
+    {
+      "id": "j27_ut",
+      "kind": "scene",
+      "title": "A következő jel",
+      "text": "A műszakóra mutatója megreked. Valahonnan a mennyezet fölül egy ember a saját hangodat kölcsönzi, és közli Ilonával, hogy a te oldalon már senki sem áll.",
+      "choices": [
+        {
+          "id": "j27_ut_tovabb",
+          "text": "Folytatod a nyomozást",
+          "target": "j28_hely"
+        }
+      ]
+    },
+    {
+      "id": "j28_hely",
+      "kind": "scene",
+      "title": "A leállítás ára",
+      "text": "A rádiószobába fekete víz ömlik, a piros lámpákban szinte lángol. Az utolsó adást egy önjáró szalaghurok hajtja. Sándor a tekercs mellett térdel. Azt állítja, ha lekapcsolod, a másolatok mind megfulladnak.",
+      "choices": [
+        {
+          "id": "j28_hely_a",
+          "text": "A kórterem naplója nyomába eredsz",
+          "target": "j28_a"
+        },
+        {
+          "id": "j28_hely_b",
+          "text": "A száraz vitrin nyomába eredsz",
+          "target": "j28_b"
+        }
+      ]
+    },
+    {
+      "id": "j28_a",
+      "kind": "scene",
+      "title": "A kórterem naplója",
+      "text": "Az alsó állomás páciensei akkor is lélegeztek, amikor a központ elnémult. A napló külön jelöli a másolatokat, akik levegőt tanultak venni, és azokat, akik csak vízben maradnak maguknál.",
+      "choices": [
+        {
+          "id": "j28_a_b",
+          "text": "A másik nyomot is megvizsgálod: A száraz vitrin",
+          "target": "j28_b"
+        },
+        {
+          "id": "j28_a_dontes",
+          "text": "Levonod a következtetést",
+          "target": "j28_dontes"
+        }
+      ]
+    },
+    {
+      "id": "j28_b",
+      "kind": "scene",
+      "title": "A száraz vitrin",
+      "text": "A szalag a visszajátszó nyugtát hordozza. Az adóállomás legkorábbi lekapcsolása nem zárta el a külső vételt, és a vétel alatt a vízben maradt páciensek is találtak visszautat.",
+      "choices": [
+        {
+          "id": "j28_b_dontes",
+          "text": "Levonod a következtetést",
+          "target": "j28_dontes"
+        }
+      ]
+    },
+    {
+      "id": "j28_dontes",
+      "kind": "scene",
+      "title": "A nyomok próbája",
+      "text": "A kórházi napló feljegyez vízben lélegző és szárazon élő másolatokat. A korábbi megszakításkor az emberi adás megszűnt, a külső vétel nem.\n\nMi a legszűkebb igazolható állítás a leállítás következményéről?",
+      "choices": [
+        {
+          "id": "j28_dontes_teved",
+          "text": "Minden vízbeli élet az emberi szalagtól függ.",
+          "target": "j28_hiba"
+        },
+        {
+          "id": "j28_dontes_igazol",
+          "text": "A szalaghurok leállítása megszünteti az ismétlést, a vétel külön maradhat.",
+          "target": "j28_ut",
+          "effects": [
+            {
+              "type": "addItem",
+              "itemId": "vetelkulcs"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "j28_hiba",
+      "kind": "scene",
+      "title": "A téves nyom",
+      "text": "A kórterem lapján olvashatók a leállított adás utáni válaszok. Sándor már nem állja el az utat, de nem adja át neked a kézi vételi kulcsot.",
+      "choices": [
+        {
+          "id": "j28_hiba_ut",
+          "text": "A következő jelre figyelsz",
+          "target": "j28_ut"
+        }
+      ]
+    },
+    {
+      "id": "j28_ut",
+      "kind": "scene",
+      "title": "A következő jel",
+      "text": "Sándor leengedi a kezét. A szalag belevágott a körme alá, innen a ritmusra csorgott a vörös a vízbe. A gép még akkor is kéri a nevét, amikor elszakad a szalag.",
+      "choices": [
+        {
+          "id": "j28_ut_tovabb",
+          "text": "Folytatod a nyomozást",
+          "target": "j29_hely"
+        }
+      ]
+    },
+    {
+      "id": "j29_hely",
+      "kind": "scene",
+      "title": "A határgömb",
+      "text": "A hegy belsejében az óceán széle gömb alakban lüktet. Az üvegben két halvány kör világít, köztük épp akkora rés, ahány másodpercig Ilona számolni tanította a gépet. A túloldalon valaki a betegek üres karszalagjait fekteti sorba.",
+      "choices": [
+        {
+          "id": "j29_hely_a",
+          "text": "Az egyetlen kérdés nyomába eredsz",
+          "target": "j29_a"
+        },
+        {
+          "id": "j29_hely_b",
+          "text": "Az egyszerre felvillanó sor nyomába eredsz",
+          "target": "j29_b"
+        }
+      ]
+    },
+    {
+      "id": "j29_a",
+      "kind": "scene",
+      "title": "Az egyetlen kérdés",
+      "text": "Az idegen forrás egyszer jelez, aztán vár. Ha egy mező érvényes választ kap, csak az a kör világosodik. Ha nincs válasz, az üres mező sötét marad, és nem lesz belőle automatikusan igen.",
+      "choices": [
+        {
+          "id": "j29_a_b",
+          "text": "A másik nyomot is megvizsgálod: Az egyszerre felvillanó sor",
+          "target": "j29_b"
+        },
+        {
+          "id": "j29_a_dontes",
+          "text": "Levonod a következtetést",
+          "target": "j29_dontes"
+        }
+      ]
+    },
+    {
+      "id": "j29_b",
+      "kind": "scene",
+      "title": "Az egyszerre felvillanó sor",
+      "text": "A mesterséges nyugta minden régi mezőt egyszerre gyújtana be. Az akkori igenek mellé ma az éppen melletted állók emlékeit rendelné. Ehhez csak egyetlen hangot kér a faluból.",
+      "choices": [
+        {
+          "id": "j29_b_dontes",
+          "text": "Levonod a következtetést",
+          "target": "j29_dontes"
+        }
+      ]
+    },
+    {
+      "id": "j29_dontes",
+      "kind": "scene",
+      "title": "A nyomok próbája",
+      "text": "Az élő jel egyetlen válaszra egy kört gyújt föl. A gépi nyugta minden régi mezőt feltölt a maiak emlékeivel.\n\nMelyik eljárással véded meg az egyéni döntések határát?",
+      "choices": [
+        {
+          "id": "j29_dontes_igazol",
+          "text": "Egy emberről egy jelen idejű válasz; a gépi nyugtát leválasztod.",
+          "target": "j29_ut",
+          "effects": [
+            {
+              "type": "setFlag",
+              "flag": "egyeni"
+            }
+          ]
+        },
+        {
+          "id": "j29_dontes_teved",
+          "text": "Egyetlen igen az összes régi mezőre, a gyorsabb mentésért.",
+          "target": "j29_hiba",
+          "effects": [
+            {
+              "type": "changeStat",
+              "stat": "eletero",
+              "delta": -1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "j29_hiba",
+      "kind": "scene",
+      "title": "A téves nyom",
+      "text": "Az összes gyűrű fellobban, és a fejfájás a homlokod mögül egyszerre a szájpadlásodba fut. Janka megvárja, míg elhalkul a hibás visszajelzés.",
+      "choices": [
+        {
+          "id": "j29_hiba_ut",
+          "text": "A következő jelre figyelsz",
+          "target": "j29_ut"
+        }
+      ]
+    },
+    {
+      "id": "j29_ut",
+      "kind": "scene",
+      "title": "A következő jel",
+      "text": "A gömb összehúzódik. Nóra felé nyújtja a kezét valaki Janka alakjában. Janka melletted áll, mégis ő kér meg rá, hogy várj, amíg a másik befejezi a mondatát.",
+      "choices": [
+        {
+          "id": "j29_ut_tovabb",
+          "text": "Folytatod a nyomozást",
+          "target": "j30_hely"
+        }
+      ]
+    },
+    {
+      "id": "j30_hely",
+      "kind": "scene",
+      "title": "A hajnali adás",
+      "text": "A hegy fölött a fekete gyűrűben megjelenik a hajnal, de Berekfok utcáit még árnyék borítja. A rádióasztalon három dolog fér el: az eredeti szalag, az engedély és az élő tanúk névsora. A tárcsa a megyei állomásra áll.",
+      "choices": [
+        {
+          "id": "j30_hely_a",
+          "text": "A bizonyítás lánca nyomába eredsz",
+          "target": "j30_a"
+        },
+        {
+          "id": "j30_hely_b",
+          "text": "A szalaghurok csapdája nyomába eredsz",
+          "target": "j30_b"
+        }
+      ]
+    },
+    {
+      "id": "j30_a",
+      "kind": "scene",
+      "title": "A bizonyítás lánca",
+      "text": "Az eredeti felvétel két külön forrást őriz. Az engedély időpontja rögzíti, mikor lépte át a program a határt. A mai tanúk meg tudják mutatni, ki mondott igent, és kinek a nevében felelt a gép.",
+      "choices": [
+        {
+          "id": "j30_a_b",
+          "text": "A másik nyomot is megvizsgálod: A szalaghurok csapdája",
+          "target": "j30_b"
+        },
+        {
+          "id": "j30_a_dontes",
+          "text": "Levonod a következtetést",
+          "target": "j30_dontes"
+        }
+      ]
+    },
+    {
+      "id": "j30_b",
+      "kind": "scene",
+      "title": "A szalaghurok csapdája",
+      "text": "A Válasz-program eredeti adóján az indítókapcsoló hívja elő a gépi nyugtát. A megyei állomás sima hangcsatornáján nincs ilyen vezérlőjel. Oda a három bizonyíték együttesen eljuthat.",
+      "choices": [
+        {
+          "id": "j30_b_dontes",
+          "text": "Levonod a következtetést",
+          "target": "j30_dontes"
+        }
+      ]
+    },
+    {
+      "id": "j30_dontes",
+      "kind": "scene",
+      "title": "A nyomok próbája",
+      "text": "A megyei vonal egyszerű hangcsatorna. A régi adó indítója automatikusan előhívja a gépi nyugtát.\n\nHogyan továbbítod az ügy bizonyítékait a régi nyugta újraindítása nélkül?",
+      "choices": [
+        {
+          "id": "j30_dontes_teved",
+          "text": "A Válasz eredeti indítókapcsolójával, mert azt már ismeri az idegen adó.",
+          "target": "j30_hiba",
+          "effects": [
+            {
+              "type": "changeStat",
+              "stat": "eletero",
+              "delta": -1
+            }
+          ]
+        },
+        {
+          "id": "j30_dontes_igazol",
+          "text": "A megyei hangcsatornán, a három egymást ellenőrző bizonyítékkal.",
+          "target": "j30_ut",
+          "effects": [
+            {
+              "type": "setFlag",
+              "flag": "megye"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "j30_hiba",
+      "kind": "scene",
+      "title": "A téves nyom",
+      "text": "A régi adó már egy érintésre a szalag hangján felel. Ilona leborítja a tárcsát. A megyei csatorna külön vezetéke ettől még ép.",
+      "choices": [
+        {
+          "id": "j30_hiba_ut",
+          "text": "A következő jelre figyelsz",
+          "target": "j30_ut"
+        }
+      ]
+    },
+    {
+      "id": "j30_ut",
+      "kind": "scene",
+      "title": "A következő jel",
+      "text": "A hajnali rádiózás előtt néma másodperc következik. A hangszóróban ropogás fut végig, majd tisztán hallatszik az a perc 1963-ból, amikor Lídia még azt hitte, hogy mindenkinek jut idő felmenni a dombra.\n\nA felvétel végén a bába még odaszól valakinek, hogy vigye föl a tésztát az asztalról, mert reggelre megszárad. Az egész este alatt ez az első hang, amellyel senki nem akar meggyőzni semmiről.",
+      "choices": [
+        {
+          "id": "j30_ut_tovabb",
+          "text": "Folytatod a nyomozást",
+          "target": "kuszob"
+        }
+      ]
+    },
+    {
+      "id": "kuszob",
+      "kind": "scene",
+      "title": "A két lélegzet között",
+      "text": "Hajnal előtt a három vezeték még külön fut. Az egyik az adót éleszti, a másik a megyei rádióhoz vezet, a harmadik a falu alatti tenger figyelmét tartja. Janka kétszer is elmondja, hogy a túloldali gyerek maga akar választani. A zsilipnél közben várnak az utolsó ágyak.",
+      "choices": [
+        {
+          "id": "kuszob_kezi",
+          "text": "Ilonával leválasztod az emberi ismétlőt",
+          "target": "kezi"
+        },
+        {
+          "id": "kuszob_vallomas",
+          "text": "A bizonyítékokat a megyei rádióhoz viszed",
+          "target": "vallomas"
+        },
+        {
+          "id": "kuszob_mentes",
+          "text": "A kórházi ágyakhoz és a zsiliphez indulsz",
+          "target": "zsilip"
+        },
+        {
+          "id": "kuszob_vissza",
+          "text": "Visszakapcsolod a régi adót, hátha a gyors válasz ment meg mindenkit",
+          "target": "visszaadas"
+        }
+      ]
+    },
+    {
+      "id": "kezi",
+      "kind": "scene",
+      "title": "A nyitva maradó vétel",
+      "text": "Ilona a kocsiból tartja a kapcsolót. A két állomás együtt le tudja választani az ismétlőt. A vétel külön kör, de csak a helyes sorrendben marad nyitva. A réseken át unott, hétköznapi hangon a saját korábbi döntéseidet olvassa föl valaki.",
+      "choices": [
+        {
+          "id": "kezi_ablak",
+          "text": "A próbajel szerint nyugtázol, a fekete adókört leválasztod",
+          "target": "elo_vonal",
+          "effects": [
+            {
+              "type": "setFlag",
+              "flag": "nyitott_vetel"
+            }
+          ],
+          "condition": {
+            "type": "all",
+            "conditions": [
+              {
+                "type": "flag",
+                "flag": "levalasztas"
+              },
+              {
+                "type": "flag",
+                "flag": "idoszak"
+              }
+            ]
+          }
+        },
+        {
+          "id": "kezi_atkotes",
+          "text": "A két konzol jelzése alapján kézzel próbálod leválasztani az adót",
+          "check": {
+            "stat": "muszer"
+          },
+          "success": {
+            "target": "elo_vonal",
+            "effects": [
+              {
+                "type": "setFlag",
+                "flag": "nyitott_vetel"
+              }
+            ]
+          },
+          "failure": {
+            "target": "vizbetores",
+            "effects": [
+              {
+                "type": "changeStat",
+                "stat": "eletero",
+                "delta": -1
+              }
+            ]
+          }
+        },
+        {
+          "id": "kezi_bontas",
+          "text": "A zsilipnél inkább teljes lezárást készítesz elő",
+          "target": "zsilip"
+        }
+      ]
+    },
+    {
+      "id": "vizbetores",
+      "kind": "scene",
+      "title": "A száraz fokok",
+      "text": "A konzol felvillan és elsötétül. A víz a lépcsőn kifelé folyik, lefelé mégis száraz fokot látsz. A korláton krétából maradt egy nyíl, de a villanásban azt is láttad, hogy a másik oldalon valaki egy második nyilat karcol mellé.",
+      "choices": [
+        {
+          "id": "vizbetores_jel",
+          "text": "A saját krétajeleiden visszatalálsz a zsiliphez",
+          "target": "zsilip",
+          "condition": {
+            "type": "flag",
+            "flag": "visszaut"
+          }
+        },
+        {
+          "id": "vizbetores_letra",
+          "text": "Nekivágsz a száraznak látszó lépcsőnek",
+          "check": {
+            "stat": "jelenlet"
+          },
+          "success": {
+            "target": "zsilip"
+          },
+          "failure": {
+            "target": "vegszomj",
+            "effects": [
+              {
+                "type": "changeStat",
+                "stat": "eletero",
+                "delta": -1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "elo_vonal",
+      "kind": "scene",
+      "title": "Az élő vonal",
+      "text": "Egyetlen kérdés érkezik az adó kivágott ütemeinek helyén. A túloldalon a másik Janka vizet kér, hogy elmondhassa, hol szeretne élni. A négy hosszú jel után a tenger vár. A régi gép már nem ad hozzá semmit a csendhez.",
+      "choices": [
+        {
+          "id": "elo_vonal_egyezseg",
+          "text": "Egyenként felajánlod a döntést, és kivárod a meg nem adott válaszokat",
+          "target": "megallapodas",
+          "condition": {
+            "type": "all",
+            "conditions": [
+              {
+                "type": "flag",
+                "flag": "forras"
+              },
+              {
+                "type": "flag",
+                "flag": "egyeni"
+              },
+              {
+                "type": "hasItem",
+                "itemId": "tanuk"
+              },
+              {
+                "type": "any",
+                "conditions": [
+                  {
+                    "type": "flag",
+                    "flag": "elo_jel"
+                  },
+                  {
+                    "type": "flag",
+                    "flag": "hangminta"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "elo_vonal_hallgat",
+          "text": "Kivárod a néma ötödik ütemet, és vételen hagyod a határt",
+          "target": "csendes_hatar",
+          "condition": {
+            "type": "all",
+            "conditions": [
+              {
+                "type": "flag",
+                "flag": "szunet"
+              },
+              {
+                "type": "hasItem",
+                "itemId": "vetelkulcs"
+              }
+            ]
+          }
+        },
+        {
+          "id": "elo_vonal_tanuk",
+          "text": "A nyitott vétel mellől a megyei rádióhoz viszed a tanúkat",
+          "target": "vallomas"
+        },
+        {
+          "id": "elo_vonal_zsilip",
+          "text": "Az utolsó ágyakkal a zsilip felé indulsz",
+          "target": "zsilip"
+        }
+      ]
+    },
+    {
+      "id": "vallomas",
+      "kind": "scene",
+      "title": "Három dolog az asztalon",
+      "text": "A megyei rádiós megkérdezi, miért lenne a szalag más, mint egy ügyesen megvágott színdarab. A szerkesztőségig nyitva áll a vonal. A tanúk kezében a határ fölött már száradnak a jegyzőkönyvek.",
+      "choices": [
+        {
+          "id": "vallomas_lanc",
+          "text": "Lejátszod az eredetit, bemutatod a keltezés nyomát és megszólaltatod a tanúkat",
+          "target": "nyilvanos",
+          "condition": {
+            "type": "all",
+            "conditions": [
+              {
+                "type": "hasItem",
+                "itemId": "eredeti"
+              },
+              {
+                "type": "any",
+                "conditions": [
+                  {
+                    "type": "hasItem",
+                    "itemId": "engedely"
+                  },
+                  {
+                    "type": "flag",
+                    "flag": "masolat"
+                  }
+                ]
+              },
+              {
+                "type": "hasItem",
+                "itemId": "tanuk"
+              },
+              {
+                "type": "flag",
+                "flag": "megye"
+              }
+            ]
+          }
+        },
+        {
+          "id": "vallomas_korong",
+          "text": "A kettős pecséttel és Ilona vallomásával bizonyítod a visszaélést",
+          "check": {
+            "stat": "dedukcio"
+          },
+          "success": {
+            "target": "nyilvanos"
+          },
+          "failure": {
+            "target": "zsilip",
+            "effects": [
+              {
+                "type": "changeStat",
+                "stat": "eletero",
+                "delta": -1
+              }
+            ]
+          },
+          "condition": {
+            "type": "all",
+            "conditions": [
+              {
+                "type": "hasItem",
+                "itemId": "korong"
+              },
+              {
+                "type": "flag",
+                "flag": "ilona"
+              },
+              {
+                "type": "flag",
+                "flag": "megye"
+              }
+            ]
+          }
+        },
+        {
+          "id": "vallomas_zsilip",
+          "text": "A rádióst a mentésre kéred, aztán a zsiliphez indulsz",
+          "target": "zsilip"
+        }
+      ]
+    },
+    {
+      "id": "zsilip",
+      "kind": "scene",
+      "title": "A víz fölött maradó ösvény",
+      "text": "Az út a víztorony alatt kettéválik. Az egyik ág a gyalogosokat viszi ki, a másik ágon ágyakat kell fordítani. A lezárást az utolsó ember után is meg lehet indítani. Fodor doktornő a lámpákat számolja. A hegy minden szám után egy lélegzetet vesz.",
+      "choices": [
+        {
+          "id": "zsilip_mindenki",
+          "text": "A kijelölt lámpáknál kivársz minden használatban lévő ágyat",
+          "target": "lezaras",
+          "condition": {
+            "type": "all",
+            "conditions": [
+              {
+                "type": "flag",
+                "flag": "lampak"
+              },
+              {
+                "type": "any",
+                "conditions": [
+                  {
+                    "type": "flag",
+                    "flag": "otto"
+                  },
+                  {
+                    "type": "flag",
+                    "flag": "biztonsag"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "zsilip_mento",
+          "text": "Visszamész az utolsó ágyért a süllyedő ösvényre",
+          "check": {
+            "stat": "jelenlet"
+          },
+          "success": {
+            "target": "lezaras"
+          },
+          "failure": {
+            "target": "attelepules",
+            "effects": [
+              {
+                "type": "changeStat",
+                "stat": "eletero",
+                "delta": -1
+              }
+            ]
+          }
+        },
+        {
+          "id": "zsilip_kizar",
+          "text": "Csak a már kinn lévőket kíséred a dombra",
+          "target": "ures_falu"
+        }
+      ]
+    },
+    {
+      "id": "lezaras",
+      "kind": "scene",
+      "title": "A száraz kő",
+      "text": "Az utolsó ágy kereke is megáll a száraz kövön. A túloldalon maradtak közül kettő úgy döntött, hogy a víznél marad. A kapu lezárható. Egy betű kétszer világít fel a csengőpanelen, majd az egyik magától kialszik.",
+      "choices": [
+        {
+          "id": "lezaras_kapu",
+          "text": "Lezárod a kaput az utolsó visszaigazolás után",
+          "target": "kordon"
+        },
+        {
+          "id": "lezaras_vetel",
+          "text": "Az adást megszakítod, a vételt csendben nyitva hagyod",
+          "target": "csendes_hatar",
+          "condition": {
+            "type": "all",
+            "conditions": [
+              {
+                "type": "flag",
+                "flag": "nyitott_vetel"
+              },
+              {
+                "type": "flag",
+                "flag": "szunet"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "visszaadas",
+      "kind": "scene",
+      "title": "A régi igen",
+      "text": "A kapcsoló alatt felmelegszik az asztal. A vezérlő lámpái olyan ütemben telnek meg, ahogy az újra felolvasott nevek elhangzottak. A rádió előbb Nóra, aztán Janka hangján sürget. Janka közben egyetlen szót sem mond melletted.",
+      "choices": [
+        {
+          "id": "visszaadas_igen",
+          "text": "Elindítod a közös nyugtát",
+          "target": "orokles"
+        },
+        {
+          "id": "visszaadas_nem",
+          "text": "Megszakítod az indítást, és a zsiliphez futsz",
+          "target": "zsilip"
+        }
+      ]
+    },
+    {
+      "id": "megallapodas",
+      "kind": "ending",
+      "title": "Két külön aláírás",
+      "text": "A másik Janka a víz mellett marad. A felszínen Janka a saját nevével írja alá a nyilatkozatot, aztán üresen hagy mellette még egy sort. Hónapokkal később azon a soron megjelenik ugyanaz a név más kézírással. A tenger minden alkalommal megvárja, hogy külön fordítsátok föl a lapot. A völgyben a két iskola évről évre más napon tart szünetet.",
+      "endingType": "victory"
+    },
+    {
+      "id": "csendes_hatar",
+      "kind": "ending",
+      "title": "Vételen marad",
+      "text": "A rádió vevője nyitva marad. Janka a domboldalon egy új altatót kezd dúdolni. A hegy sokáig csak zúg, aztán az ötödik hang helyén üresen hagy egy ütemet. Mire Janka abbahagyja a dúdolást, Nóra már meri hallgatni a csendet.",
+      "endingType": "victory"
+    },
+    {
+      "id": "nyilvanos",
+      "kind": "ending",
+      "title": "Az ügy iktatva",
+      "text": "Az adást három településen rögzítik. Sándor neve másnap a megyei ügyiratra kerül, mellette az adás és az engedély két külön időpontja. A vizsgálóbíró a másik évfolyamnévsort is kikéri. Az archívumban hónapok múlva megcsörren a leszerelt telefon, éppen akkor, amikor az első tanú belép vallomást tenni.",
+      "endingType": "victory"
+    },
+    {
+      "id": "kordon",
+      "kind": "ending",
+      "title": "A lezárt völgy",
+      "text": "Kivárjátok, míg az utolsó ágy is átér, és a kapu becsukódik. Hajnalban a kórházi lapok mind egy irányba néznek. A határzár mögött egy ismeretlen kéz minden este bekapcsolja az iskola legalsó lámpáját. Fodor doktornő innen számlálja meg, hányan jutottak ki.",
+      "endingType": "victory"
+    },
+    {
+      "id": "ures_falu",
+      "kind": "ending",
+      "title": "Az üres rovatok",
+      "text": "A dombon a túlélőknek felírjátok azokat, akik kinn vannak. A többi név helyére Fodor doktornő nem tesz jelet. Alkonyatkor a völgy összes üres ablakában egyszerre ül le valaki, aki a kórházi oldalon nem kapott ágyat.",
+      "endingType": "victory"
+    },
+    {
+      "id": "attelepules",
+      "kind": "ending",
+      "title": "A másik domb",
+      "text": "Az ágyat fölrántod a dombra. A víz utánad fut, aztán megáll. Fentről már két napot látsz egymás fölött. A rádió egy hónapig fogja a segélyjelzést, de a megyei busz végállomásán az utasok úgy néznek át rajtatok, mintha ablaküveg lennétek.",
+      "endingType": "victory"
+    },
+    {
+      "id": "orokles",
+      "kind": "ending",
+      "title": "Örökölt éjszaka",
+      "text": "Az igen egyszerre átér minden mezőbe. A falu lakói hazamennek gondosan rájuk szabott emlékekkel. Éjfélkor Janka megmutatja Nórának a családi fényképet. A keretben harminc éve ugyanaz a négy ember áll. Minden arcon ugyanaz a mosoly.",
+      "endingType": "death"
+    },
+    {
+      "id": "vegszomj",
+      "kind": "ending",
+      "title": "A lélegzet helye",
+      "text": "A hegy nyel egyet. Az utolsó lélegzetedet már valaki a másik oldalon fejezi be. A megtalált ruhádat Nóra kifordítja szárítás előtt. Belül egyetlen nedves név van belevarrva, és attól a naptól fogva a kagyló minden csörrenésre ezen a néven szólítja.",
+      "endingType": "death"
+    },
+    {
+      "id": "fejlec",
+      "kind": "scene",
+      "title": "A négy sor",
+      "text": "Lídia a lap szélére azt írta, hogy „ami balról belép, jobbról hallgat”. Négy sor áll alatta.\n\nNappal is ég a vételi lámpa.\nÉjfélkor mindenki hátralép.\nMinden kimondott névnek ára van.\nA szoba emlékszik, ha válaszolsz.\n\nA lapszéli jel szerint a négybetűs szó a hallgató üzem rajzára mutat. Melyik szót keresed a fiókok gerincén?",
+      "choices": [
+        {
+          "id": "fejlec_nema",
+          "text": "NÉMA",
+          "target": "fejlec_talalt",
+          "effects": [
+            {
+              "type": "setFlag",
+              "flag": "szunet"
+            }
+          ]
+        },
+        {
+          "id": "fejlec_viz",
+          "text": "HANG",
+          "target": "fejlec_ures"
+        },
+        {
+          "id": "fejlec_arva",
+          "text": "ÁRVA",
+          "target": "fejlec_ures"
+        }
+      ]
+    },
+    {
+      "id": "fejlec_talalt",
+      "kind": "scene",
+      "title": "A néma ütem",
+      "text": "A fiókból négy rézérintkező csúszik ki. Az ötödik hely üres. A rajzon egy kéz csak az üres hely fölött marad mozdulatlan. Lídia itt próbálta ki először, hogy a csendet is lehet válaszként meghagyni.",
+      "choices": [
+        {
+          "id": "fejlec_tovabb",
+          "text": "A rajzzal visszatérsz a haranghoz",
+          "target": "j08_hely"
+        }
+      ]
+    },
+    {
+      "id": "fejlec_ures",
+      "kind": "scene",
+      "title": "A zárt fiók",
+      "text": "A rossz fiókban csak egy marék ónpor maradt. A dossziéra dőlő árnyék letakarja a négy sor első betűjét. A harang alsó peremén már fordulni kezd az első fogaskerék.",
+      "choices": [
+        {
+          "id": "fejlec_el",
+          "text": "A haranghoz mész",
+          "target": "j08_hely"
+        }
+      ]
+    },
+    {
+      "id": "tukortarcsa",
+      "kind": "scene",
+      "title": "A visszafelé számozott tárcsa",
+      "text": "Az orgonaszervizben egy hatszögletű tárcsa áll. A kijelző a tükörből olvasott 2–5–1 sorozatot írja. A tárcsapárok szemben állnak egymással: 1 és 4, 2 és 5, 3 és 6. A javítási lap szerint a tükörben mindig a szemközti jel jelenik meg. Melyik állások voltak valójában a jel alatt, sorban?",
+      "choices": [
+        {
+          "id": "tukortarcsa_valos",
+          "text": "5–2–4",
+          "target": "tukorirattartas",
+          "effects": [
+            {
+              "type": "setFlag",
+              "flag": "masolat"
+            }
+          ]
+        },
+        {
+          "id": "tukortarcsa_forg",
+          "text": "1–5–2",
+          "target": "tukorirattartas"
+        },
+        {
+          "id": "tukortarcsa_csere",
+          "text": "3–6–2",
+          "target": "tukorirattartas"
+        }
+      ]
+    },
+    {
+      "id": "tukorirattartas",
+      "kind": "scene",
+      "title": "A felső fiók",
+      "text": "A felső iratfiókon két rács van. Mögöttük látszik, hogy a programnak saját iktatója volt. A később kiállított lapokra másik kéz nyomta a pecsétet. A túloldali szobából Ilona a rendes iratokat kezdte előkeresni.",
+      "choices": [
+        {
+          "id": "tukorirattartas_tovabb",
+          "text": "Ilonához mész",
+          "target": "j14_hely"
+        }
+      ]
+    },
+    {
+      "id": "szetvalasztas",
+      "kind": "scene",
+      "title": "A két jel összege",
+      "text": "Ilona papírján az öt ütem erőssége 3, 1, 3, 1, 2. A gép külön följegyzett nyugtája 1, 1, 1, 1, 2. Az eszköz a két forrás erősségét összeadta. Melyik az idegen jel önmagában?",
+      "choices": [
+        {
+          "id": "szetvalasztas_kivon",
+          "text": "2–0–2–0–0",
+          "target": "pulzus",
+          "effects": [
+            {
+              "type": "setFlag",
+              "flag": "forras"
+            }
+          ]
+        },
+        {
+          "id": "szetvalasztas_hozzaad",
+          "text": "4–2–4–2–4",
+          "target": "pulzus"
+        },
+        {
+          "id": "szetvalasztas_nincs",
+          "text": "3–1–3–1–2",
+          "target": "pulzus"
+        }
+      ]
+    },
+    {
+      "id": "pulzus",
+      "kind": "scene",
+      "title": "A két világ órája",
+      "text": "Ilona a felszíni órát viszi magával a falugyűlésre. Janka egy kis pohárban közben vizet mer a gömb széléről. A pohárban előbb kezd esni az eső, mint a fejetek fölött.",
+      "choices": [
+        {
+          "id": "pulzus_fel",
+          "text": "Fölmész a falugyűlésre",
+          "target": "j21_hely"
+        }
+      ]
+    }
+  ]
+}

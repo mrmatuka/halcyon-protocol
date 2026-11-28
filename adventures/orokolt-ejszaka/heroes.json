@@ -1,0 +1,71 @@
+[
+  {
+    "id": "vekony",
+    "name": "Vékony Réka",
+    "role": "Bűnügyi helyszínelő",
+    "description": "Az apró fizikai eltérésekből rakja össze, mit látott valójában egy tanú. Az eltűnési aktára egy ismeretlen kéz odaírta a régi címét.",
+    "stats": {
+      "eletero": 7,
+      "dedukcio": 10,
+      "jelenlet": 7,
+      "muszer": 6
+    },
+    "card": {
+      "id": "masodik_olvasat",
+      "name": "Második olvasat",
+      "description": "Egy Dedukció-próba újradobható.",
+      "options": [
+        {
+          "type": "reroll",
+          "stats": ["dedukcio"]
+        }
+      ]
+    }
+  },
+  {
+    "id": "lantos",
+    "name": "Lantos Márk",
+    "role": "Akusztikai műszerész",
+    "description": "Képes az egymásra csúszott hangokból kiszűrni egy ismeretlen ritmust. A kormány egyszer megfizette ezért, másodszor megpróbálta elhallgattatni.",
+    "stats": {
+      "eletero": 7,
+      "dedukcio": 7,
+      "jelenlet": 6,
+      "muszer": 10
+    },
+    "card": {
+      "id": "uralom",
+      "name": "Kézi átállás",
+      "description": "Egy Műszerismeret-próba biztosan sikerül.",
+      "options": [
+        {
+          "type": "autoSuccess",
+          "stats": ["muszer"]
+        }
+      ]
+    }
+  },
+  {
+    "id": "nemeth",
+    "name": "Németh Sára",
+    "role": "Hegyimentő",
+    "description": "Egyszer kihúzott egy embert a berekfoki víznyelőből. A megmentett személy a vallomás előtt egy nappal született.",
+    "stats": {
+      "eletero": 9,
+      "dedukcio": 6,
+      "jelenlet": 10,
+      "muszer": 7
+    },
+    "card": {
+      "id": "tartalek",
+      "name": "Tartalék levegő",
+      "description": "Egyszer három Életerőt állíthatsz vissza.",
+      "options": [
+        {
+          "type": "heal",
+          "amount": 3
+        }
+      ]
+    }
+  }
+]
