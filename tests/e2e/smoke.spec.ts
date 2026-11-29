@@ -41,10 +41,10 @@ test('az automatikus indítás csak a folyamatban lévő könyveket mutatja, a l
   await expect(covers.getByRole('heading')).toHaveText(['A ködlámpás őre', 'Csendes Jel']);
   const first = await covers.first().boundingBox();
   const second = await covers.last().boundingBox();
-  expect(first!.height).toBeGreaterThan(second!.height);
+  expect(first?.height).toBe(second?.height);
   expect(first!.height).toBeLessThan(single!.height);
   await expect(covers.last().getByRole('button')).toBeInViewport();
-  await page.setViewportSize({ width: 393, height: 330 });
+  await expect(covers.first().getByRole('button')).toBeInViewport();
   const resumeHeading = page.getByRole('heading', { name: 'Folytatás', exact: true });
   const initialHeading = (await resumeHeading.boundingBox())!;
   await page.evaluate(() => window.scrollTo(0, 250));

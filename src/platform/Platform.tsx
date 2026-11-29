@@ -483,16 +483,14 @@ export function Platform() {
             {busy && <p role="status">{isHu ? 'Kaland betöltése…' : 'Loading adventure…'}</p>}
             {error && <p role="alert" className="error-text">{error}</p>}
             {ongoing.length > 0 ? (
-              <div className="book-grid">
+              <div className="comic-resume__grid" data-count={Math.min(ongoing.length, 3)}>
                 {ongoing.map(({ entry, save }) => {
                   const title = localizedLabel(entry.manifest.title, locale);
                   return (
-                    <article className="book-card" key={entry.manifest.id}>
-                      <div className="book-cover" aria-hidden="true">
-                        <BookArt coverUrl={entry.coverUrl} title={title} />
-                      </div>
-                      <div className="book-card__caption">
-                        <h2 title={title}>{title}</h2>
+                    <article className="comic-resume__cover" key={entry.manifest.id}>
+                      {entry.coverUrl && <img src={entry.coverUrl} alt="" />}
+                      <div className="comic-resume__caption">
+                        <h2>{title}</h2>
                         <OfflineBook entry={entry} statusOnly />
                         <button
                           type="button"

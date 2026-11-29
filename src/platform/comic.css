@@ -311,11 +311,11 @@
   align-content: start;
   gap: 0.55rem;
   max-width: 68rem;
-  padding: 0;
+  padding: 0 0.6rem;
 }
 
 .comic-resume__heading {
-  padding: 0.5rem clamp(0.5rem, 2vw, 1.15rem) 0.25rem;
+  padding-block-start: 0.5rem;
   background: var(--bg);
 }
 
@@ -326,8 +326,93 @@
   line-height: 1.1;
 }
 
+.comic-resume__grid {
+  display: grid;
+  gap: 0.5rem;
+  min-height: calc(
+    100svh - var(--comic-nav-height) - env(safe-area-inset-bottom) - env(safe-area-inset-top) -
+      3.5rem
+  );
+  grid-auto-rows: minmax(13rem, 1fr);
+}
+
+.comic-resume__grid[data-count='3'] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: minmax(14rem, 1fr);
+}
+
+.comic-resume__grid[data-count='3'] > :last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+.comic-resume__cover {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: end;
+  overflow: hidden;
+  border: 3px solid var(--comic-line);
+  border-radius: 0.38rem 0.5rem 0.32rem 0.45rem;
+  background: radial-gradient(ellipse at top, #795075, #341b35);
+}
+
+.comic-resume__cover img,
+.comic-resume__cover::before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.comic-resume__cover img {
+  z-index: -2;
+  object-fit: cover;
+  object-position: center 47%;
+}
+
+.comic-resume__cover::before {
+  z-index: -1;
+  content: '';
+  background:
+    linear-gradient(180deg, transparent 22%, #21112232 52%, #211122f5 100%),
+    radial-gradient(#180d2652 16%, transparent 24%) 0 0 / 4px 4px;
+}
+
+.comic-resume__caption {
+  display: grid;
+  justify-items: start;
+  gap: 0.45rem;
+  min-width: 0;
+  padding: clamp(0.4rem, 2.5vw, 1.1rem);
+}
+
+.comic-resume__caption h2 {
+  margin: 0;
+  color: var(--comic-paper);
+  font-size: clamp(1.8rem, 8vw, 3.5rem);
+  font-style: italic;
+  line-height: 1;
+  overflow-wrap: anywhere;
+  text-shadow: 2px 2px var(--comic-line);
+}
+
+.comic-resume__grid[data-count='1'] h2 {
+  font-size: clamp(2.15rem, 11vw, 4.75rem);
+}
+
+.comic-resume__grid[data-count='3'] h2 {
+  font-size: clamp(1.15rem, 5vw, 2.5rem);
+}
+
+.comic-platform .comic-resume__caption .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15rem;
+  max-width: 100%;
+  padding: 0.35rem 0.45rem;
+}
+
 .comic-resume__empty {
-  margin-inline: clamp(0.5rem, 2vw, 1.15rem);
   padding: 1rem;
   border: 2px solid var(--comic-line);
   background: var(--surface);
@@ -483,12 +568,6 @@
   }
 }
 
-.comic-resume .book-card:only-child {
-  --cover-ratio: 4 / 3;
-  grid-column: 1 / -1;
-  width: min(100%, 27rem);
-}
-
 .book-card:focus-within {
   border-color: #873f1f;
 }
@@ -587,14 +666,6 @@ button.book-cover {
 
 .book-card__genre {
   font-weight: 700;
-}
-
-.comic-platform .book-card__caption .btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.3rem;
-  padding: 0.35rem 0.45rem;
 }
 
 .offline-book {
