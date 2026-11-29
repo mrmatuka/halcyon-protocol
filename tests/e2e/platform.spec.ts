@@ -368,10 +368,26 @@ test('a mobil polc és olvasó elfér, a karakterlap nyitható, és az arculat n
   const books = shelf.getByRole('article');
   await expect(books).toHaveCount(4);
   await expect(books.filter({ hasText: 'Örökölt éjszaka' })).toBeVisible();
-  const positions = await books.evaluateAll((cards) =>
-    cards.map((card) => card.getBoundingClientRect().top),
+  const cardLayouts = await books.evaluateAll((cards) =>
+    cards.map((card) => {
+      const bounds = card.getBoundingClientRect();
+      const title = card.querySelector('h2')!.getBoundingClientRect();
+      const cover = card.querySelector('button')!.getBoundingClientRect();
+      return {
+        top: bounds.top,
+        width: bounds.width,
+        height: bounds.height,
+        coverBottom: cover.bottom,
+        titleTop: title.top,
+      };
+    }),
   );
-  expect(positions[0]).toBe(positions[1]);
+  expect(cardLayouts[0].top).toBe(cardLayouts[1].top);
+  expect(new Set(cardLayouts.map(({ width }) => width)).size).toBe(1);
+  expect(new Set(cardLayouts.map(({ height }) => height)).size).toBe(1);
+  expect(cardLayouts.every(({ titleTop, coverBottom }) => titleTop > coverBottom)).toBe(true);
+  await expect(books.getByText('További lehetőségek', { exact: true })).toHaveCount(0);
+  await expect(books.getByRole('button', { name: 'Beleolvasás', exact: true })).toHaveCount(0);
   expect(await shelf.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
 
   await expect(page.getByRole('button', { name: 'Sci-fi horror', exact: true })).toHaveCount(0);

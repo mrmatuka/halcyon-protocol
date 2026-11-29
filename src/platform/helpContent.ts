@@ -55,8 +55,8 @@ export const helpTopics: readonly GuideTopic[] = [
       {
         title: ['Könyvek offline olvasása', 'Reading books offline'],
         text: [
-          'Offline játékhoz még internetkapcsolattal nyisd meg a könyv alatt a További lehetőségek sort, majd válaszd a Letöltés offline játékhoz gombot. Várd meg, amíg a letöltés befejeződik.',
-          'To play offline, open More options under a book while you still have an internet connection, choose Download for offline play, and wait for the download to finish.',
+          'Offline játékhoz még internetkapcsolattal nyisd meg egy beépített könyv adatlapját a borítójára koppintva, majd válaszd a Letöltés offline játékhoz gombot. Várd meg az Offline letöltve jelzést.',
+          'To play offline, select a built-in book’s cover while you still have an internet connection, choose Download for offline play on its details page, and wait for the Downloaded for offline play badge.',
         ],
       },
     ],
@@ -94,10 +94,10 @@ export const helpTopics: readonly GuideTopic[] = [
     title: ['Kaland keresése és indítása', 'Finding and starting an adventure'],
     steps: [
       {
-        title: ['Beleolvasás és offline könyvek', 'Samples and offline books'],
+        title: ['Offline könyvek', 'Offline books'],
         text: [
-          'A könyv alatt nyisd meg a További lehetőségek sort. A Beleolvasás rövid próbajátékot nyit ideiglenes mentésekkel. A Letöltés offline játékhoz elmenti a beépített könyvet a képeivel együtt. Ugyanitt törölheted az offline példányt.',
-          'Open More options below the book. Read a sample opens a short trial with temporary saves. Download for offline play stores a built-in book and its images. Remove the offline copy from the same menu.',
+          'A beépített könyv adatlapján a Letöltés offline játékhoz gomb elmenti a könyvet a képeivel együtt, ha a böngésző támogatja. Ha a könyv folyamatban van, a Folytatás fül kártyáján is megjelenik az Offline letöltve jelzés. A letöltést a könyv adatlapján az Offline példány törlése gombbal távolíthatod el.',
+          'On a built-in book’s details page, Download for offline play stores the book and its images when the browser supports it. If the book is in progress, its card in Continue also shows Downloaded for offline play. To remove the download, select Remove offline copy on the book’s details page.',
         ],
       },
       {
