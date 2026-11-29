@@ -50,6 +50,7 @@ function findUnsatisfiableReasons(
       }
       return [];
     }
+    case 'hero':
     case 'statAtLeast':
       return [];
     case 'all':

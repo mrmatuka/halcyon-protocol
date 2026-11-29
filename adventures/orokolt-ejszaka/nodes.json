@@ -18,7 +18,11 @@
           "text": "A buszmenetlevél nyomába eredsz",
           "target": "j01_b"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "I. Az eltűnt gyerek",
+        "en": "I. The Missing Child"
+      }
     },
     {
       "id": "j01_a",
@@ -36,7 +40,11 @@
           "text": "Levonod a következtetést",
           "target": "j01_dontes"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "I. Az eltűnt gyerek",
+        "en": "I. The Missing Child"
+      }
     },
     {
       "id": "j01_b",
@@ -49,7 +57,11 @@
           "text": "Levonod a következtetést",
           "target": "j01_dontes"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "I. Az eltűnt gyerek",
+        "en": "I. The Missing Child"
+      }
     },
     {
       "id": "j01_dontes",
@@ -67,7 +79,11 @@
           "text": "A kagylóban hallani a gyerek nevét.",
           "target": "j01_hiba"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "I. Az eltűnt gyerek",
+        "en": "I. The Missing Child"
+      }
     },
     {
       "id": "j01_hiba",
@@ -80,7 +96,11 @@
           "text": "A következő jelre figyelsz",
           "target": "j01_ut"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "I. Az eltűnt gyerek",
+        "en": "I. The Missing Child"
+      }
     },
     {
       "id": "j01_ut",
@@ -93,7 +113,11 @@
           "text": "Folytatod a nyomozást",
           "target": "j02_hely"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "I. Az eltűnt gyerek",
+        "en": "I. The Missing Child"
+      }
     },
     {
       "id": "j02_hely",
@@ -110,8 +134,21 @@
           "id": "j02_hely_b",
           "text": "A napló nyomába eredsz",
           "target": "j02_b"
+        },
+        {
+          "id": "reka_papir_bej",
+          "text": "Megvizsgálod a rajz papírját a közelből",
+          "target": "reka_papir",
+          "condition": {
+            "type": "hero",
+            "heroId": "vekony"
+          }
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "I. Az eltűnt gyerek",
+        "en": "I. The Missing Child"
+      }
     },
     {
       "id": "j02_a",
@@ -129,7 +166,11 @@
           "text": "Levonod a következtetést",
           "target": "j02_dontes"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "I. Az eltűnt gyerek",
+        "en": "I. The Missing Child"
+      }
     },
     {
       "id": "j02_b",
@@ -142,7 +183,11 @@
           "text": "Levonod a következtetést",
           "target": "j02_dontes"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "I. Az eltűnt gyerek",
+        "en": "I. The Missing Child"
+      }
     },
     {
       "id": "j02_dontes",
@@ -160,7 +205,11 @@
           "text": "A korábbi rajzon Eszter tükörképe tanít.",
           "target": "j02_ut"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "I. Az eltűnt gyerek",
+        "en": "I. The Missing Child"
+      }
     },
     {
       "id": "j02_hiba",
@@ -173,7 +222,11 @@
           "text": "A következő jelre figyelsz",
           "target": "j02_ut"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "I. Az eltűnt gyerek",
+        "en": "I. The Missing Child"
+      }
     },
     {
       "id": "j02_ut",
@@ -186,7 +239,11 @@
           "text": "Folytatod a nyomozást",
           "target": "j03_hely"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "I. Az eltűnt gyerek",
+        "en": "I. The Missing Child"
+      }
     },
     {
       "id": "j03_hely",
@@ -204,7 +261,11 @@
           "text": "A tenyérnyom nyomába eredsz",
           "target": "j03_b"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "I. Az eltűnt gyerek",
+        "en": "I. The Missing Child"
+      }
     },
     {
       "id": "j03_a",
@@ -222,7 +283,11 @@
           "text": "Levonod a következtetést",
           "target": "j03_dontes"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "I. Az eltűnt gyerek",
+        "en": "I. The Missing Child"
+      }
     },
     {
       "id": "j03_b",
@@ -235,7 +300,11 @@
           "text": "Levonod a következtetést",
           "target": "j03_dontes"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "I. Az eltűnt gyerek",
+        "en": "I. The Missing Child"
+      }
     },
     {
       "id": "j03_dontes",
@@ -253,7 +322,11 @@
           "text": "A távirat Lídia nevét viseli.",
           "target": "j03_hiba"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "I. Az eltűnt gyerek",
+        "en": "I. The Missing Child"
+      }
     },
     {
       "id": "j03_hiba",
@@ -266,7 +339,11 @@
           "text": "A következő jelre figyelsz",
           "target": "j03_ut"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "I. Az eltűnt gyerek",
+        "en": "I. The Missing Child"
+      }
     },
     {
       "id": "j03_ut",
@@ -279,7 +356,12 @@
           "text": "Folytatod a nyomozást",
           "target": "j04_hely"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "I. Az eltűnt gyerek",
+        "en": "I. The Missing Child"
+      },
+      "compact": true
     },
     {
       "id": "j04_hely",
@@ -297,7 +379,11 @@
           "text": "Nóra emléke nyomába eredsz",
           "target": "j04_b"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "I. Az eltűnt gyerek",
+        "en": "I. The Missing Child"
+      }
     },
     {
       "id": "j04_a",
@@ -315,7 +401,11 @@
           "text": "Levonod a következtetést",
           "target": "j04_dontes"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "I. Az eltűnt gyerek",
+        "en": "I. The Missing Child"
+      }
     },
     {
       "id": "j04_b",
@@ -327,6 +417,23 @@
           "id": "j04_b_dontes",
           "text": "Levonod a következtetést",
           "target": "j04_dontes"
+        }
+      ],
+      "chapter": {
+        "hu": "I. Az eltűnt gyerek",
+        "en": "I. The Missing Child"
+      },
+      "evidence": [
+        {
+          "title": {
+            "hu": "Nóra vallomása",
+            "en": "Nóra’s testimony"
+          },
+          "text": {
+            "hu": "Nóra azt mondja, a férje évtizedekkel korábbi családi történetekkel tért haza. Egy dologban hibázott. Jankának csecsemőkorában olyan altatót énekelt, amelyet csak a születése után talált ki.",
+            "en": "Nóra says her husband came home with family stories decades old. He made one mistake. He claimed to have sung Janka a lullaby in infancy that he only invented later."
+          },
+          "kind": "testimony"
         }
       ]
     },
@@ -346,7 +453,11 @@
           "text": "Később szerzett emléket használ egy régebbi eseményhez.",
           "target": "j04_ut"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "I. Az eltűnt gyerek",
+        "en": "I. The Missing Child"
+      }
     },
     {
       "id": "j04_hiba",
@@ -359,7 +470,11 @@
           "text": "A következő jelre figyelsz",
           "target": "j04_ut"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "I. Az eltűnt gyerek",
+        "en": "I. The Missing Child"
+      }
     },
     {
       "id": "j04_ut",
@@ -372,7 +487,11 @@
           "text": "Folytatod a nyomozást",
           "target": "j05_hely"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "I. Az eltűnt gyerek",
+        "en": "I. The Missing Child"
+      }
     },
     {
       "id": "j05_hely",
@@ -390,7 +509,11 @@
           "text": "Az útelágazás nyomába eredsz",
           "target": "j05_b"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "I. Az eltűnt gyerek",
+        "en": "I. The Missing Child"
+      }
     },
     {
       "id": "j05_a",
@@ -408,7 +531,11 @@
           "text": "Levonod a következtetést",
           "target": "j05_dontes"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "I. Az eltűnt gyerek",
+        "en": "I. The Missing Child"
+      }
     },
     {
       "id": "j05_b",
@@ -421,7 +548,11 @@
           "text": "Levonod a következtetést",
           "target": "j05_dontes"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "I. Az eltűnt gyerek",
+        "en": "I. The Missing Child"
+      }
     },
     {
       "id": "j05_dontes",
@@ -439,7 +570,11 @@
           "text": "A jelenet ugyanarra a filmszalagra került.",
           "target": "j05_hiba"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "I. Az eltűnt gyerek",
+        "en": "I. The Missing Child"
+      }
     },
     {
       "id": "j05_hiba",
@@ -452,7 +587,11 @@
           "text": "A következő jelre figyelsz",
           "target": "j05_ut"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "I. Az eltűnt gyerek",
+        "en": "I. The Missing Child"
+      }
     },
     {
       "id": "j05_ut",
@@ -483,7 +622,11 @@
             }
           ]
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "I. Az eltűnt gyerek",
+        "en": "I. The Missing Child"
+      }
     },
     {
       "id": "j06_hely",
@@ -501,7 +644,11 @@
           "text": "Az állítókar nyomába eredsz",
           "target": "j06_b"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "II. A falu másik oldala",
+        "en": "II. The Other Side of the Village"
+      }
     },
     {
       "id": "j06_a",
@@ -519,7 +666,11 @@
           "text": "Levonod a következtetést",
           "target": "j06_dontes"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "II. A falu másik oldala",
+        "en": "II. The Other Side of the Village"
+      }
     },
     {
       "id": "j06_b",
@@ -532,7 +683,11 @@
           "text": "Levonod a következtetést",
           "target": "j06_dontes"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "II. A falu másik oldala",
+        "en": "II. The Other Side of the Village"
+      }
     },
     {
       "id": "j06_dontes",
@@ -557,7 +712,11 @@
           "text": "Rálépsz a bronzlapra.",
           "target": "j06_ut"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "II. A falu másik oldala",
+        "en": "II. The Other Side of the Village"
+      }
     },
     {
       "id": "j06_hiba",
@@ -570,7 +729,11 @@
           "text": "A következő jelre figyelsz",
           "target": "j06_ut"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "II. A falu másik oldala",
+        "en": "II. The Other Side of the Village"
+      }
     },
     {
       "id": "j06_ut",
@@ -583,7 +746,12 @@
           "text": "Folytatod a nyomozást",
           "target": "j07_hely"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "II. A falu másik oldala",
+        "en": "II. The Other Side of the Village"
+      },
+      "compact": true
     },
     {
       "id": "j07_hely",
@@ -600,8 +768,21 @@
           "id": "j07_hely_b",
           "text": "A gyorsított másolat nyomába eredsz",
           "target": "j07_b"
+        },
+        {
+          "id": "mark_orsok_bej",
+          "text": "Kihallod az orsó fordulatait a háttérből",
+          "target": "mark_orsok",
+          "condition": {
+            "type": "hero",
+            "heroId": "lantos"
+          }
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "II. A falu másik oldala",
+        "en": "II. The Other Side of the Village"
+      }
     },
     {
       "id": "j07_a",
@@ -619,6 +800,23 @@
           "text": "Levonod a következtetést",
           "target": "j07_dontes"
         }
+      ],
+      "chapter": {
+        "hu": "II. A falu másik oldala",
+        "en": "II. The Other Side of the Village"
+      },
+      "evidence": [
+        {
+          "title": {
+            "hu": "A vágatlan felvétel",
+            "en": "Uncut recording"
+          },
+          "text": {
+            "hu": "A felvételen Lídia háromszor mondatja ki a lakók nevét. Először száraz szobában, aztán a kút mellett, végül a víz alatt. Csak a harmadikra jön vissza egy hang, amely nem ugyanonnan indul.",
+            "en": "On tape Lídia has the residents say their names three times. In a dry room, beside the well, and at last underwater. The third alone brings back a voice that starts somewhere else."
+          },
+          "kind": "document"
+        }
       ]
     },
     {
@@ -631,6 +829,23 @@
           "id": "j07_b_dontes",
           "text": "Levonod a következtetést",
           "target": "j07_dontes"
+        }
+      ],
+      "chapter": {
+        "hu": "II. A falu másik oldala",
+        "en": "II. The Other Side of the Village"
+      },
+      "evidence": [
+        {
+          "title": {
+            "hu": "A gyorsított másolat",
+            "en": "Sped-up copy"
+          },
+          "text": {
+            "hu": "A minisztériumi másolat három azonos visszhangot tartalmaz. A szalagon közvetlenül az első válasz előtt fehér vágásjel van. A másik kettő ugyanazt a háttérzajt ismétli.",
+            "en": "The ministry's copy has three identical echoes. A white splice mark precedes the first answer. The other two repeat the same background noise."
+          },
+          "kind": "document"
         }
       ]
     },
@@ -656,6 +871,24 @@
           "text": "A minisztériumi másolatot, mert azon tiszta mindhárom hang.",
           "target": "j07_hiba"
         }
+      ],
+      "chapter": {
+        "hu": "II. A falu másik oldala",
+        "en": "II. The Other Side of the Village"
+      },
+      "hints": [
+        {
+          "hu": "Nézd meg újra, milyen zaj ismétlődik a másolaton.",
+          "en": "Look again at the noise that repeats on the copy."
+        },
+        {
+          "hu": "Vesd össze ezt az eredeti szalag eltérő harmadik hangjával.",
+          "en": "Compare it with the different third voice on the original tape."
+        },
+        {
+          "hu": "A vágatlan felvétel a bizonyíték.",
+          "en": "The uncut recording is the evidence."
+        }
       ]
     },
     {
@@ -669,7 +902,11 @@
           "text": "A következő jelre figyelsz",
           "target": "j07_ut"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "II. A falu másik oldala",
+        "en": "II. The Other Side of the Village"
+      }
     },
     {
       "id": "j07_ut",
@@ -687,7 +924,11 @@
           "text": "A szalagtok fedelébe szorult lapot is megfejted",
           "target": "fejlec"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "II. A falu másik oldala",
+        "en": "II. The Other Side of the Village"
+      }
     },
     {
       "id": "j08_hely",
@@ -705,7 +946,11 @@
           "text": "A számláló nyomába eredsz",
           "target": "j08_b"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "II. A falu másik oldala",
+        "en": "II. The Other Side of the Village"
+      }
     },
     {
       "id": "j08_a",
@@ -723,7 +968,11 @@
           "text": "Levonod a következtetést",
           "target": "j08_dontes"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "II. A falu másik oldala",
+        "en": "II. The Other Side of the Village"
+      }
     },
     {
       "id": "j08_b",
@@ -736,7 +985,11 @@
           "text": "Levonod a következtetést",
           "target": "j08_dontes"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "II. A falu másik oldala",
+        "en": "II. The Other Side of the Village"
+      }
     },
     {
       "id": "j08_dontes",
@@ -760,7 +1013,11 @@
             }
           ]
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "II. A falu másik oldala",
+        "en": "II. The Other Side of the Village"
+      }
     },
     {
       "id": "j08_hiba",
@@ -773,7 +1030,11 @@
           "text": "A következő jelre figyelsz",
           "target": "j08_ut"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "II. A falu másik oldala",
+        "en": "II. The Other Side of the Village"
+      }
     },
     {
       "id": "j08_ut",
@@ -786,7 +1047,11 @@
           "text": "Folytatod a nyomozást",
           "target": "j09_hely"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "II. A falu másik oldala",
+        "en": "II. The Other Side of the Village"
+      }
     },
     {
       "id": "j09_hely",
@@ -803,8 +1068,21 @@
           "id": "j09_hely_b",
           "text": "A nedves létra nyomába eredsz",
           "target": "j09_b"
+        },
+        {
+          "id": "sara_lajtorja_bej",
+          "text": "A szolgálati lajtorját keresed a szivattyúk mögött",
+          "target": "sara_lajtorja",
+          "condition": {
+            "type": "hero",
+            "heroId": "nemeth"
+          }
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "II. A falu másik oldala",
+        "en": "II. The Other Side of the Village"
+      }
     },
     {
       "id": "j09_a",
@@ -822,7 +1100,11 @@
           "text": "Levonod a következtetést",
           "target": "j09_dontes"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "II. A falu másik oldala",
+        "en": "II. The Other Side of the Village"
+      }
     },
     {
       "id": "j09_b",
@@ -835,7 +1117,11 @@
           "text": "Levonod a következtetést",
           "target": "j09_dontes"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "II. A falu másik oldala",
+        "en": "II. The Other Side of the Village"
+      }
     },
     {
       "id": "j09_dontes",
@@ -860,7 +1146,11 @@
             }
           ]
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "II. A falu másik oldala",
+        "en": "II. The Other Side of the Village"
+      }
     },
     {
       "id": "j09_hiba",
@@ -873,7 +1163,11 @@
           "text": "A következő jelre figyelsz",
           "target": "j09_ut"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "II. A falu másik oldala",
+        "en": "II. The Other Side of the Village"
+      }
     },
     {
       "id": "j09_ut",
@@ -886,7 +1180,11 @@
           "text": "Folytatod a nyomozást",
           "target": "j10_hely"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "II. A falu másik oldala",
+        "en": "II. The Other Side of the Village"
+      }
     },
     {
       "id": "j10_hely",
@@ -904,7 +1202,11 @@
           "text": "A vetítési napló nyomába eredsz",
           "target": "j10_b"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "II. A falu másik oldala",
+        "en": "II. The Other Side of the Village"
+      }
     },
     {
       "id": "j10_a",
@@ -922,7 +1224,11 @@
           "text": "Levonod a következtetést",
           "target": "j10_dontes"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "II. A falu másik oldala",
+        "en": "II. The Other Side of the Village"
+      }
     },
     {
       "id": "j10_b",
@@ -935,7 +1241,11 @@
           "text": "Levonod a következtetést",
           "target": "j10_dontes"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "II. A falu másik oldala",
+        "en": "II. The Other Side of the Village"
+      }
     },
     {
       "id": "j10_dontes",
@@ -953,7 +1263,11 @@
           "text": "A kép az éppen megtörtént mozdulatra válaszol.",
           "target": "j10_ut"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "II. A falu másik oldala",
+        "en": "II. The Other Side of the Village"
+      }
     },
     {
       "id": "j10_hiba",
@@ -966,7 +1280,11 @@
           "text": "A következő jelre figyelsz",
           "target": "j10_ut"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "II. A falu másik oldala",
+        "en": "II. The Other Side of the Village"
+      }
     },
     {
       "id": "j10_ut",
@@ -997,7 +1315,11 @@
             }
           ]
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "II. A falu másik oldala",
+        "en": "II. The Other Side of the Village"
+      }
     },
     {
       "id": "j11_hely",
@@ -1015,7 +1337,11 @@
           "text": "Lídia kulcsa nyomába eredsz",
           "target": "j11_b"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "III. Az engedély dátuma",
+        "en": "III. The Date of Authorization"
+      }
     },
     {
       "id": "j11_a",
@@ -1033,7 +1359,11 @@
           "text": "Levonod a következtetést",
           "target": "j11_dontes"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "III. Az engedély dátuma",
+        "en": "III. The Date of Authorization"
+      }
     },
     {
       "id": "j11_b",
@@ -1046,7 +1376,11 @@
           "text": "Levonod a következtetést",
           "target": "j11_dontes"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "III. Az engedély dátuma",
+        "en": "III. The Date of Authorization"
+      }
     },
     {
       "id": "j11_dontes",
@@ -1071,7 +1405,11 @@
             }
           ]
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "III. Az engedély dátuma",
+        "en": "III. The Date of Authorization"
+      }
     },
     {
       "id": "j11_hiba",
@@ -1084,7 +1422,11 @@
           "text": "A következő jelre figyelsz",
           "target": "j11_ut"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "III. Az engedély dátuma",
+        "en": "III. The Date of Authorization"
+      }
     },
     {
       "id": "j11_ut",
@@ -1097,7 +1439,11 @@
           "text": "Folytatod a nyomozást",
           "target": "j12_hely"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "III. Az engedély dátuma",
+        "en": "III. The Date of Authorization"
+      }
     },
     {
       "id": "j12_hely",
@@ -1115,7 +1461,11 @@
           "text": "Nóra lámpája nyomába eredsz",
           "target": "j12_b"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "III. Az engedély dátuma",
+        "en": "III. The Date of Authorization"
+      }
     },
     {
       "id": "j12_a",
@@ -1133,7 +1483,11 @@
           "text": "Levonod a következtetést",
           "target": "j12_dontes"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "III. Az engedély dátuma",
+        "en": "III. The Date of Authorization"
+      }
     },
     {
       "id": "j12_b",
@@ -1146,7 +1500,11 @@
           "text": "Levonod a következtetést",
           "target": "j12_dontes"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "III. Az engedély dátuma",
+        "en": "III. The Date of Authorization"
+      }
     },
     {
       "id": "j12_dontes",
@@ -1164,7 +1522,11 @@
           "text": "A tükör egyszerű optikai visszaverődését.",
           "target": "j12_ut"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "III. Az engedély dátuma",
+        "en": "III. The Date of Authorization"
+      }
     },
     {
       "id": "j12_hiba",
@@ -1177,7 +1539,11 @@
           "text": "A következő jelre figyelsz",
           "target": "j12_ut"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "III. Az engedély dátuma",
+        "en": "III. The Date of Authorization"
+      }
     },
     {
       "id": "j12_ut",
@@ -1190,7 +1556,11 @@
           "text": "Folytatod a nyomozást",
           "target": "j13_hely"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "III. Az engedély dátuma",
+        "en": "III. The Date of Authorization"
+      }
     },
     {
       "id": "j13_hely",
@@ -1208,7 +1578,11 @@
           "text": "A négy kallantyú nyomába eredsz",
           "target": "j13_b"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "III. Az engedély dátuma",
+        "en": "III. The Date of Authorization"
+      }
     },
     {
       "id": "j13_a",
@@ -1226,7 +1600,11 @@
           "text": "Levonod a következtetést",
           "target": "j13_dontes"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "III. Az engedély dátuma",
+        "en": "III. The Date of Authorization"
+      }
     },
     {
       "id": "j13_b",
@@ -1239,7 +1617,11 @@
           "text": "Levonod a következtetést",
           "target": "j13_dontes"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "III. Az engedély dátuma",
+        "en": "III. The Date of Authorization"
+      }
     },
     {
       "id": "j13_dontes",
@@ -1257,7 +1639,11 @@
           "text": "Harang, kút, csillag, hold.",
           "target": "j13_hiba"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "III. Az engedély dátuma",
+        "en": "III. The Date of Authorization"
+      }
     },
     {
       "id": "j13_hiba",
@@ -1270,7 +1656,11 @@
           "text": "A következő jelre figyelsz",
           "target": "j13_ut"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "III. Az engedély dátuma",
+        "en": "III. The Date of Authorization"
+      }
     },
     {
       "id": "j13_ut",
@@ -1288,7 +1678,11 @@
           "text": "Megforgatod a visszafelé számozott tárcsát is",
           "target": "tukortarcsa"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "III. Az engedély dátuma",
+        "en": "III. The Date of Authorization"
+      }
     },
     {
       "id": "j14_hely",
@@ -1306,7 +1700,11 @@
           "text": "Az utólagos engedély nyomába eredsz",
           "target": "j14_b"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "III. Az engedély dátuma",
+        "en": "III. The Date of Authorization"
+      }
     },
     {
       "id": "j14_a",
@@ -1324,7 +1722,11 @@
           "text": "Levonod a következtetést",
           "target": "j14_dontes"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "III. Az engedély dátuma",
+        "en": "III. The Date of Authorization"
+      }
     },
     {
       "id": "j14_b",
@@ -1336,6 +1738,23 @@
           "id": "j14_b_dontes",
           "text": "Levonod a következtetést",
           "target": "j14_dontes"
+        }
+      ],
+      "chapter": {
+        "hu": "III. Az engedély dátuma",
+        "en": "III. The Date of Authorization"
+      },
+      "evidence": [
+        {
+          "title": {
+            "hu": "Keltezett engedély",
+            "en": "Dated authorization"
+          },
+          "text": {
+            "hu": "A kísérleti adás kezdete 14:11. A felhatalmazást engedélyező órabélyegző 15:42-t mutat. Az utólagos engedélyt ugyanaz a tiszt írta alá, aki az eltérő szalag kivágását kérte.",
+            "en": "The test transmission began at 14:11. The authorization clock stamp reads 15:42. The same officer who ordered the tape cut signed the retroactive authorization."
+          },
+          "kind": "document"
         }
       ]
     },
@@ -1361,7 +1780,11 @@
             }
           ]
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "III. Az engedély dátuma",
+        "en": "III. The Date of Authorization"
+      }
     },
     {
       "id": "j14_hiba",
@@ -1374,7 +1797,11 @@
           "text": "A következő jelre figyelsz",
           "target": "j14_ut"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "III. Az engedély dátuma",
+        "en": "III. The Date of Authorization"
+      }
     },
     {
       "id": "j14_ut",
@@ -1387,7 +1814,11 @@
           "text": "Folytatod a nyomozást",
           "target": "j15_hely"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "III. Az engedély dátuma",
+        "en": "III. The Date of Authorization"
+      }
     },
     {
       "id": "j15_hely",
@@ -1405,7 +1836,11 @@
           "text": "A száraz próba nyomába eredsz",
           "target": "j15_b"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "III. Az engedély dátuma",
+        "en": "III. The Date of Authorization"
+      }
     },
     {
       "id": "j15_a",
@@ -1423,7 +1858,11 @@
           "text": "Levonod a következtetést",
           "target": "j15_dontes"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "III. Az engedély dátuma",
+        "en": "III. The Date of Authorization"
+      }
     },
     {
       "id": "j15_b",
@@ -1436,7 +1875,11 @@
           "text": "Levonod a következtetést",
           "target": "j15_dontes"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "III. Az engedély dátuma",
+        "en": "III. The Date of Authorization"
+      }
     },
     {
       "id": "j15_dontes",
@@ -1460,7 +1903,11 @@
           "text": "Az elsőn, mert az vezet a felszínre.",
           "target": "j15_hiba"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "III. Az engedély dátuma",
+        "en": "III. The Date of Authorization"
+      }
     },
     {
       "id": "j15_hiba",
@@ -1473,7 +1920,11 @@
           "text": "A következő jelre figyelsz",
           "target": "j15_ut"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "III. Az engedély dátuma",
+        "en": "III. The Date of Authorization"
+      }
     },
     {
       "id": "j15_ut",
@@ -1504,7 +1955,11 @@
             }
           ]
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "III. Az engedély dátuma",
+        "en": "III. The Date of Authorization"
+      }
     },
     {
       "id": "j16_hely",
@@ -1522,7 +1977,11 @@
           "text": "Az üres szék nyomába eredsz",
           "target": "j16_b"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "IV. A Lélegző Tenger",
+        "en": "IV. The Breathing Sea"
+      }
     },
     {
       "id": "j16_a",
@@ -1540,7 +1999,11 @@
           "text": "Levonod a következtetést",
           "target": "j16_dontes"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "IV. A Lélegző Tenger",
+        "en": "IV. The Breathing Sea"
+      }
     },
     {
       "id": "j16_b",
@@ -1553,7 +2016,11 @@
           "text": "Levonod a következtetést",
           "target": "j16_dontes"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "IV. A Lélegző Tenger",
+        "en": "IV. The Breathing Sea"
+      }
     },
     {
       "id": "j16_dontes",
@@ -1571,7 +2038,11 @@
           "text": "A belépő Eszter miatt más lesz a teríték.",
           "target": "j16_ut"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "IV. A Lélegző Tenger",
+        "en": "IV. The Breathing Sea"
+      }
     },
     {
       "id": "j16_hiba",
@@ -1584,7 +2055,11 @@
           "text": "A következő jelre figyelsz",
           "target": "j16_ut"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "IV. A Lélegző Tenger",
+        "en": "IV. The Breathing Sea"
+      }
     },
     {
       "id": "j16_ut",
@@ -1597,7 +2072,11 @@
           "text": "Folytatod a nyomozást",
           "target": "j17_hely"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "IV. A Lélegző Tenger",
+        "en": "IV. The Breathing Sea"
+      }
     },
     {
       "id": "j17_hely",
@@ -1615,7 +2094,11 @@
           "text": "A tiszta vezeték nyomába eredsz",
           "target": "j17_b"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "IV. A Lélegző Tenger",
+        "en": "IV. The Breathing Sea"
+      }
     },
     {
       "id": "j17_a",
@@ -1633,7 +2116,11 @@
           "text": "Levonod a következtetést",
           "target": "j17_dontes"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "IV. A Lélegző Tenger",
+        "en": "IV. The Breathing Sea"
+      }
     },
     {
       "id": "j17_b",
@@ -1646,7 +2133,11 @@
           "text": "Levonod a következtetést",
           "target": "j17_dontes"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "IV. A Lélegző Tenger",
+        "en": "IV. The Breathing Sea"
+      }
     },
     {
       "id": "j17_dontes",
@@ -1670,7 +2161,11 @@
           "text": "A szalagmotor naplóvezetékét.",
           "target": "j17_hiba"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "IV. A Lélegző Tenger",
+        "en": "IV. The Breathing Sea"
+      }
     },
     {
       "id": "j17_hiba",
@@ -1683,7 +2178,11 @@
           "text": "A következő jelre figyelsz",
           "target": "j17_ut"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "IV. A Lélegző Tenger",
+        "en": "IV. The Breathing Sea"
+      }
     },
     {
       "id": "j17_ut",
@@ -1696,7 +2195,11 @@
           "text": "Folytatod a nyomozást",
           "target": "j18_hely"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "IV. A Lélegző Tenger",
+        "en": "IV. The Breathing Sea"
+      }
     },
     {
       "id": "j18_hely",
@@ -1714,7 +2217,11 @@
           "text": "Az öntvény kora nyomába eredsz",
           "target": "j18_b"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "IV. A Lélegző Tenger",
+        "en": "IV. The Breathing Sea"
+      }
     },
     {
       "id": "j18_a",
@@ -1732,7 +2239,11 @@
           "text": "Levonod a következtetést",
           "target": "j18_dontes"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "IV. A Lélegző Tenger",
+        "en": "IV. The Breathing Sea"
+      }
     },
     {
       "id": "j18_b",
@@ -1745,7 +2256,11 @@
           "text": "Levonod a következtetést",
           "target": "j18_dontes"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "IV. A Lélegző Tenger",
+        "en": "IV. The Breathing Sea"
+      }
     },
     {
       "id": "j18_dontes",
@@ -1763,7 +2278,11 @@
           "text": "A másolat több időpontból gyűjtött adatot illeszt össze.",
           "target": "j18_ut"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "IV. A Lélegző Tenger",
+        "en": "IV. The Breathing Sea"
+      }
     },
     {
       "id": "j18_hiba",
@@ -1776,7 +2295,11 @@
           "text": "A következő jelre figyelsz",
           "target": "j18_ut"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "IV. A Lélegző Tenger",
+        "en": "IV. The Breathing Sea"
+      }
     },
     {
       "id": "j18_ut",
@@ -1789,7 +2312,11 @@
           "text": "Folytatod a nyomozást",
           "target": "j19_hely"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "IV. A Lélegző Tenger",
+        "en": "IV. The Breathing Sea"
+      }
     },
     {
       "id": "j19_hely",
@@ -1807,7 +2334,11 @@
           "text": "Az üres hely nyomába eredsz",
           "target": "j19_b"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "IV. A Lélegző Tenger",
+        "en": "IV. The Breathing Sea"
+      }
     },
     {
       "id": "j19_a",
@@ -1825,7 +2356,11 @@
           "text": "Levonod a következtetést",
           "target": "j19_dontes"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "IV. A Lélegző Tenger",
+        "en": "IV. The Breathing Sea"
+      }
     },
     {
       "id": "j19_b",
@@ -1838,7 +2373,11 @@
           "text": "Levonod a következtetést",
           "target": "j19_dontes"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "IV. A Lélegző Tenger",
+        "en": "IV. The Breathing Sea"
+      }
     },
     {
       "id": "j19_dontes",
@@ -1869,7 +2408,11 @@
             }
           ]
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "IV. A Lélegző Tenger",
+        "en": "IV. The Breathing Sea"
+      }
     },
     {
       "id": "j19_hiba",
@@ -1882,7 +2425,11 @@
           "text": "A következő jelre figyelsz",
           "target": "j19_ut"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "IV. A Lélegző Tenger",
+        "en": "IV. The Breathing Sea"
+      }
     },
     {
       "id": "j19_ut",
@@ -1895,7 +2442,11 @@
           "text": "Folytatod a nyomozást",
           "target": "j20_hely"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "IV. A Lélegző Tenger",
+        "en": "IV. The Breathing Sea"
+      }
     },
     {
       "id": "j20_hely",
@@ -1913,7 +2464,11 @@
           "text": "A visszajátszó ütem nyomába eredsz",
           "target": "j20_b"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "IV. A Lélegző Tenger",
+        "en": "IV. The Breathing Sea"
+      }
     },
     {
       "id": "j20_a",
@@ -1931,7 +2486,11 @@
           "text": "Levonod a következtetést",
           "target": "j20_dontes"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "IV. A Lélegző Tenger",
+        "en": "IV. The Breathing Sea"
+      }
     },
     {
       "id": "j20_b",
@@ -1944,7 +2503,11 @@
           "text": "Levonod a következtetést",
           "target": "j20_dontes"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "IV. A Lélegző Tenger",
+        "en": "IV. The Breathing Sea"
+      }
     },
     {
       "id": "j20_dontes",
@@ -1968,7 +2531,11 @@
             }
           ]
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "IV. A Lélegző Tenger",
+        "en": "IV. The Breathing Sea"
+      }
     },
     {
       "id": "j20_hiba",
@@ -1981,7 +2548,11 @@
           "text": "A következő jelre figyelsz",
           "target": "j20_ut"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "IV. A Lélegző Tenger",
+        "en": "IV. The Breathing Sea"
+      }
     },
     {
       "id": "j20_ut",
@@ -2017,7 +2588,11 @@
           "text": "Elolvasod a tenger válaszának rajzát is",
           "target": "szetvalasztas"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "IV. A Lélegző Tenger",
+        "en": "IV. The Breathing Sea"
+      }
     },
     {
       "id": "j21_hely",
@@ -2035,7 +2610,11 @@
           "text": "A lezárt jegyzőkönyv nyomába eredsz",
           "target": "j21_b"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "V. A szavazás",
+        "en": "V. The Vote"
+      }
     },
     {
       "id": "j21_a",
@@ -2053,7 +2632,11 @@
           "text": "Levonod a következtetést",
           "target": "j21_dontes"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "V. A szavazás",
+        "en": "V. The Vote"
+      }
     },
     {
       "id": "j21_b",
@@ -2066,7 +2649,11 @@
           "text": "Levonod a következtetést",
           "target": "j21_dontes"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "V. A szavazás",
+        "en": "V. The Vote"
+      }
     },
     {
       "id": "j21_dontes",
@@ -2084,7 +2671,11 @@
           "text": "Ki vágta le a gép tápkábelét?",
           "target": "j21_hiba"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "V. A szavazás",
+        "en": "V. The Vote"
+      }
     },
     {
       "id": "j21_hiba",
@@ -2097,7 +2688,11 @@
           "text": "A következő jelre figyelsz",
           "target": "j21_ut"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "V. A szavazás",
+        "en": "V. The Vote"
+      }
     },
     {
       "id": "j21_ut",
@@ -2110,7 +2705,11 @@
           "text": "Folytatod a nyomozást",
           "target": "j22_hely"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "V. A szavazás",
+        "en": "V. The Vote"
+      }
     },
     {
       "id": "j22_hely",
@@ -2128,7 +2727,11 @@
           "text": "A jegylyukasztó nyomába eredsz",
           "target": "j22_b"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "V. A szavazás",
+        "en": "V. The Vote"
+      }
     },
     {
       "id": "j22_a",
@@ -2146,7 +2749,11 @@
           "text": "Levonod a következtetést",
           "target": "j22_dontes"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "V. A szavazás",
+        "en": "V. The Vote"
+      }
     },
     {
       "id": "j22_b",
@@ -2159,7 +2766,11 @@
           "text": "Levonod a következtetést",
           "target": "j22_dontes"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "V. A szavazás",
+        "en": "V. The Vote"
+      }
     },
     {
       "id": "j22_dontes",
@@ -2177,7 +2788,11 @@
           "text": "A Víztorony, ahová az egyirányú nyíl vezet.",
           "target": "j22_ut"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "V. A szavazás",
+        "en": "V. The Vote"
+      }
     },
     {
       "id": "j22_hiba",
@@ -2190,7 +2805,11 @@
           "text": "A következő jelre figyelsz",
           "target": "j22_ut"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "V. A szavazás",
+        "en": "V. The Vote"
+      }
     },
     {
       "id": "j22_ut",
@@ -2203,7 +2822,12 @@
           "text": "Folytatod a nyomozást",
           "target": "j23_hely"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "V. A szavazás",
+        "en": "V. The Vote"
+      },
+      "compact": true
     },
     {
       "id": "j23_hely",
@@ -2221,7 +2845,11 @@
           "text": "A figyelmeztető jel nyomába eredsz",
           "target": "j23_b"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "V. A szavazás",
+        "en": "V. The Vote"
+      }
     },
     {
       "id": "j23_a",
@@ -2239,7 +2867,11 @@
           "text": "Levonod a következtetést",
           "target": "j23_dontes"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "V. A szavazás",
+        "en": "V. The Vote"
+      }
     },
     {
       "id": "j23_b",
@@ -2252,7 +2884,11 @@
           "text": "Levonod a következtetést",
           "target": "j23_dontes"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "V. A szavazás",
+        "en": "V. The Vote"
+      }
     },
     {
       "id": "j23_dontes",
@@ -2277,7 +2913,11 @@
             }
           ]
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "V. A szavazás",
+        "en": "V. The Vote"
+      }
     },
     {
       "id": "j23_hiba",
@@ -2290,7 +2930,11 @@
           "text": "A következő jelre figyelsz",
           "target": "j23_ut"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "V. A szavazás",
+        "en": "V. The Vote"
+      }
     },
     {
       "id": "j23_ut",
@@ -2303,7 +2947,11 @@
           "text": "Folytatod a nyomozást",
           "target": "j24_hely"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "V. A szavazás",
+        "en": "V. The Vote"
+      }
     },
     {
       "id": "j24_hely",
@@ -2321,7 +2969,11 @@
           "text": "A kézi üzem nyomába eredsz",
           "target": "j24_b"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "V. A szavazás",
+        "en": "V. The Vote"
+      }
     },
     {
       "id": "j24_a",
@@ -2339,7 +2991,11 @@
           "text": "Levonod a következtetést",
           "target": "j24_dontes"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "V. A szavazás",
+        "en": "V. The Vote"
+      }
     },
     {
       "id": "j24_b",
@@ -2352,7 +3008,11 @@
           "text": "Levonod a következtetést",
           "target": "j24_dontes"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "V. A szavazás",
+        "en": "V. The Vote"
+      }
     },
     {
       "id": "j24_dontes",
@@ -2376,7 +3036,11 @@
             }
           ]
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "V. A szavazás",
+        "en": "V. The Vote"
+      }
     },
     {
       "id": "j24_hiba",
@@ -2389,7 +3053,11 @@
           "text": "A következő jelre figyelsz",
           "target": "j24_ut"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "V. A szavazás",
+        "en": "V. The Vote"
+      }
     },
     {
       "id": "j24_ut",
@@ -2402,7 +3070,11 @@
           "text": "Folytatod a nyomozást",
           "target": "j25_hely"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "V. A szavazás",
+        "en": "V. The Vote"
+      }
     },
     {
       "id": "j25_hely",
@@ -2420,7 +3092,11 @@
           "text": "A helyettes lista nyomába eredsz",
           "target": "j25_b"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "V. A szavazás",
+        "en": "V. The Vote"
+      }
     },
     {
       "id": "j25_a",
@@ -2438,6 +3114,23 @@
           "text": "Levonod a következtetést",
           "target": "j25_dontes"
         }
+      ],
+      "chapter": {
+        "hu": "V. A szavazás",
+        "en": "V. The Vote"
+      },
+      "evidence": [
+        {
+          "title": {
+            "hu": "A jelen idejű döntések",
+            "en": "The current decisions"
+          },
+          "text": {
+            "hu": "A szolgálatban lévő Fodor Klára doktornő név helyett két kérdést tesz föl: érti-e, hová kerülne, és akar-e menni. Aki nem tud válaszolni, annak szabadon hagyja a döntés rovatát.",
+            "en": "Dr Klára Fodor asks two questions in place of a name: do you understand where you would go, and do you want to go? If someone cannot answer, she leaves the decision blank."
+          },
+          "kind": "testimony"
+        }
       ]
     },
     {
@@ -2451,7 +3144,11 @@
           "text": "Levonod a következtetést",
           "target": "j25_dontes"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "V. A szavazás",
+        "en": "V. The Vote"
+      }
     },
     {
       "id": "j25_dontes",
@@ -2475,7 +3172,11 @@
           "text": "A régi listán jelzett igennel minden mai rovatot lezársz.",
           "target": "j25_hiba"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "V. A szavazás",
+        "en": "V. The Vote"
+      }
     },
     {
       "id": "j25_hiba",
@@ -2488,7 +3189,11 @@
           "text": "A következő jelre figyelsz",
           "target": "j25_ut"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "V. A szavazás",
+        "en": "V. The Vote"
+      }
     },
     {
       "id": "j25_ut",
@@ -2519,7 +3224,11 @@
             }
           ]
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "V. A szavazás",
+        "en": "V. The Vote"
+      }
     },
     {
       "id": "j26_hely",
@@ -2537,7 +3246,11 @@
           "text": "A vizes mérőléc nyomába eredsz",
           "target": "j26_b"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "VI. Az élők válasza",
+        "en": "VI. The Answer of the Living"
+      }
     },
     {
       "id": "j26_a",
@@ -2555,7 +3268,11 @@
           "text": "Levonod a következtetést",
           "target": "j26_dontes"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "VI. Az élők válasza",
+        "en": "VI. The Answer of the Living"
+      }
     },
     {
       "id": "j26_b",
@@ -2568,7 +3285,11 @@
           "text": "Levonod a következtetést",
           "target": "j26_dontes"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "VI. Az élők válasza",
+        "en": "VI. The Answer of the Living"
+      }
     },
     {
       "id": "j26_dontes",
@@ -2599,7 +3320,11 @@
             }
           ]
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "VI. Az élők válasza",
+        "en": "VI. The Answer of the Living"
+      }
     },
     {
       "id": "j26_hiba",
@@ -2612,7 +3337,11 @@
           "text": "A következő jelre figyelsz",
           "target": "j26_ut"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "VI. Az élők válasza",
+        "en": "VI. The Answer of the Living"
+      }
     },
     {
       "id": "j26_ut",
@@ -2625,7 +3354,11 @@
           "text": "Folytatod a nyomozást",
           "target": "j27_hely"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "VI. Az élők válasza",
+        "en": "VI. The Answer of the Living"
+      }
     },
     {
       "id": "j27_hely",
@@ -2643,7 +3376,11 @@
           "text": "A próbajel nyomába eredsz",
           "target": "j27_b"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "VI. Az élők válasza",
+        "en": "VI. The Answer of the Living"
+      }
     },
     {
       "id": "j27_a",
@@ -2661,7 +3398,11 @@
           "text": "Levonod a következtetést",
           "target": "j27_dontes"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "VI. Az élők válasza",
+        "en": "VI. The Answer of the Living"
+      }
     },
     {
       "id": "j27_b",
@@ -2674,7 +3415,11 @@
           "text": "Levonod a következtetést",
           "target": "j27_dontes"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "VI. Az élők válasza",
+        "en": "VI. The Answer of the Living"
+      }
     },
     {
       "id": "j27_dontes",
@@ -2698,7 +3443,11 @@
           "text": "Már a jelzővillanás előtt, hogy legyen tartalékidő.",
           "target": "j27_hiba"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "VI. Az élők válasza",
+        "en": "VI. The Answer of the Living"
+      }
     },
     {
       "id": "j27_hiba",
@@ -2711,7 +3460,11 @@
           "text": "A következő jelre figyelsz",
           "target": "j27_ut"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "VI. Az élők válasza",
+        "en": "VI. The Answer of the Living"
+      }
     },
     {
       "id": "j27_ut",
@@ -2724,7 +3477,11 @@
           "text": "Folytatod a nyomozást",
           "target": "j28_hely"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "VI. Az élők válasza",
+        "en": "VI. The Answer of the Living"
+      }
     },
     {
       "id": "j28_hely",
@@ -2742,7 +3499,11 @@
           "text": "A száraz vitrin nyomába eredsz",
           "target": "j28_b"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "VI. Az élők válasza",
+        "en": "VI. The Answer of the Living"
+      }
     },
     {
       "id": "j28_a",
@@ -2760,7 +3521,11 @@
           "text": "Levonod a következtetést",
           "target": "j28_dontes"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "VI. Az élők válasza",
+        "en": "VI. The Answer of the Living"
+      }
     },
     {
       "id": "j28_b",
@@ -2773,7 +3538,11 @@
           "text": "Levonod a következtetést",
           "target": "j28_dontes"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "VI. Az élők válasza",
+        "en": "VI. The Answer of the Living"
+      }
     },
     {
       "id": "j28_dontes",
@@ -2797,7 +3566,11 @@
             }
           ]
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "VI. Az élők válasza",
+        "en": "VI. The Answer of the Living"
+      }
     },
     {
       "id": "j28_hiba",
@@ -2810,7 +3583,11 @@
           "text": "A következő jelre figyelsz",
           "target": "j28_ut"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "VI. Az élők válasza",
+        "en": "VI. The Answer of the Living"
+      }
     },
     {
       "id": "j28_ut",
@@ -2823,7 +3600,11 @@
           "text": "Folytatod a nyomozást",
           "target": "j29_hely"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "VI. Az élők válasza",
+        "en": "VI. The Answer of the Living"
+      }
     },
     {
       "id": "j29_hely",
@@ -2841,7 +3622,11 @@
           "text": "Az egyszerre felvillanó sor nyomába eredsz",
           "target": "j29_b"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "VI. Az élők válasza",
+        "en": "VI. The Answer of the Living"
+      }
     },
     {
       "id": "j29_a",
@@ -2859,7 +3644,11 @@
           "text": "Levonod a következtetést",
           "target": "j29_dontes"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "VI. Az élők válasza",
+        "en": "VI. The Answer of the Living"
+      }
     },
     {
       "id": "j29_b",
@@ -2872,7 +3661,11 @@
           "text": "Levonod a következtetést",
           "target": "j29_dontes"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "VI. Az élők válasza",
+        "en": "VI. The Answer of the Living"
+      }
     },
     {
       "id": "j29_dontes",
@@ -2903,7 +3696,11 @@
             }
           ]
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "VI. Az élők válasza",
+        "en": "VI. The Answer of the Living"
+      }
     },
     {
       "id": "j29_hiba",
@@ -2916,7 +3713,11 @@
           "text": "A következő jelre figyelsz",
           "target": "j29_ut"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "VI. Az élők válasza",
+        "en": "VI. The Answer of the Living"
+      }
     },
     {
       "id": "j29_ut",
@@ -2929,7 +3730,11 @@
           "text": "Folytatod a nyomozást",
           "target": "j30_hely"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "VI. Az élők válasza",
+        "en": "VI. The Answer of the Living"
+      }
     },
     {
       "id": "j30_hely",
@@ -2947,7 +3752,11 @@
           "text": "A szalaghurok csapdája nyomába eredsz",
           "target": "j30_b"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "VI. Az élők válasza",
+        "en": "VI. The Answer of the Living"
+      }
     },
     {
       "id": "j30_a",
@@ -2965,7 +3774,11 @@
           "text": "Levonod a következtetést",
           "target": "j30_dontes"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "VI. Az élők válasza",
+        "en": "VI. The Answer of the Living"
+      }
     },
     {
       "id": "j30_b",
@@ -2978,7 +3791,11 @@
           "text": "Levonod a következtetést",
           "target": "j30_dontes"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "VI. Az élők válasza",
+        "en": "VI. The Answer of the Living"
+      }
     },
     {
       "id": "j30_dontes",
@@ -3009,7 +3826,11 @@
             }
           ]
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "VI. Az élők válasza",
+        "en": "VI. The Answer of the Living"
+      }
     },
     {
       "id": "j30_hiba",
@@ -3022,7 +3843,11 @@
           "text": "A következő jelre figyelsz",
           "target": "j30_ut"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "VI. Az élők válasza",
+        "en": "VI. The Answer of the Living"
+      }
     },
     {
       "id": "j30_ut",
@@ -3035,7 +3860,11 @@
           "text": "Folytatod a nyomozást",
           "target": "kuszob"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "VI. Az élők válasza",
+        "en": "VI. The Answer of the Living"
+      }
     },
     {
       "id": "kuszob",
@@ -3063,7 +3892,11 @@
           "text": "Visszakapcsolod a régi adót, hátha a gyors válasz ment meg mindenkit",
           "target": "visszaadas"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "VI. Az élők válasza",
+        "en": "VI. The Answer of the Living"
+      }
     },
     {
       "id": "kezi",
@@ -3126,7 +3959,11 @@
           "text": "A zsilipnél inkább teljes lezárást készítesz elő",
           "target": "zsilip"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "VI. Az élők válasza",
+        "en": "VI. The Answer of the Living"
+      }
     },
     {
       "id": "vizbetores",
@@ -3163,7 +4000,11 @@
             ]
           }
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "VI. Az élők válasza",
+        "en": "VI. The Answer of the Living"
+      }
     },
     {
       "id": "elo_vonal",
@@ -3234,7 +4075,11 @@
           "text": "Az utolsó ágyakkal a zsilip felé indulsz",
           "target": "zsilip"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "VI. Az élők válasza",
+        "en": "VI. The Answer of the Living"
+      }
     },
     {
       "id": "vallomas",
@@ -3319,7 +4164,11 @@
           "text": "A rádióst a mentésre kéred, aztán a zsiliphez indulsz",
           "target": "zsilip"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "VI. Az élők válasza",
+        "en": "VI. The Answer of the Living"
+      }
     },
     {
       "id": "zsilip",
@@ -3379,7 +4228,11 @@
           "text": "Csak a már kinn lévőket kíséred a dombra",
           "target": "ures_falu"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "VI. Az élők válasza",
+        "en": "VI. The Answer of the Living"
+      }
     },
     {
       "id": "lezaras",
@@ -3410,7 +4263,11 @@
             ]
           }
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "VI. Az élők válasza",
+        "en": "VI. The Answer of the Living"
+      }
     },
     {
       "id": "visszaadas",
@@ -3428,63 +4285,99 @@
           "text": "Megszakítod az indítást, és a zsiliphez futsz",
           "target": "zsilip"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "VI. Az élők válasza",
+        "en": "VI. The Answer of the Living"
+      }
     },
     {
       "id": "megallapodas",
       "kind": "ending",
       "title": "Két külön aláírás",
       "text": "A másik Janka a víz mellett marad. A felszínen Janka a saját nevével írja alá a nyilatkozatot, aztán üresen hagy mellette még egy sort. Hónapokkal később azon a soron megjelenik ugyanaz a név más kézírással. A tenger minden alkalommal megvárja, hogy külön fordítsátok föl a lapot. A völgyben a két iskola évről évre más napon tart szünetet.",
-      "endingType": "victory"
+      "endingType": "victory",
+      "chapter": {
+        "hu": "VI. Az élők válasza",
+        "en": "VI. The Answer of the Living"
+      }
     },
     {
       "id": "csendes_hatar",
       "kind": "ending",
       "title": "Vételen marad",
       "text": "A rádió vevője nyitva marad. Janka a domboldalon egy új altatót kezd dúdolni. A hegy sokáig csak zúg, aztán az ötödik hang helyén üresen hagy egy ütemet. Mire Janka abbahagyja a dúdolást, Nóra már meri hallgatni a csendet.",
-      "endingType": "victory"
+      "endingType": "victory",
+      "chapter": {
+        "hu": "VI. Az élők válasza",
+        "en": "VI. The Answer of the Living"
+      }
     },
     {
       "id": "nyilvanos",
       "kind": "ending",
       "title": "Az ügy iktatva",
       "text": "Az adást három településen rögzítik. Sándor neve másnap a megyei ügyiratra kerül, mellette az adás és az engedély két külön időpontja. A vizsgálóbíró a másik évfolyamnévsort is kikéri. Az archívumban hónapok múlva megcsörren a leszerelt telefon, éppen akkor, amikor az első tanú belép vallomást tenni.",
-      "endingType": "victory"
+      "endingType": "victory",
+      "chapter": {
+        "hu": "VI. Az élők válasza",
+        "en": "VI. The Answer of the Living"
+      }
     },
     {
       "id": "kordon",
       "kind": "ending",
       "title": "A lezárt völgy",
       "text": "Kivárjátok, míg az utolsó ágy is átér, és a kapu becsukódik. Hajnalban a kórházi lapok mind egy irányba néznek. A határzár mögött egy ismeretlen kéz minden este bekapcsolja az iskola legalsó lámpáját. Fodor doktornő innen számlálja meg, hányan jutottak ki.",
-      "endingType": "victory"
+      "endingType": "victory",
+      "chapter": {
+        "hu": "VI. Az élők válasza",
+        "en": "VI. The Answer of the Living"
+      }
     },
     {
       "id": "ures_falu",
       "kind": "ending",
       "title": "Az üres rovatok",
       "text": "A dombon a túlélőknek felírjátok azokat, akik kinn vannak. A többi név helyére Fodor doktornő nem tesz jelet. Alkonyatkor a völgy összes üres ablakában egyszerre ül le valaki, aki a kórházi oldalon nem kapott ágyat.",
-      "endingType": "victory"
+      "endingType": "victory",
+      "chapter": {
+        "hu": "VI. Az élők válasza",
+        "en": "VI. The Answer of the Living"
+      }
     },
     {
       "id": "attelepules",
       "kind": "ending",
       "title": "A másik domb",
       "text": "Az ágyat fölrántod a dombra. A víz utánad fut, aztán megáll. Fentről már két napot látsz egymás fölött. A rádió egy hónapig fogja a segélyjelzést, de a megyei busz végállomásán az utasok úgy néznek át rajtatok, mintha ablaküveg lennétek.",
-      "endingType": "victory"
+      "endingType": "victory",
+      "chapter": {
+        "hu": "VI. Az élők válasza",
+        "en": "VI. The Answer of the Living"
+      }
     },
     {
       "id": "orokles",
       "kind": "ending",
       "title": "Örökölt éjszaka",
       "text": "Az igen egyszerre átér minden mezőbe. A falu lakói hazamennek gondosan rájuk szabott emlékekkel. Éjfélkor Janka megmutatja Nórának a családi fényképet. A keretben harminc éve ugyanaz a négy ember áll. Minden arcon ugyanaz a mosoly.",
-      "endingType": "death"
+      "endingType": "death",
+      "chapter": {
+        "hu": "VI. Az élők válasza",
+        "en": "VI. The Answer of the Living"
+      }
     },
     {
       "id": "vegszomj",
       "kind": "ending",
       "title": "A lélegzet helye",
       "text": "A hegy nyel egyet. Az utolsó lélegzetedet már valaki a másik oldalon fejezi be. A megtalált ruhádat Nóra kifordítja szárítás előtt. Belül egyetlen nedves név van belevarrva, és attól a naptól fogva a kagyló minden csörrenésre ezen a néven szólítja.",
-      "endingType": "death"
+      "endingType": "death",
+      "chapter": {
+        "hu": "VI. Az élők válasza",
+        "en": "VI. The Answer of the Living"
+      }
     },
     {
       "id": "fejlec",
@@ -3513,6 +4406,24 @@
           "text": "ÁRVA",
           "target": "fejlec_ures"
         }
+      ],
+      "chapter": {
+        "hu": "II. A falu másik oldala",
+        "en": "II. The Other Side of the Village"
+      },
+      "hints": [
+        {
+          "hu": "A lapszéli mondat a sorok bal szélére utal.",
+          "en": "The marginal note points to the left edge of the lines."
+        },
+        {
+          "hu": "Olvasd össze a négy sor kezdőbetűjét.",
+          "en": "Read the first letters of the four lines together."
+        },
+        {
+          "hu": "A jelszó NÉMA.",
+          "en": "The password is MUTE."
+        }
       ]
     },
     {
@@ -3526,7 +4437,11 @@
           "text": "A rajzzal visszatérsz a haranghoz",
           "target": "j08_hely"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "II. A falu másik oldala",
+        "en": "II. The Other Side of the Village"
+      }
     },
     {
       "id": "fejlec_ures",
@@ -3539,7 +4454,11 @@
           "text": "A haranghoz mész",
           "target": "j08_hely"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "II. A falu másik oldala",
+        "en": "II. The Other Side of the Village"
+      }
     },
     {
       "id": "tukortarcsa",
@@ -3568,6 +4487,24 @@
           "text": "3–6–2",
           "target": "tukorirattartas"
         }
+      ],
+      "chapter": {
+        "hu": "III. Az engedély dátuma",
+        "en": "III. The Date of Authorization"
+      },
+      "hints": [
+        {
+          "hu": "A tükör minden álláshoz a szemköztit mutatja.",
+          "en": "For each position the mirror shows its opposite."
+        },
+        {
+          "hu": "A 2 helyett 5 állt a jelnél. A többi számnál is cseréld meg a párokat.",
+          "en": "The real mark was 5 instead of 2. Swap the other pairs the same way."
+        },
+        {
+          "hu": "A helyes sorrend 5–2–4.",
+          "en": "The correct order is 5–2–4."
+        }
       ]
     },
     {
@@ -3581,7 +4518,11 @@
           "text": "Ilonához mész",
           "target": "j14_hely"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "III. Az engedély dátuma",
+        "en": "III. The Date of Authorization"
+      }
     },
     {
       "id": "szetvalasztas",
@@ -3610,6 +4551,24 @@
           "text": "3–1–3–1–2",
           "target": "pulzus"
         }
+      ],
+      "chapter": {
+        "hu": "IV. A Lélegző Tenger",
+        "en": "IV. The Breathing Sea"
+      },
+      "hints": [
+        {
+          "hu": "A teljes jel a két forrás összege.",
+          "en": "The full signal is the sum of both sources."
+        },
+        {
+          "hu": "Ütemenként vond ki a gép külön ismert jelét.",
+          "en": "Subtract the known machine signal beat by beat."
+        },
+        {
+          "hu": "Az idegen jel 2–0–2–0–0.",
+          "en": "The alien signal is 2–0–2–0–0."
+        }
       ]
     },
     {
@@ -3622,6 +4581,61 @@
           "id": "pulzus_fel",
           "text": "Fölmész a falugyűlésre",
           "target": "j21_hely"
+        }
+      ],
+      "chapter": {
+        "hu": "IV. A Lélegző Tenger",
+        "en": "IV. The Breathing Sea"
+      }
+    },
+    {
+      "id": "reka_papir",
+      "kind": "scene",
+      "title": "A festék pereme",
+      "text": "Réka a rajzon a jobb kéz vonásának peremét nézi. A vonal alatt régebbi krétapor szorult a papír szálai közé. A tüköriskola már az eltűnés előtt ott volt a lapon.",
+      "chapter": {
+        "hu": "I. Az eltűnt gyerek",
+        "en": "I. The Missing Child"
+      },
+      "choices": [
+        {
+          "id": "reka_papir_ut",
+          "text": "Levonod a következtetést",
+          "target": "j02_dontes"
+        }
+      ]
+    },
+    {
+      "id": "mark_orsok",
+      "kind": "scene",
+      "title": "Az orsó kattanása",
+      "text": "Márk a szalag futása közben három azonos kattanást hall ugyanott a másolaton. Az eredeti harmadik hangja ütemen kívül szól. Az emberi vágás és az idegen jel más ritmust követ.",
+      "chapter": {
+        "hu": "II. A falu másik oldala",
+        "en": "II. The Other Side of the Village"
+      },
+      "choices": [
+        {
+          "id": "mark_orsok_ut",
+          "text": "Levonod a következtetést",
+          "target": "j07_dontes"
+        }
+      ]
+    },
+    {
+      "id": "sara_lajtorja",
+      "kind": "scene",
+      "title": "A szolgálati lajtorja",
+      "text": "Sára észreveszi, hogy két létrafok kopása frissebb a többinél. Alulról végigméri az utat a gépházhoz, és elkeríti a vízbe vezető nyílást, mielőtt Eszter közelebb lépne.",
+      "chapter": {
+        "hu": "II. A falu másik oldala",
+        "en": "II. The Other Side of the Village"
+      },
+      "choices": [
+        {
+          "id": "sara_lajtorja_ut",
+          "text": "Levonod a következtetést",
+          "target": "j09_dontes"
         }
       ]
     }

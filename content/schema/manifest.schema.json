@@ -22,7 +22,9 @@
           "minLength": 1
         }
       },
-      "required": ["hu"],
+      "required": [
+        "hu"
+      ],
       "additionalProperties": false
     },
     "description": {
@@ -37,7 +39,9 @@
           "minLength": 1
         }
       },
-      "required": ["hu"],
+      "required": [
+        "hu"
+      ],
       "additionalProperties": false
     },
     "genre": {
@@ -52,12 +56,35 @@
           "minLength": 1
         }
       },
-      "required": ["hu"],
+      "required": [
+        "hu"
+      ],
+      "additionalProperties": false
+    },
+    "contentNote": {
+      "type": "object",
+      "properties": {
+        "hu": {
+          "type": "string",
+          "minLength": 1
+        },
+        "en": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "hu"
+      ],
       "additionalProperties": false
     },
     "difficulty": {
       "type": "string",
-      "enum": ["easy", "normal", "hard"]
+      "enum": [
+        "easy",
+        "normal",
+        "hard"
+      ]
     },
     "minutes": {
       "type": "integer",
@@ -66,7 +93,10 @@
     },
     "defaultLocale": {
       "type": "string",
-      "enum": ["hu", "en"]
+      "enum": [
+        "hu",
+        "en"
+      ]
     },
     "statLabels": {
       "type": "object",
@@ -86,7 +116,9 @@
             "minLength": 1
           }
         },
-        "required": ["hu"],
+        "required": [
+          "hu"
+        ],
         "additionalProperties": false
       }
     },
@@ -111,10 +143,20 @@
         },
         "font": {
           "type": "string",
-          "enum": ["system", "serif", "mono"]
+          "enum": [
+            "system",
+            "serif",
+            "mono"
+          ]
         }
       },
-      "required": ["background", "surface", "accent", "text", "font"],
+      "required": [
+        "background",
+        "surface",
+        "accent",
+        "text",
+        "font"
+      ],
       "additionalProperties": false
     },
     "characterStatMap": {
@@ -125,12 +167,21 @@
       },
       "additionalProperties": {
         "type": "string",
-        "enum": ["agility", "knowledge", "resolve", "presence"]
+        "enum": [
+          "agility",
+          "knowledge",
+          "resolve",
+          "presence"
+        ]
       }
     },
     "characterMode": {
       "type": "string",
-      "enum": ["preset", "custom", "both"]
+      "enum": [
+        "preset",
+        "custom",
+        "both"
+      ]
     },
     "cover": {
       "type": "string",

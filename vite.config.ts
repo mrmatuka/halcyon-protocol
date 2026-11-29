@@ -4,6 +4,7 @@ import react from '@vitejs/plugin-react';
 
 export default defineConfig({
   base: process.env.GITHUB_ACTIONS ? '/halcyon-protocol/' : '/',
+  build: { manifest: 'asset-manifest.json' },
   plugins: [react()],
   test: {
     environment: 'jsdom',

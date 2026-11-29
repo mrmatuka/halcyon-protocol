@@ -64,6 +64,9 @@ export function validateContent(
   };
   const checkCondition = (c: Condition, path: string): void => {
     switch (c.type) {
+      case 'hero':
+        if (!heroIds.includes(c.heroId)) add(path, `Unknown hero: ${c.heroId}`);
+        return;
       case 'hasItem':
         return checkItem(c.itemId, `${path}.itemId`);
       case 'statAtLeast':

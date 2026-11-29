@@ -18,6 +18,145 @@
           {
             "type": "object",
             "properties": {
+              "chapter": {
+                "type": "object",
+                "properties": {
+                  "hu": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "en": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "hu"
+                ],
+                "additionalProperties": false
+              },
+              "compact": {
+                "type": "boolean"
+              },
+              "place": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9_]*$"
+                  },
+                  "title": {
+                    "type": "object",
+                    "properties": {
+                      "hu": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "en": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "required": [
+                      "hu"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "x": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "y": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 100
+                  }
+                },
+                "required": [
+                  "id",
+                  "title",
+                  "x",
+                  "y"
+                ],
+                "additionalProperties": false
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "object",
+                      "properties": {
+                        "hu": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "en": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "required": [
+                        "hu"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "text": {
+                      "type": "object",
+                      "properties": {
+                        "hu": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "en": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "required": [
+                        "hu"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "document",
+                        "testimony"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "title",
+                    "text",
+                    "kind"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "hints": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "hu": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "en": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "hu"
+                  ],
+                  "additionalProperties": false
+                }
+              },
               "kind": {
                 "type": "string",
                 "const": "scene"
@@ -73,7 +212,11 @@
                                     "maximum": 9007199254740991
                                   }
                                 },
-                                "required": ["type", "stat", "delta"],
+                                "required": [
+                                  "type",
+                                  "stat",
+                                  "delta"
+                                ],
                                 "additionalProperties": false
                               },
                               {
@@ -88,7 +231,10 @@
                                     "pattern": "^[a-z][a-z0-9_]*$"
                                   }
                                 },
-                                "required": ["type", "itemId"],
+                                "required": [
+                                  "type",
+                                  "itemId"
+                                ],
                                 "additionalProperties": false
                               },
                               {
@@ -103,7 +249,10 @@
                                     "pattern": "^[a-z][a-z0-9_]*$"
                                   }
                                 },
-                                "required": ["type", "itemId"],
+                                "required": [
+                                  "type",
+                                  "itemId"
+                                ],
                                 "additionalProperties": false
                               },
                               {
@@ -121,7 +270,10 @@
                                     "type": "boolean"
                                   }
                                 },
-                                "required": ["type", "flag"],
+                                "required": [
+                                  "type",
+                                  "flag"
+                                ],
                                 "additionalProperties": false
                               }
                             ]
@@ -132,7 +284,11 @@
                           "pattern": "^[a-z][a-z0-9_]*$"
                         }
                       },
-                      "required": ["id", "text", "target"],
+                      "required": [
+                        "id",
+                        "text",
+                        "target"
+                      ],
                       "additionalProperties": false
                     },
                     {
@@ -157,7 +313,9 @@
                               "pattern": "^[a-z][a-z0-9_]*$"
                             }
                           },
-                          "required": ["stat"],
+                          "required": [
+                            "stat"
+                          ],
                           "additionalProperties": false
                         },
                         "success": {
@@ -184,7 +342,11 @@
                                         "maximum": 9007199254740991
                                       }
                                     },
-                                    "required": ["type", "stat", "delta"],
+                                    "required": [
+                                      "type",
+                                      "stat",
+                                      "delta"
+                                    ],
                                     "additionalProperties": false
                                   },
                                   {
@@ -199,7 +361,10 @@
                                         "pattern": "^[a-z][a-z0-9_]*$"
                                       }
                                     },
-                                    "required": ["type", "itemId"],
+                                    "required": [
+                                      "type",
+                                      "itemId"
+                                    ],
                                     "additionalProperties": false
                                   },
                                   {
@@ -214,7 +379,10 @@
                                         "pattern": "^[a-z][a-z0-9_]*$"
                                       }
                                     },
-                                    "required": ["type", "itemId"],
+                                    "required": [
+                                      "type",
+                                      "itemId"
+                                    ],
                                     "additionalProperties": false
                                   },
                                   {
@@ -232,7 +400,10 @@
                                         "type": "boolean"
                                       }
                                     },
-                                    "required": ["type", "flag"],
+                                    "required": [
+                                      "type",
+                                      "flag"
+                                    ],
                                     "additionalProperties": false
                                   }
                                 ]
@@ -243,7 +414,9 @@
                               "pattern": "^[a-z][a-z0-9_]*$"
                             }
                           },
-                          "required": ["target"],
+                          "required": [
+                            "target"
+                          ],
                           "additionalProperties": false
                         },
                         "failure": {
@@ -270,7 +443,11 @@
                                         "maximum": 9007199254740991
                                       }
                                     },
-                                    "required": ["type", "stat", "delta"],
+                                    "required": [
+                                      "type",
+                                      "stat",
+                                      "delta"
+                                    ],
                                     "additionalProperties": false
                                   },
                                   {
@@ -285,7 +462,10 @@
                                         "pattern": "^[a-z][a-z0-9_]*$"
                                       }
                                     },
-                                    "required": ["type", "itemId"],
+                                    "required": [
+                                      "type",
+                                      "itemId"
+                                    ],
                                     "additionalProperties": false
                                   },
                                   {
@@ -300,7 +480,10 @@
                                         "pattern": "^[a-z][a-z0-9_]*$"
                                       }
                                     },
-                                    "required": ["type", "itemId"],
+                                    "required": [
+                                      "type",
+                                      "itemId"
+                                    ],
                                     "additionalProperties": false
                                   },
                                   {
@@ -318,7 +501,10 @@
                                         "type": "boolean"
                                       }
                                     },
-                                    "required": ["type", "flag"],
+                                    "required": [
+                                      "type",
+                                      "flag"
+                                    ],
                                     "additionalProperties": false
                                   }
                                 ]
@@ -329,23 +515,176 @@
                               "pattern": "^[a-z][a-z0-9_]*$"
                             }
                           },
-                          "required": ["target"],
+                          "required": [
+                            "target"
+                          ],
                           "additionalProperties": false
                         }
                       },
-                      "required": ["id", "text", "check", "success", "failure"],
+                      "required": [
+                        "id",
+                        "text",
+                        "check",
+                        "success",
+                        "failure"
+                      ],
                       "additionalProperties": false
                     }
                   ]
                 }
               }
             },
-            "required": ["kind", "id", "title", "text", "choices"],
+            "required": [
+              "kind",
+              "id",
+              "title",
+              "text",
+              "choices"
+            ],
             "additionalProperties": false
           },
           {
             "type": "object",
             "properties": {
+              "chapter": {
+                "type": "object",
+                "properties": {
+                  "hu": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "en": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "hu"
+                ],
+                "additionalProperties": false
+              },
+              "compact": {
+                "type": "boolean"
+              },
+              "place": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9_]*$"
+                  },
+                  "title": {
+                    "type": "object",
+                    "properties": {
+                      "hu": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "en": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "required": [
+                      "hu"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "x": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "y": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 100
+                  }
+                },
+                "required": [
+                  "id",
+                  "title",
+                  "x",
+                  "y"
+                ],
+                "additionalProperties": false
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "object",
+                      "properties": {
+                        "hu": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "en": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "required": [
+                        "hu"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "text": {
+                      "type": "object",
+                      "properties": {
+                        "hu": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "en": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "required": [
+                        "hu"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "document",
+                        "testimony"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "title",
+                    "text",
+                    "kind"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "hints": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "hu": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "en": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "hu"
+                  ],
+                  "additionalProperties": false
+                }
+              },
               "kind": {
                 "type": "string",
                 "const": "ending"
@@ -363,21 +702,52 @@
               },
               "endingType": {
                 "type": "string",
-                "enum": ["victory", "death"]
+                "enum": [
+                  "victory",
+                  "death"
+                ]
               }
             },
-            "required": ["kind", "id", "title", "text", "endingType"],
+            "required": [
+              "kind",
+              "id",
+              "title",
+              "text",
+              "endingType"
+            ],
             "additionalProperties": false
           }
         ]
       }
     }
   },
-  "required": ["startNodeId", "deathEndingId", "nodes"],
+  "required": [
+    "startNodeId",
+    "deathEndingId",
+    "nodes"
+  ],
   "additionalProperties": false,
   "$defs": {
     "__schema0": {
       "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "hero"
+            },
+            "heroId": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*$"
+            }
+          },
+          "required": [
+            "type",
+            "heroId"
+          ],
+          "additionalProperties": false
+        },
         {
           "type": "object",
           "properties": {
@@ -390,7 +760,10 @@
               "pattern": "^[a-z][a-z0-9_]*$"
             }
           },
-          "required": ["type", "itemId"],
+          "required": [
+            "type",
+            "itemId"
+          ],
           "additionalProperties": false
         },
         {
@@ -408,7 +781,10 @@
               "type": "boolean"
             }
           },
-          "required": ["type", "flag"],
+          "required": [
+            "type",
+            "flag"
+          ],
           "additionalProperties": false
         },
         {
@@ -428,7 +804,11 @@
               "maximum": 9007199254740991
             }
           },
-          "required": ["type", "stat", "value"],
+          "required": [
+            "type",
+            "stat",
+            "value"
+          ],
           "additionalProperties": false
         },
         {
@@ -446,7 +826,10 @@
               }
             }
           },
-          "required": ["type", "conditions"],
+          "required": [
+            "type",
+            "conditions"
+          ],
           "additionalProperties": false
         },
         {
@@ -464,7 +847,10 @@
               }
             }
           },
-          "required": ["type", "conditions"],
+          "required": [
+            "type",
+            "conditions"
+          ],
           "additionalProperties": false
         },
         {
@@ -478,7 +864,10 @@
               "$ref": "#/$defs/__schema0"
             }
           },
-          "required": ["type", "condition"],
+          "required": [
+            "type",
+            "condition"
+          ],
           "additionalProperties": false
         }
       ]

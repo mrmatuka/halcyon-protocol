@@ -43,5 +43,9 @@
     "font": "serif"
   },
   "characterMode": "both",
-  "cover": "images/cover.webp"
+  "cover": "images/cover.webp",
+  "contentNote": {
+    "hu": "Felnőtteknek · kozmikus horror és gyermek eltűnése",
+    "en": "Mature · cosmic horror and a missing child"
+  }
 }

@@ -3,6 +3,8 @@ import type { Condition, GameState } from './schema';
 /** Kiértékel egy feltételt a játékállapoton. Tiszta függvény. */
 export function evaluateCondition(condition: Condition, state: GameState): boolean {
   switch (condition.type) {
+    case 'hero':
+      return state.heroId === condition.heroId;
     case 'hasItem':
       return state.items.includes(condition.itemId);
     case 'flag': {

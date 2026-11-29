@@ -9,7 +9,7 @@ describe('F5.2–F5.3 – SceneView', () => {
   const scene = sampleStory.nodes[1]; // n02_zarlat
   if (scene.kind !== 'scene') throw new Error('Expected scene');
 
-  it('megjeleníti a csomópont címét, szövegét, illusztráció helyét és csak az elérhető választásokat', async () => {
+  it('megjeleníti a csomópont címét, szövegét, kép nélküli elrendezést és csak az elérhető választásokat', async () => {
     const user = userEvent.setup();
     const onChoose = vi.fn();
     const visibleOnly: Choice[] = [scene.choices[0]]; // c_kartya rejtve
@@ -26,7 +26,7 @@ describe('F5.2–F5.3 – SceneView', () => {
 
     expect(screen.getByRole('heading', { name: 'Zárlat' })).toBeInTheDocument();
     expect(screen.getByText('Lezár az ajtó.')).toBeInTheDocument();
-    expect(screen.getByTestId('scene-illustration')).toBeInTheDocument();
+    expect(screen.queryByTestId('scene-illustration')).not.toBeInTheDocument();
 
     expect(screen.getByRole('button', { name: /Futsz/i })).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /Kártyával nyitod/i })).not.toBeInTheDocument();

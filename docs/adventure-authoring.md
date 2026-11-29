@@ -18,6 +18,16 @@ Készíts egy ZIP-et az alábbi fájlokkal közvetlenül az archívum gyökeréb
 
 A `theme` mezőben adj meg hatjegyű hex színt `background`, `surface`, `accent` és `text` kulcshoz, illetve `system`, `serif` vagy `mono` értéket `font`-ként. A szöveg és háttér kontrasztját ellenőrizd.
 
+## Opcionális olvasói adatok
+
+- A jelenet `chapter` mezője a felvonás kétnyelvű címe. Az azonos felvonás jelenetei ugyanazt a címet kapják.
+- A `compact: true` jelölésű rövid átvezető szövege a következő jelenettel együtt jelenhet meg. Az átvezetőnek egyetlen feltétel és hatás nélküli döntése legyen.
+- A `place` mező `id`, kétnyelvű `title`, valamint `x` és `y` százalékos koordinátája jeleníti meg a helyszínt a térképen. Azonos helyszínhez ugyanazokat az adatokat használd.
+- Az `evidence` elemeinek `title` és `text` mezője kétnyelvű. A `kind` értéke `document` vagy `testimony`. Csak a jelenetben megszerzett információ kerüljön ide.
+- A `hints` kétnyelvű tippek listája. Az utolsó elem a külön megnyitható megoldás.
+- A `hero` feltétel a `heroId` mezővel a megadott hősre korlátoz egy döntést. Minden játékosnak maradjon továbbjutási útja.
+- A manifest opcionális `contentNote` mezője a polcon megjelenő kétnyelvű tartalmi jelzés.
+
 ## Közös szabályok
 
 - A Kalandpolcon az előre megírt hősök és a saját karakter egyaránt választhatók. Új kalandhoz adj legalább egy névvel, leírással és képességgel rendelkező hőst, és állítsd a `characterMode` értékét `"both"`-ra. A régebbi csomagok is importálhatók.
