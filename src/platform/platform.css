@@ -259,11 +259,6 @@
     align-items: start;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .book-cover {
-    transition: none;
-  }
-}
 
 .player-storage-notice {
   color: var(--accent);

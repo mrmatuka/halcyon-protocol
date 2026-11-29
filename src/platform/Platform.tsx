@@ -57,6 +57,14 @@ async function adventureProgress(entry: CatalogEntry) {
   return { entry, unfinished: unfinished?.metadata };
 }
 
+function BookArt({ coverUrl, title }: { coverUrl?: string; title: string }) {
+  return coverUrl ? (
+    <img src={coverUrl} alt="" loading="lazy" />
+  ) : (
+    <span className="book-emblem" aria-hidden="true">{title.slice(0, 1)}</span>
+  );
+}
+
 function AdventureCard({
   adventure,
   onPlay,
@@ -73,7 +81,7 @@ function AdventureCard({
   };
   const title = localizedLabel(manifest.title, locale);
   return (
-    <article className="shelf-book">
+    <article className="book-card">
       <button
         type="button"
         className="book-cover"
@@ -81,17 +89,14 @@ function AdventureCard({
         aria-describedby={`book-${manifest.id}`}
         onClick={onPlay}
       >
-        {coverUrl ? (
-          <img src={coverUrl} alt="" loading="lazy" />
-        ) : (
-          <span className="book-emblem" aria-hidden="true">{title.slice(0, 1)}</span>
-        )}
+        <BookArt coverUrl={coverUrl} title={title} />
       </button>
-      <div className="shelf-book__caption">
-        <h2 id={`book-${manifest.id}`}>{title}</h2>
-        <p className="shelf-book__genre">{localizedLabel(manifest.genre, locale)}</p>
+      <div className="book-card__caption">
+        <h2 id={`book-${manifest.id}`} title={title}>{title}</h2>
+        <p className="book-card__genre" title={localizedLabel(manifest.genre, locale)}>
+          {localizedLabel(manifest.genre, locale)}
+        </p>
         <p>{difficulty[manifest.difficulty]} · {manifest.minutes} {t('perc', 'min')}</p>
-        {manifest.contentNote && <p>{localizedLabel(manifest.contentNote, locale)}</p>}
       </div>
     </article>
   );
@@ -478,14 +483,16 @@ export function Platform() {
             {busy && <p role="status">{isHu ? 'Kaland betöltése…' : 'Loading adventure…'}</p>}
             {error && <p role="alert" className="error-text">{error}</p>}
             {ongoing.length > 0 ? (
-              <div className="comic-resume__grid" data-count={Math.min(ongoing.length, 3)}>
+              <div className="book-grid">
                 {ongoing.map(({ entry, save }) => {
                   const title = localizedLabel(entry.manifest.title, locale);
                   return (
-                    <article className="comic-resume__cover" key={entry.manifest.id}>
-                      {entry.coverUrl && <img src={entry.coverUrl} alt="" />}
-                      <div className="comic-resume__caption">
-                        <h2>{title}</h2>
+                    <article className="book-card" key={entry.manifest.id}>
+                      <div className="book-cover" aria-hidden="true">
+                        <BookArt coverUrl={entry.coverUrl} title={title} />
+                      </div>
+                      <div className="book-card__caption">
+                        <h2 title={title}>{title}</h2>
                         <OfflineBook entry={entry} statusOnly />
                         <button
                           type="button"
@@ -570,7 +577,7 @@ export function Platform() {
                 {error}
               </p>
             )}
-            <div className="shelf-grid">
+            <div className="book-grid">
               {ready &&
                 visibleAdventures.map((entry) => (
                   <AdventureCard

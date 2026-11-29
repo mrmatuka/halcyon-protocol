@@ -277,6 +277,9 @@ export function App({
               ? localizedLabel(manifest.description, locale)
               : t('Elágazó, interaktív kalandjáték.', 'An interactive branching adventure.')}
           </p>
+          {manifest?.contentNote && (
+            <p className="muted">{localizedLabel(manifest.contentNote, locale)}</p>
+          )}
           {knownEndings.length > 0 && (
             <details className="journey-panel">
               <summary>{t('Befejezésalbum', 'Ending album')} · {knownEndings.length} / {content.story.nodes.filter((node) => node.kind === 'ending').length}</summary>

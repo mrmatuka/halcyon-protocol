@@ -7,7 +7,7 @@ test('az alkalmazás betölt és megjeleníti a címet', async ({ page }) => {
 });
 
 test('az automatikus indítás csak a folyamatban lévő könyveket mutatja, a legfrissebbel elöl', async ({ page }) => {
-  await page.setViewportSize({ width: 393, height: 780 });
+  await page.setViewportSize({ width: 393, height: 530 });
   await openKalandpolc(page);
   const nav = page.getByRole('navigation', { name: 'Fő navigáció' });
   await expect(nav.getByRole('button')).toHaveText(['Kalandpolc', 'Folytatás', 'Beállítások']);
@@ -41,9 +41,10 @@ test('az automatikus indítás csak a folyamatban lévő könyveket mutatja, a l
   await expect(covers.getByRole('heading')).toHaveText(['A ködlámpás őre', 'Csendes Jel']);
   const first = await covers.first().boundingBox();
   const second = await covers.last().boundingBox();
-  expect(first?.height).toBe(second?.height);
+  expect(first!.height).toBeGreaterThan(second!.height);
   expect(first!.height).toBeLessThan(single!.height);
   await expect(covers.last().getByRole('button')).toBeInViewport();
+  await page.setViewportSize({ width: 393, height: 330 });
   const resumeHeading = page.getByRole('heading', { name: 'Folytatás', exact: true });
   const initialHeading = (await resumeHeading.boundingBox())!;
   await page.evaluate(() => window.scrollTo(0, 250));
