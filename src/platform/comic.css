@@ -527,45 +527,38 @@
 
 .book-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: start;
   gap: clamp(0.5rem, 2vw, 1.15rem);
   padding: clamp(0.5rem, 2vw, 1.15rem);
 }
 
+.book-grid:is([data-shelf-layout='album'], [data-shelf-layout='panels']) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
 @media (min-width: 660px) {
-  .book-grid {
+  .book-grid[data-shelf-layout='album'] {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
 @media (min-width: 920px) {
-  .book-grid {
+  .book-grid[data-shelf-layout='album'] {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .book-grid[data-shelf-layout='index'] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 .book-card {
-  --cover-ratio: 5 / 6;
+  --cover-ratio: 10 / 9;
+  isolation: isolate;
   min-width: 0;
   border: 2px solid #684657;
   border-radius: 0.55rem;
   background: #fff4e3;
   box-shadow: 0 2px 0 #684657;
-}
-
-/* Offset the taller covers from row to row on the two-column layout. */
-@media (max-width: 659px) {
-  .book-card:nth-child(4n + 2),
-  .book-card:nth-child(4n + 3) {
-    --cover-ratio: 1 / 1;
-  }
-}
-
-@media (min-width: 660px) {
-  .book-card:nth-child(even) {
-    --cover-ratio: 1 / 1;
-  }
 }
 
 .book-card:focus-within {
@@ -600,29 +593,6 @@ button.book-cover {
   width: 100%;
   height: 100%;
   object-fit: cover;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .book-cover {
-      view-timeline-name: --book-cover;
-    }
-
-    .book-cover img {
-      animation: book-cover-settle linear both;
-      animation-timeline: --book-cover;
-      animation-range: entry 0% entry 100%;
-    }
-
-    @keyframes book-cover-settle {
-      from {
-        transform: scale(1.045);
-      }
-      to {
-        transform: scale(1);
-      }
-    }
-  }
 }
 
 .book-emblem {
@@ -666,6 +636,179 @@ button.book-cover {
 
 .book-card__genre {
   font-weight: 700;
+}
+
+/* Catalog rows leave more room for long titles without enlarging the covers. */
+[data-shelf-layout='index'] .book-card {
+  display: grid;
+  grid-template-columns: minmax(4.5rem, 28%) minmax(0, 1fr);
+}
+
+[data-shelf-layout='index'] .book-cover {
+  min-height: clamp(6rem, 28vw, 9rem);
+  height: 100%;
+  aspect-ratio: auto;
+  border-radius: 0.4rem 0 0 0.4rem;
+}
+
+[data-shelf-layout='index'] .book-card__caption {
+  align-content: center;
+  border-top: 0;
+  border-inline-start: 2px solid #684657;
+}
+
+[data-shelf-layout='feature'] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+[data-shelf-layout='feature'] .book-card:first-child {
+  grid-column: 1 / -1;
+  --cover-ratio: 8 / 5;
+}
+
+[data-shelf-layout='feature'] .book-card:first-child .book-cover {
+  max-height: 22rem;
+}
+
+[data-shelf-layout='feature'] .book-card:not(:first-child) {
+  --cover-ratio: 1 / 1;
+}
+
+@media (max-width: 380px) {
+  [data-shelf-layout='feature'] .book-card:not(:first-child) .book-card__caption {
+    padding-inline: 0.35rem;
+  }
+}
+
+[data-shelf-layout='panels'] .book-card {
+  display: grid;
+  grid-template-areas: 'panel';
+  --cover-ratio: 1 / 1;
+}
+
+[data-shelf-layout='panels'] .book-card:is(:nth-child(4n + 1), :nth-child(4n)) {
+  grid-column: 1 / -1;
+  --cover-ratio: 5 / 2;
+}
+
+[data-shelf-layout='panels'] .book-cover {
+  grid-area: panel;
+  min-height: 9rem;
+  max-height: 17rem;
+  border-radius: 0.4rem;
+}
+
+[data-shelf-layout='panels'] .book-card__caption {
+  grid-area: panel;
+  align-self: end;
+  z-index: 1;
+  pointer-events: none;
+  border: 0;
+  border-radius: 0 0 0.4rem 0.4rem;
+  padding-top: 1.3rem;
+  background: linear-gradient(0deg, #211123 28%, #211123ed 65%, transparent);
+}
+
+[data-shelf-layout='panels'] .book-card__caption :is(h2, p) {
+  color: #fff4e3;
+}
+
+[data-shelf-layout='strips'] .book-cover {
+  height: clamp(6rem, 25vw, 11rem);
+  aspect-ratio: auto;
+}
+
+[data-shelf-layout='strips'] .book-card__caption {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+[data-shelf-layout='strips'] .book-card__caption h2 {
+  position: absolute;
+  inset: auto 0 100%;
+  margin: 0;
+  padding: 0.45rem 0.6rem;
+  color: #fff4e3;
+  background: #211123e8;
+  pointer-events: none;
+}
+
+.book-carousel__track {
+  --card-width: min(76%, 25rem);
+  position: relative;
+  display: flex;
+  gap: 0.65rem;
+  padding-block: 0.6rem;
+  padding-inline: calc((100% - var(--card-width)) / 2);
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: thin;
+  scroll-snap-type: x mandatory;
+}
+
+.book-carousel__track .book-card {
+  flex: 0 0 auto;
+  /* Percentages here resolve against the track's content box, which is one card wide. */
+  width: 100%;
+  align-self: start;
+  scroll-snap-align: center;
+  --cover-ratio: 4 / 5;
+}
+
+.book-carousel__controls {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0.4rem 0.5rem 0.85rem;
+}
+
+.book-carousel__controls > button {
+  min-width: 44px;
+  flex: none;
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+.book-carousel__thumbs {
+  display: flex;
+  min-width: 0;
+  gap: 0.3rem;
+  padding: 0.2rem;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.book-carousel__thumbs button {
+  position: relative;
+  flex: 0 0 44px;
+  height: 52px;
+  overflow: hidden;
+  padding: 0;
+  background: #39223d;
+  color: var(--comic-paper);
+  border: 2px solid #684657;
+  border-radius: 0.35rem;
+  cursor: pointer;
+}
+
+.book-carousel__thumbs img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.book-carousel__thumbs .book-emblem {
+  font-size: 1.2rem;
+}
+
+.book-carousel__thumbs [aria-current='true'] {
+  border-color: #873f1f;
+  box-shadow: 0 0 0 2px var(--accent);
 }
 
 .offline-book {

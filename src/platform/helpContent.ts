@@ -109,10 +109,18 @@ export const helpTopics: readonly GuideTopic[] = [
         ],
       },
       {
+        icon: 'settings',
+        title: ['Polc elrendezése', 'Shelf layout'],
+        text: [
+          'A Beállítások → Polc elrendezése listában hat nézet közül választhatsz. Az Albumrács az alapértelmezett. A választás azonnal érvényes a Kalandpolcon, és ezen a böngészőn megmarad. A Lapozható polcon húzd oldalra a borítókat, használd a nyilakat, vagy koppints az alsó kis borítókra. A Kiemelt borító a találatok első könyvét mutatja nagyban.',
+          'In Settings → Shelf layout, choose from six layouts. Album grid is the default. The shelf updates immediately, and the choice is saved in this browser. On Swipeable shelf, swipe sideways, use the arrows, or select a thumbnail. Featured cover shows the first matching book in a larger format.',
+        ],
+      },
+      {
         title: ['Borító és kaland adatlapja', 'Cover and adventure details'],
         text: [
-          'A változó magasságú borítók alatt a cím, a műfaj, a nehézség és a játékidő látható. A cím és a műfaj legfeljebb két-két sort foglal. Koppints a borítóra a teljes leírás, az esetleges tartalmi jelzés és az indítómenü megnyitásához. Ha van mentésed, az adatlap Folytatás gombja betölti a legfrissebbet. A Betöltés gombbal másik mentést is választhatsz.',
-          'Below each cover you can see the title, genre, difficulty, and play time. The title and genre take up to two lines each. Select a cover to open the full description, any content advisory, and the start menu. When a save is available, Continue on the details page loads the latest one. Select Load to choose a different save.',
+          'A borítók mellett vagy alatt látható a műfaj, a nehézség és a játékidő. A cím elrendezéstől függően a borítón is megjelenhet. A cím és a műfaj legfeljebb két-két sort foglal. Koppints a borítóra a teljes leírás, az esetleges tartalmi jelzés és az indítómenü megnyitásához. Ha van mentésed, az adatlap Folytatás gombja betölti a legfrissebbet. A Betöltés gombbal másik mentést is választhatsz.',
+          'The genre, difficulty, and play time appear next to or below the cover. Depending on the layout, the title may appear over the cover. The title and genre take up to two lines each. Select a cover to open the full description, any content advisory, and the start menu. When a save is available, Continue on the details page loads the latest one. Select Load to choose a different save.',
         ],
       },
       {

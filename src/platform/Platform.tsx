@@ -1,6 +1,8 @@
 import { playerStorage } from '../persistence/playerStorage';
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { BackupPanel } from './BackupPanel';
+import { Bookshelf } from './Bookshelf';
+import { readShelfLayout, shelfLayoutKey, shelfLayouts } from './shelfLayouts';
 import { OfflineBook } from './OfflineBook';
 import { App } from '../ui/App';
 import { ComicIcon } from '../ui/components/ComicIcon';
@@ -19,7 +21,7 @@ import { AdventureEditor } from './AdventureEditor';
 import { HelpGuide } from './HelpGuide';
 import { WelcomeDialog } from './WelcomeDialog';
 import { brandName } from './brand';
-import { Language, useLanguage } from './language';
+import { Language } from './language';
 import { listImportedAdventures, importAdventure, saveImportedAdventure } from './packages';
 import { adventureSaves, migrateSilentSignalSaves } from './saves';
 import authoringGuide from '../../docs/adventure-authoring.md?url';
@@ -57,57 +59,13 @@ async function adventureProgress(entry: CatalogEntry) {
   return { entry, unfinished: unfinished?.metadata };
 }
 
-function BookArt({ coverUrl, title }: { coverUrl?: string; title: string }) {
-  return coverUrl ? (
-    <img src={coverUrl} alt="" loading="lazy" />
-  ) : (
-    <span className="book-emblem" aria-hidden="true">{title.slice(0, 1)}</span>
-  );
-}
-
-function AdventureCard({
-  adventure,
-  onPlay,
-}: {
-  adventure: CatalogEntry;
-  onPlay: () => void;
-}) {
-  const { manifest, coverUrl } = adventure;
-  const { locale, t } = useLanguage();
-  const difficulty = {
-    easy: t('Könnyű', 'Easy'),
-    normal: t('Normál', 'Normal'),
-    hard: t('Nehéz', 'Hard'),
-  };
-  const title = localizedLabel(manifest.title, locale);
-  return (
-    <article className="book-card">
-      <button
-        type="button"
-        className="book-cover"
-        aria-label={t('Kaland megnyitása', 'Open adventure')}
-        aria-describedby={`book-${manifest.id}`}
-        onClick={onPlay}
-      >
-        <BookArt coverUrl={coverUrl} title={title} />
-      </button>
-      <div className="book-card__caption">
-        <h2 id={`book-${manifest.id}`} title={title}>{title}</h2>
-        <p className="book-card__genre" title={localizedLabel(manifest.genre, locale)}>
-          {localizedLabel(manifest.genre, locale)}
-        </p>
-        <p>{difficulty[manifest.difficulty]} · {manifest.minutes} {t('perc', 'min')}</p>
-      </div>
-    </article>
-  );
-}
-
 export function Platform() {
   const [locale, setLocale] = useState<Locale>(() =>
     playerStorage.getItem(localeKey) === 'en' ? 'en' : 'hu',
   );
   const [section, setSection] = useState<Section>();
   const [startupView, setStartupView] = useState(readStartupView);
+  const [shelfLayout, setShelfLayout] = useState(() => readShelfLayout(playerStorage.getItem(shelfLayoutKey)));
   const [settingsOpen, setSettingsOpen] = useState(false);
   const settingsButton = useRef<HTMLButtonElement>(null);
   const [welcomeOpen, setWelcomeOpen] = useState(() => playerStorage.getItem(localeKey) === null);
@@ -355,6 +313,18 @@ export function Platform() {
               ))}
             </fieldset>
             <label>
+              {isHu ? 'Polc elrendezése' : 'Shelf layout'}
+              <select value={shelfLayout} onChange={(event) => {
+                const layout = readShelfLayout(event.target.value);
+                playerStorage.setItem(shelfLayoutKey, layout);
+                setShelfLayout(layout);
+              }}>
+                {Object.entries(shelfLayouts).map(([value, label]) => (
+                  <option key={value} value={value}>{label[locale]}</option>
+                ))}
+              </select>
+            </label>
+            <label>
               {isHu ? 'Nyelv' : 'Language'}{' '}
               <select value={locale} onChange={(event) => setLocale(event.target.value as Locale)}>
                 <option value="hu">Magyar</option>
@@ -575,18 +545,18 @@ export function Platform() {
                 {error}
               </p>
             )}
-            <div className="book-grid">
-              {ready &&
-                visibleAdventures.map((entry) => (
-                  <AdventureCard
-                    key={entry.manifest.id}
-                    adventure={entry}
-                    onPlay={() => {
-                      if (!busy) void openAdventure(entry, 'play');
-                    }}
-                  />
-                ))}
-            </div>
+            {ready && visibleAdventures.length > 0 && (
+              <Bookshelf
+                key={shelfLayout === 'carousel'
+                  ? JSON.stringify(visibleAdventures.map(({ manifest }) => manifest.id))
+                  : shelfLayout}
+                entries={visibleAdventures}
+                layout={shelfLayout}
+                onPlay={(entry) => {
+                  if (!busy) void openAdventure(entry, 'play');
+                }}
+              />
+            )}
             {ready && !visibleAdventures.length && (
               <p>{isHu ? 'Nincs találat.' : 'No adventures found.'}</p>
             )}
