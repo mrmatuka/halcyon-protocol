@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useMemo, useReducer, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useReducer, useState } from 'react';
 import type { RngState } from '../engine/rng';
 import { MANUAL_SLOT_IDS } from '../persistence/saveRepository';
 import { forkRun, readDiscoveries, recordDiscovery } from '../platform/discoveries';
@@ -39,8 +39,6 @@ export interface AppProps {
   onCreateCharacter?: () => void;
   journalOpen?: boolean;
   onJournalChange?: (open: boolean) => void;
-  onPlayingChange?: (playing: boolean) => void;
-  readerSettings?: ReactNode;
   resolveIllustration?: (nodeId: string) => { url: string; alt: string } | undefined;
 }
 
@@ -56,8 +54,6 @@ export function App({
   onCreateCharacter,
   journalOpen,
   onJournalChange,
-  onPlayingChange,
-  readerSettings,
   resolveIllustration,
 }: AppProps) {
   const { locale, t } = useLanguage();
@@ -140,10 +136,6 @@ export function App({
   const image = currentNode ? resolveIllustration?.(currentNode.id) : undefined;
   const playing = ui.screen === 'playing';
   const sampleFinished = sampleLimit !== undefined && (ui.gameState?.timeline?.length ?? 0) >= sampleLimit;
-
-  useLayoutEffect(() => {
-    onPlayingChange?.(playing);
-  }, [onPlayingChange, playing]);
 
   // Automentés minden állapotváltozás után játék közben
   useEffect(() => {
@@ -415,20 +407,17 @@ export function App({
               <ComicIcon name="back" />
             </button>
             <span>{showJournal ? t('Napló', 'Journal') : title}</span>
-            <div className="comic-reader-tools">
-              {!showJournal && (
-                <button
-                  type="button"
-                  className="comic-icon-button comic-reader-journal"
-                  aria-label={t('Napló megnyitása', 'Open journal')}
-                  onClick={() => setJournalOpen(true)}
-                >
-                  <ComicIcon name="book" />
-                  <small>{t('Napló', 'Journal')}</small>
-                </button>
-              )}
-              {readerSettings}
-            </div>
+            {!showJournal && (
+              <button
+                type="button"
+                className="comic-icon-button comic-reader-journal"
+                aria-label={t('Napló megnyitása', 'Open journal')}
+                onClick={() => setJournalOpen(true)}
+              >
+                <ComicIcon name="book" />
+                <small>{t('Napló', 'Journal')}</small>
+              </button>
+            )}
           </header>
 
           {ui.error && (

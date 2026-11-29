@@ -9,7 +9,7 @@ test('az automatikus indítás csak a folyamatban lévő könyveket mutatja, a l
   await page.setViewportSize({ width: 393, height: 780 });
   await page.goto('/');
   const nav = page.getByRole('navigation', { name: 'Fő navigáció' });
-  await expect(nav.getByRole('button')).toHaveText(['Kalandpolc', 'Folytatás']);
+  await expect(nav.getByRole('button')).toHaveText(['Kalandpolc', 'Folytatás', 'Beállítások']);
   await expect(nav.getByRole('button', { name: 'Kalandpolc' })).toHaveAttribute('aria-current', 'page');
 
   const start = async (title: string) => {
