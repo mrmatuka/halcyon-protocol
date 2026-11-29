@@ -776,6 +776,75 @@
   font-size: 0.85rem;
 }
 
+.travelled-graph__controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-block: 0.75rem;
+}
+
+.travelled-graph__controls [aria-pressed='true'],
+.travelled-graph__node[aria-current='step'] {
+  border-color: var(--accent);
+  background: var(--surface-elevated);
+}
+
+.travelled-graph__scroll {
+  max-block-size: 52vh;
+  overflow-y: auto;
+}
+
+.travelled-graph__plot {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+}
+
+.travelled-graph__plot svg {
+  color: var(--accent);
+}
+
+.travelled-graph__nodes {
+  display: grid;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.travelled-graph__nodes li {
+  display: grid;
+  align-content: center;
+  padding-inline-end: 0.3rem;
+}
+
+.travelled-graph__node {
+  display: grid;
+  text-align: start;
+  min-width: 0;
+}
+
+.travelled-graph__title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.travelled-graph__accessible-edge {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.travelled-graph__preview {
+  margin-block-start: 1rem;
+  border-block-start: 1px solid var(--border);
+  overflow-wrap: anywhere;
+}
+
 .comic-journal h2 {
   margin: 0.6rem 0 0.45rem;
   border-bottom: 2px solid var(--border);

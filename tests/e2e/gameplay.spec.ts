@@ -167,4 +167,16 @@ test('a felfedezési sáv és a térkép mentés után is a bejárt jeleneteket 
   await page.getByRole('button', { name: 'Térkép', exact: true }).click();
   await expect(route.getByRole('listitem')).toHaveCount(3);
   await expect(route.locator('[aria-current="step"]')).toContainText('A csónak feneke');
+
+  await page.getByRole('button', { name: 'Útvonalgráf', exact: true }).click();
+  const graph = page.getByRole('list', { name: 'Felfedezett útvonalgráf', exact: true });
+  await expect(graph.getByRole('listitem')).toHaveCount(3);
+  await expect(graph.locator('[aria-current="step"]')).toContainText('A csónak feneke');
+  await expect(graph.getByRole('button', { name: 'A köd őre', exact: true })).toHaveCount(0);
+  await graph.getByRole('button', { name: 'A part', exact: true }).click();
+  await expect(page.getByRole('region', { name: 'A part', exact: true })).toContainText(
+    'A világítótorony kialszik.',
+  );
+  await expect(graph.locator('[aria-current="step"]')).toContainText('A csónak feneke');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
 });
