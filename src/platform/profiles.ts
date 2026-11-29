@@ -75,7 +75,7 @@ const profileSchema = z
     'The character exceeds its point budget or attribute cap.',
   );
 export type Profile = z.infer<typeof profileSchema>;
-const profilesSchema = z.strictObject({
+export const profilesSchema = z.strictObject({
   version: z.literal(1),
   profiles: z.array(profileSchema),
   defaultId: z.string().nullable(),

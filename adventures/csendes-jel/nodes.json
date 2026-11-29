@@ -18,7 +18,20 @@
           "text": "Megkerülöd a főzsilipet, és bemászol a jeges szervizaknába",
           "target": "n03_szervizakna"
         }
-      ]
+      ],
+      "place": {
+        "id": "leszallo",
+        "title": {
+          "hu": "Leszállóhely",
+          "en": "Landing site"
+        },
+        "x": 25,
+        "y": 83
+      },
+      "chapter": {
+        "hu": "Érkezés",
+        "en": "Arrival"
+      }
     },
     {
       "kind": "scene",
@@ -36,7 +49,20 @@
           "text": "Figyelmen kívül hagyod MÁRÁ-t, és a lakókörlet felé indulsz",
           "target": "n05_lakokorlet"
         }
-      ]
+      ],
+      "place": {
+        "id": "zsilip",
+        "title": {
+          "hu": "Főzsilip",
+          "en": "Main airlock"
+        },
+        "x": 48,
+        "y": 72
+      },
+      "chapter": {
+        "hu": "Érkezés",
+        "en": "Arrival"
+      }
     },
     {
       "kind": "scene",
@@ -47,20 +73,47 @@
         {
           "id": "c_n03_kuszik",
           "text": "Átküzdesz magad a jeges szűkületen és megszerzed a Hőpatront",
-          "check": { "stat": "kitartas" },
+          "check": {
+            "stat": "kitartas"
+          },
           "success": {
-            "effects": [{ "type": "addItem", "itemId": "hopatron" }],
+            "effects": [
+              {
+                "type": "addItem",
+                "itemId": "hopatron"
+              }
+            ],
             "target": "n05_lakokorlet"
           },
           "failure": {
             "effects": [
-              { "type": "changeStat", "stat": "eletero", "delta": -4 },
-              { "type": "addItem", "itemId": "hopatron" }
+              {
+                "type": "changeStat",
+                "stat": "eletero",
+                "delta": -4
+              },
+              {
+                "type": "addItem",
+                "itemId": "hopatron"
+              }
             ],
             "target": "n05_lakokorlet"
           }
         }
-      ]
+      ],
+      "place": {
+        "id": "szerviz",
+        "title": {
+          "hu": "Szervizakna",
+          "en": "Service shaft"
+        },
+        "x": 25,
+        "y": 64
+      },
+      "chapter": {
+        "hu": "Érkezés",
+        "en": "Arrival"
+      }
     },
     {
       "kind": "scene",
@@ -71,16 +124,36 @@
         {
           "id": "c_n04_naplo",
           "text": "Feltöröd a labor termináljának zárolt naplóit",
-          "check": { "stat": "technika" },
+          "check": {
+            "stat": "technika"
+          },
           "success": {
-            "effects": [{ "type": "setFlag", "flag": "mara_lie" }],
+            "effects": [
+              {
+                "type": "setFlag",
+                "flag": "mara_lie"
+              }
+            ],
             "target": "n06_folyoso"
           },
           "failure": {
             "target": "n06_folyoso"
           }
         }
-      ]
+      ],
+      "place": {
+        "id": "labor",
+        "title": {
+          "hu": "Labor",
+          "en": "Laboratory"
+        },
+        "x": 75,
+        "y": 61
+      },
+      "chapter": {
+        "hu": "Érkezés",
+        "en": "Arrival"
+      }
     },
     {
       "kind": "scene",
@@ -92,12 +165,31 @@
           "id": "c_n05_tovabb",
           "text": "Magadhoz veszed a Parancsnoki kártyát és továbbmész a központi folyosóra",
           "effects": [
-            { "type": "setFlag", "flag": "log_hajnal" },
-            { "type": "addItem", "itemId": "parancsnoki_kartya" }
+            {
+              "type": "setFlag",
+              "flag": "log_hajnal"
+            },
+            {
+              "type": "addItem",
+              "itemId": "parancsnoki_kartya"
+            }
           ],
           "target": "n06_folyoso"
         }
-      ]
+      ],
+      "place": {
+        "id": "lako",
+        "title": {
+          "hu": "Lakókörlet",
+          "en": "Living quarters"
+        },
+        "x": 24,
+        "y": 38
+      },
+      "chapter": {
+        "hu": "Érkezés",
+        "en": "Arrival"
+      }
     },
     {
       "kind": "scene",
@@ -120,7 +212,20 @@
           "text": "Benézel az orvosi blokkba — mintha bentről kaparászás hallatszana",
           "target": "n09_orvosi"
         }
-      ]
+      ],
+      "place": {
+        "id": "folyoso",
+        "title": {
+          "hu": "Központi folyosó",
+          "en": "Central corridor"
+        },
+        "x": 50,
+        "y": 49
+      },
+      "chapter": {
+        "hu": "Az állomás",
+        "en": "The station"
+      }
     },
     {
       "kind": "scene",
@@ -131,16 +236,36 @@
         {
           "id": "c_n07_vizsgalat",
           "text": "Dekódolod a vészjeladó naplóját",
-          "check": { "stat": "technika" },
+          "check": {
+            "stat": "technika"
+          },
           "success": {
-            "effects": [{ "type": "setFlag", "flag": "signal_truth" }],
+            "effects": [
+              {
+                "type": "setFlag",
+                "flag": "signal_truth"
+              }
+            ],
             "target": "n10_mara_hivas"
           },
           "failure": {
             "target": "n10_mara_hivas"
           }
         }
-      ]
+      ],
+      "place": {
+        "id": "ado",
+        "title": {
+          "hu": "Adótorony",
+          "en": "Relay tower"
+        },
+        "x": 78,
+        "y": 23
+      },
+      "chapter": {
+        "hu": "Az állomás",
+        "en": "The station"
+      }
     },
     {
       "kind": "scene",
@@ -151,20 +276,47 @@
         {
           "id": "c_n08_omlas",
           "text": "Félreveted magad az omló kristálytömb elől",
-          "check": { "stat": "reflex" },
+          "check": {
+            "stat": "reflex"
+          },
           "success": {
-            "effects": [{ "type": "setFlag", "flag": "saw_glass" }],
+            "effects": [
+              {
+                "type": "setFlag",
+                "flag": "saw_glass"
+              }
+            ],
             "target": "n10_mara_hivas"
           },
           "failure": {
             "effects": [
-              { "type": "changeStat", "stat": "eletero", "delta": -5 },
-              { "type": "setFlag", "flag": "saw_glass" }
+              {
+                "type": "changeStat",
+                "stat": "eletero",
+                "delta": -5
+              },
+              {
+                "type": "setFlag",
+                "flag": "saw_glass"
+              }
             ],
             "target": "n10_mara_hivas"
           }
         }
-      ]
+      ],
+      "place": {
+        "id": "furo",
+        "title": {
+          "hu": "Fúróakna",
+          "en": "Drill shaft"
+        },
+        "x": 24,
+        "y": 25
+      },
+      "chapter": {
+        "hu": "Az állomás",
+        "en": "The station"
+      }
     },
     {
       "kind": "scene",
@@ -175,13 +327,26 @@
         {
           "id": "c_n09_segit",
           "text": "Megpróbálod stabilizálni Feld karját az orvosi konzollal",
-          "check": { "stat": "technika" },
+          "check": {
+            "stat": "technika"
+          },
           "success": {
-            "effects": [{ "type": "setFlag", "flag": "feld_ally" }],
+            "effects": [
+              {
+                "type": "setFlag",
+                "flag": "feld_ally"
+              }
+            ],
             "target": "n10_mara_hivas"
           },
           "failure": {
-            "effects": [{ "type": "changeStat", "stat": "eletero", "delta": -3 }],
+            "effects": [
+              {
+                "type": "changeStat",
+                "stat": "eletero",
+                "delta": -3
+              }
+            ],
             "target": "n10_mara_hivas"
           }
         },
@@ -190,7 +355,20 @@
           "text": "Túl nagy a kockázat — bezárod az ajtót és magára hagyod Feldet",
           "target": "n10_mara_hivas"
         }
-      ]
+      ],
+      "place": {
+        "id": "orvosi",
+        "title": {
+          "hu": "Orvosi blokk",
+          "en": "Medical ward"
+        },
+        "x": 27,
+        "y": 52
+      },
+      "chapter": {
+        "hu": "Az állomás",
+        "en": "The station"
+      }
     },
     {
       "kind": "scene",
@@ -204,9 +382,18 @@
           "condition": {
             "type": "any",
             "conditions": [
-              { "type": "flag", "flag": "mara_lie" },
-              { "type": "flag", "flag": "log_hajnal" },
-              { "type": "flag", "flag": "signal_truth" }
+              {
+                "type": "flag",
+                "flag": "mara_lie"
+              },
+              {
+                "type": "flag",
+                "flag": "log_hajnal"
+              },
+              {
+                "type": "flag",
+                "flag": "signal_truth"
+              }
             ]
           },
           "target": "n11_szerverterem"
@@ -216,7 +403,20 @@
           "text": "Meghallgatod az ajánlatot, és megnézed a mintatartályt",
           "target": "n13_mintatartaly"
         }
-      ]
+      ],
+      "place": {
+        "id": "ado",
+        "title": {
+          "hu": "Adótorony",
+          "en": "Relay tower"
+        },
+        "x": 78,
+        "y": 23
+      },
+      "chapter": {
+        "hu": "Az állomás",
+        "en": "The station"
+      }
     },
     {
       "kind": "scene",
@@ -227,17 +427,43 @@
         {
           "id": "c_n11_leallit",
           "text": "Áttöröd MÁRA tűzfalát és leállítod a magot",
-          "check": { "stat": "technika" },
+          "check": {
+            "stat": "technika"
+          },
           "success": {
-            "effects": [{ "type": "setFlag", "flag": "mara_purged" }],
+            "effects": [
+              {
+                "type": "setFlag",
+                "flag": "mara_purged"
+              }
+            ],
             "target": "n12_reaktor"
           },
           "failure": {
-            "effects": [{ "type": "changeStat", "stat": "eletero", "delta": -5 }],
+            "effects": [
+              {
+                "type": "changeStat",
+                "stat": "eletero",
+                "delta": -5
+              }
+            ],
             "target": "n14_zarlat"
           }
         }
-      ]
+      ],
+      "place": {
+        "id": "szerver",
+        "title": {
+          "hu": "Szerverterem",
+          "en": "Server room"
+        },
+        "x": 65,
+        "y": 36
+      },
+      "chapter": {
+        "hu": "Menekülés",
+        "en": "Escape"
+      }
     },
     {
       "kind": "scene",
@@ -251,11 +477,22 @@
           "condition": {
             "type": "any",
             "conditions": [
-              { "type": "hasItem", "itemId": "parancsnoki_kartya" },
-              { "type": "flag", "flag": "feld_ally" }
+              {
+                "type": "hasItem",
+                "itemId": "parancsnoki_kartya"
+              },
+              {
+                "type": "flag",
+                "flag": "feld_ally"
+              }
             ]
           },
-          "effects": [{ "type": "setFlag", "flag": "station_destroyed" }],
+          "effects": [
+            {
+              "type": "setFlag",
+              "flag": "station_destroyed"
+            }
+          ],
           "target": "n15_futas"
         },
         {
@@ -263,7 +500,20 @@
           "text": "Nem kockáztatsz robbanást — csendben elindulsz kifelé",
           "target": "n15_futas"
         }
-      ]
+      ],
+      "place": {
+        "id": "reaktor",
+        "title": {
+          "hu": "Reaktor",
+          "en": "Reactor"
+        },
+        "x": 53,
+        "y": 17
+      },
+      "chapter": {
+        "hu": "Menekülés",
+        "en": "Escape"
+      }
     },
     {
       "kind": "scene",
@@ -281,7 +531,20 @@
           "text": "Megtagadod az ajánlatot és elhátrálsz a tartálytól",
           "target": "n14_zarlat"
         }
-      ]
+      ],
+      "place": {
+        "id": "raktar",
+        "title": {
+          "hu": "Mintatartály",
+          "en": "Sample tank"
+        },
+        "x": 78,
+        "y": 44
+      },
+      "chapter": {
+        "hu": "Menekülés",
+        "en": "Escape"
+      }
     },
     {
       "kind": "scene",
@@ -292,7 +555,9 @@
         {
           "id": "c_n14_atjut",
           "text": "Átveted magad a záródó vészzsilipen a vákuum szorításában",
-          "check": { "stat": "reflex" },
+          "check": {
+            "stat": "reflex"
+          },
           "success": {
             "target": "n15_futas"
           },
@@ -300,7 +565,20 @@
             "target": "d2_kiszelloztetve"
           }
         }
-      ]
+      ],
+      "place": {
+        "id": "zsilip",
+        "title": {
+          "hu": "Főzsilip",
+          "en": "Main airlock"
+        },
+        "x": 48,
+        "y": 72
+      },
+      "chapter": {
+        "hu": "Menekülés",
+        "en": "Escape"
+      }
     },
     {
       "kind": "scene",
@@ -311,30 +589,66 @@
         {
           "id": "c_n15_futas_tuz",
           "text": "Nekirugaszkodsz a záródó rámpának, mielőtt a reaktor felrobban",
-          "condition": { "type": "flag", "flag": "station_destroyed" },
-          "check": { "stat": "szerencse" },
+          "condition": {
+            "type": "flag",
+            "flag": "station_destroyed"
+          },
+          "check": {
+            "stat": "szerencse"
+          },
           "success": {
             "target": "e2_tuz_a_jegen"
           },
           "failure": {
-            "effects": [{ "type": "changeStat", "stat": "eletero", "delta": -5 }],
+            "effects": [
+              {
+                "type": "changeStat",
+                "stat": "eletero",
+                "delta": -5
+              }
+            ],
             "target": "e2_tuz_a_jegen"
           }
         },
         {
           "id": "c_n15_futas_nema",
           "text": "Nekirugaszkodsz a záródó rámpának a metánviharban",
-          "condition": { "type": "flag", "flag": "station_destroyed", "value": false },
-          "check": { "stat": "szerencse" },
+          "condition": {
+            "type": "flag",
+            "flag": "station_destroyed",
+            "value": false
+          },
+          "check": {
+            "stat": "szerencse"
+          },
           "success": {
             "target": "e1_nema_menekules"
           },
           "failure": {
-            "effects": [{ "type": "changeStat", "stat": "eletero", "delta": -5 }],
+            "effects": [
+              {
+                "type": "changeStat",
+                "stat": "eletero",
+                "delta": -5
+              }
+            ],
             "target": "e1_nema_menekules"
           }
         }
-      ]
+      ],
+      "place": {
+        "id": "leszallo",
+        "title": {
+          "hu": "Leszállóhely",
+          "en": "Landing site"
+        },
+        "x": 25,
+        "y": 83
+      },
+      "chapter": {
+        "hu": "Menekülés",
+        "en": "Escape"
+      }
     },
     {
       "kind": "ending",

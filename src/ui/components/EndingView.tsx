@@ -50,7 +50,7 @@ export function EndingView({
         {node.title}
       </h1>
 
-      <figure className="scene-card__illustration" data-testid="scene-illustration">
+      {(showImage || imageUrl) && <figure className="scene-card__illustration" data-testid="scene-illustration">
         {showImage ? (
           <img
             src={imageUrl}
@@ -65,7 +65,7 @@ export function EndingView({
             </span>
           </div>
         )}
-      </figure>
+      </figure>}
 
       {lastCheck && <DiceRollBanner result={lastCheck} statLabels={statLabels} />}
 

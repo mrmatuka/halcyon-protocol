@@ -14,6 +14,7 @@ export const adventureManifestSchema = z.strictObject({
   title: labels,
   description: labels,
   genre: labels,
+  contentNote: labels.optional(),
   difficulty: z.enum(['easy', 'normal', 'hard']),
   minutes: z.number().int().positive(),
   defaultLocale: z.enum(['hu', 'en']),

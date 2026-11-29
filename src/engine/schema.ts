@@ -23,6 +23,7 @@ export type Stats = z.infer<typeof statsSchema>;
 // ---------- Condition ----------
 
 export type Condition =
+  | { type: 'hero'; heroId: string }
   | { type: 'hasItem'; itemId: string }
   | { type: 'flag'; flag: string; value?: boolean }
   | { type: 'statAtLeast'; stat: Stat; value: number }
@@ -32,6 +33,7 @@ export type Condition =
 
 export const conditionSchema: z.ZodType<Condition> = z.lazy(() =>
   z.discriminatedUnion('type', [
+    z.strictObject({ type: z.literal('hero'), heroId: idSchema }),
     z.strictObject({ type: z.literal('hasItem'), itemId: idSchema }),
     z.strictObject({ type: z.literal('flag'), flag: idSchema, value: z.boolean().optional() }),
     z.strictObject({ type: z.literal('statAtLeast'), stat: statSchema, value: statValue }),
@@ -152,7 +154,21 @@ export type CheckedChoice = z.infer<typeof checkedChoiceSchema>;
 export const choiceSchema = z.union([simpleChoiceSchema, checkedChoiceSchema]);
 export type Choice = z.infer<typeof choiceSchema>;
 
+const bilingualText = z.strictObject({ hu: nonEmpty, en: nonEmpty.optional() });
+const sceneDetails = {
+  chapter: bilingualText.optional(),
+  compact: z.boolean().optional(),
+  place: z.strictObject({ id: idSchema, title: bilingualText, x: z.number().min(0).max(100), y: z.number().min(0).max(100) }).optional(),
+  evidence: z.array(z.strictObject({
+    title: bilingualText,
+    text: bilingualText,
+    kind: z.enum(['document', 'testimony']),
+  })).optional(),
+  hints: z.array(bilingualText).min(1).optional(),
+};
+
 export const sceneNodeSchema = z.strictObject({
+  ...sceneDetails,
   kind: z.literal('scene'),
   id: idSchema,
   title: nonEmpty,
@@ -161,6 +177,7 @@ export const sceneNodeSchema = z.strictObject({
 });
 
 export const endingNodeSchema = z.strictObject({
+  ...sceneDetails,
   kind: z.literal('ending'),
   id: idSchema,
   title: nonEmpty,
@@ -180,17 +197,11 @@ export type Story = z.infer<typeof storySchema>;
 
 // ---------- GameState ----------
 
-export const gameStateSchema = z.strictObject({
+const checkpointSchema = z.strictObject({
   heroId: idSchema,
   customHero: heroSchema.optional(),
   difficultyModifier: z.number().int().min(-4).max(4).optional(),
   nodeId: idSchema,
-  route: z
-    .strictObject({
-      nodeIds: z.array(idSchema).min(1),
-      partial: z.boolean(),
-    })
-    .optional(),
   stats: statsSchema,
   maxHp: z.number().int().min(1),
   items: z
@@ -199,5 +210,22 @@ export const gameStateSchema = z.strictObject({
   flags: z.record(idSchema, z.boolean()),
   cardUsed: z.boolean(),
   endingId: idSchema.nullable(),
+});
+export const gameStateSchema = checkpointSchema.extend({
+  route: z
+    .strictObject({
+      nodeIds: z.array(idSchema).min(1),
+      partial: z.boolean(),
+    })
+    .optional(),
+  runId: z.string().min(1).optional(),
+  timeline: z.array(z.strictObject({
+    before: checkpointSchema.omit({ customHero: true }),
+    rng: z.number().int().min(0).max(0xffffffff),
+    routeLength: z.number().int().min(1),
+    choiceId: idSchema,
+    target: idSchema,
+    outcome: z.enum(['chosen', 'success', 'failure']),
+  })).max(250).optional(),
 });
 export type GameState = z.infer<typeof gameStateSchema>;

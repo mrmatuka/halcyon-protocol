@@ -7,16 +7,20 @@ export function TravelledRouteGraph({
   route,
   nodes,
   currentId,
+  earlierRoutes = [],
+  onSelect,
 }: {
   route: string[];
   nodes: ReadonlyMap<string, StoryNode>;
   currentId: string;
+  earlierRoutes?: string[][];
+  onSelect?: (id: string) => void;
 }) {
   const { t } = useLanguage();
   const markerId = useId();
   const detailId = useId();
   const [previewId, setPreviewId] = useState<string>();
-  const { nodeIds, edges } = buildTravelledGraph(route, new Set(nodes.keys()));
+  const { nodeIds, edges } = buildTravelledGraph(route, new Set(nodes.keys()), earlierRoutes);
   const rows = new Map(nodeIds.map((id, index) => [id, index]));
   const { rowHeight, width } = travelledGraphLayout;
   const height = nodeIds.length * rowHeight;
@@ -31,10 +35,15 @@ export function TravelledRouteGraph({
   return (
     <div className="travelled-graph">
       <p className="muted">
-        {t(
-          'A nyilak a ténylegesen megtett utakat jelölik. Egy jelenet megnyitásával visszaolvashatod a szövegét.',
-          'Arrows show paths you actually took. Open a scene to reread its text.',
-        )}
+        {onSelect
+          ? t(
+              'A nyilak a jelenetek kimeneteit mutatják. Válassz jelenetet a szerkesztéséhez.',
+              'Arrows show scene outcomes. Select a scene to edit it.',
+            )
+          : t(
+              'A nyilak a ténylegesen megtett utakat jelölik. Egy jelenet megnyitásával visszaolvashatod a szövegét.',
+              'Arrows show paths you actually took. Open a scene to reread its text.',
+            )}
       </p>
       <div className="travelled-graph__scroll">
         <div className="travelled-graph__plot">
@@ -66,7 +75,11 @@ export function TravelledRouteGraph({
           <ul
             className="travelled-graph__nodes"
             style={{ gridAutoRows: `${rowHeight}px` }}
-            aria-label={t('Felfedezett útvonalgráf', 'Discovered route graph')}
+            aria-label={
+              onSelect
+                ? t('Szerzői történetgráf', 'Author story graph')
+                : t('Felfedezett útvonalgráf', 'Discovered route graph')
+            }
             role="list"
           >
             {nodeIds.map((id) => {
@@ -82,14 +95,19 @@ export function TravelledRouteGraph({
                     aria-expanded={previewId === id}
                     aria-controls={previewId === id ? detailId : undefined}
                     title={title}
-                    onClick={() => setPreviewId(previewId === id ? undefined : id)}
+                    onClick={() =>
+                      onSelect ? onSelect(id) : setPreviewId(previewId === id ? undefined : id)
+                    }
                   >
                     <span className="travelled-graph__title">{title}</span>
                     {current && <strong>{t('Itt tartasz', 'You are here')}</strong>}
                   </button>
                   {next && (
                     <span className="travelled-graph__accessible-edge">
-                      {t('Innen bejárt célok', 'Travelled destinations from here')}: {next.join(', ')}
+                      {onSelect
+                        ? t('Célok', 'Destinations')
+                        : t('Innen bejárt célok', 'Travelled destinations from here')}
+                      : {next.join(', ')}
                     </span>
                   )}
                 </li>

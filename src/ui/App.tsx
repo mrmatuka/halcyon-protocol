@@ -1,4 +1,8 @@
 import { useEffect, useMemo, useReducer, useState } from 'react';
+import type { RngState } from '../engine/rng';
+import { MANUAL_SLOT_IDS } from '../persistence/saveRepository';
+import { forkRun, readDiscoveries, recordDiscovery } from '../platform/discoveries';
+import { RunJournal, RunRecap, SceneEvidence } from './components/RunJournal';
 import { canUseCardOnChoice, getAvailableChoices } from '../engine/engine';
 import type { Content } from '../engine/validate';
 import { portraitUrl } from '../platform/portraits';
@@ -29,6 +33,8 @@ export interface AppProps {
   manifest?: AdventureManifest;
   onLibrary?: () => void;
   initialSlot?: SlotId;
+  initialRun?: { state: GameState; rng: RngState };
+  sampleLimit?: number;
   portableHero?: Hero;
   onCreateCharacter?: () => void;
   journalOpen?: boolean;
@@ -43,6 +49,8 @@ export function App({
   manifest,
   onLibrary,
   initialSlot,
+  initialRun,
+  sampleLimit,
   portableHero,
   onCreateCharacter,
   journalOpen,
@@ -67,7 +75,14 @@ export function App({
   ];
   const [gameDifficulty, setGameDifficulty] = useState(0);
   const repo = useMemo(() => saveRepository ?? new LocalStorageSaveRepository(), [saveRepository]);
-  const [ui, dispatch] = useReducer(gameReducer, undefined, createInitialUiState);
+  const [ui, dispatch] = useReducer(gameReducer, initialRun, (run) => {
+    const initial = createInitialUiState();
+    return run ? gameReducer(initial, { type: 'LOAD_GAME', gameState: run.state, rng: run.rng }) : initial;
+  });
+  const [recapOpen, setRecapOpen] = useState(Boolean(initialSlot));
+  const [forkMessage, setForkMessage] = useState('');
+  const [forking, setForking] = useState(false);
+  const [discoveries, setDiscoveries] = useState(() => manifest && !initialRun ? readDiscoveries(manifest.id) : []);
   const [modalOpen, setModalOpen] = useState(false);
   const [localJournalOpen, setLocalJournalOpen] = useState(false);
   const [journalTab, setJournalTab] = useState<'people' | 'bag' | 'book' | 'map'>('people');
@@ -117,8 +132,12 @@ export function App({
     ? content.story.nodes.find((n) => n.id === ui.gameState!.nodeId)
     : undefined;
 
+  const previousId = ui.gameState?.timeline?.at(-1)?.before.nodeId;
+  const previousNode = previousId && content.story.nodes.find((node) => node.id === previousId);
+  const passage = previousNode && previousNode.compact ? previousNode.text : undefined;
   const image = currentNode ? resolveIllustration?.(currentNode.id) : undefined;
   const playing = ui.screen === 'playing';
+  const sampleFinished = sampleLimit !== undefined && (ui.gameState?.timeline?.length ?? 0) >= sampleLimit;
 
   useEffect(() => {
     onPlayingChange?.(playing);
@@ -136,6 +155,45 @@ export function App({
         // A failed autosave must not interrupt play.
       });
   }, [repo, ui.screen, ui.gameState, ui.rng, currentHero, currentNode]);
+
+  function rememberRun() {
+    if (!manifest || initialRun || !ui.gameState || !currentHero) return;
+    recordDiscovery(manifest.id, ui.gameState, currentHero.name);
+    setDiscoveries(readDiscoveries(manifest.id));
+  }
+
+  const handleFork = async (index: number) => {
+    if (!ui.gameState || !currentHero || !currentNode || forking) return;
+    const fork = forkRun(ui.gameState, index, String(Date.now()));
+    if (!fork || !canLoadState(content, fork.state)) return;
+    setForking(true);
+    setForkMessage('');
+    try {
+      const slots = await repo.listSlots();
+      const empty = MANUAL_SLOT_IDS.find((id) => slots.some((slot) => slot.slotId === id && slot.status === 'empty'));
+      if (!empty) {
+        setForkMessage(t('Az új ághoz kell egy szabad kézi mentéshely.', 'A free manual save slot is needed to fork.'));
+        return;
+      }
+      await repo.save(empty, ui.gameState, ui.rng, { nodeTitle: currentNode.title, heroName: currentHero.name });
+      rememberRun();
+      dispatch({ type: 'LOAD_GAME', gameState: fork.state, rng: fork.rng });
+      setJournalOpen(false);
+    } catch {
+      setForkMessage(t('A mentés nem sikerült, a jelenlegi menet folytatható.', 'The save failed. You can continue the current run.'));
+    } finally {
+      setForking(false);
+    }
+  };
+
+  // Store each ending once per run, including when leaving it through a menu or reload.
+  useEffect(() => {
+    if (!manifest || initialRun || !ui.gameState?.endingId || !currentHero) return;
+    recordDiscovery(manifest.id, ui.gameState, currentHero.name);
+  }, [manifest, initialRun, ui.gameState, currentHero]);
+
+  const knownEndings = content.story.nodes.filter((node) => node.kind === 'ending' &&
+    (node.id === ui.gameState?.endingId || discoveries.some((run) => run.ending === node.id)));
 
   const handleSave = async (slotId: SlotId) => {
     if (!ui.gameState || !currentHero || !currentNode) return;
@@ -164,6 +222,7 @@ export function App({
         return;
       }
       dispatch({ type: 'LOAD_GAME', gameState: loaded.state, rng: loaded.rng });
+      setRecapOpen(true);
       setModalOpen(false);
     } catch (err) {
       setModalMessage(err instanceof Error ? err.message : 'A betöltés nem sikerült.');
@@ -204,6 +263,12 @@ export function App({
               ? localizedLabel(manifest.description, locale)
               : t('Elágazó, interaktív kalandjáték.', 'An interactive branching adventure.')}
           </p>
+          {knownEndings.length > 0 && (
+            <details className="journey-panel">
+              <summary>{t('Befejezésalbum', 'Ending album')} · {knownEndings.length} / {content.story.nodes.filter((node) => node.kind === 'ending').length}</summary>
+              {knownEndings.map((node) => <details key={node.id}><summary>{node.title}</summary><p>{node.text}</p></details>)}
+            </details>
+          )}
           <div className="menu-screen__actions">
             {selectedHero && (
               <button
@@ -339,7 +404,10 @@ export function App({
               aria-label={t('Vissza', 'Back')}
               onClick={() => {
                 if (showJournal) setJournalOpen(false);
-                else dispatch({ type: 'GO_MENU' });
+                else {
+                  if (ui.gameState?.endingId) rememberRun();
+                  dispatch({ type: 'GO_MENU' });
+                }
               }}
             >
               <ComicIcon name="back" />
@@ -394,7 +462,7 @@ export function App({
                 <InventoryPanel itemIds={ui.gameState.items} allItems={content.items} />
               )}
               {journalTab === 'map' && (
-                <AdventureProgress state={ui.gameState} nodes={content.story.nodes} />
+                <AdventureProgress state={ui.gameState} nodes={content.story.nodes} runs={discoveries} />
               )}
               <section className="comic-journal-location" aria-label={t('Kaland állapota', 'Adventure status')}>
                 {image && <img src={image.url} alt="" />}
@@ -404,13 +472,18 @@ export function App({
                 </div>
               </section>
               {journalTab === 'book' && (
-                <button type="button" className="btn btn--secondary" onClick={openModal}>
-                  {t('Mentés / Betöltés', 'Save / load')}
-                </button>
+                <>
+                  <RunJournal key={ui.gameState.runId} state={ui.gameState} content={content} adventureId={initialRun ? undefined : manifest?.id} imageAt={resolveIllustration} onFork={initialRun || forking ? undefined : (index) => void handleFork(index)} />
+                  {forkMessage && <p role="status">{forkMessage}</p>}
+                  <button type="button" className="btn btn--secondary" onClick={openModal}>
+                    {t('Mentés / Betöltés', 'Save / load')}
+                  </button>
+                </>
               )}
             </main>
           ) : (
             <main className="reading-column">
+                {recapOpen && <RunRecap state={ui.gameState} content={content} open />}
                 <AdventureProgress
                   state={ui.gameState}
                   nodes={content.story.nodes}
@@ -419,7 +492,12 @@ export function App({
                     setJournalOpen(true);
                   }}
                 />
-                {currentNode.kind === 'scene' ? (
+                {sampleFinished ? (
+                  <section className="scene-card">
+                    <h2>{t('A beleolvasás véget ért', 'End of the sample')}</h2>
+                    <button type="button" className="btn btn--primary" onClick={onLibrary}>{t('Vissza a Könyvkalandhoz', 'Back to Book Adventures')}</button>
+                  </section>
+                ) : currentNode.kind === 'scene' ? (
                   <SceneView
                     node={currentNode}
                     choices={getAvailableChoices(content, ui.gameState)}
@@ -429,9 +507,12 @@ export function App({
                     lastCheck={ui.lastCheck}
                     imageUrl={image?.url}
                     imageAlt={image?.alt}
-                    onChoose={(choiceId, useCard) =>
-                      dispatch({ type: 'CHOOSE', content, choiceId, useCard })
-                    }
+                    passage={passage}
+                    extras={<SceneEvidence node={currentNode} image={image} />}
+                    onChoose={(choiceId, useCard) => {
+                      setRecapOpen(false);
+                      dispatch({ type: 'CHOOSE', content, choiceId, useCard });
+                    }}
                   />
                 ) : (
                   <EndingView
@@ -440,10 +521,14 @@ export function App({
                     lastCheck={ui.lastCheck}
                     imageUrl={image?.url}
                     imageAlt={image?.alt}
-                    onRestart={() =>
-                      portableHero ? dispatch({ type: 'GO_HERO_SELECT' }) : onCreateCharacter?.()
-                    }
-                    onMenu={() => dispatch({ type: 'GO_MENU' })}
+                    onRestart={() => {
+                      rememberRun();
+                      dispatch({ type: 'GO_HERO_SELECT' });
+                    }}
+                    onMenu={() => {
+                      rememberRun();
+                      dispatch({ type: 'GO_MENU' });
+                    }}
                   />
                 )}
               <button type="button" className="btn btn--secondary comic-save" onClick={openModal}>

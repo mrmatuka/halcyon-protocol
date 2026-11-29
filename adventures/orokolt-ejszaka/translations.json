@@ -788,5 +788,17 @@
   "image.ures_falu.alt": "Separate silhouettes behind the windows of the village.",
   "image.attelepules.alt": "A hospital trolley on a hill under two vertically aligned suns.",
   "image.orokles.alt": "An old family photo with four identically smiling faces.",
-  "image.vegszomj.alt": "A wet coat turned inside out beside a silent telephone."
+  "image.vegszomj.alt": "A wet coat turned inside out beside a silent telephone.",
+  "choice.reka_papir_bej": "Inspect the drawing paper up close",
+  "node.reka_papir.title": "The paint edge",
+  "node.reka_papir.text": "Réka examines the edge of the right-handed stroke. Old chalk dust is trapped in the fibers beneath the line. The reflected school was on the page before the disappearance.",
+  "choice.reka_papir_ut": "Draw a conclusion",
+  "choice.mark_orsok_bej": "Listen for the reel turning under the recording",
+  "node.mark_orsok.title": "The reel click",
+  "node.mark_orsok.text": "Márk hears three identical clicks at the same point in the copy. The third voice on the original is off the beat. The human splice and the alien signal follow different rhythms.",
+  "choice.mark_orsok_ut": "Draw a conclusion",
+  "choice.sara_lajtorja_bej": "Look for the service ladder behind the pumps",
+  "node.sara_lajtorja.title": "The service ladder",
+  "node.sara_lajtorja.text": "Sára notices two rungs worn more recently than the rest. She traces the route into the pump room from below and blocks the opening to the water before Eszter steps closer.",
+  "choice.sara_lajtorja_ut": "Draw a conclusion"
 }

@@ -33,7 +33,11 @@
           "text": "Felfutsz a toronyba",
           "target": "torony"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "A kialudt lámpa",
+        "en": "The dark lantern"
+      }
     },
     {
       "id": "or",
@@ -51,7 +55,11 @@
           "text": "A toronyból keresel biztos jelet",
           "target": "torony"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "A kialudt lámpa",
+        "en": "The dark lantern"
+      }
     },
     {
       "id": "torony",
@@ -84,7 +92,11 @@
           "text": "A toronyharanggal jelzel a csónaknak",
           "target": "n01_kapu"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "A kialudt lámpa",
+        "en": "The dark lantern"
+      }
     },
     {
       "id": "n01_kapu",
@@ -102,7 +114,11 @@
           "text": "Kihúzod a derékpadot",
           "target": "n01_b"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "A kialudt lámpa",
+        "en": "The dark lantern"
+      }
     },
     {
       "id": "n01_a",
@@ -120,7 +136,11 @@
           "text": "Kihúzod a derékpadot",
           "target": "n01_b"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "A kialudt lámpa",
+        "en": "The dark lantern"
+      }
     },
     {
       "id": "n01_b",
@@ -133,7 +153,11 @@
           "text": "Továbbmész",
           "target": "n01_veg"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "A kialudt lámpa",
+        "en": "The dark lantern"
+      }
     },
     {
       "id": "n01_veg",
@@ -151,7 +175,11 @@
           "text": "A révház felől kerülöd meg a láncot",
           "target": "n02_b"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "A kialudt lámpa",
+        "en": "The dark lantern"
+      }
     },
     {
       "id": "n02_kapu",
@@ -184,7 +212,11 @@
           "text": "Lemászol a szervizjáratba",
           "target": "n02_b"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "A kialudt lámpa",
+        "en": "The dark lantern"
+      }
     },
     {
       "id": "n02_a",
@@ -202,7 +234,11 @@
           "text": "Lemászol a szervizjáratba",
           "target": "n02_b"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "A kialudt lámpa",
+        "en": "The dark lantern"
+      }
     },
     {
       "id": "n02_b",
@@ -220,7 +256,11 @@
           "text": "Kihagyod a megállót",
           "target": "n03_kapu"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "A kialudt lámpa",
+        "en": "The dark lantern"
+      }
     },
     {
       "id": "n02_veg",
@@ -233,7 +273,11 @@
           "text": "Azonnal továbbindulsz",
           "target": "n03_kapu"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "A kialudt lámpa",
+        "en": "The dark lantern"
+      }
     },
     {
       "id": "n03_kapu",
@@ -251,7 +295,11 @@
           "text": "Megnézed az árvizes térképet",
           "target": "n03_b"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "A kialudt lámpa",
+        "en": "The dark lantern"
+      }
     },
     {
       "id": "n03_a",
@@ -269,7 +317,11 @@
           "text": "Megnézed az árvizes térképet",
           "target": "n03_b"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "A kialudt lámpa",
+        "en": "The dark lantern"
+      }
     },
     {
       "id": "n03_b",
@@ -282,7 +334,11 @@
           "text": "Továbbmész",
           "target": "n03_veg"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "A kialudt lámpa",
+        "en": "The dark lantern"
+      }
     },
     {
       "id": "n03_veg",
@@ -307,7 +363,11 @@
             }
           ]
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "A kialudt lámpa",
+        "en": "The dark lantern"
+      }
     },
     {
       "id": "n04_kapu",
@@ -325,7 +385,11 @@
           "text": "Kibontod a rakodóablakot",
           "target": "n04_b"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "A kialudt lámpa",
+        "en": "The dark lantern"
+      }
     },
     {
       "id": "n04_a",
@@ -343,7 +407,11 @@
           "text": "Kibontod a rakodóablakot",
           "target": "n04_b"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "A kialudt lámpa",
+        "en": "The dark lantern"
+      }
     },
     {
       "id": "n04_b",
@@ -361,7 +429,11 @@
           "text": "Kihagyod a megállót",
           "target": "n05_kapu"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "A kialudt lámpa",
+        "en": "The dark lantern"
+      }
     },
     {
       "id": "n04_veg",
@@ -379,7 +451,11 @@
           "text": "A háromágú jel nyomán a táblákhoz mész",
           "target": "n05_b"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "A kialudt lámpa",
+        "en": "The dark lantern"
+      }
     },
     {
       "id": "n05_kapu",
@@ -412,7 +488,11 @@
           "text": "Megvizsgálod a remegő táblákat",
           "target": "n05_b"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "A kialudt lámpa",
+        "en": "The dark lantern"
+      }
     },
     {
       "id": "n05_a",
@@ -430,7 +510,11 @@
           "text": "Megvizsgálod a remegő táblákat",
           "target": "n05_b"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "A kialudt lámpa",
+        "en": "The dark lantern"
+      }
     },
     {
       "id": "n05_b",
@@ -443,7 +527,11 @@
           "text": "Továbbmész",
           "target": "n05_veg"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "A kialudt lámpa",
+        "en": "The dark lantern"
+      }
     },
     {
       "id": "n05_veg",
@@ -461,7 +549,11 @@
           "text": "Lilla nyilát követve az alagútba bújsz",
           "target": "n06_b"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "A kialudt lámpa",
+        "en": "The dark lantern"
+      }
     },
     {
       "id": "n06_kapu",
@@ -494,7 +586,11 @@
           "text": "Átbújsz az alagúton",
           "target": "n06_b"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "A víz alatti kikötő",
+        "en": "The drowned harbor"
+      }
     },
     {
       "id": "n06_a",
@@ -512,7 +608,11 @@
           "text": "Átbújsz az alagúton",
           "target": "n06_b"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "A víz alatti kikötő",
+        "en": "The drowned harbor"
+      }
     },
     {
       "id": "n06_b",
@@ -530,7 +630,11 @@
           "text": "Kihagyod a megállót",
           "target": "n07_kapu"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "A víz alatti kikötő",
+        "en": "The drowned harbor"
+      }
     },
     {
       "id": "n06_veg",
@@ -548,7 +652,11 @@
           "text": "Az iskola udvarán át leereszkedsz a pincébe",
           "target": "n07_b"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "A víz alatti kikötő",
+        "en": "The drowned harbor"
+      }
     },
     {
       "id": "n07_kapu",
@@ -566,7 +674,11 @@
           "text": "Lemész a hátsó lépcsőn",
           "target": "n07_b"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "A víz alatti kikötő",
+        "en": "The drowned harbor"
+      }
     },
     {
       "id": "n07_a",
@@ -584,7 +696,11 @@
           "text": "Lemész a hátsó lépcsőn",
           "target": "n07_b"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "A víz alatti kikötő",
+        "en": "The drowned harbor"
+      }
     },
     {
       "id": "n07_b",
@@ -608,7 +724,11 @@
             }
           ]
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "A víz alatti kikötő",
+        "en": "The drowned harbor"
+      }
     },
     {
       "id": "n07_veg",
@@ -621,7 +741,11 @@
           "text": "Azonnal továbbindulsz",
           "target": "n08_kapu"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "A víz alatti kikötő",
+        "en": "The drowned harbor"
+      }
     },
     {
       "id": "n08_kapu",
@@ -639,7 +763,11 @@
           "text": "Megfogod a koszorút",
           "target": "n08_b"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "A víz alatti kikötő",
+        "en": "The drowned harbor"
+      }
     },
     {
       "id": "n08_a",
@@ -657,7 +785,11 @@
           "text": "Megfogod a koszorút",
           "target": "n08_b"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "A víz alatti kikötő",
+        "en": "The drowned harbor"
+      }
     },
     {
       "id": "n08_b",
@@ -675,7 +807,11 @@
           "text": "Kihagyod a megállót",
           "target": "n09_kapu"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "A víz alatti kikötő",
+        "en": "The drowned harbor"
+      }
     },
     {
       "id": "n08_veg",
@@ -693,7 +829,11 @@
           "text": "Az elszakadt zsinór végéhez mész",
           "target": "n09_b"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "A víz alatti kikötő",
+        "en": "The drowned harbor"
+      }
     },
     {
       "id": "n09_kapu",
@@ -711,7 +851,11 @@
           "text": "Megnézed a kötelet",
           "target": "n09_b"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "A víz alatti kikötő",
+        "en": "The drowned harbor"
+      }
     },
     {
       "id": "n09_a",
@@ -729,7 +873,11 @@
           "text": "Megnézed a kötelet",
           "target": "n09_b"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "A víz alatti kikötő",
+        "en": "The drowned harbor"
+      }
     },
     {
       "id": "n09_b",
@@ -753,7 +901,11 @@
             }
           ]
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "A víz alatti kikötő",
+        "en": "The drowned harbor"
+      }
     },
     {
       "id": "n09_veg",
@@ -771,7 +923,11 @@
           "text": "A jeladóházban rögtön Lilla jelére figyelsz",
           "target": "n10_b"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "A víz alatti kikötő",
+        "en": "The drowned harbor"
+      }
     },
     {
       "id": "n10_kapu",
@@ -789,7 +945,11 @@
           "text": "Végighallgatod Lillát",
           "target": "n10_b"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "A víz alatti kikötő",
+        "en": "The drowned harbor"
+      }
     },
     {
       "id": "n10_a",
@@ -807,7 +967,11 @@
           "text": "Végighallgatod Lillát",
           "target": "n10_b"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "A víz alatti kikötő",
+        "en": "The drowned harbor"
+      }
     },
     {
       "id": "n10_b",
@@ -820,7 +984,11 @@
           "text": "Továbbmész",
           "target": "n10_veg"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "A víz alatti kikötő",
+        "en": "The drowned harbor"
+      }
     },
     {
       "id": "n10_veg",
@@ -845,7 +1013,11 @@
             }
           ]
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "A víz alatti kikötő",
+        "en": "The drowned harbor"
+      }
     },
     {
       "id": "n11_kapu",
@@ -878,7 +1050,11 @@
           "text": "Betolod a sókocsit",
           "target": "n11_b"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "A víz alatti kikötő",
+        "en": "The drowned harbor"
+      }
     },
     {
       "id": "n11_a",
@@ -896,7 +1072,11 @@
           "text": "Betolod a sókocsit",
           "target": "n11_b"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "A víz alatti kikötő",
+        "en": "The drowned harbor"
+      }
     },
     {
       "id": "n11_b",
@@ -909,7 +1089,11 @@
           "text": "Továbbmész",
           "target": "n11_veg"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "A víz alatti kikötő",
+        "en": "The drowned harbor"
+      }
     },
     {
       "id": "n11_veg",
@@ -927,7 +1111,11 @@
           "text": "Közelebb hajolsz a verődő bilincshez",
           "target": "n12_b"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "A víz alatti kikötő",
+        "en": "The drowned harbor"
+      }
     },
     {
       "id": "n12_kapu",
@@ -945,7 +1133,11 @@
           "text": "A bilincset vizsgálod",
           "target": "n12_b"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "A víz alatti kikötő",
+        "en": "The drowned harbor"
+      }
     },
     {
       "id": "n12_a",
@@ -963,7 +1155,11 @@
           "text": "A bilincset vizsgálod",
           "target": "n12_b"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "A víz alatti kikötő",
+        "en": "The drowned harbor"
+      }
     },
     {
       "id": "n12_b",
@@ -976,7 +1172,11 @@
           "text": "Továbbmész",
           "target": "n12_veg"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "A víz alatti kikötő",
+        "en": "The drowned harbor"
+      }
     },
     {
       "id": "n12_veg",
@@ -994,7 +1194,11 @@
           "text": "A küszöbön állva kivárod, mit mond a köd",
           "target": "n13_a"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "A víz alatti kikötő",
+        "en": "The drowned harbor"
+      }
     },
     {
       "id": "n13_kapu",
@@ -1012,7 +1216,11 @@
           "text": "A tükörbe nézel",
           "target": "n13_b"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "A víz alatti kikötő",
+        "en": "The drowned harbor"
+      }
     },
     {
       "id": "n13_a",
@@ -1030,7 +1238,11 @@
           "text": "A tükörbe nézel",
           "target": "n13_b"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "A víz alatti kikötő",
+        "en": "The drowned harbor"
+      }
     },
     {
       "id": "n13_b",
@@ -1043,7 +1255,11 @@
           "text": "Továbbmész",
           "target": "n13_veg"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "A víz alatti kikötő",
+        "en": "The drowned harbor"
+      }
     },
     {
       "id": "n13_veg",
@@ -1061,7 +1277,11 @@
           "text": "A jeltárban rögtön a kapcsolási rajzhoz lépsz",
           "target": "n14_b"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "A víz alatti kikötő",
+        "en": "The drowned harbor"
+      }
     },
     {
       "id": "n14_kapu",
@@ -1079,7 +1299,11 @@
           "text": "Kiteríted a rajzot",
           "target": "n14_b"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "Az utolsó rév",
+        "en": "The last ferry"
+      }
     },
     {
       "id": "n14_a",
@@ -1097,7 +1321,11 @@
           "text": "Kiteríted a rajzot",
           "target": "n14_b"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "Az utolsó rév",
+        "en": "The last ferry"
+      }
     },
     {
       "id": "n14_b",
@@ -1121,7 +1349,11 @@
             }
           ]
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "Az utolsó rév",
+        "en": "The last ferry"
+      }
     },
     {
       "id": "n14_veg",
@@ -1139,7 +1371,11 @@
           "text": "A vízhez hívod a halászokat a kötéllel",
           "target": "n15_b"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "Az utolsó rév",
+        "en": "The last ferry"
+      }
     },
     {
       "id": "n15_kapu",
@@ -1172,7 +1408,11 @@
           "text": "A halászokra bízod a biztosítást",
           "target": "n15_b"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "Az utolsó rév",
+        "en": "The last ferry"
+      }
     },
     {
       "id": "n15_a",
@@ -1190,7 +1430,11 @@
           "text": "A halászokra bízod a biztosítást",
           "target": "n15_b"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "Az utolsó rév",
+        "en": "The last ferry"
+      }
     },
     {
       "id": "n15_b",
@@ -1203,7 +1447,11 @@
           "text": "Továbbmész",
           "target": "n15_veg"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "Az utolsó rév",
+        "en": "The last ferry"
+      }
     },
     {
       "id": "n15_veg",
@@ -1221,7 +1469,11 @@
           "text": "A szekrényben lógó régi kabátot fordítod ki",
           "target": "n16_b"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "Az utolsó rév",
+        "en": "The last ferry"
+      }
     },
     {
       "id": "n16_kapu",
@@ -1239,7 +1491,11 @@
           "text": "Megnézed a hímzést",
           "target": "n16_b"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "Az utolsó rév",
+        "en": "The last ferry"
+      }
     },
     {
       "id": "n16_a",
@@ -1257,7 +1513,11 @@
           "text": "Megnézed a hímzést",
           "target": "n16_b"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "Az utolsó rév",
+        "en": "The last ferry"
+      }
     },
     {
       "id": "n16_b",
@@ -1281,7 +1541,11 @@
             }
           ]
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "Az utolsó rév",
+        "en": "The last ferry"
+      }
     },
     {
       "id": "n16_veg",
@@ -1299,7 +1563,11 @@
           "text": "Közelebb hívod Borit, hogy átadja a harangnyelveket",
           "target": "n17_b"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "Az utolsó rév",
+        "en": "The last ferry"
+      }
     },
     {
       "id": "n17_kapu",
@@ -1317,7 +1585,11 @@
           "text": "Megkéred, adja át a nyelveket",
           "target": "n17_b"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "Az utolsó rév",
+        "en": "The last ferry"
+      }
     },
     {
       "id": "n17_a",
@@ -1335,7 +1607,11 @@
           "text": "Megkéred, adja át a nyelveket",
           "target": "n17_b"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "Az utolsó rév",
+        "en": "The last ferry"
+      }
     },
     {
       "id": "n17_b",
@@ -1348,7 +1624,11 @@
           "text": "Továbbmész",
           "target": "n17_veg"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "Az utolsó rév",
+        "en": "The last ferry"
+      }
     },
     {
       "id": "n17_veg",
@@ -1373,7 +1653,11 @@
             }
           ]
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "Az utolsó rév",
+        "en": "The last ferry"
+      }
     },
     {
       "id": "n18_kapu",
@@ -1406,7 +1690,11 @@
           "text": "Kimented a harmadikat",
           "target": "n18_b"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "Az utolsó rév",
+        "en": "The last ferry"
+      }
     },
     {
       "id": "n18_a",
@@ -1424,7 +1712,11 @@
           "text": "Kimented a harmadikat",
           "target": "n18_b"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "Az utolsó rév",
+        "en": "The last ferry"
+      }
     },
     {
       "id": "n18_b",
@@ -1437,7 +1729,11 @@
           "text": "Továbbmész",
           "target": "n18_veg"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "Az utolsó rév",
+        "en": "The last ferry"
+      }
     },
     {
       "id": "n18_veg",
@@ -1455,7 +1751,11 @@
           "text": "A rév indulása előtt megadod a három hangot",
           "target": "n19_b"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "Az utolsó rév",
+        "en": "The last ferry"
+      }
     },
     {
       "id": "n19_kapu",
@@ -1473,7 +1773,11 @@
           "text": "Megadod a három valódi hangot",
           "target": "n19_b"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "Az utolsó rév",
+        "en": "The last ferry"
+      }
     },
     {
       "id": "n19_a",
@@ -1491,7 +1795,11 @@
           "text": "Megadod a három valódi hangot",
           "target": "n19_b"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "Az utolsó rév",
+        "en": "The last ferry"
+      }
     },
     {
       "id": "n19_b",
@@ -1504,7 +1812,11 @@
           "text": "Továbbmész",
           "target": "n19_veg"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "Az utolsó rév",
+        "en": "The last ferry"
+      }
     },
     {
       "id": "n19_veg",
@@ -1517,7 +1829,11 @@
           "text": "Azonnal továbbindulsz",
           "target": "vidor"
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "Az utolsó rév",
+        "en": "The last ferry"
+      }
     },
     {
       "id": "vidor",
@@ -1581,35 +1897,55 @@
             ]
           }
         }
-      ]
+      ],
+      "chapter": {
+        "hu": "Az utolsó rév",
+        "en": "The last ferry"
+      }
     },
     {
       "id": "menedek",
       "title": "Partot értek",
       "text": "A rév orra súrolja a mólót. Lilla utánad ugrik a partra. Bori megszámolja a halászokat, majd a víznek fordítja a lámpását. A régi kikötő helyén már csak egyetlen, néma fény látszik.",
       "kind": "ending",
-      "endingType": "victory"
+      "endingType": "victory",
+      "chapter": {
+        "hu": "A kialudt lámpa",
+        "en": "The dark lantern"
+      }
     },
     {
       "id": "kod",
       "kind": "ending",
       "endingType": "death",
       "title": "Néma harang",
-      "text": "A harang hangja elsüllyed. Reggel a parton csak a lámpásodat találják meg."
+      "text": "A harang hangja elsüllyed. Reggel a parton csak a lámpásodat találják meg.",
+      "chapter": {
+        "hu": "A kialudt lámpa",
+        "en": "The dark lantern"
+      }
     },
     {
       "id": "ket_feny",
       "title": "Két fény",
       "text": "Vidor nevére a régi torony válaszol. Az őr fellép a rév utolsó lépcsőjére. Mire Bori kiköt, két fény áll a víz fölött. A három halász velük együtt számolja a hajnali ütéseket.",
       "kind": "ending",
-      "endingType": "victory"
+      "endingType": "victory",
+      "chapter": {
+        "hu": "A kialudt lámpa",
+        "en": "The dark lantern"
+      }
     },
     {
       "id": "ures_revet",
       "title": "Az utolsó őrség",
       "text": "A régi rakpart a harmadik ütés előtt leszakad. Lilla a partról dob kötelet, de a víz lenyeli a végét. Reggel ugyanott egy új fény imbolyog.",
       "kind": "ending",
-      "endingType": "death"
+      "endingType": "death",
+      "chapter": {
+        "hu": "A kialudt lámpa",
+        "en": "The dark lantern"
+      }
     }
   ]
 }

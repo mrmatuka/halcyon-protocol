@@ -1,3 +1,6 @@
+import { TravelledRouteGraph } from '../ui/components/TravelledRouteGraph';
+import { EditorPlaytest } from './EditorPlaytest';
+import { choiceTargets } from './editorChoices';
 import { attributes, attributeLabels, type Attribute } from './profiles';
 import { useState, type ReactNode } from 'react';
 import type { Choice, StoryNode } from '../engine/schema';
@@ -88,8 +91,12 @@ export function AdventureEditor({
   onSave: (adventure: Adventure) => Promise<void>;
   onClose: () => void;
 }) {
-  const { t } = useLanguage();
+  const { locale, t } = useLanguage();
   const [draft, setDraft] = useState<Adventure>(() => structuredClone(adventure ?? template));
+  const [search, setSearch] = useState('');
+  const [chapter, setChapter] = useState('');
+  const [previewing, setPreviewing] = useState(false);
+  const [graph, setGraph] = useState(false);
   const [selected, setSelected] = useState(draft.content.story.startNodeId);
   const [showEnglish, setShowEnglish] = useState(false);
   const [advanced, setAdvanced] = useState<string>();
@@ -99,6 +106,13 @@ export function AdventureEditor({
   const { manifest, content } = draft;
   const { story } = content;
   const node = story.nodes.find(({ id }) => id === selected);
+  const chapters = [...new Set(story.nodes.flatMap((entry) => entry.chapter ? [entry.chapter.hu] : []))];
+  const query = search.trim().toLocaleLowerCase(locale);
+  const filtered = story.nodes.filter((entry) => (!chapter || entry.chapter?.hu === chapter) &&
+    [entry.id, entry.title, draft.translations[`node.${entry.id}.title`]].some((value) => value?.toLocaleLowerCase(locale).includes(query)));
+  const incoming = story.nodes.flatMap((entry) => entry.kind === 'scene'
+    ? entry.choices.filter((choice) => choiceTargets(choice).includes(selected)).map((choice) => ({ entry, choice }))
+    : []);
   const originalId = adventure?.manifest.id;
   function updateManifest(patch: Partial<AdventureManifest>) {
     setDraft((d) => ({ ...d, manifest: { ...d.manifest, ...patch } }));
@@ -213,6 +227,10 @@ export function AdventureEditor({
         </select>
       </Field>
     );
+  }
+
+  if (previewing && node) {
+    return <EditorPlaytest adventure={draft} node={node} onClose={() => setPreviewing(false)} />;
   }
 
   return (
@@ -402,8 +420,24 @@ export function AdventureEditor({
               {t('Új befejezés', 'Add ending')}
             </button>
           </div>
+          <label className="editor-field">
+            {t('Jelenetek keresése', 'Search scenes')}
+            <input type="search" value={search} onChange={(event) => setSearch(event.target.value)} />
+          </label>
+          {chapters.length > 0 && <label className="editor-field">
+            {t('Felvonás', 'Chapter')}
+            <select value={chapter} onChange={(event) => setChapter(event.target.value)}>
+              <option value="">{t('Mind', 'All')}</option>
+              {chapters.map((name) => <option key={name}>{name}</option>)}
+            </select>
+          </label>}
+          <button type="button" className="btn btn--secondary" aria-pressed={graph} onClick={() => setGraph(!graph)}>{t('Gráf megjelenítése', 'Show graph')}</button>
+          {graph && <TravelledRouteGraph route={[]} nodes={new Map(filtered.map((entry) => [entry.id, entry]))}
+            currentId={selected} onSelect={setSelected}
+            earlierRoutes={filtered.flatMap((entry) => [[entry.id], ...(entry.kind === 'scene' ? entry.choices.flatMap((choice) => choiceTargets(choice).map((target) => [entry.id, target])) : [])])}
+          />}
           <ol className="graph-list">
-            {story.nodes.map((entry) => (
+            {filtered.map((entry) => (
               <li key={entry.id}>
                 <button
                   type="button"
@@ -448,6 +482,22 @@ export function AdventureEditor({
         {node && (
           <section className="platform-fields">
             <h2>{node.id}</h2>
+            <button type="button" className="btn btn--secondary" onClick={() => setPreviewing(true)}>{t('Próbajáték innen', 'Playtest from here')}</button>
+            <details>
+              <summary>{t('Ide vezető döntések', 'Incoming choices')} · {incoming.length}</summary>
+              <ul>{incoming.map(({ entry, choice }) => <li key={choice.id}>
+                <button type="button" onClick={() => setSelected(entry.id)}>{entry.title} · {choice.text}</button>
+              </li>)}</ul>
+            </details>
+            <Field label={t('Felvonás (HU)', 'Chapter (HU)')}>
+              <input value={node.chapter?.hu ?? ''} onChange={(event) => {
+                const hu = event.target.value;
+                updateNode({ ...node, chapter: hu ? { ...node.chapter, hu } : undefined });
+              }} />
+            </Field>
+            {node.chapter && <Field label={t('Felvonás (EN)', 'Chapter (EN)')}>
+              <input value={node.chapter.en ?? ''} onChange={(event) => updateNode({ ...node, chapter: { hu: node.chapter!.hu, en: event.target.value || undefined } })} />
+            </Field>}
             <label>
               <input
                 type="checkbox"

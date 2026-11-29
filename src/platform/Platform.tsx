@@ -1,5 +1,8 @@
 import { playerStorage } from '../persistence/playerStorage';
 import { useEffect, useMemo, useState, useSyncExternalStore } from 'react';
+import { BackupPanel } from './BackupPanel';
+import { OfflineBook } from './OfflineBook';
+import { EditorPlaytest } from './EditorPlaytest';
 import { App } from '../ui/App';
 import { ComicIcon } from '../ui/components/ComicIcon';
 import { ProfileLibrary } from './ProfileLibrary';
@@ -41,11 +44,13 @@ async function latestSave(entry: CatalogEntry) {
 function AdventureCard({
   adventure,
   onPlay,
+  onPreview,
   latest,
 }: {
   adventure: CatalogEntry;
   latest?: SlotId;
   onPlay: (slot?: SlotId) => void;
+  onPreview: () => void;
 }) {
   const { manifest, coverUrl } = adventure;
   const { locale, t } = useLanguage();
@@ -79,8 +84,14 @@ function AdventureCard({
       </div>
       <div className="shelf-book__caption">
         <p>
-          {localizedLabel(manifest.genre, locale)} · {difficulty[manifest.difficulty]}
+          {localizedLabel(manifest.genre, locale)} · {difficulty[manifest.difficulty]} · {manifest.minutes} {t('perc', 'min')}
         </p>
+        {manifest.contentNote && <p className="muted">{localizedLabel(manifest.contentNote, locale)}</p>}
+        <details>
+          <summary>{t('További lehetőségek', 'More options')}</summary>
+          <button type="button" onClick={onPreview}>{t('Beleolvasás', 'Read a sample')}</button>
+          <OfflineBook entry={adventure} />
+        </details>
         {latest && (
           <button type="button" className="shelf-continue" onClick={() => onPlay(latest)}>
             {t('Folytatás', 'Continue')}
@@ -103,6 +114,9 @@ export function Platform() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [search, setSearch] = useState('');
   const [genre, setGenre] = useState('');
+  const [backupRevision, setBackupRevision] = useState(0);
+  const [readingStyle, setReadingStyle] = useState(() => playerStorage.getItem('kalandjatek:reading') ?? 'standard');
+  const [readingSize, setReadingSize] = useState(() => playerStorage.getItem('kalandjatek:reading-size') ?? 'default');
   const [saved, setSaved] = useState<{
     adventureId: string;
     slot: SlotId;
@@ -116,7 +130,7 @@ export function Platform() {
     }
   });
   const [imported, setImported] = useState<Adventure[]>([]);
-  const [active, setActive] = useState<{ adventure: Adventure; slot?: SlotId }>();
+  const [active, setActive] = useState<{ adventure: Adventure; slot?: SlotId; preview?: boolean }>();
   const [createFor, setCreateFor] = useState<Adventure>();
   const [editing, setEditing] = useState<{ adventure: Adventure; builtIn: boolean } | 'new'>();
   const [notice, setNotice] = useState('');
@@ -217,7 +231,7 @@ export function Platform() {
       }
     });
     return () => { current = false; };
-  }, [active, adventures, ready]);
+  }, [active, adventures, ready, backupRevision]);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -252,16 +266,16 @@ export function Platform() {
     ]);
   }
 
-  async function openAdventure(entry: CatalogEntry, action: 'play' | 'edit', slot?: SlotId) {
+  async function openAdventure(entry: CatalogEntry, action: 'play' | 'edit' | 'preview', slot?: SlotId) {
     setBusy(true);
     setError('');
     try {
       const adventure = await entry.load();
-      if (action === 'play') {
+      if (action !== 'edit') {
         setSettingsOpen(false);
         setJournalOpen(false);
         setPlaying(false);
-        setActive({ adventure, slot });
+        setActive({ adventure, slot, preview: action === 'preview' });
       } else setEditing({ adventure, builtIn: entry.builtIn });
     } catch (err) {
       setError(String(err));
@@ -272,7 +286,7 @@ export function Platform() {
 
   return (
     <Language.Provider value={locale}>
-      <div className="platform comic-platform">
+      <div className="platform comic-platform" data-reading-style={readingStyle} data-reading-size={readingSize}>
         {!playing && (
           <header className="platform-bar">
             <button type="button" className="platform-home" disabled={busy} onClick={() => navigate('home')}>
@@ -334,6 +348,22 @@ export function Platform() {
                 <option value="en">English</option>
               </select>
             </label>
+            <label>{isHu ? 'Olvasási téma' : 'Reading theme'}
+              <select value={readingStyle} onChange={(event) => {
+                setReadingStyle(event.target.value);
+                playerStorage.setItem('kalandjatek:reading', event.target.value);
+              }}><option value="standard">{isHu ? 'Könyv témája' : 'Book theme'}</option><option value="muted">{isHu ? 'Meleg szürke' : 'Warm grey'}</option></select>
+            </label>
+            <label>{isHu ? 'Betűméret' : 'Text size'}
+              <select value={readingSize} onChange={(event) => {
+                setReadingSize(event.target.value);
+                playerStorage.setItem('kalandjatek:reading-size', event.target.value);
+              }}><option value="default">{isHu ? 'Alap' : 'Default'}</option><option value="large">{isHu ? 'Nagy' : 'Large'}</option><option value="largest">{isHu ? 'Extra nagy' : 'Extra large'}</option></select>
+            </label>
+            <BackupPanel ids={adventures.map((entry) => entry.manifest.id)} onRestore={(profiles) => {
+              setLibrary(profiles);
+              setBackupRevision((revision) => revision + 1);
+            }} />
             <button type="button" className="btn btn--secondary" onClick={() => navigate('studio')}>
               {isHu ? 'Történetszerkesztő' : 'Story editor'}
             </button>
@@ -355,7 +385,10 @@ export function Platform() {
               : 'The browser cannot persist all player data. Temporary data may be lost when you close or reload the page.'}
           </p>
         )}
-        {adventure && content && repo && (
+        {adventure && active?.preview && (
+          <EditorPlaytest adventure={adventure} node={adventure.content.story.nodes.find(({ id }) => id === adventure.content.story.startNodeId)!} onClose={() => navigate('shelf')} quick />
+        )}
+        {adventure && content && repo && !active?.preview && (
           <App
             key={adventure.manifest.id}
             content={content}
@@ -480,6 +513,7 @@ export function Platform() {
                     key={entry.manifest.id}
                     adventure={entry}
                     latest={saved.find((slot) => slot.adventureId === entry.manifest.id)?.slot}
+                    onPreview={() => { if (!busy) void openAdventure(entry, 'preview'); }}
                     onPlay={(slot) => {
                       if (!busy) void openAdventure(entry, 'play', slot);
                     }}

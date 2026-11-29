@@ -10,10 +10,8 @@ test.describe('F9 – Teljes End-to-End tesztek', () => {
     await page.getByRole('button', { name: 'Térkép', exact: true }).click();
     await expect(page.getByText(/Régi mentésből folytatod/)).toBeVisible();
     const route = page.getByRole('list', { name: /Útvonal/ });
-    await expect(route.getByRole('listitem')).toHaveText([
-      'FőzsilipItt tartasz',
-      'Leszállás az Ébenholdon',
-    ]);
+    await expect(route.locator('summary')).toHaveText(['Főzsilip', 'Leszállás az Ébenholdon']);
+    await expect(route.locator('[aria-current="step"]')).toContainText('Itt tartasz');
   });
 
   test('F9.2 – Seedelt teljes végigjátszás: E1 (Néma menekülés)', async ({ page }) => {

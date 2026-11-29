@@ -53,6 +53,13 @@ export const helpTopics: readonly GuideTopic[] = [
     title: ['Kaland keresése és indítása', 'Finding and starting an adventure'],
     steps: [
       {
+        title: ['Beleolvasás és offline könyvek', 'Samples and offline books'],
+        text: [
+          'A könyv alatt nyisd meg a További lehetőségek sort. A Beleolvasás rövid próbajátékot nyit ideiglenes mentésekkel. A Letöltés offline játékhoz elmenti a beépített könyvet a képeivel együtt. Ugyanitt törölheted az offline példányt.',
+          'Open More options below the book. Read a sample opens a short trial with temporary saves. Download for offline play stores a built-in book and its images. Remove the offline copy from the same menu.',
+        ],
+      },
+      {
         icon: 'search',
         title: ['Keresés a polcon', 'Search the bookshelf'],
         text: [
@@ -113,6 +120,13 @@ export const helpTopics: readonly GuideTopic[] = [
     title: ['Jelenetek, döntések és próbák', 'Scenes, choices, and checks'],
     steps: [
       {
+        title: ['Olvasómód és feladványsegítség', 'Reading mode and puzzle help'],
+        text: [
+          'A Beállításokban a Betűméret és az Olvasási téma az olvasónézetet állítja. A Rejtvénysúgó alatt egyenként nyithatod meg a tippeket és külön a Megoldást. Egyes leletek a jelenetben megvizsgálhatók, és a Naplóban visszaolvashatók.',
+          'Text size and Reading theme in Settings change the reader. In Puzzle hints, reveal hints one at a time or open Solution separately. Some evidence can be inspected in the scene and reread in the Journal.',
+        ],
+      },
+      {
         icon: 'next',
         title: ['Választás a jelenet végén', 'Making a choice'],
         text: [
@@ -140,6 +154,13 @@ export const helpTopics: readonly GuideTopic[] = [
     title: ['Térkép és haladás', 'Map and progress'],
     steps: [
       {
+        title: ['Felvonások, korábbi menetek és helyszínek', 'Chapters, earlier runs and locations'],
+        text: [
+          'Az Útvonallistát felvonásonként is csoportosíthatod. A Korábbi menetek felfedezései kapcsoló összevonja a rögzített útvonalakat a gráfon. A Csendes Jel Helyszíntérképe csak a bejárt állomásrészeket mutatja.',
+          'You can group Route list by chapter. Discoveries from earlier runs combines your recorded routes on the graph. The Location map in Silent Signal shows only station areas you have visited.',
+        ],
+      },
+      {
         icon: 'map',
         title: ['Bejárt útvonal', 'Route map'],
         text: [
@@ -166,6 +187,20 @@ export const helpTopics: readonly GuideTopic[] = [
   {
     title: ['Napló, felszerelés és mentések', 'Journal, equipment, and saves'],
     steps: [
+      {
+        title: ['Hordozható mentés', 'Portable backup'],
+        text: [
+          'A Beállításokban nyisd meg a Játékosmentés exportálása és importálása részt. Az előnézetben látszanak a mentések dátumai. Az ütköző helyi mentések alapból megmaradnak. A saját kalandok csomagjait külön ZIP-ben viheted át.',
+          'In Settings, open Export and import player data. The preview shows save dates. Conflicting local saves are kept by default. Transfer your own adventure packages separately as ZIPs.',
+        ],
+      },
+      {
+        title: ['Összefoglaló, dosszié és új ág', 'Recap, dossier and forks'],
+        text: [
+          'A Napló Jegyzetek fülén van az Eddig történt összefoglaló és a Bizonyítékdosszié. A Döntések történetében az Új ág innen az akkori állapotot nyitja meg. Az eredeti menethez kell egy szabad kézi mentéshely. A kaland adatlapján a Befejezésalbum mutatja az elért végeket.',
+          'Journal → Notes contains Story so far and the Evidence dossier. In Choice history, Fork from here restores that point in the run. The original run needs a free manual save slot. The Ending album on the adventure page lists discovered endings.',
+        ],
+      },
       {
         icon: 'book',
         title: ['Napló játék közben', 'Journal during play'],
@@ -196,6 +231,13 @@ export const helpTopics: readonly GuideTopic[] = [
       'Editing, importing, and sharing adventures',
     ],
     steps: [
+      {
+        title: ['Jelenetkeresés és próbajáték', 'Scene search and playtest'],
+        text: [
+          'A Jelenetek keresése címre és azonosítóra szűr. A Felvonás szűrő és a Gráf megjelenítése segít eligazodni. Az Ide vezető döntések listázza a forrásokat. A Próbajáték innen alatt beállíthatod a hőst, a tárgyakat és az állapotot. A Feltételvizsgáló mutatja az elérhető és zárolt döntéseket.',
+          'Search scenes filters by title and ID. The Chapter filter and Show graph help you navigate. Incoming choices lists the sources. Playtest from here lets you set the hero, items and state. Condition inspector lists available and locked decisions.',
+        ],
+      },
       {
         title: ['Történetszerkesztő', 'Story editor'],
         text: [

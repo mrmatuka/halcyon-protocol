@@ -16,6 +16,7 @@ test('a Súgó mobilon, magyarul és angolul is megnyitható játék közben', a
   await expect(help.getByText(/A Karakterválasztás kártyáin/)).toBeVisible();
   await help.getByText('Térkép és haladás', { exact: true }).click();
   await expect(help.getByText(/Az Útvonalgráf csak az adott menetben/)).toBeVisible();
+  await expect(help.getByText(/Korábbi menetek felfedezései kapcsoló/)).toBeVisible();
   await help.getByText('Karakter létrehozása és hozzárendelése', { exact: true }).click();
   await expect(help.getByText('Összes kaland és mentés', { exact: true })).toBeVisible();
   await help.getByText('Kaland szerkesztése, importálása és megosztása', { exact: true }).click();
@@ -32,6 +33,7 @@ test('a Súgó mobilon, magyarul és angolul is megnyitható játék közben', a
   await expect(englishHelp.getByText(/The Choose a hero cards/)).toBeVisible();
   await englishHelp.getByText('Map and progress', { exact: true }).click();
   await expect(englishHelp.getByText(/Route graph draws only scenes visited/)).toBeVisible();
+  await expect(englishHelp.getByText(/Discoveries from earlier runs combines/)).toBeVisible();
   await expect(englishHelp.getByText('Saving your route', { exact: true })).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(englishHelp).toHaveCount(0);

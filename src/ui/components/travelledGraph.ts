@@ -6,19 +6,24 @@ export interface TravelledEdge {
 export function buildTravelledGraph(
   route: readonly string[],
   knownIds: ReadonlySet<string>,
+  earlierRoutes: readonly (readonly string[])[] = [],
 ) {
-  const nodeIds = [...new Set(route)].filter((id) => knownIds.has(id)).reverse();
+  const nodeIds = [...new Set([...earlierRoutes.flat(), ...route])]
+    .filter((id) => knownIds.has(id))
+    .reverse();
   const edges: TravelledEdge[] = [];
   const seen = new Set<string>();
 
-  for (let index = 1; index < route.length; index++) {
-    const from = route[index - 1];
-    const to = route[index];
-    if (!knownIds.has(from) || !knownIds.has(to)) continue;
-    const key = JSON.stringify([from, to]);
-    if (seen.has(key)) continue;
-    seen.add(key);
-    edges.push({ from, to });
+  for (const path of [...earlierRoutes, route]) {
+    for (let index = 1; index < path.length; index++) {
+      const from = path[index - 1];
+      const to = path[index];
+      if (!knownIds.has(from) || !knownIds.has(to)) continue;
+      const key = JSON.stringify([from, to]);
+      if (seen.has(key)) continue;
+      seen.add(key);
+      edges.push({ from, to });
+    }
   }
 
   return { nodeIds, edges };

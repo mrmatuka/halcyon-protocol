@@ -58,6 +58,7 @@ export function gameReducer(state: UiState, action: UiAction): UiState {
         heroId,
       );
       if (customHero) gameState.customHero = customHero;
+      gameState.runId = String(action.fallbackSeed);
       if (action.difficultyModifier) gameState.difficultyModifier = action.difficultyModifier;
       const seedValue =
         state.seedInput.trim() !== '' ? state.seedInput.trim() : action.fallbackSeed;
@@ -73,14 +74,31 @@ export function gameReducer(state: UiState, action: UiAction): UiState {
     case 'CHOOSE': {
       if (!state.gameState) return state;
       try {
-        const res = applyChoice(action.content, state.gameState, action.choiceId, state.rng, {
-          useCard: action.useCard,
-        });
+        const first = recordChoice(
+          action.content,
+          state.gameState,
+          action.choiceId,
+          state.rng,
+          action.useCard,
+        );
+        const next = action.content.story.nodes.find(({ id }) => id === first.state.nodeId);
+        const transition =
+          next?.kind === 'scene' && next.compact && next.choices.length === 1
+            ? next.choices[0]
+            : undefined;
+        const result =
+          transition &&
+          'target' in transition &&
+          !transition.condition &&
+          !transition.effects?.length &&
+          transition.target !== next?.id
+            ? recordChoice(action.content, first.state, transition.id, first.rng)
+            : first;
         return {
           ...state,
-          gameState: res.state,
-          rng: res.rng,
-          lastCheck: res.checkResult,
+          gameState: result.state,
+          rng: result.rng,
+          lastCheck: first.checkResult,
           error: null,
         };
       } catch (err) {
@@ -108,4 +126,32 @@ export function gameReducer(state: UiState, action: UiAction): UiState {
     case 'CLEAR_ERROR':
       return { ...state, error: null };
   }
+}
+
+function recordChoice(
+  content: Content,
+  state: GameState,
+  choiceId: string,
+  rng: RngState,
+  useCard?: boolean,
+) {
+  const { route, timeline = [], customHero, runId, ...before } = state;
+  const result = applyChoice(content, { ...before, customHero, route }, choiceId, rng, { useCard });
+  const outcome = result.checkResult
+    ? result.checkResult.success
+      ? 'success'
+      : 'failure'
+    : 'chosen';
+  const step: NonNullable<GameState['timeline']>[number] = {
+    before,
+    rng,
+    routeLength: route?.nodeIds.length ?? 1,
+    choiceId,
+    target: result.state.nodeId,
+    outcome,
+  };
+  return {
+    ...result,
+    state: { ...result.state, runId, timeline: [...timeline, step].slice(-250) },
+  };
 }

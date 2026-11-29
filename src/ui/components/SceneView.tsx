@@ -1,5 +1,6 @@
+import { localizedLabel } from '../../platform/adventure';
 import { useLanguage } from '../../platform/language';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import type { CheckResult } from '../../engine/checks';
 import type { Choice, StoryNode } from '../../engine/schema';
 import { fallbackStatLabel } from '../labels';
@@ -17,6 +18,8 @@ export interface SceneViewProps {
   lastCheck: CheckResult | null;
   imageUrl?: string;
   imageAlt?: string;
+  passage?: string;
+  extras?: ReactNode;
   onChoose: (choiceId: string, useCard: boolean) => void;
 }
 
@@ -29,6 +32,8 @@ export function SceneView({
   lastCheck,
   imageUrl,
   imageAlt,
+  passage,
+  extras,
   onChoose,
 }: SceneViewProps) {
   const { locale, t } = useLanguage();
@@ -43,7 +48,7 @@ export function SceneView({
 
   return (
     <article className="scene-card" aria-labelledby="scene-heading">
-      <figure className="scene-card__illustration" data-testid="scene-illustration">
+      {(showImage || imageUrl) && <figure className="scene-card__illustration" data-testid="scene-illustration">
         {showImage ? (
           <img
             src={imageUrl}
@@ -58,7 +63,7 @@ export function SceneView({
             </span>
           </div>
         )}
-      </figure>
+      </figure>}
 
       <h1 id="scene-heading" ref={headingRef} tabIndex={-1} className="scene-card__title">
         {node.title}
@@ -67,11 +72,23 @@ export function SceneView({
       {lastCheck && <DiceRollBanner result={lastCheck} statLabels={statLabels} />}
 
       <div className="scene-card__text">
-        {node.text.split('\n').map((para, idx) => (
+        {(passage ? `${passage}\n\n${node.text}` : node.text).split('\n').map((para, idx) => (
           <p key={idx}>{para}</p>
         ))}
       </div>
 
+      {extras}
+      {node.hints?.length && (
+        <details className="journey-panel">
+          <summary>{t('Rejtvénysúgó', 'Puzzle hints')}</summary>
+          {node.hints.map((hint, index, hints) => (
+            <details key={index}>
+              <summary>{index === hints.length - 1 ? t('Megoldás', 'Solution') : t(`Súgás ${index + 1}`, `Hint ${index + 1}`)}</summary>
+              <p>{localizedLabel(hint, locale)}</p>
+            </details>
+          ))}
+        </details>
+      )}
       <section className="choices" aria-label={t('Választási lehetőségek', 'Choices')}>
         {choices.map((choice) => {
           const isCheck = 'check' in choice;
