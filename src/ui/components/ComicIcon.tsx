@@ -6,6 +6,7 @@ const drawings = {
   journal: <><rect x="5" y="3" width="15" height="18" rx="2" /><path d="M3 7h4m-4 5h4m-4 5h4m4-10h5m-5 5h5" /></>,
   map: <><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15" /></>,
   settings: <><path d="M10 3h4l1 3 3 .5 3 3-1.5 2.5L21 15l-3 3-3 .5-1 2.5h-4l-1-2.5-3-.5-3-3 1.5-3L3 9.5l3-3L9 6z" /><circle cx="12" cy="12" r="3" /></>,
+  filter: <><path d="M4 6h16M6 12h12m-9 6h6" /><circle cx="8" cy="6" r="1.5" fill="currentColor" /><circle cx="15" cy="12" r="1.5" fill="currentColor" /></>,
   search: <><circle cx="10" cy="10" r="6" /><path d="m15 15 5 5" /></>,
   play: <path d="m7 4 14 8-14 8z" fill="currentColor" />,
   back: <path d="m14 5-7 7 7 7" />,

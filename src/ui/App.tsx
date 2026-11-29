@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useReducer, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useReducer, useState, type ReactNode } from 'react';
 import type { RngState } from '../engine/rng';
 import { MANUAL_SLOT_IDS } from '../persistence/saveRepository';
 import { forkRun, readDiscoveries, recordDiscovery } from '../platform/discoveries';
@@ -40,6 +40,7 @@ export interface AppProps {
   journalOpen?: boolean;
   onJournalChange?: (open: boolean) => void;
   onPlayingChange?: (playing: boolean) => void;
+  readerSettings?: ReactNode;
   resolveIllustration?: (nodeId: string) => { url: string; alt: string } | undefined;
 }
 
@@ -56,6 +57,7 @@ export function App({
   journalOpen,
   onJournalChange,
   onPlayingChange,
+  readerSettings,
   resolveIllustration,
 }: AppProps) {
   const { locale, t } = useLanguage();
@@ -139,7 +141,7 @@ export function App({
   const playing = ui.screen === 'playing';
   const sampleFinished = sampleLimit !== undefined && (ui.gameState?.timeline?.length ?? 0) >= sampleLimit;
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     onPlayingChange?.(playing);
   }, [onPlayingChange, playing]);
 
@@ -289,7 +291,7 @@ export function App({
             </button>
             {onLibrary && (
               <button type="button" className="btn btn--secondary" onClick={onLibrary}>
-                {t('Vissza a Könyvkalandhoz', 'Back to Book Adventures')}
+                {t('Vissza a Kalandpolcra', 'Back to Adventure Shelf')}
               </button>
             )}
           </div>
@@ -413,17 +415,20 @@ export function App({
               <ComicIcon name="back" />
             </button>
             <span>{showJournal ? t('Napló', 'Journal') : title}</span>
-            {!showJournal && (
-              <button
-                type="button"
-                className="comic-icon-button comic-reader-journal"
-                aria-label={t('Napló megnyitása', 'Open journal')}
-                onClick={() => setJournalOpen(true)}
-              >
-                <ComicIcon name="book" />
-                <small>{t('Napló', 'Journal')}</small>
-              </button>
-            )}
+            <div className="comic-reader-tools">
+              {!showJournal && (
+                <button
+                  type="button"
+                  className="comic-icon-button comic-reader-journal"
+                  aria-label={t('Napló megnyitása', 'Open journal')}
+                  onClick={() => setJournalOpen(true)}
+                >
+                  <ComicIcon name="book" />
+                  <small>{t('Napló', 'Journal')}</small>
+                </button>
+              )}
+              {readerSettings}
+            </div>
           </header>
 
           {ui.error && (
@@ -495,7 +500,7 @@ export function App({
                 {sampleFinished ? (
                   <section className="scene-card">
                     <h2>{t('A beleolvasás véget ért', 'End of the sample')}</h2>
-                    <button type="button" className="btn btn--primary" onClick={onLibrary}>{t('Vissza a Könyvkalandhoz', 'Back to Book Adventures')}</button>
+                    <button type="button" className="btn btn--primary" onClick={onLibrary}>{t('Vissza a Kalandpolcra', 'Back to Adventure Shelf')}</button>
                   </section>
                 ) : currentNode.kind === 'scene' ? (
                   <SceneView

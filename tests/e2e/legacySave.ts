@@ -33,5 +33,5 @@ export async function continueLegacyRun(page: Page, heroId: string, seed: string
     if (localStorage.getItem(key) === null) localStorage.setItem(key, save);
   }, envelope);
   await page.goto('/');
-  await page.getByRole('button', { name: 'Folytatás', exact: true }).click();
+  await page.getByRole('button', { name: 'Folytatás – Csendes Jel', exact: true }).click();
 }

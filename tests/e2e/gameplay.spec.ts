@@ -28,6 +28,8 @@ test.describe('F9 – Teljes End-to-End tesztek', () => {
     await page.getByRole('button', { name: /záródó rámpának/i }).click();
 
     await expect(page.getByRole('heading', { name: 'Néma menekülés' })).toBeVisible();
+    await page.reload();
+    await expect(page.getByRole('heading', { name: 'Kalandpolc', exact: true })).toBeVisible();
   });
 
   test('F9.3 – Mentés, oldal újratöltése, betöltés és folytatás', async ({ page }) => {
@@ -42,7 +44,7 @@ test.describe('F9 – Teljes End-to-End tesztek', () => {
 
     // Oldal teljes újratöltése
     await page.reload();
-    await page.getByRole('button', { name: 'Könyvkaland', exact: true }).click();
+    await page.getByRole('button', { name: 'Kalandpolc', exact: true }).click();
     await page
       .locator('article')
       .filter({ has: page.getByRole('heading', { name: 'Csendes Jel', exact: true }) })
@@ -131,7 +133,7 @@ test('a felfedezési sáv és a térkép mentés után is a bejárt jeleneteket 
 }) => {
   await page.setViewportSize({ width: 320, height: 630 });
   await page.goto('/');
-  await page.getByRole('button', { name: 'Új kaland', exact: true }).click();
+  await page.getByRole('button', { name: 'Kalandpolc', exact: true }).click();
   await page
     .getByRole('article')
     .filter({ hasText: 'A ködlámpás őre' })
@@ -158,7 +160,7 @@ test('a felfedezési sáv és a térkép mentés után is a bejárt jeleneteket 
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
 
   await page.reload();
-  await page.getByRole('button', { name: 'Folytatás', exact: true }).click();
+  await page.getByRole('button', { name: 'Folytatás – A ködlámpás őre', exact: true }).click();
   await expect(progress).toHaveAttribute('value', '2');
   await page.getByRole('button', { name: /A toronyharanggal jelzel/ }).click();
   await expect(progress).toHaveAttribute('value', '3');
