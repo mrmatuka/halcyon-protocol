@@ -19,16 +19,16 @@ export const helpTopics: readonly GuideTopic[] = [
         icon: 'book',
         title: ['Kalandpolc', 'Adventure Shelf'],
         text: [
-          'Az alsó sáv bal oldali fülén találod a beépített és a saját könyvtáradba felvett kalandokat. Automatikus indításkor ez nyílik meg, ha nincs folyamatban lévő kalandod.',
-          'The left tab in the bottom bar shows built-in adventures and books you added to your library. In Automatic mode, it opens at startup when you have no adventures in progress.',
+          'Az alsó sáv bal oldali fülén találod a beépített és a saját könyvtáradba felvett kalandokat. A fejlécben a nyitott könyv a Kalandpolc logója. Automatikus indításkor ez nyílik meg, ha nincs folyamatban lévő kalandod.',
+          'The left tab in the bottom bar shows built-in adventures and books you added to your library. The open book in the heading is the Adventure Shelf logo. In Automatic mode, it opens at startup when you have no adventures in progress.',
         ],
       },
       {
         icon: 'play',
         title: ['Folytatás', 'Continue'],
         text: [
-          'Az alsó sáv középső füle a megkezdett, folyamatban lévő kalandokat mutatja, a legutóbb mentettel elöl. Minden borítón a Folytatás gomb az adott kaland folyamatban lévő mentését tölti be. Automatikus indításkor ez a fül nyílik meg, ha van ilyen kalandod.',
-          'The middle tab in the bottom bar shows adventures in progress, most recently saved first. Continue on a cover loads that adventure’s in-progress save. In Automatic mode, this tab opens at startup when you have an adventure in progress.',
+          'Az alsó sáv középső füle a megkezdett, folyamatban lévő kalandokat mutatja, a legutóbb mentettel elöl. A fejléc görgetéskor felül marad. Minden borítón a Folytatás gomb az adott kaland folyamatban lévő mentését tölti be. Automatikus indításkor ez a fül nyílik meg, ha van ilyen kalandod.',
+          'The middle tab in the bottom bar shows adventures in progress, most recently saved first. The heading stays at the top as you scroll. Continue on a cover loads that adventure’s in-progress save. In Automatic mode, this tab opens at startup when you have an adventure in progress.',
         ],
       },
       {

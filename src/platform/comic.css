@@ -284,10 +284,15 @@
   align-content: start;
   gap: 0.55rem;
   max-width: 68rem;
-  padding: 0.5rem 0.6rem 0;
+  padding: 0 0.6rem;
 }
 
-.comic-platform .comic-resume h1 {
+.comic-resume__heading {
+  padding-block-start: 0.5rem;
+  background: var(--bg);
+}
+
+.comic-platform .comic-resume__heading h1 {
   margin: 0;
   font-size: clamp(2rem, 6vw, 2.75rem);
   font-style: italic;
@@ -396,10 +401,13 @@
   color: var(--comic-ink);
 }
 
-.comic-platform .bookshelf-heading {
+.comic-platform :is(.bookshelf-heading, .comic-resume__heading) {
   position: sticky;
-  top: 0;
+  top: env(safe-area-inset-top);
   z-index: 2;
+}
+
+.comic-platform .bookshelf-heading {
   padding: 0.5rem;
   background: linear-gradient(165deg, #dca6c3, #f5d3ce 33%, #f8e6ce 73%);
 }
@@ -413,12 +421,22 @@
 }
 
 .comic-platform .bookshelf-heading h1 {
+  display: flex;
+  align-items: center;
+  gap: 0.2em;
+  min-width: 0;
   margin: 0;
   color: var(--comic-ink);
   font-size: clamp(1.45rem, 8vw, 2.9rem);
   font-style: italic;
   font-weight: 900;
   line-height: 1.05;
+}
+
+.bookshelf-heading h1 .comic-icon {
+  width: 1em;
+  height: 1em;
+  color: #873f1f;
 }
 
 .comic-platform .bookshelf-tools .btn {

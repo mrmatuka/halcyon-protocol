@@ -23,6 +23,7 @@ test('a Súgó mobilon, magyarul és angolul is megnyitható játék közben', a
   await expect(help).toBeInViewport({ ratio: 1 });
   await help.getByText('Tájékozódás a felületen', { exact: true }).click();
   await expect(help.locator('dt', { hasText: 'Folytatás' }).locator('svg')).toBeVisible();
+  await expect(help.getByText(/fejléc görgetéskor felül marad/)).toBeVisible();
   await expect(help.getByText(/Az alsó sáv harmadik ikonja.*Indítási nézet alatt beállíthatod/)).toBeVisible();
   await help.getByText('Kaland keresése és indítása', { exact: true }).click();
   await expect(help.getByText(/A Karakterválasztás kártyáin/)).toBeVisible();
