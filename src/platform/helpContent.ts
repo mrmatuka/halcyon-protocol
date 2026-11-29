@@ -76,8 +76,8 @@ export const helpTopics: readonly GuideTopic[] = [
         icon: 'play',
         title: ['Folytatás', 'Continue'],
         text: [
-          'Az alsó sáv középső füle a megkezdett, folyamatban lévő kalandokat mutatja, a legutóbb mentettel elöl. A fejléc görgetéskor felül marad. Minden borítón a Folytatás gomb az adott kaland folyamatban lévő mentését tölti be. Automatikus indításkor ez a fül nyílik meg, ha van ilyen kalandod.',
-          'The middle tab in the bottom bar shows adventures in progress, most recently saved first. The heading stays at the top as you scroll. Continue on a cover loads that adventure’s in-progress save. In Automatic mode, this tab opens at startup when you have an adventure in progress.',
+          'Az alsó sáv középső füle a megkezdett, folyamatban lévő kalandokat mutatja, a legutóbb mentettel elöl. A fejléc görgetéskor felül marad. A váltakozó magasságú borítók alatt a Folytatás gomb az adott kaland folyamatban lévő mentését tölti be. Automatikus indításkor ez a fül nyílik meg, ha van ilyen kalandod.',
+          'The middle tab in the bottom bar shows adventures in progress, most recently saved first. The heading stays at the top as you scroll. Covers alternate in height. The Continue button below each cover loads that adventure’s in-progress save. In Automatic mode, this tab opens at startup when you have an adventure in progress.',
         ],
       },
       {
@@ -111,8 +111,8 @@ export const helpTopics: readonly GuideTopic[] = [
       {
         title: ['Borító és kaland adatlapja', 'Cover and adventure details'],
         text: [
-          'A borító megnyomásával megnyitod a kaland leírását és indítómenüjét. Ha van mentésed, az adatlap Folytatás gombja betölti a legfrissebbet. A Betöltés gombbal másik mentést is választhatsz.',
-          'Select a cover to open the description and start menu. When a save is available, Continue on the details page loads the latest one. Select Load to choose a different save.',
+          'A változó magasságú borítók alatt a cím, a műfaj, a nehézség és a játékidő látható. A cím és a műfaj legfeljebb két-két sort foglal. Koppints a borítóra a teljes leírás, az esetleges tartalmi jelzés és az indítómenü megnyitásához. Ha van mentésed, az adatlap Folytatás gombja betölti a legfrissebbet. A Betöltés gombbal másik mentést is választhatsz.',
+          'Below each cover you can see the title, genre, difficulty, and play time. The title and genre take up to two lines each. Select a cover to open the full description, any content advisory, and the start menu. When a save is available, Continue on the details page loads the latest one. Select Load to choose a different save.',
         ],
       },
       {

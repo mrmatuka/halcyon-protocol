@@ -367,7 +367,10 @@ test('a mobil polc és olvasó elfér, a karakterlap nyitható, és az arculat n
   const shelf = page.getByRole('main');
   const books = shelf.getByRole('article');
   await expect(books).toHaveCount(4);
-  await expect(books.filter({ hasText: 'Örökölt éjszaka' })).toBeVisible();
+  const inheritedNight = books.filter({ hasText: 'Örökölt éjszaka' });
+  await expect(inheritedNight).toContainText('Normál · 150 perc');
+  await expect(inheritedNight).not.toContainText('Felnőtteknek');
+  await expect(inheritedNight.getByRole('heading')).toHaveCSS('-webkit-line-clamp', '2');
   const cardLayouts = await books.evaluateAll((cards) =>
     cards.map((card) => {
       const bounds = card.getBoundingClientRect();
@@ -378,17 +381,31 @@ test('a mobil polc és olvasó elfér, a karakterlap nyitható, és az arculat n
         width: bounds.width,
         height: bounds.height,
         coverBottom: cover.bottom,
+        coverHeight: cover.height,
         titleTop: title.top,
       };
     }),
   );
   expect(cardLayouts[0].top).toBe(cardLayouts[1].top);
   expect(new Set(cardLayouts.map(({ width }) => width)).size).toBe(1);
-  expect(new Set(cardLayouts.map(({ height }) => height)).size).toBe(1);
+  expect(cardLayouts[0].coverHeight).toBeGreaterThan(cardLayouts[1].coverHeight);
+  expect(cardLayouts[3].coverHeight).toBeGreaterThan(cardLayouts[2].coverHeight);
+  expect(cardLayouts[2].top - (cardLayouts[0].top + Math.max(cardLayouts[0].height, cardLayouts[1].height)))
+    .toBeLessThan(12);
   expect(cardLayouts.every(({ titleTop, coverBottom }) => titleTop > coverBottom)).toBe(true);
   await expect(books.getByText('További lehetőségek', { exact: true })).toHaveCount(0);
   await expect(books.getByRole('button', { name: 'Beleolvasás', exact: true })).toHaveCount(0);
   expect(await shelf.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+
+  const coverImage = inheritedNight.locator('img');
+  if (await page.evaluate(() => CSS.supports('animation-timeline: view()'))) {
+    await expect(coverImage).toHaveCSS('animation-name', 'book-cover-settle');
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await expect(coverImage).toHaveCSS('animation-name', 'none');
+  }
+  await inheritedNight.getByRole('button', { name: 'Kaland megnyitása' }).click();
+  await expect(page.getByText('Felnőtteknek · kozmikus horror és gyermek eltűnése')).toBeVisible();
+  await shelfTab.click();
 
   await expect(page.getByRole('button', { name: 'Sci-fi horror', exact: true })).toHaveCount(0);
   await page.getByRole('button', { name: 'Műfaj', exact: true }).click();
