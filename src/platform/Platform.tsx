@@ -1,5 +1,5 @@
 import { playerStorage } from '../persistence/playerStorage';
-import { useEffect, useMemo, useState, useSyncExternalStore } from 'react';
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { BackupPanel } from './BackupPanel';
 import { OfflineBook } from './OfflineBook';
 import { EditorPlaytest } from './EditorPlaytest';
@@ -125,9 +125,9 @@ export function Platform() {
   const [section, setSection] = useState<Section>();
   const [startupView, setStartupView] = useState(readStartupView);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const settingsButton = useRef<HTMLButtonElement>(null);
   const [helpOpen, setHelpOpen] = useState(false);
   const [journalOpen, setJournalOpen] = useState(false);
-  const [playing, setPlaying] = useState(false);
   const [genresOpen, setGenresOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [search, setSearch] = useState('');
@@ -201,7 +201,6 @@ export function Platform() {
     setSettingsOpen(false);
     setGenresOpen(false);
     setJournalOpen(false);
-    setPlaying(false);
     setCreateFor(undefined);
     setActive(undefined);
     setEditing(undefined);
@@ -284,7 +283,6 @@ export function Platform() {
       if (action !== 'edit') {
         setSettingsOpen(false);
         setJournalOpen(false);
-        setPlaying(false);
         setActive({ adventure, slot, preview: action === 'preview' });
       } else setEditing({ adventure, builtIn: entry.builtIn });
     } catch (err) {
@@ -294,37 +292,9 @@ export function Platform() {
     }
   }
 
-  const settingsButton = (
-    <button
-      type="button"
-      className="comic-icon-button"
-      aria-label={settingsLabel}
-      aria-expanded={settingsOpen}
-      disabled={busy}
-      onClick={() => setSettingsOpen(!settingsOpen)}
-    >
-      <ComicIcon name="settings" />
-    </button>
-  );
-
   return (
     <Language.Provider value={locale}>
       <div className="platform comic-platform" data-reading-style={readingStyle} data-reading-size={readingSize}>
-        {!playing && (
-          <header className="platform-bar">
-            <button
-              type="button"
-              className="platform-home"
-              aria-label={isHu ? 'Vissza a Kalandpolcra' : 'Back to Adventure Shelf'}
-              disabled={busy}
-              onClick={() => navigate('shelf')}
-            >
-              <ComicIcon name="book" />
-              <span>{shelfLabel}</span>
-            </button>
-            {settingsButton}
-          </header>
-        )}
         <nav className="platform-nav" aria-label={isHu ? 'Fő navigáció' : 'Main navigation'}>
           {([
             ['shelf', 'book', shelfLabel],
@@ -333,7 +303,7 @@ export function Platform() {
             <button
               key={key}
               type="button"
-              aria-current={section === key ? 'page' : undefined}
+              aria-current={!settingsOpen && section === key ? 'page' : undefined}
               disabled={busy}
               onClick={() => navigate(key)}
             >
@@ -341,6 +311,16 @@ export function Platform() {
               <span>{label}</span>
             </button>
           ))}
+          <button
+            ref={settingsButton}
+            type="button"
+            aria-expanded={settingsOpen}
+            disabled={busy}
+            onClick={() => setSettingsOpen(!settingsOpen)}
+          >
+            <ComicIcon name="settings" />
+            <span>{settingsLabel}</span>
+          </button>
         </nav>
         {section === undefined && (
           <p className="app-shell" role="status">{isHu ? 'Kalandpolc betöltése…' : 'Loading Adventure Shelf…'}</p>
@@ -349,7 +329,17 @@ export function Platform() {
           <section className="comic-settings" aria-label={settingsLabel}>
             <header className="comic-settings__header">
               <h2>{settingsLabel}</h2>
-              <button type="button" className="comic-icon-button" aria-label={isHu ? 'Beállítások bezárása' : 'Close settings'} onClick={() => setSettingsOpen(false)}>×</button>
+              <button
+                type="button"
+                className="comic-icon-button"
+                aria-label={isHu ? 'Beállítások bezárása' : 'Close settings'}
+                onClick={() => {
+                  setSettingsOpen(false);
+                  settingsButton.current?.focus();
+                }}
+              >
+                ×
+              </button>
             </header>
             <fieldset className="comic-settings__startup">
               <legend>{isHu ? 'Indítási nézet' : 'Startup view'}</legend>
@@ -443,8 +433,6 @@ export function Platform() {
             onLibrary={() => navigate('shelf')}
             journalOpen={journalOpen}
             onJournalChange={setJournalOpen}
-            onPlayingChange={setPlaying}
-            readerSettings={settingsButton}
             resolveIllustration={(nodeId) => {
               const image = adventure.illustrations[nodeId];
               if (!image && adventure.manifest.id === 'lantern-keeper' && nodeId === content.story.startNodeId) {

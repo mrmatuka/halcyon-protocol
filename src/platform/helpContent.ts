@@ -27,16 +27,16 @@ export const helpTopics: readonly GuideTopic[] = [
         icon: 'play',
         title: ['Folytatás', 'Continue'],
         text: [
-          'Az alsó sáv jobb oldali füle a megkezdett, folyamatban lévő kalandokat mutatja, a legutóbb mentettel elöl. Minden borítón a Folytatás gomb az adott kaland folyamatban lévő mentését tölti be. Automatikus indításkor ez a fül nyílik meg, ha van ilyen kalandod.',
-          'The right tab in the bottom bar shows adventures in progress, most recently saved first. Continue on a cover loads that adventure’s in-progress save. In Automatic mode, this tab opens at startup when you have an adventure in progress.',
+          'Az alsó sáv középső füle a megkezdett, folyamatban lévő kalandokat mutatja, a legutóbb mentettel elöl. Minden borítón a Folytatás gomb az adott kaland folyamatban lévő mentését tölti be. Automatikus indításkor ez a fül nyílik meg, ha van ilyen kalandod.',
+          'The middle tab in the bottom bar shows adventures in progress, most recently saved first. Continue on a cover loads that adventure’s in-progress save. In Automatic mode, this tab opens at startup when you have an adventure in progress.',
         ],
       },
       {
         icon: 'settings',
         title: ['Beállítások', 'Settings'],
         text: [
-          'A jobb felső fogaskeréknél az Indítási nézet alatt beállíthatod az Automatikus, Mindig Kalandpolc vagy Mindig Folytatás lehetőséget. Ha a Folytatás üres, a Tovább a Kalandpolcra gombbal választhatsz könyvet. Itt vannak a Karakterek, a nyelvváltás, a Történetszerkesztő és a Súgó is.',
-          'Open the top-right gear and choose Automatic, Always Adventure Shelf, or Always Continue under Startup view. If Continue is empty, use Browse Adventure Shelf to pick a book. The gear also opens Characters, language settings, Story editor, and Help.',
+          'Az alsó sáv harmadik ikonja a Beállítások fogaskerék. Játék közben is megnyithatod. Az Indítási nézet alatt beállíthatod az Automatikus, Mindig Kalandpolc vagy Mindig Folytatás lehetőséget. Ha a Folytatás üres, a Tovább a Kalandpolcra gombbal választhatsz könyvet. Itt vannak a Karakterek, a nyelvváltás, a Történetszerkesztő és a Súgó is.',
+          'Settings is the third icon in the bottom bar. You can also open it while playing. In Settings, choose Automatic, Always Adventure Shelf, or Always Continue under Startup view. If Continue is empty, use Browse Adventure Shelf to pick a book. The gear also opens Characters, language settings, Story editor, and Help.',
         ],
       },
     ],
@@ -81,8 +81,8 @@ export const helpTopics: readonly GuideTopic[] = [
       {
         title: ['Karaktergenerátor', 'Character creator'],
         text: [
-          'A jobb felső fogaskeréknél nyisd meg a Karakterek nézetet, majd válaszd az Új karakter gombot. Írj be egy nevet, válassz kasztot és egyéni adottságot. A Véletlen karakter gomb kitölti a nevet, a kasztot, az adottságot, a pontokat és a portrét.',
-          'Open Characters from the top-right gear and select New character. Enter a name and choose a class and personal trait. Random character fills in the name, class, trait, points, and portrait.',
+          'Az alsó sáv Beállítások ikonján keresztül nyisd meg a Karakterek nézetet, majd válaszd az Új karakter gombot. Írj be egy nevet, válassz kasztot és egyéni adottságot. A Véletlen karakter gomb kitölti a nevet, a kasztot, az adottságot, a pontokat és a portrét.',
+          'Open Characters from Settings in the bottom bar and select New character. Enter a name and choose a class and personal trait. Random character fills in the name, class, trait, points, and portrait.',
         ],
       },
       {

@@ -345,12 +345,15 @@ test('a mobil polc és olvasó elfér, a karakterlap nyitható, és az arculat n
 }) => {
   await page.setViewportSize({ width: 320, height: 720 });
   await page.goto('/');
-  const brand = page.getByRole('button', { name: 'Vissza a Kalandpolcra', exact: true });
-  await expect(brand).toBeVisible();
-  await expect(brand.locator('svg')).toBeVisible();
+  const brandBar = page.getByRole('button', { name: 'Vissza a Kalandpolcra', exact: true });
+  await expect(brandBar).toHaveCount(0);
   await expect(page).toHaveTitle('Kalandpolc');
 
   const navigation = page.getByRole('navigation', { name: 'Fő navigáció' });
+  const shelfTab = navigation.getByRole('button', { name: 'Kalandpolc', exact: true });
+  const settingsTab = navigation.getByRole('button', { name: 'Beállítások', exact: true });
+  await expect(shelfTab.locator('svg')).toBeVisible();
+  await expect(settingsTab.locator('svg')).toBeVisible();
   const bottom = await navigation.boundingBox();
   expect(bottom && Math.round(bottom.y + bottom.height)).toBe(720);
   await page.getByRole('button', { name: 'Kalandpolc', exact: true }).click();
@@ -383,7 +386,8 @@ test('a mobil polc és olvasó elfér, a karakterlap nyitható, és az arculat n
   await page.getByRole('button', { name: 'Beállítások', exact: true }).click();
   await page.getByLabel('Nyelv').selectOption('en');
   await page.getByRole('button', { name: 'Settings', exact: true }).click();
-  await expect(page.getByRole('button', { name: 'Back to Adventure Shelf', exact: true })).toBeVisible();
+  const englishNav = page.getByRole('navigation', { name: 'Main navigation' });
+  await expect(englishNav.getByRole('button')).toHaveText(['Adventure Shelf', 'Continue', 'Settings']);
   await expect(page).toHaveTitle('Adventure Shelf');
   await expect(page.locator('meta[name="application-name"]')).toHaveAttribute(
     'content',
