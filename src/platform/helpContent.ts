@@ -143,8 +143,8 @@ export const helpTopics: readonly GuideTopic[] = [
         icon: 'map',
         title: ['Bejárt útvonal', 'Route map'],
         text: [
-          'Játék közben kattints a jelenet fölötti Térkép gombra, vagy nyisd meg a Napló Térkép fülét. A térkép a már bejárt útvonalat mutatja, legfelül az aktuális helyszínnel. A korábban látott, majd újra meglátogatott helyszínek ismét szerepelnek az útvonalon.',
-          'During play, select Map above the scene or open the Map tab in the Journal. The map shows the route you have taken, with your current location at the top. Revisiting a location adds it to the route again.',
+          'Játék közben kattints a jelenet fölötti Térkép gombra, vagy nyisd meg a Napló Térkép fülét. Az Útvonallista legfelül mutatja az aktuális helyszínt, és minden visszatérést külön sorban jelez. Az Útvonalgráf csak az adott menetben meglátogatott jeleneteket és a ténylegesen bejárt kapcsolatokat rajzolja ki. A jelenet címére koppintva visszaolvashatod a szövegét, a játék helyzete közben megmarad.',
+          'During play, select Map above the scene or open the Map tab in the Journal. Route list puts the current location first and lists repeat visits separately. Route graph draws only scenes visited in this run and the actual transitions between them. Select a scene title to reread the text while keeping your current position.',
         ],
       },
       {
