@@ -16,35 +16,27 @@ export const helpTopics: readonly GuideTopic[] = [
     title: ['Tájékozódás a felületen', 'Finding your way'],
     steps: [
       {
-        icon: 'home',
-        title: ['Főmenü', 'Main menu'],
-        text: [
-          'Az alsó menüsor ház ikonja visszavisz a nyitóképernyőre. Az Új kaland a könyvespolcot nyitja meg. A Folytatás a legfrissebb elérhető mentést tölti be.',
-          'The house icon in the bottom bar returns you to the home screen. New adventure opens the bookshelf. Continue loads the latest available save.',
-        ],
-      },
-      {
         icon: 'book',
-        title: ['Könyvkaland', 'Book Adventures'],
+        title: ['Kalandpolc', 'Adventure Shelf'],
         text: [
-          'A nyitott könyv ikonja a beépített és a helyi könyvtárba felvett kalandok polcára visz.',
-          'The open book icon shows the shelf with built-in adventures and adventures added to your local library.',
+          'Az alsó sáv bal oldali fülén találod a beépített és a saját könyvtáradba felvett kalandokat. Automatikus indításkor ez nyílik meg, ha nincs folyamatban lévő kalandod.',
+          'The left tab in the bottom bar shows built-in adventures and books you added to your library. In Automatic mode, it opens at startup when you have no adventures in progress.',
         ],
       },
       {
-        icon: 'journal',
-        title: ['Napló', 'Journal'],
+        icon: 'play',
+        title: ['Folytatás', 'Continue'],
         text: [
-          'Játékon kívül a Karakterek nézetet nyitja meg. Kaland közben az aktuális karaktert, felszerelést és helyszínt mutatja.',
-          'Outside a game, it opens the character library. During an adventure, it shows your current character, equipment, and location.',
+          'Az alsó sáv jobb oldali füle a megkezdett, folyamatban lévő kalandokat mutatja, a legutóbb mentettel elöl. Minden borítón a Folytatás gomb az adott kaland folyamatban lévő mentését tölti be. Automatikus indításkor ez a fül nyílik meg, ha van ilyen kalandod.',
+          'The right tab in the bottom bar shows adventures in progress, most recently saved first. Continue on a cover loads that adventure’s in-progress save. In Automatic mode, this tab opens at startup when you have an adventure in progress.',
         ],
       },
       {
         icon: 'settings',
         title: ['Beállítások', 'Settings'],
         text: [
-          'A fogaskeréknél válthatsz magyar és angol között, megnyithatod a Történetszerkesztőt, és elérheted a Súgót. A Súgó bezárásával visszatérsz az előző képernyőre.',
-          'The gear opens the language selector, Story editor, and Help. Closing Help returns you to the screen you were using.',
+          'A jobb felső fogaskeréknél az Indítási nézet alatt beállíthatod az Automatikus, Mindig Kalandpolc vagy Mindig Folytatás lehetőséget. Ha a Folytatás üres, a Tovább a Kalandpolcra gombbal választhatsz könyvet. Itt vannak a Karakterek, a nyelvváltás, a Történetszerkesztő és a Súgó is.',
+          'Open the top-right gear and choose Automatic, Always Adventure Shelf, or Always Continue under Startup view. If Continue is empty, use Browse Adventure Shelf to pick a book. The gear also opens Characters, language settings, Story editor, and Help.',
         ],
       },
     ],
@@ -63,8 +55,8 @@ export const helpTopics: readonly GuideTopic[] = [
         icon: 'search',
         title: ['Keresés a polcon', 'Search the bookshelf'],
         text: [
-          'Szűrj az oldalon látható műfajgombokkal. A felső sáv nagyítójával címre vagy műfajra kereshetsz. A Mind törli a műfajszűrőt, a nagyító újbóli megnyomása alaphelyzetbe állítja a keresést.',
-          'Use the genre buttons to filter the shelf. Select the magnifier in the top bar to search by title or genre. All clears the genre filter. Select the magnifier again to clear the search.',
+          'A Kalandpolc címe mellett nyomd meg a Műfaj gombot a műfajok megjelenítéséhez. A Mind törli a műfajszűrőt. A nagyító megnyitja a cím vagy műfaj szerinti keresést. Újabb koppintás törli a keresést.',
+          'Select Genre next to the Adventure Shelf heading to see the filters. All clears the genre filter. Select the magnifier to search by title or genre. Select it again to clear the search.',
         ],
       },
       {
@@ -89,8 +81,8 @@ export const helpTopics: readonly GuideTopic[] = [
       {
         title: ['Karaktergenerátor', 'Character creator'],
         text: [
-          'Játékon kívül nyisd meg a Naplót, majd válaszd az Új karakter gombot. Írj be egy nevet, válassz kasztot és egyéni adottságot. A Véletlen karakter gomb kitölti a nevet, a kasztot, az adottságot, a pontokat és a portrét.',
-          'Outside a game, open Journal and select New character. Enter a name and choose a class and personal trait. Random character fills in the name, class, trait, points, and portrait.',
+          'A jobb felső fogaskeréknél nyisd meg a Karakterek nézetet, majd válaszd az Új karakter gombot. Írj be egy nevet, válassz kasztot és egyéni adottságot. A Véletlen karakter gomb kitölti a nevet, a kasztot, az adottságot, a pontokat és a portrét.',
+          'Open Characters from the top-right gear and select New character. Enter a name and choose a class and personal trait. Random character fills in the name, class, trait, points, and portrait.',
         ],
       },
       {
@@ -205,8 +197,8 @@ export const helpTopics: readonly GuideTopic[] = [
         icon: 'book',
         title: ['Napló játék közben', 'Journal during play'],
         text: [
-          'Nyomd meg a jobb felső Napló ikont vagy az alsó Napló gombot. A Társak fülön látod a Karakterlapot, az életerőt és a képességet. Az Eszközök fül a tárgyakat mutatja. A Jegyzetek fülön láthatod a helyszínt és megnyithatod a mentéseket. A visszanyíl bezárja a Naplót.',
-          'Select Journal in the top right or in the bottom bar. Companions shows the character sheet, health, and ability. Equipment lists your items. Notes shows the location and gives access to saves. The back arrow closes the Journal.',
+          'Az olvasó fejlécében nyomd meg a Napló ikont. A Társak fülön látod a Karakterlapot, az életerőt és a képességet. Az Eszközök fül a tárgyakat mutatja. A Jegyzetek fülön láthatod a helyszínt és megnyithatod a mentéseket. A visszanyíl bezárja a Naplót.',
+          'Select Journal in the reader header. Companions shows the character sheet, health, and ability. Equipment lists your items. Notes shows the location and gives access to saves. The back arrow closes the Journal.',
         ],
       },
       {
@@ -269,8 +261,8 @@ export const helpTopics: readonly GuideTopic[] = [
       {
         title: ['Ellenőrzés, mentés és ZIP', 'Validation, saving, and ZIP'],
         text: [
-          'Az Ellenőrzés megmutatja a csomaghibákat. A Mentés a könyvtárba vagy a Mentés másolatként után a kaland megjelenik a Könyvkaland polcon. Megosztáshoz használd a ZIP letöltése gombot. A másik játékos a Történetszerkesztőben a ZIP importálása gombbal adhatja a csomagot a saját polcához. Az AI szerzői útmutató letölthető segítség új csomag készítéséhez.',
-          'Validate reports package errors. Save to library or Save a copy makes the adventure appear on the Book Adventures shelf. Use Download ZIP to share it. Another player can use Import ZIP in the Story editor to add the package to their shelf. The downloadable AI authoring guide covers creating new packages.',
+          'Az Ellenőrzés megmutatja a csomaghibákat. A Mentés a könyvtárba vagy a Mentés másolatként után a kaland megjelenik a Kalandpolcon. Megosztáshoz használd a ZIP letöltése gombot. A másik játékos a Történetszerkesztőben a ZIP importálása gombbal adhatja a csomagot a saját polcához. Az AI szerzői útmutató letölthető segítség új csomag készítéséhez.',
+          'Validate reports package errors. Save to library or Save a copy makes the adventure appear on the Adventure Shelf. Use Download ZIP to share it. Another player can use Import ZIP in the Story editor to add the package to their shelf. The downloadable AI authoring guide covers creating new packages.',
         ],
       },
     ],

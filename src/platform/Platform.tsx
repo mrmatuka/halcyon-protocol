@@ -13,7 +13,7 @@ import {
   writeProfiles,
   type Profiles,
 } from './profiles';
-import type { SlotId } from '../persistence/saveRepository';
+import { ALL_SLOT_IDS, type SlotId } from '../persistence/saveRepository';
 import { localizedContent, localizedLabel, type Adventure, type Locale } from './adventure';
 import { builtInCatalog, importedCatalogEntry, type CatalogEntry } from './catalog';
 import { AdventureEditor } from './AdventureEditor';
@@ -30,15 +30,31 @@ import './comic.css';
 const builtIn = builtInCatalog();
 const localeKey = 'kalandjatek:locale';
 
-async function latestSave(entry: CatalogEntry) {
-  try {
-    const slots = await adventureSaves(entry.manifest.id).listSlots();
-    return slots
-      .filter((slot) => slot.status === 'ok')
-      .sort((a, b) => b.metadata.savedAt.localeCompare(a.metadata.savedAt))[0];
-  } catch {
-    return undefined;
-  }
+const startupKey = 'kalandjatek:startup-view';
+type StartupView = 'automatic' | 'shelf' | 'resume';
+type Section = 'shelf' | 'resume' | 'characters' | 'studio';
+
+function readStartupView(): StartupView {
+  const value = playerStorage.getItem(startupKey);
+  return value === 'shelf' || value === 'resume' ? value : 'automatic';
+}
+
+async function adventureProgress(entry: CatalogEntry) {
+  const repository = adventureSaves(entry.manifest.id);
+  const results = await Promise.allSettled(ALL_SLOT_IDS.map((slot) => repository.load(slot)));
+  const saves = results
+    .flatMap((result) => result.status === 'fulfilled' ? [result.value] : [])
+    .sort((a, b) => b.metadata.savedAt.localeCompare(a.metadata.savedAt));
+
+  // Only the latest checkpoint of a run determines whether that run can be continued.
+  const seenRuns = new Set<string>();
+  const unfinished = saves.find(({ state }) => {
+    if (state.runId && seenRuns.has(state.runId)) return false;
+    if (state.runId) seenRuns.add(state.runId);
+    return state.endingId === null;
+  });
+
+  return { entry, latest: saves[0]?.metadata, unfinished: unfinished?.metadata };
 }
 
 function AdventureCard({
@@ -106,22 +122,20 @@ export function Platform() {
   const [locale, setLocale] = useState<Locale>(() =>
     playerStorage.getItem(localeKey) === 'en' ? 'en' : 'hu',
   );
-  const [section, setSection] = useState<'home' | 'shelf' | 'characters' | 'studio'>('home');
+  const [section, setSection] = useState<Section>();
+  const [startupView, setStartupView] = useState(readStartupView);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [helpOpen, setHelpOpen] = useState(false);
   const [journalOpen, setJournalOpen] = useState(false);
   const [playing, setPlaying] = useState(false);
+  const [genresOpen, setGenresOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [search, setSearch] = useState('');
   const [genre, setGenre] = useState('');
   const [backupRevision, setBackupRevision] = useState(0);
   const [readingStyle, setReadingStyle] = useState(() => playerStorage.getItem('kalandjatek:reading') ?? 'standard');
   const [readingSize, setReadingSize] = useState(() => playerStorage.getItem('kalandjatek:reading-size') ?? 'default');
-  const [saved, setSaved] = useState<{
-    adventureId: string;
-    slot: SlotId;
-    savedAt: string;
-  }[]>([]);
+  const [saved, setSaved] = useState<Awaited<ReturnType<typeof adventureProgress>>[]>([]);
   const [library, setLibrary] = useState<Profiles>(() => {
     try {
       return readProfiles();
@@ -156,8 +170,12 @@ export function Platform() {
   const genres = [...new Map(adventures.map(({ manifest }) => [manifest.genre.hu, manifest.genre])).values()];
   const spotlight = adventures.find(({ manifest }) => manifest.id === 'lantern-keeper')
     ?? adventures[0];
-  const featured = adventures.find(({ manifest }) => manifest.id === saved[0]?.adventureId)
-    ?? spotlight;
+  const ongoing = saved
+    .flatMap(({ entry, unfinished }) => unfinished ? [{ entry, save: unfinished }] : [])
+    .sort((a, b) => b.save.savedAt.localeCompare(a.save.savedAt));
+  const shelfLabel = brandName[locale];
+  const resumeLabel = isHu ? 'Folytatás' : 'Continue';
+  const settingsLabel = isHu ? 'Beállítások' : 'Settings';
   const normalizedSearch = search.trim().toLocaleLowerCase(locale);
   const visibleAdventures = [...adventures].sort((a, b) =>
     Number(b === spotlight) - Number(a === spotlight),
@@ -167,11 +185,6 @@ export function Platform() {
       localizedLabel(label, locale).toLocaleLowerCase(locale).includes(normalizedSearch),
     )),
   );
-  const activeTab = settingsOpen || section === 'studio'
-    ? 'settings'
-    : journalOpen || section === 'characters'
-      ? 'journal'
-      : adventure ? 'shelf' : section;
   const temporaryStorage = useSyncExternalStore(playerStorage.subscribe, playerStorage.isTemporary);
   const [editorStorageError, setEditorStorageError] = useState('');
   const profile = adventure && assignedProfile(library, adventure.manifest.id);
@@ -183,9 +196,10 @@ export function Platform() {
     [profile, adventure, content, locale],
   );
 
-  function navigate(next: typeof section) {
+  function navigate(next: Section) {
     setSection(next);
     setSettingsOpen(false);
+    setGenresOpen(false);
     setJournalOpen(false);
     setPlaying(false);
     setCreateFor(undefined);
@@ -217,21 +231,17 @@ export function Platform() {
   useEffect(() => {
     if (active || !ready) return;
     let current = true;
-    void Promise.all(adventures.map(async (entry) => {
-      const slot = await latestSave(entry);
-      return slot && {
-        adventureId: entry.manifest.id,
-        slot: slot.slotId,
-        savedAt: slot.metadata.savedAt,
-      };
-    })).then((slots) => {
-      if (current) {
-        setSaved(slots.filter((slot) => slot !== undefined)
-          .sort((a, b) => b.savedAt.localeCompare(a.savedAt)));
-      }
+    void Promise.all(adventures.map(adventureProgress)).then((progress) => {
+      if (!current) return;
+      setSaved(progress);
+      setSection((selected) =>
+        selected ?? (startupView === 'automatic'
+          ? (progress.some(({ unfinished }) => unfinished) ? 'resume' : 'shelf')
+          : startupView),
+      );
     });
     return () => { current = false; };
-  }, [active, adventures, ready, backupRevision]);
+  }, [active, adventures, ready, backupRevision, startupView]);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -284,63 +294,90 @@ export function Platform() {
     }
   }
 
+  const settingsButton = (
+    <button
+      type="button"
+      className="comic-icon-button"
+      aria-label={settingsLabel}
+      aria-expanded={settingsOpen}
+      disabled={busy}
+      onClick={() => setSettingsOpen(!settingsOpen)}
+    >
+      <ComicIcon name="settings" />
+    </button>
+  );
+
   return (
     <Language.Provider value={locale}>
       <div className="platform comic-platform" data-reading-style={readingStyle} data-reading-size={readingSize}>
         {!playing && (
           <header className="platform-bar">
-            <button type="button" className="platform-home" disabled={busy} onClick={() => navigate('home')}>
-              <ComicIcon name="book" />
-              <span>{brandName[locale]}</span>
-            </button>
             <button
               type="button"
-              className="comic-icon-button"
-              aria-label={isHu ? 'Keresés' : 'Search'}
-              aria-expanded={searchOpen && section === 'shelf' && !adventure}
+              className="platform-home"
+              aria-label={isHu ? 'Vissza a Kalandpolcra' : 'Back to Adventure Shelf'}
               disabled={busy}
-              onClick={() => {
-                if (section === 'shelf' && !adventure) {
-                  setSearchOpen(!searchOpen);
-                  if (searchOpen) setSearch('');
-                }
-                else {
-                  navigate('shelf');
-                  setSearchOpen(true);
-                }
-              }}
+              onClick={() => navigate('shelf')}
             >
-              <ComicIcon name="search" />
+              <ComicIcon name="book" />
+              <span>{shelfLabel}</span>
             </button>
+            {settingsButton}
           </header>
         )}
         <nav className="platform-nav" aria-label={isHu ? 'Fő navigáció' : 'Main navigation'}>
           {([
-            ['home', 'home', 'Főmenü', 'Main menu', () => navigate('home')],
-            ['shelf', 'book', 'Könyvkaland', 'Book Adventures', () => navigate('shelf')],
-            ['journal', 'journal', 'Napló', 'Journal', () => {
-              if (playing) {
-                setSettingsOpen(false);
-                setJournalOpen(true);
-              } else navigate('characters');
-            }],
-            ['settings', 'settings', 'Beállítások', 'Settings', () => setSettingsOpen(!settingsOpen)],
-          ] as const).map(([key, icon, hu, en, onClick]) => (
+            ['shelf', 'book', shelfLabel],
+            ['resume', 'play', resumeLabel],
+          ] as const).map(([key, icon, label]) => (
             <button
               key={key}
               type="button"
-              aria-current={activeTab === key ? 'page' : undefined}
-              aria-expanded={key === 'settings' ? settingsOpen : undefined}
+              aria-current={section === key ? 'page' : undefined}
               disabled={busy}
-              onClick={onClick}
+              onClick={() => navigate(key)}
             >
               <ComicIcon name={icon} />
-              <span>{isHu ? hu : en}</span>
+              <span>{label}</span>
             </button>
           ))}
         </nav>
+        {section === undefined && (
+          <p className="app-shell" role="status">{isHu ? 'Kalandpolc betöltése…' : 'Loading Adventure Shelf…'}</p>
+        )}
         {settingsOpen && (
-          <section className="comic-settings" aria-label={isHu ? 'Beállítások' : 'Settings'}>
+          <section className="comic-settings" aria-label={settingsLabel}>
+            <header className="comic-settings__header">
+              <h2>{settingsLabel}</h2>
+              <button type="button" className="comic-icon-button" aria-label={isHu ? 'Beállítások bezárása' : 'Close settings'} onClick={() => setSettingsOpen(false)}>×</button>
+            </header>
+            <fieldset className="comic-settings__startup">
+              <legend>{isHu ? 'Indítási nézet' : 'Startup view'}</legend>
+              {([
+                ['automatic', 'Automatikus', 'Automatic'],
+                ['shelf', 'Mindig Kalandpolc', 'Always Adventure Shelf'],
+                ['resume', 'Mindig Folytatás', 'Always Continue'],
+              ] as const).map(([value, hu, en]) => (
+                <div key={value}>
+                  <label>
+                    <input
+                      type="radio"
+                      name="startup-view"
+                      value={value}
+                      checked={startupView === value}
+                      onChange={() => {
+                        playerStorage.setItem(startupKey, value);
+                        setStartupView(value);
+                      }}
+                    />
+                    {isHu ? hu : en}
+                  </label>
+                  {value === 'automatic' && <p>{isHu
+                    ? 'Ha van folyamatban lévő kaland, a Folytatás nyílik meg. Egyébként a Kalandpolc.'
+                    : 'Open Continue if an adventure is in progress. Otherwise, open Adventure Shelf.'}</p>}
+                </div>
+              ))}
+            </fieldset>
             <label>
               {isHu ? 'Nyelv' : 'Language'}{' '}
               <select value={locale} onChange={(event) => setLocale(event.target.value as Locale)}>
@@ -364,6 +401,9 @@ export function Platform() {
               setLibrary(profiles);
               setBackupRevision((revision) => revision + 1);
             }} />
+            <button type="button" className="btn btn--secondary" onClick={() => navigate('characters')}>
+              {isHu ? 'Karakterek' : 'Characters'}
+            </button>
             <button type="button" className="btn btn--secondary" onClick={() => navigate('studio')}>
               {isHu ? 'Történetszerkesztő' : 'Story editor'}
             </button>
@@ -404,6 +444,7 @@ export function Platform() {
             journalOpen={journalOpen}
             onJournalChange={setJournalOpen}
             onPlayingChange={setPlaying}
+            readerSettings={settingsButton}
             resolveIllustration={(nodeId) => {
               const image = adventure.illustrations[nodeId];
               if (!image && adventure.manifest.id === 'lantern-keeper' && nodeId === content.story.startNodeId) {
@@ -435,7 +476,6 @@ export function Platform() {
         )}
         {!adventure && section === 'characters' && (
           <div className="comic-library-journal">
-            <p className="comic-journal-label">{isHu ? 'Napló' : 'Journal'}</p>
             <ProfileLibrary
               library={library}
               createForAdventureId={createFor?.manifest.id}
@@ -452,53 +492,93 @@ export function Platform() {
             />
           </div>
         )}
-        {!adventure && section === 'home' && (
-          <main className="app-shell comic-home" aria-label={isHu ? 'Főmenü' : 'Main menu'}>
-            {featured && (
-              <div className="comic-feature">
-                {featured.coverUrl && <img className="comic-feature__art" src={featured.coverUrl} alt="" />}
-                <h1>{localizedLabel(featured.manifest.title, locale)}</h1>
-                <div className="comic-feature__actions">
-                  <button
-                    type="button"
-                    className="btn btn--primary"
-                    disabled={busy || !ready || !saved[0]}
-                    onClick={() => void openAdventure(featured, 'play', saved[0]?.slot)}
-                  >
-                    <ComicIcon name="play" />
-                    {isHu ? 'Folytatás' : 'Continue'}
-                  </button>
-                  <button type="button" className="btn btn--secondary" disabled={busy} onClick={() => navigate('shelf')}>
-                    <ComicIcon name="book" />
-                    {isHu ? 'Új kaland' : 'New adventure'}
-                  </button>
-                </div>
-              </div>
-            )}
+        {!adventure && section === 'resume' && (
+          <main className="app-shell comic-resume">
+            <h1>{resumeLabel}</h1>
             {busy && <p role="status">{isHu ? 'Kaland betöltése…' : 'Loading adventure…'}</p>}
             {error && <p role="alert" className="error-text">{error}</p>}
+            {ongoing.length > 0 ? (
+              <div className="comic-resume__grid" data-count={Math.min(ongoing.length, 3)}>
+                {ongoing.map(({ entry, save }) => {
+                  const title = localizedLabel(entry.manifest.title, locale);
+                  return (
+                    <article className="comic-resume__cover" key={entry.manifest.id}>
+                      {entry.coverUrl && <img src={entry.coverUrl} alt="" />}
+                      <div className="comic-resume__caption">
+                        <h2>{title}</h2>
+                        <button
+                          type="button"
+                          className="btn btn--primary"
+                          aria-label={isHu ? `Folytatás – ${title}` : `Continue – ${title}`}
+                          disabled={busy}
+                          onClick={() => void openAdventure(entry, 'play', save.slotId)}
+                        >
+                          <ComicIcon name="play" />
+                          {resumeLabel}
+                        </button>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            ) : (
+              <div className="comic-resume__empty">
+                <p>{isHu ? 'Nincs folyamatban lévő kalandod.' : 'You have no adventures in progress.'}</p>
+                <button type="button" className="btn btn--secondary" onClick={() => navigate('shelf')}>
+                  {isHu ? 'Tovább a Kalandpolcra' : 'Browse Adventure Shelf'}
+                </button>
+              </div>
+            )}
           </main>
         )}
         {!adventure && section === 'shelf' && (
           <main className="app-shell bookshelf">
             <div className="bookshelf-heading">
-              <h1>{isHu ? 'Könyvkaland' : 'Book Adventures'}</h1>
+              <div className="bookshelf-toolbar">
+                <h1>{shelfLabel}</h1>
+                <div className="bookshelf-tools">
+                  <button
+                    type="button"
+                    className="btn btn--secondary"
+                    aria-expanded={genresOpen}
+                    aria-pressed={genre ? true : undefined}
+                    onClick={() => setGenresOpen(!genresOpen)}
+                  >
+                    <ComicIcon name="filter" />
+                    {isHu ? 'Műfaj' : 'Genre'}
+                  </button>
+                  <button
+                    type="button"
+                    className="btn btn--secondary"
+                    aria-label={isHu ? 'Keresés' : 'Search'}
+                    aria-expanded={searchOpen}
+                    onClick={() => {
+                      setSearchOpen(!searchOpen);
+                      if (searchOpen) setSearch('');
+                    }}
+                  >
+                    <ComicIcon name="search" />
+                  </button>
+                </div>
+              </div>
               {searchOpen && (
                 <label className="comic-search">
                   {isHu ? 'Keresés a kalandok között' : 'Search adventures'}
                   <input type="search" value={search} onChange={(event) => setSearch(event.target.value)} />
                 </label>
               )}
-              <div className="comic-filters" role="group" aria-label={isHu ? 'Műfajok' : 'Genres'}>
-                <button type="button" aria-pressed={!genre} onClick={() => setGenre('')}>
-                  {isHu ? 'Mind' : 'All'}
-                </button>
-                {genres.map((label) => (
-                  <button key={label.hu} type="button" aria-pressed={genre === label.hu} onClick={() => setGenre(label.hu)}>
-                    {localizedLabel(label, locale)}
+              {genresOpen && (
+                <div className="comic-filters" role="group" aria-label={isHu ? 'Műfajok' : 'Genres'}>
+                  <button type="button" aria-pressed={!genre} onClick={() => setGenre('')}>
+                    {isHu ? 'Mind' : 'All'}
                   </button>
-                ))}
-              </div>
+                  {genres.map((label) => (
+                    <button key={label.hu} type="button" aria-pressed={genre === label.hu} onClick={() => setGenre(label.hu)}>
+                      {localizedLabel(label, locale)}
+                    </button>
+                  ))}
+                </div>
+              )}
             </div>
             {busy && <p role="status">{isHu ? 'Kaland betöltése…' : 'Loading adventure…'}</p>}
             {error && (
@@ -512,7 +592,7 @@ export function Platform() {
                   <AdventureCard
                     key={entry.manifest.id}
                     adventure={entry}
-                    latest={saved.find((slot) => slot.adventureId === entry.manifest.id)?.slot}
+                    latest={saved.find((progress) => progress.entry.manifest.id === entry.manifest.id)?.latest?.slotId}
                     onPreview={() => { if (!busy) void openAdventure(entry, 'preview'); }}
                     onPlay={(slot) => {
                       if (!busy) void openAdventure(entry, 'play', slot);

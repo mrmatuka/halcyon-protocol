@@ -11,7 +11,8 @@ test('a Súgó mobilon, magyarul és angolul is megnyitható játék közben', a
   await expect(help).toBeVisible();
   await expect(help).toBeInViewport({ ratio: 1 });
   await help.getByText('Tájékozódás a felületen', { exact: true }).click();
-  await expect(help.locator('dt', { hasText: 'Főmenü' }).locator('svg')).toBeVisible();
+  await expect(help.locator('dt', { hasText: 'Folytatás' }).locator('svg')).toBeVisible();
+  await expect(help.getByText(/Indítási nézet alatt beállíthatod/)).toBeVisible();
   await help.getByText('Kaland keresése és indítása', { exact: true }).click();
   await expect(help.getByText(/A Karakterválasztás kártyáin/)).toBeVisible();
   await help.getByText('Térkép és haladás', { exact: true }).click();
@@ -28,7 +29,8 @@ test('a Súgó mobilon, magyarul és angolul is megnyitható játék közben', a
   await page.getByLabel('Nyelv').selectOption('en');
   await page.getByRole('button', { name: 'Help', exact: true }).click();
   const englishHelp = page.getByRole('dialog', { name: 'Help' });
-  await expect(englishHelp.getByText('Finding your way', { exact: true })).toBeVisible();
+  await englishHelp.getByText('Finding your way', { exact: true }).click();
+  await expect(englishHelp.getByText(/choose Automatic, Always Adventure Shelf/)).toBeVisible();
   await englishHelp.getByText('Finding and starting an adventure', { exact: true }).click();
   await expect(englishHelp.getByText(/The Choose a hero cards/)).toBeVisible();
   await englishHelp.getByText('Map and progress', { exact: true }).click();
@@ -39,7 +41,7 @@ test('a Súgó mobilon, magyarul és angolul is megnyitható játék közben', a
   await expect(englishHelp).toHaveCount(0);
 
   await page.getByRole('button', { name: 'Settings', exact: true }).click();
-  await page.getByRole('button', { name: 'New adventure', exact: true }).click();
+  await page.getByRole('button', { name: 'Adventure Shelf', exact: true }).click();
   await page
     .getByRole('article')
     .filter({ hasText: 'Silent Signal' })

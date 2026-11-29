@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 
 async function openBook(page: Page, name: string) {
   await page.goto('/');
-  await page.getByRole('button', { name: 'Könyvkaland', exact: true }).click();
+  await page.getByRole('button', { name: 'Kalandpolc', exact: true }).click();
   await page
     .getByRole('article')
     .filter({ hasText: name })
@@ -54,8 +54,8 @@ test('a szerkesztő a kijelölt jelenetet külön próbamenetben nyitja meg', as
   await expect(page.getByRole('heading', { name: 'A kagyló', exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Próbajáték bezárása' }).click();
   await expect(page.getByRole('searchbox', { name: 'Jelenetek keresése' })).toHaveValue('j01_a');
-  await page.getByRole('button', { name: 'Főmenü', exact: true }).click();
-  await expect(page.getByRole('button', { name: 'Folytatás', exact: true })).toBeDisabled();
+  await page.getByRole('button', { name: 'Folytatás', exact: true }).click();
+  await expect(page.getByText('Nincs folyamatban lévő kalandod.')).toBeVisible();
 });
 
 test('a játékosmentés fájlban átvihető egy tiszta böngészőprofilba', async ({
@@ -81,8 +81,8 @@ test('a játékosmentés fájlban átvihető egy tiszta böngészőprofilba', as
     await expect(imported.getByText(/lantern-keeper.*Mira.*A hideg lámpa/)).toBeVisible();
     await imported.getByRole('button', { name: 'Játékosmentés importálása' }).click();
     await expect(imported.getByText('A játékosadatok importálva.')).toBeVisible();
-    await imported.getByRole('button', { name: 'Főmenü', exact: true }).click();
-    await imported.getByRole('button', { name: 'Folytatás', exact: true }).click();
+    await imported.getByRole('navigation').getByRole('button', { name: 'Folytatás', exact: true }).click();
+    await imported.getByRole('button', { name: 'Folytatás – A ködlámpás őre', exact: true }).click();
     await expect(
       imported.getByRole('heading', { name: 'A hideg lámpa', exact: true }),
     ).toBeVisible();

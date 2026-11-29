@@ -25,7 +25,7 @@ body {
     'Segoe UI',
     Roboto,
     sans-serif;
-  background: radial-gradient(circle at top, #132234 0%, var(--bg) 65%);
+  background: #2d1831;
   color: var(--text);
   line-height: 1.6;
   min-height: 100vh;
