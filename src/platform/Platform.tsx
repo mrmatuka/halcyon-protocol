@@ -18,6 +18,7 @@ import { localizedContent, localizedLabel, type Adventure, type Locale } from '.
 import { builtInCatalog, importedCatalogEntry, type CatalogEntry } from './catalog';
 import { AdventureEditor } from './AdventureEditor';
 import { HelpGuide } from './HelpGuide';
+import { WelcomeDialog } from './WelcomeDialog';
 import { brandName } from './brand';
 import { Language, useLanguage } from './language';
 import { listImportedAdventures, importAdventure, saveImportedAdventure } from './packages';
@@ -54,18 +55,16 @@ async function adventureProgress(entry: CatalogEntry) {
     return state.endingId === null;
   });
 
-  return { entry, latest: saves[0]?.metadata, unfinished: unfinished?.metadata };
+  return { entry, unfinished: unfinished?.metadata };
 }
 
 function AdventureCard({
   adventure,
   onPlay,
   onPreview,
-  latest,
 }: {
   adventure: CatalogEntry;
-  latest?: SlotId;
-  onPlay: (slot?: SlotId) => void;
+  onPlay: () => void;
   onPreview: () => void;
 }) {
   const { manifest, coverUrl } = adventure;
@@ -84,7 +83,7 @@ function AdventureCard({
           className="book-cover"
           aria-label={t('Kaland megnyitása', 'Open adventure')}
           aria-describedby={`book-${manifest.id}`}
-          onClick={() => onPlay()}
+          onClick={onPlay}
         >
           {coverUrl ? (
             <img src={coverUrl} alt="" loading="lazy" />
@@ -108,11 +107,6 @@ function AdventureCard({
           <button type="button" onClick={onPreview}>{t('Beleolvasás', 'Read a sample')}</button>
           <OfflineBook entry={adventure} />
         </details>
-        {latest && (
-          <button type="button" className="shelf-continue" onClick={() => onPlay(latest)}>
-            {t('Folytatás', 'Continue')}
-          </button>
-        )}
       </div>
     </article>
   );
@@ -126,7 +120,8 @@ export function Platform() {
   const [startupView, setStartupView] = useState(readStartupView);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const settingsButton = useRef<HTMLButtonElement>(null);
-  const [helpOpen, setHelpOpen] = useState(false);
+  const [welcomeOpen, setWelcomeOpen] = useState(() => playerStorage.getItem(localeKey) === null);
+  const [helpView, setHelpView] = useState<'general' | 'install'>();
   const [journalOpen, setJournalOpen] = useState(false);
   const [genresOpen, setGenresOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -401,13 +396,24 @@ export function Platform() {
               type="button"
               className="btn btn--secondary"
               aria-haspopup="dialog"
-              onClick={() => setHelpOpen(true)}
+              onClick={() => setHelpView('general')}
             >
               {isHu ? 'Súgó' : 'Help'}
             </button>
           </section>
         )}
-        {helpOpen && <HelpGuide onClose={() => setHelpOpen(false)} />}
+        {welcomeOpen && (
+          <WelcomeDialog
+            onClose={() => setWelcomeOpen(false)}
+            onHelp={() => {
+              setWelcomeOpen(false);
+              setHelpView('install');
+            }}
+          />
+        )}
+        {helpView && (
+          <HelpGuide showInstallation={helpView === 'install'} onClose={() => setHelpView(undefined)} />
+        )}
         {temporaryStorage && (
           <p role="status" className="app-shell player-storage-notice">
             {isHu
@@ -585,10 +591,9 @@ export function Platform() {
                   <AdventureCard
                     key={entry.manifest.id}
                     adventure={entry}
-                    latest={saved.find((progress) => progress.entry.manifest.id === entry.manifest.id)?.latest?.slotId}
                     onPreview={() => { if (!busy) void openAdventure(entry, 'preview'); }}
-                    onPlay={(slot) => {
-                      if (!busy) void openAdventure(entry, 'play', slot);
+                    onPlay={() => {
+                      if (!busy) void openAdventure(entry, 'play');
                     }}
                   />
                 ))}

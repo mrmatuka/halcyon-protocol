@@ -1,13 +1,14 @@
 import { test, expect } from '@playwright/test';
+import { openKalandpolc } from './openKalandpolc';
 
 test('az alkalmazás betölt és megjeleníti a címet', async ({ page }) => {
-  await page.goto('/');
+  await openKalandpolc(page);
   await expect(page.getByRole('heading', { name: 'Kalandpolc' })).toBeVisible();
 });
 
 test('az automatikus indítás csak a folyamatban lévő könyveket mutatja, a legfrissebbel elöl', async ({ page }) => {
   await page.setViewportSize({ width: 393, height: 780 });
-  await page.goto('/');
+  await openKalandpolc(page);
   const nav = page.getByRole('navigation', { name: 'Fő navigáció' });
   await expect(nav.getByRole('button')).toHaveText(['Kalandpolc', 'Folytatás', 'Beállítások']);
   await expect(nav.getByRole('button', { name: 'Kalandpolc' })).toHaveAttribute('aria-current', 'page');
@@ -21,6 +22,7 @@ test('az automatikus indítás csak a folyamatban lévő könyveket mutatja, a l
   const start = async (title: string) => {
     const book = page.getByRole('article').filter({ has: page.getByRole('heading', { name: title, exact: true }) });
     await book.getByRole('button', { name: 'Kaland megnyitása' }).click();
+    await expect(page.getByRole('main').getByRole('button', { name: 'Folytatás', exact: true })).toHaveCount(0);
     await page.getByRole('button', { name: 'Új játék', exact: true }).click();
     await page.getByRole('button', { name: 'Kaland indítása' }).click();
     await expect(page.locator('#scene-heading')).toBeVisible();
@@ -59,7 +61,7 @@ test('az automatikus indítás csak a folyamatban lévő könyveket mutatja, a l
 
 test('a kézi indítási nézet újratöltés után is megmarad', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 630 });
-  await page.goto('/');
+  await openKalandpolc(page);
   const settings = page.getByRole('button', { name: 'Beállítások', exact: true });
   await settings.click();
   await expect(page.getByRole('radio', { name: 'Automatikus' })).toBeChecked();

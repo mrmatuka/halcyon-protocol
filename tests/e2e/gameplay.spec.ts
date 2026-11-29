@@ -1,5 +1,6 @@
 import { continueLegacyRun } from './legacySave';
 import { test, expect } from '@playwright/test';
+import { openKalandpolc } from './openKalandpolc';
 
 test.describe('F9 – Teljes End-to-End tesztek', () => {
   test('F9.1 – Régi mentés betöltése és első döntés', async ({ page }) => {
@@ -132,7 +133,7 @@ test('a felfedezési sáv és a térkép mentés után is a bejárt jeleneteket 
   page,
 }) => {
   await page.setViewportSize({ width: 320, height: 630 });
-  await page.goto('/');
+  await openKalandpolc(page);
   await page.getByRole('button', { name: 'Kalandpolc', exact: true }).click();
   await page
     .getByRole('article')

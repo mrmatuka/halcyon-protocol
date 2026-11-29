@@ -281,14 +281,6 @@
   margin: 0.25rem 0;
   font-size: 0.86rem;
 }
-.shelf-continue {
-  color: #e4bd83;
-  background: none;
-  border: none;
-  min-height: 44px;
-  padding: 0.2rem 0.35rem;
-  cursor: pointer;
-}
 .studio-list,
 .profile-grid {
   display: grid;
