@@ -9,7 +9,9 @@ export function supportsOfflineBooks() {
 }
 
 export async function offlineBookAvailable(id: string) {
-  return supportsOfflineBooks() && (await caches.has(cacheName(id)));
+  if (!supportsOfflineBooks()) return false;
+  const base = new URL(import.meta.env.BASE_URL, location.origin);
+  return Boolean(await caches.match(base.href, { cacheName: cacheName(id) }));
 }
 
 export async function removeOfflineBook(id: string) {

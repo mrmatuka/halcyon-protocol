@@ -31,12 +31,10 @@ export function EditorPlaytest({
   adventure,
   node,
   onClose,
-  quick = false,
 }: {
   adventure: Adventure;
   node: StoryNode;
   onClose: () => void;
-  quick?: boolean;
 }) {
   const { locale, t } = useLanguage();
   const content = localizedContent(adventure, locale);
@@ -44,7 +42,7 @@ export function EditorPlaytest({
   const [items, setItems] = useState<string[]>([]);
   const [flags, setFlags] = useState<string[]>([]);
   const [seed, setSeed] = useState('1');
-  const [started, setStarted] = useState(quick);
+  const [started, setStarted] = useState(false);
   const [repo] = useState(temporarySaveRepository);
   const state = createInitialState(content, heroId);
   state.nodeId = node.id;
@@ -82,7 +80,6 @@ export function EditorPlaytest({
           content={content}
           manifest={adventure.manifest}
           initialRun={{ state, rng: createRng(seed) }}
-          sampleLimit={quick ? 5 : undefined}
           saveRepository={repo}
           onLibrary={onClose}
           resolveIllustration={(id) => {

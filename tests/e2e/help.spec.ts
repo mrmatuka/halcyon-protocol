@@ -28,6 +28,7 @@ test('a Súgó mobilon, magyarul és angolul is megnyitható játék közben', a
   await expect(help.getByText(/Az alsó sáv harmadik ikonja.*Indítási nézet alatt beállíthatod/)).toBeVisible();
   await help.getByText('Kaland keresése és indítása', { exact: true }).click();
   await expect(help.getByText(/A Karakterválasztás kártyáin/)).toBeVisible();
+  await expect(help.getByText(/Folytatás fül kártyáján is megjelenik az Offline letöltve/)).toBeVisible();
   await help.getByText('Térkép és haladás', { exact: true }).click();
   await expect(help.getByText(/Az Útvonalgráf csak az adott menetben/)).toBeVisible();
   await expect(help.getByText(/Korábbi menetek felfedezései kapcsoló/)).toBeVisible();

@@ -2,7 +2,6 @@ import { playerStorage } from '../persistence/playerStorage';
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { BackupPanel } from './BackupPanel';
 import { OfflineBook } from './OfflineBook';
-import { EditorPlaytest } from './EditorPlaytest';
 import { App } from '../ui/App';
 import { ComicIcon } from '../ui/components/ComicIcon';
 import { ProfileLibrary } from './ProfileLibrary';
@@ -61,11 +60,9 @@ async function adventureProgress(entry: CatalogEntry) {
 function AdventureCard({
   adventure,
   onPlay,
-  onPreview,
 }: {
   adventure: CatalogEntry;
   onPlay: () => void;
-  onPreview: () => void;
 }) {
   const { manifest, coverUrl } = adventure;
   const { locale, t } = useLanguage();
@@ -77,36 +74,24 @@ function AdventureCard({
   const title = localizedLabel(manifest.title, locale);
   return (
     <article className="shelf-book">
-      <div className="book-frame">
-        <button
-          type="button"
-          className="book-cover"
-          aria-label={t('Kaland megnyitása', 'Open adventure')}
-          aria-describedby={`book-${manifest.id}`}
-          onClick={onPlay}
-        >
-          {coverUrl ? (
-            <img src={coverUrl} alt="" loading="lazy" />
-          ) : (
-            <span className="book-emblem" aria-hidden="true">
-              {title.slice(0, 1)}
-            </span>
-          )}
-        </button>
-        <h2 id={`book-${manifest.id}`} className="book-cover__title">
-          {title}
-        </h2>
-      </div>
+      <button
+        type="button"
+        className="book-cover"
+        aria-label={t('Kaland megnyitása', 'Open adventure')}
+        aria-describedby={`book-${manifest.id}`}
+        onClick={onPlay}
+      >
+        {coverUrl ? (
+          <img src={coverUrl} alt="" loading="lazy" />
+        ) : (
+          <span className="book-emblem" aria-hidden="true">{title.slice(0, 1)}</span>
+        )}
+      </button>
       <div className="shelf-book__caption">
-        <p>
-          {localizedLabel(manifest.genre, locale)} · {difficulty[manifest.difficulty]} · {manifest.minutes} {t('perc', 'min')}
-        </p>
-        {manifest.contentNote && <p className="muted">{localizedLabel(manifest.contentNote, locale)}</p>}
-        <details>
-          <summary>{t('További lehetőségek', 'More options')}</summary>
-          <button type="button" onClick={onPreview}>{t('Beleolvasás', 'Read a sample')}</button>
-          <OfflineBook entry={adventure} />
-        </details>
+        <h2 id={`book-${manifest.id}`}>{title}</h2>
+        <p className="shelf-book__genre">{localizedLabel(manifest.genre, locale)}</p>
+        <p>{difficulty[manifest.difficulty]} · {manifest.minutes} {t('perc', 'min')}</p>
+        {manifest.contentNote && <p>{localizedLabel(manifest.contentNote, locale)}</p>}
       </div>
     </article>
   );
@@ -139,7 +124,7 @@ export function Platform() {
     }
   });
   const [imported, setImported] = useState<Adventure[]>([]);
-  const [active, setActive] = useState<{ adventure: Adventure; slot?: SlotId; preview?: boolean }>();
+  const [active, setActive] = useState<{ adventure: Adventure; slot?: SlotId }>();
   const [createFor, setCreateFor] = useState<Adventure>();
   const [editing, setEditing] = useState<{ adventure: Adventure; builtIn: boolean } | 'new'>();
   const [notice, setNotice] = useState('');
@@ -156,6 +141,7 @@ export function Platform() {
     [imported],
   );
   const adventure = active?.adventure;
+  const activeEntry = adventure && adventures.find(({ manifest }) => manifest.id === adventure.manifest.id);
   const content = useMemo(
     () => adventure && localizedContent(adventure, locale),
     [adventure, locale],
@@ -270,15 +256,15 @@ export function Platform() {
     ]);
   }
 
-  async function openAdventure(entry: CatalogEntry, action: 'play' | 'edit' | 'preview', slot?: SlotId) {
+  async function openAdventure(entry: CatalogEntry, action: 'play' | 'edit', slot?: SlotId) {
     setBusy(true);
     setError('');
     try {
       const adventure = await entry.load();
-      if (action !== 'edit') {
+      if (action === 'play') {
         setSettingsOpen(false);
         setJournalOpen(false);
-        setActive({ adventure, slot, preview: action === 'preview' });
+        setActive({ adventure, slot });
       } else setEditing({ adventure, builtIn: entry.builtIn });
     } catch (err) {
       setError(String(err));
@@ -421,10 +407,7 @@ export function Platform() {
               : 'The browser cannot persist all player data. Temporary data may be lost when you close or reload the page.'}
           </p>
         )}
-        {adventure && active?.preview && (
-          <EditorPlaytest adventure={adventure} node={adventure.content.story.nodes.find(({ id }) => id === adventure.content.story.startNodeId)!} onClose={() => navigate('shelf')} quick />
-        )}
-        {adventure && content && repo && !active?.preview && (
+        {adventure && content && repo && (
           <App
             key={adventure.manifest.id}
             content={content}
@@ -437,6 +420,7 @@ export function Platform() {
               setCreateFor(adventure);
             }}
             onLibrary={() => navigate('shelf')}
+            bookActions={activeEntry && <OfflineBook entry={activeEntry} />}
             journalOpen={journalOpen}
             onJournalChange={setJournalOpen}
             resolveIllustration={(nodeId) => {
@@ -502,6 +486,7 @@ export function Platform() {
                       {entry.coverUrl && <img src={entry.coverUrl} alt="" />}
                       <div className="comic-resume__caption">
                         <h2>{title}</h2>
+                        <OfflineBook entry={entry} statusOnly />
                         <button
                           type="button"
                           className="btn btn--primary"
@@ -591,7 +576,6 @@ export function Platform() {
                   <AdventureCard
                     key={entry.manifest.id}
                     adventure={entry}
-                    onPreview={() => { if (!busy) void openAdventure(entry, 'preview'); }}
                     onPlay={() => {
                       if (!busy) void openAdventure(entry, 'play');
                     }}

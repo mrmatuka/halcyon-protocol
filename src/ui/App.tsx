@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useReducer, useState } from 'react';
+import { useEffect, useMemo, useReducer, useState, type ReactNode } from 'react';
 import type { RngState } from '../engine/rng';
 import { MANUAL_SLOT_IDS } from '../persistence/saveRepository';
 import { forkRun, readDiscoveries, recordDiscovery } from '../platform/discoveries';
@@ -34,7 +34,7 @@ export interface AppProps {
   onLibrary?: () => void;
   initialSlot?: SlotId;
   initialRun?: { state: GameState; rng: RngState };
-  sampleLimit?: number;
+  bookActions?: ReactNode;
   portableHero?: Hero;
   onCreateCharacter?: () => void;
   journalOpen?: boolean;
@@ -49,7 +49,7 @@ export function App({
   onLibrary,
   initialSlot,
   initialRun,
-  sampleLimit,
+  bookActions,
   portableHero,
   onCreateCharacter,
   journalOpen,
@@ -153,7 +153,6 @@ export function App({
   const passage = previousNode && previousNode.compact ? previousNode.text : undefined;
   const image = currentNode ? resolveIllustration?.(currentNode.id) : undefined;
   const playing = ui.screen === 'playing';
-  const sampleFinished = sampleLimit !== undefined && (ui.gameState?.timeline?.length ?? 0) >= sampleLimit;
 
   // Automentés minden állapotváltozás után játék közben
   useEffect(() => {
@@ -313,6 +312,7 @@ export function App({
               </button>
             )}
           </div>
+          {bookActions}
         </main>
       )}
 
@@ -512,12 +512,7 @@ export function App({
                     setJournalOpen(true);
                   }}
                 />
-                {sampleFinished ? (
-                  <section className="scene-card">
-                    <h2>{t('A beleolvasás véget ért', 'End of the sample')}</h2>
-                    <button type="button" className="btn btn--primary" onClick={onLibrary}>{t('Vissza a Kalandpolcra', 'Back to Adventure Shelf')}</button>
-                  </section>
-                ) : currentNode.kind === 'scene' ? (
+                {currentNode.kind === 'scene' ? (
                   <SceneView
                     node={currentNode}
                     choices={getAvailableChoices(content, ui.gameState)}
