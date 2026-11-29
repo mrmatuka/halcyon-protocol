@@ -76,8 +76,8 @@ export const helpTopics: readonly GuideTopic[] = [
         icon: 'play',
         title: ['Folytatás', 'Continue'],
         text: [
-          'Az alsó sáv középső füle a megkezdett, folyamatban lévő kalandokat mutatja, a legutóbb mentettel elöl. A fejléc görgetéskor felül marad. A váltakozó magasságú borítók alatt a Folytatás gomb az adott kaland folyamatban lévő mentését tölti be. Automatikus indításkor ez a fül nyílik meg, ha van ilyen kalandod.',
-          'The middle tab in the bottom bar shows adventures in progress, most recently saved first. The heading stays at the top as you scroll. Covers alternate in height. The Continue button below each cover loads that adventure’s in-progress save. In Automatic mode, this tab opens at startup when you have an adventure in progress.',
+          'Az alsó sáv középső füle a megkezdett, folyamatban lévő kalandokat mutatja, a legutóbb mentettel elöl. A fejléc görgetéskor felül marad. A borítón látható Folytatás gomb az adott kaland folyamatban lévő mentését tölti be. Automatikus indításkor ez a fül nyílik meg, ha van ilyen kalandod.',
+          'The middle tab in the bottom bar shows adventures in progress, most recently saved first. The heading stays at the top as you scroll. The Continue button on each cover loads that adventure’s in-progress save. In Automatic mode, this tab opens at startup when you have an adventure in progress.',
         ],
       },
       {
