@@ -482,7 +482,9 @@ export function Platform() {
         )}
         {!adventure && section === 'resume' && (
           <main className="app-shell comic-resume">
-            <h1>{resumeLabel}</h1>
+            <header className="comic-resume__heading">
+              <h1>{resumeLabel}</h1>
+            </header>
             {busy && <p role="status">{isHu ? 'Kaland betöltése…' : 'Loading adventure…'}</p>}
             {error && <p role="alert" className="error-text">{error}</p>}
             {ongoing.length > 0 ? (
@@ -523,7 +525,10 @@ export function Platform() {
           <main className="app-shell bookshelf">
             <div className="bookshelf-heading">
               <div className="bookshelf-toolbar">
-                <h1>{shelfLabel}</h1>
+                <h1>
+                  <ComicIcon name="book" />
+                  <span>{shelfLabel}</span>
+                </h1>
                 <div className="bookshelf-tools">
                   <button
                     type="button"

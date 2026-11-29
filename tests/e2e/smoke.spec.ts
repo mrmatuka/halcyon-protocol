@@ -11,6 +11,12 @@ test('az automatikus indítás csak a folyamatban lévő könyveket mutatja, a l
   const nav = page.getByRole('navigation', { name: 'Fő navigáció' });
   await expect(nav.getByRole('button')).toHaveText(['Kalandpolc', 'Folytatás', 'Beállítások']);
   await expect(nav.getByRole('button', { name: 'Kalandpolc' })).toHaveAttribute('aria-current', 'page');
+  const shelfHeading = page.getByRole('heading', { name: 'Kalandpolc', exact: true });
+  await expect(shelfHeading.locator('svg')).toBeVisible();
+  await page.evaluate(() => window.scrollTo(0, 250));
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
+  await expect.poll(async () => (await shelfHeading.boundingBox())?.y).toBeLessThanOrEqual(16);
+  await page.evaluate(() => window.scrollTo(0, 0));
 
   const start = async (title: string) => {
     const book = page.getByRole('article').filter({ has: page.getByRole('heading', { name: title, exact: true }) });
@@ -36,6 +42,11 @@ test('az automatikus indítás csak a folyamatban lévő könyveket mutatja, a l
   expect(first?.height).toBe(second?.height);
   expect(first!.height).toBeLessThan(single!.height);
   await expect(covers.last().getByRole('button')).toBeInViewport();
+  const resumeHeading = page.getByRole('heading', { name: 'Folytatás', exact: true });
+  const initialHeading = (await resumeHeading.boundingBox())!;
+  await page.evaluate(() => window.scrollTo(0, 250));
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
+  await expect.poll(async () => (await resumeHeading.boundingBox())?.y).toBe(initialHeading.y);
   await covers.last().getByRole('button', { name: 'Folytatás – Csendes Jel' }).click();
   await expect(page.locator('#scene-heading')).toHaveText('Leszállás az Ébenholdon');
 
