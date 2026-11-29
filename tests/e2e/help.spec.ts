@@ -28,6 +28,7 @@ test('a Súgó mobilon, magyarul és angolul is megnyitható játék közben', a
   await expect(help.getByText(/Az alsó sáv harmadik ikonja.*Indítási nézet alatt beállíthatod/)).toBeVisible();
   await help.getByText('Kaland keresése és indítása', { exact: true }).click();
   await expect(help.getByText(/A cím és a műfaj legfeljebb két-két sort foglal/)).toBeVisible();
+  await expect(help.getByText(/A Beállítások → Polc elrendezése listában hat nézet/)).toBeVisible();
   await expect(help.getByText(/A Karakterválasztás kártyáin/)).toBeVisible();
   await expect(help.getByText(/Folytatás fül kártyáján is megjelenik az Offline letöltve/)).toBeVisible();
   await help.getByText('Térkép és haladás', { exact: true }).click();
@@ -48,6 +49,7 @@ test('a Súgó mobilon, magyarul és angolul is megnyitható játék közben', a
   await expect(englishHelp.getByText(/third icon in the bottom bar.*choose Automatic, Always Adventure Shelf/)).toBeVisible();
   await englishHelp.getByText('Finding and starting an adventure', { exact: true }).click();
   await expect(englishHelp.getByText(/The title and genre take up to two lines each/)).toBeVisible();
+  await expect(englishHelp.getByText(/In Settings → Shelf layout, choose from six layouts/)).toBeVisible();
   await expect(englishHelp.getByText(/The Choose a hero cards/)).toBeVisible();
   await englishHelp.getByText('Map and progress', { exact: true }).click();
   await expect(englishHelp.getByText(/Route graph draws only scenes visited/)).toBeVisible();
