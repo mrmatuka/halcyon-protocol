@@ -1,8 +1,9 @@
 import { test, expect } from '@playwright/test';
+import { openKalandpolc } from './openKalandpolc';
 
 test('a Súgó mobilon, magyarul és angolul is megnyitható játék közben', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 630 });
-  await page.goto('/');
+  await openKalandpolc(page);
   const settings = page.getByRole('button', { name: 'Beállítások', exact: true });
   await settings.click();
   await expect(settings).toHaveAttribute('aria-expanded', 'true');

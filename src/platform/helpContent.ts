@@ -3,6 +3,7 @@ import type { ComicIcon } from '../ui/components/ComicIcon';
 
 type Translation = readonly [hu: string, en: string];
 type GuideTopic = {
+  id?: string;
   title: Translation;
   steps: readonly {
     title: Translation;
@@ -12,6 +13,54 @@ type GuideTopic = {
 };
 
 export const helpTopics: readonly GuideTopic[] = [
+  {
+    id: 'pwa-install',
+    title: ['Telepítés alkalmazásként (PWA)', 'Install as a web app (PWA)'],
+    steps: [
+      {
+        title: ['Mit ad a telepítés?', 'What does installing do?'],
+        text: [
+          'A Kalandpolcot közvetlenül a böngészőből telepítheted. Ezután a saját ikonjáról, külön ablakban és a szokásos böngészősáv nélkül nyithatod meg.',
+          'You can install Adventure Shelf straight from your browser. Then launch it from its own icon in a separate window without the usual browser toolbar.',
+        ],
+      },
+      {
+        title: ['Android', 'Android'],
+        text: [
+          'Nyisd meg a Kalandpolcot Chrome-ban. A címsor melletti hárompontos menüben keresd a Telepítés és parancsikon létrehozása vagy a Hozzáadás a kezdőképernyőhöz menüpontot, majd válaszd a Telepítést. Brave-ben is a böngésző menüjében keresd az alkalmazás telepítését, ha felkínálja. Ezután koppints a Kalandpolc ikonjára a kezdőképernyőn vagy az alkalmazáslistában.',
+          'Open Adventure Shelf in Chrome. In the three-dot menu next to the address bar, look for Install and create shortcut or Add to Home screen, then choose Install. In Brave, look for an app install option in the browser menu if available. Once installed, tap the Adventure Shelf icon on the home screen or in the app drawer.',
+        ],
+      },
+      {
+        title: ['iPhone és iPad', 'iPhone and iPad'],
+        text: [
+          'Nyisd meg a Kalandpolcot Safariban, és koppints a Megosztás ikonra. iPhone-on az Oldal menüből, iPaden a Továbbiak alatt is elérheted a megosztási műveleteket. Válaszd a Hozzáadás a Főképernyőhöz lehetőséget. Ha látszik a Megnyitás webalkalmazásként kapcsoló, kapcsold be, majd koppints a Hozzáadás gombra. Indítsd a Kalandpolcot a Főképernyőre került ikonról.',
+          'Open Adventure Shelf in Safari and tap Share. On iPhone the Page Menu may contain Share. On iPad look under View More in the share sheet if needed. Choose Add to Home Screen, turn on Open as Web App if shown, and tap Add. Launch Adventure Shelf from the new Home Screen icon.',
+        ],
+      },
+      {
+        title: ['Számítógép', 'Computer'],
+        text: [
+          'Chrome-ban kattints a címsor telepítési ikonjára, ha megjelenik. A hárompontos menüben a Közvetítés, mentés és megosztás alatt keresd az oldal alkalmazásként való telepítését. Edge-ben a hárompontos menü Alkalmazások pontjában válaszd a webhely telepítését alkalmazásként. Safariban macOS Sonoma 14-től a Fájl menüben a Hozzáadás a Dockhoz lehetőséget válaszd. A megerősítés után az alkalmazás ikonjáról indíthatod.',
+          'In Chrome, select the install icon in the address bar when available, or open the three-dot menu and choose Cast, save, and share, then Install page as app. In Edge, open the three-dot menu and select Apps, then Install this site as an app. In Safari on macOS Sonoma 14 or later, choose File, then Add to Dock. Confirm and launch from the app icon.',
+        ],
+      },
+      {
+        title: ['Ha nem találod a telepítést', 'If you cannot find the install option'],
+        text: [
+          'Ha az oldalt egy másik alkalmazás beépített böngészője nyitotta meg, másold át a címet a készülék önálló böngészőjébe. Próbáld normál böngészőlapon, és ellenőrizd, hogy van-e már Kalandpolc ikon az eszközön. A menüpont neve böngészőverziótól és nyelvtől függhet. A Kalandpolcot böngészőlapon is használhatod.',
+          'If the page opened inside another app, copy its address into your regular browser. Try a normal browser tab and check whether Adventure Shelf already has an icon on your device. Menu labels can vary by browser version and language. You can also use Adventure Shelf in a browser tab.',
+        ],
+      },
+      {
+        title: ['Könyvek offline olvasása', 'Reading books offline'],
+        text: [
+          'Offline játékhoz még internetkapcsolattal nyisd meg a könyv alatt a További lehetőségek sort, majd válaszd a Letöltés offline játékhoz gombot. Várd meg, amíg a letöltés befejeződik.',
+          'To play offline, open More options under a book while you still have an internet connection, choose Download for offline play, and wait for the download to finish.',
+        ],
+      },
+    ],
+  },
   {
     title: ['Tájékozódás a felületen', 'Finding your way'],
     steps: [
@@ -62,8 +111,8 @@ export const helpTopics: readonly GuideTopic[] = [
       {
         title: ['Borító és kaland adatlapja', 'Cover and adventure details'],
         text: [
-          'A borító megnyomásával megnyitod a kaland leírását és indítómenüjét. A borító alatti Folytatás közvetlenül betölti az adott kaland legfrissebb mentését, ha van ilyen.',
-          'Select a cover to open the description and start menu. Continue below the cover loads that adventure’s latest save when one is available.',
+          'A borító megnyomásával megnyitod a kaland leírását és indítómenüjét. Ha van mentésed, az adatlap Folytatás gombja betölti a legfrissebbet. A Betöltés gombbal másik mentést is választhatsz.',
+          'Select a cover to open the description and start menu. When a save is available, Continue on the details page loads the latest one. Select Load to choose a different save.',
         ],
       },
       {

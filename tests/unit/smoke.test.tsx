@@ -4,6 +4,7 @@ import { Platform } from '../../src/platform/Platform';
 
 describe('smoke', () => {
   it('üres mentési állapotban a Kalandpolcot nyitja meg', async () => {
+    localStorage.setItem('kalandjatek:locale', 'hu');
     const user = userEvent.setup();
     render(<Platform />);
     expect(await screen.findByRole('heading', { name: 'Kalandpolc' })).toBeInTheDocument();

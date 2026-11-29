@@ -4,6 +4,7 @@ import { createInitialState } from '../../src/engine/engine';
 import { createRng } from '../../src/engine/rng';
 import { heroesSchema, itemsSchema, storySchema } from '../../src/engine/schema';
 import { serializeGame } from '../../src/engine/serialization';
+import { openKalandpolc } from './openKalandpolc';
 
 function readContent(file: string): unknown {
   return JSON.parse(
@@ -32,6 +33,6 @@ export async function continueLegacyRun(page: Page, heroId: string, seed: string
     const key = 'kalandjatek:adventure:csendes-jel:autosave';
     if (localStorage.getItem(key) === null) localStorage.setItem(key, save);
   }, envelope);
-  await page.goto('/');
+  await openKalandpolc(page);
   await page.getByRole('button', { name: 'Folytatás – Csendes Jel', exact: true }).click();
 }

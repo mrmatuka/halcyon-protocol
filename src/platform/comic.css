@@ -175,7 +175,8 @@
   font-size: 0.9rem;
 }
 
-.help-guide {
+.help-guide,
+.welcome-dialog {
   box-sizing: border-box;
   width: min(calc(100% - 1rem), 44rem);
   max-height: calc(100dvh - 1rem);
@@ -192,7 +193,8 @@
   grid-template-rows: auto minmax(0, 1fr);
 }
 
-.help-guide::backdrop {
+.help-guide::backdrop,
+.welcome-dialog::backdrop {
   background: rgb(16 7 17 / 78%);
 }
 
@@ -253,8 +255,35 @@
   line-height: 1.5;
 }
 
-.comic-platform .btn,
-.comic-platform .shelf-continue {
+.welcome-dialog {
+  width: min(calc(100% - 1rem), 32rem);
+  padding: 1rem;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.welcome-dialog h1 {
+  margin: 0;
+  font-size: 1.65rem;
+}
+
+.welcome-dialog h1 .comic-icon {
+  color: var(--accent);
+}
+
+.welcome-dialog__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.welcome-dialog__actions a {
+  color: var(--amber);
+}
+
+.comic-platform .btn {
   min-height: 44px;
   border: 2px solid var(--comic-line);
   border-radius: 0.45rem 0.55rem 0.42rem 0.52rem;
@@ -268,14 +297,12 @@
   color: var(--comic-ink);
 }
 
-.comic-platform .btn--secondary,
-.comic-platform .shelf-continue {
+.comic-platform .btn--secondary {
   background: var(--comic-paper);
   color: var(--comic-ink);
 }
 
-.comic-platform .btn:hover:not(:disabled),
-.comic-platform .shelf-continue:hover {
+.comic-platform .btn:hover:not(:disabled) {
   box-shadow: 0 2px 0 var(--comic-line), inset 0 0 0 2px #ffb777;
 }
 
@@ -585,12 +612,6 @@
   color: #3b2639;
   padding: 0 0.2rem;
   overflow-wrap: anywhere;
-}
-
-.comic-platform .shelf-continue {
-  width: 100%;
-  padding: 0.3rem;
-  margin: 0.2rem auto 0.1rem;
 }
 
 .comic-platform .comic-reader {

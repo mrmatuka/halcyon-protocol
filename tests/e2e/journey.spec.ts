@@ -1,7 +1,8 @@
 import { expect, test, type Page } from '@playwright/test';
+import { openKalandpolc } from './openKalandpolc';
 
 async function openBook(page: Page, name: string) {
-  await page.goto('/');
+  await openKalandpolc(page);
   await page.getByRole('button', { name: 'Kalandpolc', exact: true }).click();
   await page
     .getByRole('article')
@@ -39,7 +40,7 @@ test('a helyszíntérkép csak a bejárt űrállomásrészeket mutatja', async (
 });
 
 test('a szerkesztő a kijelölt jelenetet külön próbamenetben nyitja meg', async ({ page }) => {
-  await page.goto('/');
+  await openKalandpolc(page);
   await page.getByRole('button', { name: 'Beállítások', exact: true }).click();
   await page.getByRole('button', { name: 'Történetszerkesztő', exact: true }).click();
   await page
@@ -74,7 +75,7 @@ test('a játékosmentés fájlban átvihető egy tiszta böngészőprofilba', as
   const context = await browser.newContext({ baseURL });
   try {
     const imported = await context.newPage();
-    await imported.goto('/');
+    await openKalandpolc(imported);
     await imported.getByRole('button', { name: 'Beállítások', exact: true }).click();
     await imported.getByText('Játékosmentés exportálása és importálása', { exact: true }).click();
     await imported.getByLabel('Mentésfájl megnyitása').setInputFiles(await download.path());

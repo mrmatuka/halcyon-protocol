@@ -3,7 +3,13 @@ import { ComicIcon } from '../ui/components/ComicIcon';
 import { helpTopics } from './helpContent';
 import { useLanguage } from './language';
 
-export function HelpGuide({ onClose }: { onClose: () => void }) {
+export function HelpGuide({
+  showInstallation,
+  onClose,
+}: {
+  showInstallation: boolean;
+  onClose: () => void;
+}) {
   const { t } = useLanguage();
   const dialog = useRef<HTMLDialogElement>(null);
 
@@ -29,8 +35,8 @@ export function HelpGuide({ onClose }: { onClose: () => void }) {
         </button>
       </header>
       <div className="help-guide__topics">
-        {helpTopics.map(({ title, steps }) => (
-          <details key={title[0]}>
+        {helpTopics.map(({ id, title, steps }) => (
+          <details key={title[0]} id={id} open={showInstallation && id === 'pwa-install'}>
             <summary>{t(...title)}</summary>
             <dl>
               {steps.map((step) => (

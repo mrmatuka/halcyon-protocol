@@ -87,6 +87,11 @@ export function App({
   const showJournal = journalOpen ?? localJournalOpen;
   const setJournalOpen = onJournalChange ?? setLocalJournalOpen;
   const [slots, setSlots] = useState<SaveSlotSummary[]>([]);
+  const bookMenuOpen = Boolean(onLibrary) && ui.screen === 'menu';
+  const latestSlot = bookMenuOpen
+    ? slots.filter((slot) => slot.status === 'ok')
+      .sort((a, b) => b.metadata.savedAt.localeCompare(a.metadata.savedAt))[0]?.slotId
+    : undefined;
   const [initialContent] = useState(content);
   const [loadError, setLoadError] = useState(false);
   const [modalMessage, setModalMessage] = useState<string | null>(null);
@@ -122,6 +127,19 @@ export function App({
       active = false;
     };
   }, [initialSlot, repo, initialContent]);
+
+  useEffect(() => {
+    if (!bookMenuOpen || modalOpen) return;
+    let active = true;
+    void repo.listSlots()
+      .then((available) => {
+        if (active) setSlots(available);
+      })
+      .catch(() => {
+        if (active) setSlots([]);
+      });
+    return () => { active = false; };
+  }, [bookMenuOpen, modalOpen, repo]);
 
   const currentHero =
     ui.gameState?.customHero ??
@@ -204,9 +222,11 @@ export function App({
   };
 
   const handleLoad = async (slotId: SlotId) => {
+    setLoadError(false);
     try {
       const loaded = await repo.load(slotId);
       if (!canLoadState(content, loaded.state)) {
+        if (!modalOpen) setLoadError(true);
         setModalMessage(
           t(
             'A mentés nem kompatibilis a kaland jelenlegi változatával.',
@@ -219,6 +239,7 @@ export function App({
       setRecapOpen(true);
       setModalOpen(false);
     } catch (err) {
+      if (!modalOpen) setLoadError(true);
       setModalMessage(err instanceof Error ? err.message : 'A betöltés nem sikerült.');
     }
   };
@@ -264,6 +285,11 @@ export function App({
             </details>
           )}
           <div className="menu-screen__actions">
+            {latestSlot && (
+              <button type="button" className="btn btn--primary" onClick={() => void handleLoad(latestSlot)}>
+                {t('Folytatás', 'Continue')}
+              </button>
+            )}
             {selectedHero && (
               <button
                 type="button"
