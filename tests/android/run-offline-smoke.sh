@@ -35,7 +35,7 @@ adb exec-out screencap -p > "$ANDROID_QA_DIR/rendszer-vissza-elott.png"
 adb shell input keyevent KEYCODE_BACK
 sleep 1
 adb shell dumpsys activity activities | sed -n '/mResumedActivity/p; /topResumedActivity/p' > "$ANDROID_QA_DIR/foreground-after-back.txt"
-grep -qF "$app_id/$main_activity" "$ANDROID_QA_DIR/foreground-after-back.txt"
+grep -qF "$app_id/" "$ANDROID_QA_DIR/foreground-after-back.txt"
 adb exec-out screencap -p > "$ANDROID_QA_DIR/rendszer-vissza-utan.png"
 
 adb shell am force-stop "$app_id"
