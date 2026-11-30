@@ -26,10 +26,14 @@ try {
   };
   const settings = (name = 'Beállítások') => click('nav button', name);
   const chooseLanguage = (label, value) =>
-    page.getByLabel(label).evaluate((select, next) => {
-      select.value = next;
+    page.evaluate(({ label, value }) => {
+      const select = [...document.querySelectorAll('label select')].find((control) =>
+        control.parentElement.textContent.trim().startsWith(label),
+      );
+      if (!select) throw new Error('Missing language selector: ' + label);
+      select.value = value;
       select.dispatchEvent(new Event('change', { bubbles: true }));
-    }, value);
+    }, { label, value });
   const openBook = async (name) => {
     const book = page.locator('article').filter({ hasText: name });
     await book.locator('button[aria-label="Kaland megnyitása"]').evaluate((button) => button.click());
