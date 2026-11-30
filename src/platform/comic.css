@@ -84,7 +84,7 @@
   border-top-color: var(--accent);
 }
 
-.comic-platform:has(> .comic-settings)::before {
+.comic-platform:has(> .comic-settings:not([hidden]))::before {
   content: '';
   position: fixed;
   inset: 0;
@@ -113,6 +113,10 @@
   border-radius: 0.4rem;
   background: var(--surface);
   box-shadow: 0 0.2rem 0 var(--comic-line), 0 0 1rem #160c1bcc;
+}
+
+.comic-settings[hidden] {
+  display: none;
 }
 
 .comic-settings label {

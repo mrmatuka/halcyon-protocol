@@ -23,3 +23,7 @@ A downloaded edition is checked against its declared size and SHA-256 digest, pa
 The Android release workflow accepts stable `vMAJOR.MINOR.PATCH` releases. The `android-production` environment needs `ANDROID_RELEASE_APP_ID` and `ANDROID_RELEASE_CERT_SHA256` variables. Its secrets are `ANDROID_RELEASE_STORE_B64`, `ANDROID_RELEASE_STORE_PASSWORD`, `ANDROID_RELEASE_KEY_ALIAS`, and `ANDROID_RELEASE_KEY_PASSWORD`. Keep the signing key and a recoverable, protected backup outside Git.
 
 The workflow checks the signature, package and version before trying the APK on an Android 13 emulator. It attaches `kalandpolc.apk` first and `kalandpolc-android.json` last. The metadata describes the exact APK, including its SHA-256 digest and signing certificate. A publication with locked release assets requires a draft-first process before the release is public.
+
+## Updating from the GitHub build
+
+The production workflow sets the update repository at build time with `-PupdateRepository=OWNER/REPOSITORY`. The app checks the latest stable GitHub release when it opens. The update control is in Settings. It archives the editions referenced by bundled saves and checks the downloaded APK against the release metadata and the installed app’s ID and signer. Android handles the installation confirmation. A build without an update repository leaves the updater disabled.

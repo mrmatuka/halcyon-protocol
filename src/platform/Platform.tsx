@@ -1,4 +1,5 @@
 import { androidBuild } from './environment';
+import { AndroidUpdates } from './AndroidUpdates';
 import { playerStorage } from '../persistence/playerStorage';
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { BackupPanel } from './BackupPanel';
@@ -300,6 +301,16 @@ export function Platform() {
     ]);
   }
 
+  async function preserveBundledSaves() {
+    for (const entry of builtIn) {
+      if (!entry.version) continue;
+      const slots = await adventureSaves(entry.manifest.id, playerStorage, entry.version).listSlots();
+      if (slots.some(({ status }) => status !== 'empty')) {
+        await archiveBundledBook(entry, await entry.load());
+      }
+    }
+  }
+
   async function openAdventure(entry: CatalogEntry, action: 'play' | 'edit', slot?: SlotId) {
     setBusy(true);
     setError('');
@@ -354,8 +365,9 @@ export function Platform() {
         {section === undefined && (
           <p className="app-shell" role="status">{isHu ? 'Kalandpolc betöltése…' : 'Loading Adventure Shelf…'}</p>
         )}
-        {settingsOpen && (
-          <section className="comic-settings" aria-label={settingsLabel}>
+        <section className="comic-settings" aria-label={settingsLabel} hidden={!settingsOpen}>
+          <AndroidUpdates visible={settingsOpen} preserveSaves={preserveBundledSaves} />
+          {settingsOpen && <>
             <header className="comic-settings__header">
               <h2>{settingsLabel}</h2>
               <button
@@ -446,8 +458,8 @@ export function Platform() {
             >
               {isHu ? 'Súgó' : 'Help'}
             </button>
-          </section>
-        )}
+          </>}
+        </section>
         {welcomeOpen && (
           <WelcomeDialog
             onClose={() => setWelcomeOpen(false)}

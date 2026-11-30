@@ -3,6 +3,11 @@ apply plugin: 'com.android.application'
 def productionAppId = providers.gradleProperty('releaseAppId').orNull
 def productionVersionCode = providers.gradleProperty('releaseVersionCode').orNull
 def productionVersionName = providers.gradleProperty('releaseVersionName').orNull
+def updateRepository = providers.gradleProperty('updateRepository').getOrElse('')
+if (!updateRepository.isEmpty() && !(updateRepository ==~ /[A-Za-z0-9_-]+\/[A-Za-z0-9_.-]+/)) {
+    throw new GradleException('Invalid GitHub update repository.')
+}
+
 def productionKeystore = providers.environmentVariable('KALANDPOLC_RELEASE_KEYSTORE').orNull
 if (productionAppId && (!productionVersionCode || !productionVersionName || !productionKeystore
         || !System.getenv('KALANDPOLC_RELEASE_STORE_PASSWORD')
@@ -19,6 +24,7 @@ android {
         manifestPlaceholders = [kalandpolcLabel: "@string/app_name"]
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
+        resValue "string", "android_update_repository", updateRepository
         versionCode = productionVersionCode ? productionVersionCode.toInteger() : 1
         versionName = productionVersionName ?: "1.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"

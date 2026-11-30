@@ -66,7 +66,7 @@ jobs:
           trap 'rm -f "$KALANDPOLC_RELEASE_KEYSTORE"' EXIT
           test -n "$KALANDPOLC_RELEASE_STORE_B64"
           printf '%s' "$KALANDPOLC_RELEASE_STORE_B64" | base64 --decode > "$KALANDPOLC_RELEASE_KEYSTORE"
-          (cd android && bash gradlew :app:assembleRelease "-PreleaseAppId=$KALANDPOLC_RELEASE_APP_ID" "-PreleaseVersionCode=$VERSION_CODE" "-PreleaseVersionName=$VERSION_NAME")
+          (cd android && bash gradlew :app:assembleRelease "-PupdateRepository=$GITHUB_REPOSITORY" "-PreleaseAppId=$KALANDPOLC_RELEASE_APP_ID" "-PreleaseVersionCode=$VERSION_CODE" "-PreleaseVersionName=$VERSION_NAME")
           mkdir -p android-release
           cp android/app/build/outputs/apk/release/app-release.apk android-release/kalandpolc.apk
           build_tools=$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)
