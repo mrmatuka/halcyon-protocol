@@ -43,6 +43,27 @@ try {
   await page.reload();
   await page.getByRole('button', { name: 'Folytatás – A ködlámpás őre', exact: true }).click();
   await expect(page.locator('#scene-heading')).toHaveText('A hideg lámpa');
+
+  await nav.getByRole('button', { name: 'Kalandpolc', exact: true }).click();
+  await page
+    .getByRole('article')
+    .filter({ hasText: 'Csendes Jel' })
+    .getByRole('button', { name: 'Kaland megnyitása' })
+    .click();
+  await page.getByRole('button', { name: 'Új játék', exact: true }).click();
+  await page.getByRole('button', { name: 'Kaland indítása', exact: true }).click();
+  for (const choice of [
+    /főbejáraton/,
+    /lakókörlet felé/,
+    /Magadhoz veszed a Parancsnoki kártyát/,
+    /Benézel az orvosi blokkba/,
+    /bezárod az ajtót és magára hagyod Feldet/,
+    /Meghallgatod az ajánlatot/,
+    /Felkapod a mintatartályt/,
+  ]) {
+    await page.getByRole('button', { name: choice }).click();
+  }
+  await expect(page.getByRole('heading', { name: 'Szállítmány', exact: true })).toBeVisible();
 } finally {
   await browser.close();
 }
