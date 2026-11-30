@@ -29,8 +29,8 @@ Minden sor önállóan átadható feladat. Induláskor ellenőrizd a main aktuá
 ## Végrehajtási állapot
 
 - [x] 01 · Webes referencia. A 393 × 760-as Playwright-próba 10 képet ment a hat polcnézetről, a karakterválasztásról, az olvasóról, a térképről és a Folytatás fülről. Rögzített játékút: A ködlámpás őre → Felfutsz a toronyba → A hideg lámpa. Újratöltés után ugyanaz a jelenet nyílik meg.
-- [ ] 02 · Web build. A gyökér és a Pages-alútvonal buildje elkészült helyben. A PR CI eredménye külön ellenőrizendő.
-- [ ] 03 · Repó / Pages. Az átnevezés az új buildkonfiguráció mainre kerülése után ellenőrizhető. A korábbi telepített PWA külön átállási próba.
+- [x] 02 · Web build. A gyökér és a Pages-alútvonal buildje helyben és a #26-os PR GitHub Actions-futásában is sikeres. Chromiumban mindkét buildnél betöltött a négy borító és a manifest, az offline worker a megfelelő útvonal alá regisztrált.
+- [ ] 03 · Repó / Pages. Az átnevezés az új buildkonfiguráció mainre kerülése után ellenőrizhető. A jelenlegi https://mrmatuka.github.io/halcyon-protocol/ HTTP 200-at adott. A telepített PWA offline újranyitása és a régi cím viselkedése az átnevezési ellenőrzés része.
 - [x] 04 · Játékmotor. A tests/fixtures/android-engine-reference.json rögzített döntéssort, kockadobást és köztes mentést tartalmaz. A replay teszt ellenőrzi az ismételhetőséget.
 - [ ] 05–16 · Android, tartalomkiadás, kiadási automatizmus és átadás.
 
