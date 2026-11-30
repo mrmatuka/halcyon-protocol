@@ -7,95 +7,78 @@ const browser = await chromium.connectOverCDP(
 try {
   const [context] = browser.contexts();
   const page = context.pages()[0] ?? (await context.waitForEvent('page'));
-  // The stock API 33 WebView lacks the visibility API used by Playwright pointer actions.
+  // Use DOM events in the app's document. The stock Android 13 WebView lacks
+  // the visibility API used by Playwright's role queries and pointer checks.
+  const click = async (selector, name) => {
+    await page.waitForFunction(
+      ({ selector, name }) => {
+        const button = [...document.querySelectorAll(selector)].find((element) => {
+          const label = element.getAttribute('aria-label') ?? element.textContent;
+          return label.trim().includes(name) && !element.disabled && element.getClientRects().length;
+        });
+        if (!button) return false;
+        button.click();
+        return true;
+      },
+      { selector, name },
+      { timeout: 10000 },
+    );
+  };
+  const settings = (name = 'Beállítások') => click('nav button', name);
   const chooseLanguage = (label, value) =>
     page.getByLabel(label).evaluate((select, next) => {
       select.value = next;
       select.dispatchEvent(new Event('change', { bubbles: true }));
     }, value);
+  const openBook = async (name) => {
+    const book = page.locator('article').filter({ hasText: name });
+    await book.locator('button').filter({ hasText: 'Kaland megnyitása' }).evaluate((button) => button.click());
+  };
+  const startGame = async () => {
+    await click('main button', 'Új játék');
+    await click('main button', 'Kaland indítása');
+  };
 
-  const nav = page.getByRole('navigation', { name: 'Fő navigáció' });
-  const settings = nav.getByRole('button', { name: 'Beállítások', exact: true });
-  await page
-    .getByRole('button', { name: 'Irány a Kalandpolc', exact: true })
-    .evaluate((button) => button.click());
-  await expect(page.getByRole('article')).toHaveCount(4);
-  await settings.evaluate((button) => button.click());
-  await expect(page.getByRole('button', { name: 'Történetszerkesztő', exact: true })).toHaveCount(
-    0,
-  );
-  await expect(
-    page.getByText('Játékosmentés exportálása és importálása', { exact: true }),
-  ).toHaveCount(0);
-  const help = page.getByRole('dialog', { name: 'Súgó', exact: true });
-  await page
-    .getByRole('button', { name: 'Súgó', exact: true })
-    .evaluate((button) => button.click());
-  await expect(help.getByText('Offline könyvek', { exact: true })).toBeAttached();
-  await expect(help.getByText('Telepítés alkalmazásként (PWA)', { exact: true })).toHaveCount(0);
-  await help
-    .getByRole('button', { name: 'Bezárás', exact: true })
-    .evaluate((button) => button.click());
+  await click('dialog button', 'Irány a Kalandpolc');
+  await expect(page.locator('article')).toHaveCount(4);
+  await settings();
+  await expect(page.locator('button').filter({ hasText: 'Történetszerkesztő' })).toHaveCount(0);
+  await expect(page.getByText('Játékosmentés exportálása és importálása', { exact: true })).toHaveCount(0);
+  await click('button', 'Súgó');
+  await expect(page.locator('dialog[open]').getByText('Offline könyvek', { exact: true })).toBeAttached();
+  await expect(page.locator('dialog[open]').getByText('Telepítés alkalmazásként (PWA)', { exact: true })).toHaveCount(0);
+  await click('dialog[open] button', 'Bezárás');
   await chooseLanguage('Nyelv', 'en');
-  await page
-    .getByRole('button', { name: 'Help', exact: true })
-    .evaluate((button) => button.click());
-  const englishHelp = page.getByRole('dialog', { name: 'Help', exact: true });
-  await expect(englishHelp.getByText('Offline books', { exact: true })).toBeAttached();
-  await englishHelp
-    .getByRole('button', { name: 'Close', exact: true })
-    .evaluate((button) => button.click());
+  await click('button', 'Help');
+  await expect(page.locator('dialog[open]').getByText('Offline books', { exact: true })).toBeAttached();
+  await click('dialog[open] button', 'Close');
   await chooseLanguage('Language', 'hu');
-  await settings.evaluate((button) => button.click());
+  await settings();
 
-  await page
-    .getByRole('article')
-    .filter({ hasText: 'A ködlámpás őre' })
-    .getByRole('button', { name: 'Kaland megnyitása' })
-    .evaluate((button) => button.click());
+  await openBook('A ködlámpás őre');
   await expect(page.getByText('Offline elérhető', { exact: true })).toHaveCount(1);
-  await page
-    .getByRole('button', { name: 'Új játék', exact: true })
-    .evaluate((button) => button.click());
-  await page
-    .getByRole('button', { name: 'Kaland indítása', exact: true })
-    .evaluate((button) => button.click());
-  await page
-    .getByRole('button', { name: /Felfutsz a toronyba/ })
-    .evaluate((button) => button.click());
+  await startGame();
+  await click('main button', 'Felfutsz a toronyba');
   await expect(page.locator('#scene-heading')).toHaveText('A hideg lámpa');
   await page.reload();
-  await page
-    .getByRole('button', { name: 'Folytatás – A ködlámpás őre', exact: true })
-    .evaluate((button) => button.click());
+  await click('main button', 'Folytatás – A ködlámpás őre');
   await expect(page.locator('#scene-heading')).toHaveText('A hideg lámpa');
 
-  await nav
-    .getByRole('button', { name: 'Kalandpolc', exact: true })
-    .evaluate((button) => button.click());
-  await page
-    .getByRole('article')
-    .filter({ hasText: 'Csendes Jel' })
-    .getByRole('button', { name: 'Kaland megnyitása' })
-    .evaluate((button) => button.click());
-  await page
-    .getByRole('button', { name: 'Új játék', exact: true })
-    .evaluate((button) => button.click());
-  await page
-    .getByRole('button', { name: 'Kaland indítása', exact: true })
-    .evaluate((button) => button.click());
+  await click('nav button', 'Kalandpolc');
+  await openBook('Csendes Jel');
+  await startGame();
   for (const choice of [
-    /főbejáraton/,
-    /lakókörlet felé/,
-    /Magadhoz veszed a Parancsnoki kártyát/,
-    /Benézel az orvosi blokkba/,
-    /bezárod az ajtót és magára hagyod Feldet/,
-    /Meghallgatod az ajánlatot/,
-    /Felkapod a mintatartályt/,
+    'főbejáraton',
+    'lakókörlet felé',
+    'Magadhoz veszed a Parancsnoki kártyát',
+    'Benézel az orvosi blokkba',
+    'bezárod az ajtót és magára hagyod Feldet',
+    'Meghallgatod az ajánlatot',
+    'Felkapod a mintatartályt',
   ]) {
-    await page.getByRole('button', { name: choice }).evaluate((button) => button.click());
+    await click('main button', choice);
   }
-  await expect(page.getByRole('heading', { name: 'Szállítmány', exact: true })).toHaveCount(1);
+  await expect(page.locator('h1, h2, h3').filter({ hasText: /^Szállítmány$/ })).toHaveCount(1);
 } finally {
   await browser.close();
 }
