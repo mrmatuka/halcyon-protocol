@@ -1,5 +1,7 @@
 package hu.kalandpolc.prototype;
 
+import android.Manifest;
+import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
@@ -8,10 +10,13 @@ import android.net.Uri;
 import android.provider.Settings;
 import androidx.core.content.FileProvider;
 import com.getcapacitor.JSObject;
+import com.getcapacitor.PermissionState;
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.CapacitorPlugin;
+import com.getcapacitor.annotation.Permission;
+import com.getcapacitor.annotation.PermissionCallback;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileOutputStream;
@@ -26,7 +31,9 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
-@CapacitorPlugin(name = "ReleaseUpdater")
+@CapacitorPlugin(name = "ReleaseUpdater", permissions = {
+    @Permission(alias = "notifications", strings = { Manifest.permission.POST_NOTIFICATIONS })
+})
 public class ReleaseUpdater extends Plugin {
     private static final String APK = "kalandpolc.apk";
     private static final String METADATA = "kalandpolc-android.json";
@@ -43,12 +50,43 @@ public class ReleaseUpdater extends Plugin {
         }
 
         try {
-            Update update = findUpdate(repository);
+            Update update = findUpdate(getContext(), repository);
             call.resolve(update == null
                 ? new JSObject().put("status", "current")
                 : new JSObject().put("status", "available").put("version", update.version));
         } catch (Exception error) {
             call.reject("Unable to check Android releases.", "CHECK_FAILED", error);
+        }
+    }
+
+    @PluginMethod
+    public void notificationState(PluginCall call) {
+        call.resolve(new JSObject().put("status", ReleaseUpdateWorker.notificationStatus(getContext())));
+    }
+
+    @PluginMethod
+    public void setNotifications(PluginCall call) {
+        Context context = getContext();
+        if (context.getString(R.string.android_update_repository).isEmpty()) {
+            notificationState(call);
+        } else if (!call.getBoolean("enabled", false)) {
+            ReleaseUpdateWorker.setEnabled(context, false);
+            notificationState(call);
+        } else if (getPermissionState("notifications") == PermissionState.GRANTED) {
+            finishNotificationRequest(call);
+        } else {
+            requestPermissionForAlias("notifications", call, "finishNotificationRequest");
+        }
+    }
+
+    @PermissionCallback
+    private void finishNotificationRequest(PluginCall call) {
+        Context context = getContext();
+        if (ReleaseUpdateWorker.canNotify(context)) {
+            ReleaseUpdateWorker.setEnabled(context, true);
+            notificationState(call);
+        } else {
+            call.resolve(new JSObject().put("status", "blocked"));
         }
     }
 
@@ -74,7 +112,7 @@ public class ReleaseUpdater extends Plugin {
                 return;
             }
 
-            Update update = findUpdate(repository);
+            Update update = findUpdate(getContext(), repository);
             if (update == null || !update.version.equals(call.getString("version"))) {
                 call.resolve(new JSObject().put("status", "changed"));
                 return;
@@ -104,7 +142,7 @@ public class ReleaseUpdater extends Plugin {
             PackageInfo incoming = packages.getPackageArchiveInfo(
                 download.getAbsolutePath(), PackageManager.PackageInfoFlags.of(PackageManager.GET_SIGNING_CERTIFICATES)
             );
-            PackageInfo installed = installedPackage();
+            PackageInfo installed = installedPackage(getContext());
             if (incoming == null || !installed.packageName.equals(incoming.packageName)
                 || incoming.getLongVersionCode() != update.code || incoming.getLongVersionCode() <= installed.getLongVersionCode()
                 || !update.version.equals(incoming.versionName)
@@ -127,13 +165,13 @@ public class ReleaseUpdater extends Plugin {
         }
     }
 
-    private PackageInfo installedPackage() throws PackageManager.NameNotFoundException {
-        return getContext().getPackageManager().getPackageInfo(
-            getContext().getPackageName(), PackageManager.PackageInfoFlags.of(PackageManager.GET_SIGNING_CERTIFICATES)
+    private static PackageInfo installedPackage(Context context) throws PackageManager.NameNotFoundException {
+        return context.getPackageManager().getPackageInfo(
+            context.getPackageName(), PackageManager.PackageInfoFlags.of(PackageManager.GET_SIGNING_CERTIFICATES)
         );
     }
 
-    private Update findUpdate(String repository) throws Exception {
+    static Update findUpdate(Context context, String repository) throws Exception {
         JSONObject release;
         try {
             release = json("https://api.github.com/repos/" + repository + "/releases/latest");
@@ -151,7 +189,7 @@ public class ReleaseUpdater extends Plugin {
         JSONObject metadata = releaseAsset(assets, prefix, METADATA);
         if (apk == null || metadata == null) return null;
         JSONObject data = json(prefix + METADATA);
-        PackageInfo installed = installedPackage();
+        PackageInfo installed = installedPackage(context);
         long code = data.getLong("versionCode");
         long length = data.getLong("byteLength");
         String digest = data.getString("sha256");
@@ -242,6 +280,6 @@ public class ReleaseUpdater extends Plugin {
         return text.toString();
     }
 
-    private record Update(String url, String version, long code, long length, String digest) {}
+    record Update(String url, String version, long code, long length, String digest) {}
     private static final class NoRelease extends IOException {}
 }

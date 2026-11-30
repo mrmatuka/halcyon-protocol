@@ -2,4 +2,7 @@
 <resources>
     <string name="app_name">Adventure Shelf</string>
     <string name="title_activity_main">Adventure Shelf</string>
+    <string name="update_notification_channel">App updates</string>
+    <string name="update_notification_title">An Adventure Shelf update is available</string>
+    <string name="update_notification_message">Open Settings to install version %1$s.</string>
 </resources>

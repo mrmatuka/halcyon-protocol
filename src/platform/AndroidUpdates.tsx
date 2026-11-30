@@ -5,8 +5,12 @@ import { useLanguage } from './language';
 
 type CheckResult = { status: 'current' | 'disabled' } | { status: 'available'; version: string };
 
+type NotificationState = { status: 'off' | 'on' | 'blocked' | 'disabled' };
+
 const updater = registerPlugin<{
   check(): Promise<CheckResult>;
+  notificationState(): Promise<NotificationState>;
+  setNotifications(input: { enabled: boolean }): Promise<NotificationState>;
   install(input: { version: string }): Promise<{ status: 'permission' | 'changed' | 'installer' }>;
 }>('ReleaseUpdater');
 
@@ -26,6 +30,44 @@ export function AndroidUpdates({
   const native = androidBuild && Capacitor.isNativePlatform();
   const [state, setState] = useState<UpdateState>({ status: 'disabled' });
   const busy = useRef(false);
+  const [notifications, setNotifications] = useState<NotificationState>();
+  const [notificationBusy, setNotificationBusy] = useState(false);
+  const [notificationError, setNotificationError] = useState(false);
+
+  useEffect(() => {
+    if (!native || !visible) return;
+    let active = true;
+    const refresh = () => {
+      if (document.visibilityState === 'hidden') return;
+      void updater
+        .notificationState()
+        .then((result) => {
+          if (active)
+            setNotifications((previous) =>
+              previous?.status === 'blocked' && result?.status === 'off' ? previous : result,
+            );
+        })
+        .catch(() => undefined);
+    };
+    refresh();
+    document.addEventListener('visibilitychange', refresh);
+    return () => {
+      active = false;
+      document.removeEventListener('visibilitychange', refresh);
+    };
+  }, [native, visible]);
+
+  async function toggleNotifications(enabled: boolean) {
+    setNotificationBusy(true);
+    setNotificationError(false);
+    try {
+      setNotifications(await updater.setNotifications({ enabled }));
+    } catch {
+      setNotificationError(true);
+    } finally {
+      setNotificationBusy(false);
+    }
+  }
 
   async function check() {
     if (busy.current) return;
@@ -101,6 +143,36 @@ export function AndroidUpdates({
       >
         {version ? t('Frissítés', 'Update') : t('Frissítés keresése', 'Check for updates')}
       </button>
+      {notifications && notifications.status !== 'disabled' && (
+        <>
+          <button
+            type="button"
+            className="btn btn--secondary"
+            disabled={notificationBusy}
+            onClick={() => void toggleNotifications(notifications.status !== 'on')}
+          >
+            {notifications.status === 'on'
+              ? t('Frissítési értesítések kikapcsolása', 'Turn off update notifications')
+              : t('Frissítési értesítések bekapcsolása', 'Turn on update notifications')}
+          </button>
+          {notifications.status === 'blocked' && (
+            <p role="status">
+              {t(
+                'Az Android értesítési beállításaiban engedélyezd a Kalandpolc frissítési értesítéseit, majd koppints újra a bekapcsolásra.',
+                'Allow Adventure Shelf update notifications in Android notification settings, then tap to turn them on again.',
+              )}
+            </p>
+          )}
+          {notificationError && (
+            <p role="status">
+              {t(
+                'Az értesítési beállítás módosítása sikertelen.',
+                'Unable to change notification settings.',
+              )}
+            </p>
+          )}
+        </>
+      )}
     </div>
   );
 }

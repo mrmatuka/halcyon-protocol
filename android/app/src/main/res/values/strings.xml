@@ -4,4 +4,7 @@
     <string name="title_activity_main">Kalandpolc</string>
     <string name="package_name">hu.kalandpolc.prototype</string>
     <string name="custom_url_scheme">hu.kalandpolc.prototype</string>
+    <string name="update_notification_channel">Alkalmazásfrissítések</string>
+    <string name="update_notification_title">Új Kalandpolc-verzió érhető el</string>
+    <string name="update_notification_message">A(z) %1$s verzió telepítését a Beállításokban indíthatod.</string>
 </resources>
