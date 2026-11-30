@@ -150,6 +150,11 @@ try {
         await settings();
         await count('[data-shelf-layout="' + layout + '"]');
         await capture("polc-" + layout);
+        const shelf = measurements["polc-" + layout];
+        const baseline = measurements["polc-album"];
+        if (shelf.width !== baseline.width || shelf.documentWidth > shelf.width) {
+          throw new Error("Shelf layout exceeds the viewport: " + layout);
+        }
       }
       await page.evaluate(() =>
         window.scrollTo(0, document.documentElement.scrollHeight),
