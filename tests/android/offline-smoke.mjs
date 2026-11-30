@@ -2,6 +2,7 @@ import { chromium, expect } from '@playwright/test';
 
 const browser = await chromium.connectOverCDP(
   process.env.ANDROID_WEBVIEW_CDP ?? 'http://127.0.0.1:9222',
+  { noDefaults: true },
 );
 try {
   const [context] = browser.contexts();
