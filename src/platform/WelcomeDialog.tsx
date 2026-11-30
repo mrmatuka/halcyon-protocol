@@ -1,3 +1,4 @@
+import { androidBuild } from './environment';
 import { useEffect, useRef } from 'react';
 import { ComicIcon } from '../ui/components/ComicIcon';
 import { useLanguage } from './language';
@@ -28,20 +29,20 @@ export function WelcomeDialog({ onClose, onHelp }: { onClose: () => void; onHelp
             'Adventure Shelf is a collection of interactive gamebooks. Pick a story and shape what happens next with your choices.',
           )}
         </p>
-        <p>
+        {!androidBuild && <p>
           {t(
             'A legjobb olvasási élményhez telepítsd PWA-ként, és indítsd a saját ikonjáról, böngészősáv nélkül.',
             'For the best reading experience, install it as a web app (PWA) and launch it from its own icon without the browser toolbar.',
           )}
-        </p>
+        </p>}
       </div>
       <footer className="welcome-dialog__actions">
-        <a href="#pwa-install" onClick={(event) => {
+        {!androidBuild && <a href="#pwa-install" onClick={(event) => {
           event.preventDefault();
           onHelp();
         }}>
           {t('Telepítési útmutató a Súgóban', 'Installation guide in Help')}
-        </a>
+        </a>}
         <button type="button" className="btn btn--primary" onClick={() => dialog.current?.close()}>
           {t('Irány a Kalandpolc', 'Browse Adventure Shelf')}
         </button>

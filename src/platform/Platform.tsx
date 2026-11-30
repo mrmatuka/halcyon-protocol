@@ -1,3 +1,4 @@
+import { androidBuild } from './environment';
 import { playerStorage } from '../persistence/playerStorage';
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { BackupPanel } from './BackupPanel';
@@ -156,7 +157,7 @@ export function Platform() {
     void Promise.resolve()
       .then(() => {
         migrateSilentSignalSaves();
-        return listImportedAdventures();
+        return androidBuild ? [] : listImportedAdventures();
       })
       .then((entries) => {
         if (active) setImported(entries);
@@ -343,16 +344,16 @@ export function Platform() {
                 playerStorage.setItem('kalandjatek:reading-size', event.target.value);
               }}><option value="default">{isHu ? 'Alap' : 'Default'}</option><option value="large">{isHu ? 'Nagy' : 'Large'}</option><option value="largest">{isHu ? 'Extra nagy' : 'Extra large'}</option></select>
             </label>
-            <BackupPanel ids={adventures.map((entry) => entry.manifest.id)} onRestore={(profiles) => {
+            {!androidBuild && <BackupPanel ids={adventures.map((entry) => entry.manifest.id)} onRestore={(profiles) => {
               setLibrary(profiles);
               setBackupRevision((revision) => revision + 1);
-            }} />
+            }} />}
             <button type="button" className="btn btn--secondary" onClick={() => navigate('characters')}>
               {isHu ? 'Karakterek' : 'Characters'}
             </button>
-            <button type="button" className="btn btn--secondary" onClick={() => navigate('studio')}>
+            {!androidBuild && <button type="button" className="btn btn--secondary" onClick={() => navigate('studio')}>
               {isHu ? 'Történetszerkesztő' : 'Story editor'}
-            </button>
+            </button>}
             <button
               type="button"
               className="btn btn--secondary"
@@ -418,7 +419,7 @@ export function Platform() {
             }}
           />
         )}
-        {!adventure && section === 'studio' && editing && (
+        {!adventure && !androidBuild && section === 'studio' && editing && (
           <AdventureEditor
             key={editing === 'new' ? 'new' : editing.adventure.manifest.id}
             adventure={editing === 'new' ? undefined : editing.adventure}
@@ -562,7 +563,7 @@ export function Platform() {
             )}
           </main>
         )}
-        {!adventure && section === 'studio' && !editing && (
+        {!adventure && !androidBuild && section === 'studio' && !editing && (
           <main className="app-shell">
             <div className="library-header">
               <h1>{isHu ? 'Történetszerkesztő' : 'Story editor'}</h1>

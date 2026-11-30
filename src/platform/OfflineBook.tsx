@@ -1,3 +1,4 @@
+import { androidBuild } from './environment';
 import { useEffect, useState } from 'react';
 import {
   downloadOfflineBook,
@@ -18,7 +19,7 @@ function publishStatus(id: string) {
 export function OfflineBook({ entry, statusOnly = false }: { entry: CatalogEntry; statusOnly?: boolean }) {
   const { t } = useLanguage();
   const id = entry.manifest.id;
-  const supported = entry.builtIn && import.meta.env.PROD && supportsOfflineBooks();
+  const supported = !androidBuild && entry.builtIn && import.meta.env.PROD && supportsOfflineBooks();
   const [available, setAvailable] = useState<boolean>();
   const [working, setWorking] = useState(() => pending.has(id));
   const [failed, setFailed] = useState(false);
@@ -51,6 +52,9 @@ export function OfflineBook({ entry, statusOnly = false }: { entry: CatalogEntry
     };
   }, [id, supported]);
 
+  if (androidBuild && entry.builtIn) {
+    return <span className="offline-book__badge">{t('Offline elérhető', 'Available offline')}</span>;
+  }
   if (!supported) return null;
 
   const badge = available && (

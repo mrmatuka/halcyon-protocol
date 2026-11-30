@@ -1,12 +1,15 @@
+import { androidBuild } from './environment';
 import type { ComponentProps } from 'react';
 import type { ComicIcon } from '../ui/components/ComicIcon';
 
 type Translation = readonly [hu: string, en: string];
 type GuideTopic = {
   id?: string;
+  webOnly?: boolean;
   title: Translation;
   steps: readonly {
     title: Translation;
+    webOnly?: boolean;
     text: Translation;
     icon?: ComponentProps<typeof ComicIcon>['name'];
   }[];
@@ -15,6 +18,7 @@ type GuideTopic = {
 export const helpTopics: readonly GuideTopic[] = [
   {
     id: 'pwa-install',
+    webOnly: true,
     title: ['Telepítés alkalmazásként (PWA)', 'Install as a web app (PWA)'],
     steps: [
       {
@@ -83,7 +87,10 @@ export const helpTopics: readonly GuideTopic[] = [
       {
         icon: 'settings',
         title: ['Beállítások', 'Settings'],
-        text: [
+        text: androidBuild ? [
+          'A Beállítások fogaskerék az alsó sáv harmadik ikonja, játék közben is elérhető. Itt állíthatod be az indítási nézetet, a nyelvet és az olvasási beállításokat. Itt nyithatod meg a Karaktereket és a Súgót is.',
+          'Settings is the third icon in the bottom bar and is available while playing. Use it to set the startup view, language and reading preferences, or open Characters and Help.',
+        ] : [
           'Az alsó sáv harmadik ikonja a Beállítások fogaskerék. Játék közben is megnyithatod. Az Indítási nézet alatt beállíthatod az Automatikus, Mindig Kalandpolc vagy Mindig Folytatás lehetőséget. Ha a Folytatás üres, a Tovább a Kalandpolcra gombbal választhatsz könyvet. Itt vannak a Karakterek, a nyelvváltás, a Történetszerkesztő és a Súgó is.',
           'Settings is the third icon in the bottom bar. You can also open it while playing. In Settings, choose Automatic, Always Adventure Shelf, or Always Continue under Startup view. If Continue is empty, use Browse Adventure Shelf to pick a book. The gear also opens Characters, language settings, Story editor, and Help.',
         ],
@@ -95,7 +102,10 @@ export const helpTopics: readonly GuideTopic[] = [
     steps: [
       {
         title: ['Offline könyvek', 'Offline books'],
-        text: [
+        text: androidBuild ? [
+          'A beépített könyvek az alkalmazás részei. A könyv adatlapján és a megkezdett könyv Folytatás kártyáján az Offline elérhető jelzés mutatja, hogy internet nélkül is játszhatsz.',
+          'Built-in books are included in the app. Available offline on the book details page and on its Continue card means you can play without internet access.',
+        ] : [
           'A beépített könyv adatlapján a Letöltés offline játékhoz gomb elmenti a könyvet a képeivel együtt, ha a böngésző támogatja. Ha a könyv folyamatban van, a Folytatás fül kártyáján is megjelenik az Offline letöltve jelzés. A letöltést a könyv adatlapján az Offline példány törlése gombbal távolíthatod el.',
           'On a built-in book’s details page, Download for offline play stores the book and its images when the browser supports it. If the book is in progress, its card in Continue also shows Downloaded for offline play. To remove the download, select Remove offline copy on the book’s details page.',
         ],
@@ -237,6 +247,7 @@ export const helpTopics: readonly GuideTopic[] = [
     title: ['Napló, felszerelés és mentések', 'Journal, equipment, and saves'],
     steps: [
       {
+        webOnly: true,
         title: ['Hordozható mentés', 'Portable backup'],
         text: [
           'A Beállításokban nyisd meg a Játékosmentés exportálása és importálása részt. Az előnézetben látszanak a mentések dátumai. Az ütköző helyi mentések alapból megmaradnak. A saját kalandok csomagjait külön ZIP-ben viheted át.',
@@ -275,6 +286,7 @@ export const helpTopics: readonly GuideTopic[] = [
     ],
   },
   {
+    webOnly: true,
     title: [
       'Kaland szerkesztése, importálása és megosztása',
       'Editing, importing, and sharing adventures',
