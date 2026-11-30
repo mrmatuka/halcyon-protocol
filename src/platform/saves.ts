@@ -5,8 +5,15 @@ import { ALL_SLOT_IDS } from '../persistence/saveRepository';
 const legacyPrefix = 'kalandjatek:save:';
 const migrated = 'kalandjatek:migrated:csendes-jel';
 
-export function adventureSaves(id: string, storage: KeyValueStorage = playerStorage) {
-  return new LocalStorageSaveRepository(storage, { keyPrefix: `kalandjatek:adventure:${id}:` });
+export function adventureSaves(
+  id: string,
+  storage: KeyValueStorage = playerStorage,
+  version?: string,
+) {
+  const prefix = `kalandjatek:adventure:${id}:`;
+  return new LocalStorageSaveRepository(storage, {
+    keyPrefix: version ? prefix + `edition:${version}:` : prefix,
+  });
 }
 
 export function migrateSilentSignalSaves(storage: KeyValueStorage = playerStorage): void {

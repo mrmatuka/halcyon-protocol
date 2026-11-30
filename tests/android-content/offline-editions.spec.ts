@@ -1,0 +1,80 @@
+import { cp, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
+import { expect, test } from '@playwright/test';
+import { bookPackagePath } from '../../src/platform/bookRelease';
+import { buildBookRelease } from '../../tools/lib/bookPublication';
+
+test('downloads a published book and continues its earlier edition while the catalog is offline', async ({
+  page,
+}) => {
+  const directory = await mkdtemp(join(tmpdir(), 'kaland-content-e2e-'));
+  const id = 'published-fixture';
+  const firstTitle = 'Távoli kaland – első kiadás';
+  const secondTitle = 'Távoli kaland – második kiadás';
+  try {
+    await cp(resolve('adventures/lantern-keeper'), directory, { recursive: true });
+    const path = join(directory, 'manifest.json');
+    const manifest = JSON.parse(await readFile(path, 'utf8'));
+    manifest.id = id;
+    manifest.title.hu = firstTitle;
+    await writeFile(path, JSON.stringify(manifest));
+    const first = await buildBookRelease(directory, id);
+    manifest.title.hu = secondTitle;
+    await writeFile(path, JSON.stringify(manifest));
+    const second = await buildBookRelease(directory, id);
+    let editions = [first.release];
+    let offline = false;
+    let interrupted = true;
+    await page.route('https://catalog.example.test/**', async (route) => {
+      if (offline) return route.abort('internetdisconnected');
+      const path = new URL(route.request().url()).pathname.slice(1);
+      const headers = { 'Access-Control-Allow-Origin': '*' };
+      if (path === 'catalog.json') {
+        return route.fulfill({ json: { version: 1, books: { [id]: editions } }, headers });
+      }
+      if (path === bookPackagePath(first.release) && interrupted) {
+        interrupted = false;
+        return route.fulfill({ body: Buffer.from([1, 2, 3]), headers });
+      }
+      if (path === bookPackagePath(first.release)) {
+        return route.fulfill({ body: Buffer.from(first.archive), headers });
+      }
+      return route.fulfill({ status: 404, headers });
+    });
+    const openFromShelf = (name: string) =>
+      page
+        .getByRole('article')
+        .filter({ hasText: name })
+        .getByRole('button', { name: 'Kaland megnyitása', exact: true })
+        .click();
+
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Irány a Kalandpolc', exact: true }).click();
+    await openFromShelf(firstTitle);
+    await expect(page.getByRole('alert')).toContainText('Incomplete book download');
+    await openFromShelf(firstTitle);
+    await expect(page.getByText('Offline elérhető', { exact: true })).toBeVisible({
+      timeout: 15000,
+    });
+    await page.getByRole('button', { name: 'Új játék', exact: true }).click();
+    await page.getByRole('button', { name: 'Kaland indítása', exact: true }).click();
+    await page.getByRole('button', { name: /Felfutsz a toronyba/ }).click();
+    await expect(page.locator('#scene-heading')).toHaveText('A hideg lámpa');
+
+    editions = [second.release, first.release];
+    await page.reload();
+    await page
+      .getByRole('navigation')
+      .getByRole('button', { name: 'Kalandpolc', exact: true })
+      .click();
+    await expect(page.getByRole('heading', { name: secondTitle, exact: true })).toBeVisible();
+    await expect(page.getByRole('heading', { name: firstTitle, exact: true })).toHaveCount(0);
+    offline = true;
+    await page.reload();
+    await page.getByRole('button', { name: 'Folytatás – ' + firstTitle, exact: true }).click();
+    await expect(page.locator('#scene-heading')).toHaveText('A hideg lámpa');
+  } finally {
+    await rm(directory, { recursive: true, force: true });
+  }
+});

@@ -7,24 +7,15 @@ import {
   type AdventureManifest,
 } from './adventure';
 
-const manifests = import.meta.glob<unknown>('/adventures/*/manifest.json', {
-  eager: true,
-  import: 'default',
-});
-const json = import.meta.glob<unknown>(['/adventures/*/*.json', '!/adventures/*/manifest.json'], {
-  import: 'default',
-});
-const assets = import.meta.glob<string>('/adventures/*/images/*', {
-  eager: true,
-  query: '?url',
-  import: 'default',
-});
+import { assets, json, manifests } from './catalogSources';
 
 export interface CatalogEntry {
   manifest: AdventureManifest;
   coverUrl?: string;
   load: () => Promise<Adventure>;
   builtIn: boolean;
+  version?: string;
+  offlineAvailable?: () => Promise<boolean>;
 }
 
 export function builtInCatalog(): CatalogEntry[] {
@@ -43,7 +34,8 @@ export function builtInCatalog(): CatalogEntry[] {
       return {
         manifest,
         builtIn: true,
-        coverUrl: comicCovers[manifest.id] ?? (manifest.cover && assets[directory + manifest.cover]),
+        coverUrl:
+          comicCovers[manifest.id] ?? (manifest.cover && assets[directory + manifest.cover]),
         load: () => {
           loaded ??= loadAdventure(directory, manifest).catch((error: unknown) => {
             loaded = undefined;

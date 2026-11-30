@@ -31,3 +31,4 @@ jobs:
         run: node --import tsx tools/validate-adventure.ts adventures/*
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
+      - run: npx playwright test -c playwright.android-content.config.ts

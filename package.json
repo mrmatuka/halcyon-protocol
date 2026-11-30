@@ -19,7 +19,7 @@
     "validate:graph": "tsx tools/validate-graph.ts",
     "simulate": "tsx tools/simulate.ts",
     "validate:adventure": "tsx tools/validate-adventure.ts",
-    "android:sync": "tsc -b && vite build --mode android --base / --target chrome105 && cap sync android"
+    "android:sync": "node --import tsx tools/prepare-android-books.ts && tsc -b && vite build --mode android --base / --target chrome105 && cap sync android"
   },
   "dependencies": {
     "@capacitor/android": "8.6.3",

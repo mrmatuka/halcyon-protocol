@@ -25,13 +25,13 @@ export function OfflineBook({ entry, statusOnly = false }: { entry: CatalogEntry
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
-    if (!supported) return;
+    if (!supported && !entry.offlineAvailable) return;
     let revision = 0;
 
     function refresh() {
       const current = ++revision;
       if (pending.has(id)) setWorking(true);
-      void offlineBookAvailable(id)
+      void (entry.offlineAvailable?.() ?? offlineBookAvailable(id))
         .catch(() => false)
         .then((saved) => {
           if (current !== revision) return;
@@ -50,10 +50,15 @@ export function OfflineBook({ entry, statusOnly = false }: { entry: CatalogEntry
       revision++;
       window.removeEventListener(statusEvent, onStatus);
     };
-  }, [id, supported]);
+  }, [entry, id, supported]);
 
   if (androidBuild && entry.builtIn) {
     return <span className="offline-book__badge">{t('Offline elérhető', 'Available offline')}</span>;
+  }
+  if (androidBuild && entry.offlineAvailable) {
+    return available
+      ? <span className="offline-book__badge">{t('Offline elérhető', 'Available offline')}</span>
+      : null;
   }
   if (!supported) return null;
 

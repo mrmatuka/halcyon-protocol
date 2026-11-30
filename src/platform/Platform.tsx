@@ -18,6 +18,8 @@ import {
 import { ALL_SLOT_IDS, type SlotId } from '../persistence/saveRepository';
 import { localizedContent, localizedLabel, type Adventure, type Locale } from './adventure';
 import { builtInCatalog, importedCatalogEntry, type CatalogEntry } from './catalog';
+import { releasedBooks, remoteBooks } from './remoteBooks';
+import { bookEngineVersion, type BookCatalog } from './bookRelease';
 import { AdventureEditor } from './AdventureEditor';
 import { HelpGuide } from './HelpGuide';
 import { WelcomeDialog } from './WelcomeDialog';
@@ -31,6 +33,10 @@ import './platform.css';
 import './comic.css';
 
 const builtIn = builtInCatalog();
+const catalogUrl = import.meta.env.VITE_BOOK_CATALOG_URL as string | undefined;
+const remote = androidBuild && catalogUrl ? remoteBooks(catalogUrl) : undefined;
+const bundledIds = new Set(builtIn.map(({ manifest }) => manifest.id));
+type ActiveAdventure = { adventure: Adventure; slot?: SlotId; entry?: CatalogEntry };
 const localeKey = 'kalandjatek:locale';
 
 const startupKey = 'kalandjatek:startup-view';
@@ -43,7 +49,7 @@ function readStartupView(): StartupView {
 }
 
 async function adventureProgress(entry: CatalogEntry) {
-  const repository = adventureSaves(entry.manifest.id);
+  const repository = adventureSaves(entry.manifest.id, playerStorage, entry.version);
   const results = await Promise.allSettled(ALL_SLOT_IDS.map((slot) => repository.load(slot)));
   const saves = results
     .flatMap((result) => result.status === 'fulfilled' ? [result.value] : [])
@@ -88,8 +94,9 @@ export function Platform() {
     }
   });
   const [imported, setImported] = useState<Adventure[]>([]);
-  const [active, setActive] = useState<{ adventure: Adventure; slot?: SlotId }>();
-  const [createFor, setCreateFor] = useState<Adventure>();
+  const [active, setActive] = useState<ActiveAdventure>();
+  const [remoteCatalog, setRemoteCatalog] = useState<BookCatalog>({ version: 1, books: {} });
+  const [createFor, setCreateFor] = useState<ActiveAdventure>();
   const [editing, setEditing] = useState<{ adventure: Adventure; builtIn: boolean } | 'new'>();
   const [notice, setNotice] = useState('');
   const [error, setError] = useState('');
@@ -98,19 +105,32 @@ export function Platform() {
   const adventures = useMemo(
     () => [
       ...builtIn,
+      ...(remote ? releasedBooks(remoteCatalog).filter(({ manifest }) => !bundledIds.has(manifest.id)).map(remote.entry) : []),
       ...imported
         .filter((entry) => !builtIn.some((built) => built.manifest.id === entry.manifest.id))
         .map(importedCatalogEntry),
     ],
-    [imported],
+    [imported, remoteCatalog],
   );
+  const progressEntries = useMemo(() => {
+    if (!remote) return adventures;
+    const editions = new Set(adventures.map(({ version }) => version));
+    return [
+      ...adventures,
+      ...Object.values(remoteCatalog.books).flat()
+        .filter(({ manifest, contentVersion, minEngineVersion }) =>
+          !bundledIds.has(manifest.id) && !editions.has(contentVersion)
+          && minEngineVersion <= bookEngineVersion)
+        .map(remote.entry),
+    ];
+  }, [adventures, remoteCatalog]);
   const adventure = active?.adventure;
-  const activeEntry = adventure && adventures.find(({ manifest }) => manifest.id === adventure.manifest.id);
+  const activeEntry = active?.entry ?? (adventure && adventures.find(({ manifest }) => manifest.id === adventure.manifest.id));
   const content = useMemo(
     () => adventure && localizedContent(adventure, locale),
     [adventure, locale],
   );
-  const repo = useMemo(() => active && adventureSaves(active.adventure.manifest.id), [active]);
+  const repo = useMemo(() => active && adventureSaves(active.adventure.manifest.id, playerStorage, active.entry?.version), [active]);
   const isHu = locale === 'hu';
   const genres = [...new Map(adventures.map(({ manifest }) => [manifest.genre.hu, manifest.genre])).values()];
   const spotlight = adventures.find(({ manifest }) => manifest.id === 'lantern-keeper')
@@ -174,7 +194,7 @@ export function Platform() {
         setGenresOpen(false);
       } else if (createFor) {
         setSection('shelf');
-        setActive({ adventure: createFor });
+        setActive(createFor);
         setCreateFor(undefined);
       } else if (section === 'resume' || section === 'characters') {
         setSection('shelf');
@@ -188,8 +208,15 @@ export function Platform() {
   useEffect(() => {
     let active = true;
     void Promise.resolve()
-      .then(() => {
+      .then(async () => {
         migrateSilentSignalSaves();
+        if (remote) {
+          const stored = await remote.readCatalog().catch(() => undefined);
+          if (active && stored) setRemoteCatalog(stored);
+          void remote.refreshCatalog().then((catalog) => {
+            if (active) setRemoteCatalog(catalog);
+          }).catch(() => undefined);
+        }
         return androidBuild ? [] : listImportedAdventures();
       })
       .then((entries) => {
@@ -208,7 +235,7 @@ export function Platform() {
   useEffect(() => {
     if (active || !ready) return;
     let current = true;
-    void Promise.all(adventures.map(adventureProgress)).then((progress) => {
+    void Promise.all(progressEntries.map(adventureProgress)).then((progress) => {
       if (!current) return;
       setSaved(progress);
       setSection((selected) =>
@@ -218,7 +245,7 @@ export function Platform() {
       );
     });
     return () => { current = false; };
-  }, [active, adventures, ready, backupRevision, startupView]);
+  }, [active, progressEntries, ready, backupRevision, startupView]);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -261,7 +288,7 @@ export function Platform() {
       if (action === 'play') {
         setSettingsOpen(false);
         setJournalOpen(false);
-        setActive({ adventure, slot });
+        setActive({ adventure, slot, entry });
       } else setEditing({ adventure, builtIn: entry.builtIn });
     } catch (err) {
       setError(String(err));
@@ -426,7 +453,7 @@ export function Platform() {
             portableHero={portableHero}
             onCreateCharacter={() => {
               navigate('characters');
-              setCreateFor(adventure);
+              setCreateFor(active);
             }}
             onLibrary={() => navigate('shelf')}
             bookActions={activeEntry && <OfflineBook entry={activeEntry} />}
@@ -465,7 +492,7 @@ export function Platform() {
           <div className="comic-library-journal">
             <ProfileLibrary
               library={library}
-              createForAdventureId={createFor?.manifest.id}
+              createForAdventureId={createFor?.adventure.manifest.id}
               adventures={adventures}
               onChange={(next) => {
                 writeProfiles(next);
@@ -474,7 +501,7 @@ export function Platform() {
               onCloseCreator={() => {
                 if (!createFor) return;
                 navigate('shelf');
-                setActive({ adventure: createFor });
+                setActive(createFor);
               }}
             />
           </div>
@@ -491,7 +518,7 @@ export function Platform() {
                 {ongoing.map(({ entry, save }) => {
                   const title = localizedLabel(entry.manifest.title, locale);
                   return (
-                    <article className="comic-resume__cover" key={entry.manifest.id}>
+                    <article className="comic-resume__cover" key={entry.version ?? entry.manifest.id}>
                       {entry.coverUrl && <img src={entry.coverUrl} alt="" />}
                       <div className="comic-resume__caption">
                         <h2>{title}</h2>

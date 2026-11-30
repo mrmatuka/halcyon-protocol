@@ -103,8 +103,8 @@ export const helpTopics: readonly GuideTopic[] = [
       {
         title: ['Offline könyvek', 'Offline books'],
         text: androidBuild ? [
-          'A beépített könyvek az alkalmazás részei. A könyv adatlapján és a megkezdett könyv Folytatás kártyáján az Offline elérhető jelzés mutatja, hogy internet nélkül is játszhatsz.',
-          'Built-in books are included in the app. Available offline on the book details page and on its Continue card means you can play without internet access.',
+          'A beépített könyvek az alkalmazás részei. A könyv adatlapján és a megkezdett könyv Folytatás kártyáján az Offline elérhető jelzés mutatja, hogy internet nélkül is játszhatsz. Az új könyv első megnyitása internetkapcsolatot igényel. A sikeres letöltés után a teljes kiadás offline is megnyitható.',
+          'Built-in books are included in the app. Available offline on the book details page and on its Continue card means you can play without internet access. New books need an internet connection the first time you open them. After the download completes, the full edition is available offline.',
         ] : [
           'A beépített könyv adatlapján a Letöltés offline játékhoz gomb elmenti a könyvet a képeivel együtt, ha a böngésző támogatja. Ha a könyv folyamatban van, a Folytatás fül kártyáján is megjelenik az Offline letöltve jelzés. A letöltést a könyv adatlapján az Offline példány törlése gombbal távolíthatod el.',
           'On a built-in book’s details page, Download for offline play stores the book and its images when the browser supports it. If the book is in progress, its card in Continue also shows Downloaded for offline play. To remove the download, select Remove offline copy on the book’s details page.',
