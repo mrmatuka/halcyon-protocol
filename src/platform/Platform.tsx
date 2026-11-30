@@ -153,6 +153,39 @@ export function Platform() {
     setError('');
   }
   useEffect(() => {
+    if (!androidBuild) return;
+
+    function handleBack() {
+      const dialogs = document.querySelectorAll<HTMLDialogElement>('dialog[open]');
+      const dialog = dialogs[dialogs.length - 1];
+      if (dialog) {
+        dialog.close();
+      } else if (settingsOpen) {
+        setSettingsOpen(false);
+        settingsButton.current?.focus();
+      } else if (adventure) {
+        const back = document.querySelector<HTMLButtonElement>('button[data-android-back]');
+        if (back) back.click();
+        else setActive(undefined);
+      } else if (section === 'shelf' && searchOpen) {
+        setSearchOpen(false);
+        setSearch('');
+      } else if (section === 'shelf' && genresOpen) {
+        setGenresOpen(false);
+      } else if (createFor) {
+        setSection('shelf');
+        setActive({ adventure: createFor });
+        setCreateFor(undefined);
+      } else if (section === 'resume' || section === 'characters') {
+        setSection('shelf');
+      }
+    }
+
+    window.addEventListener('kalandpolc:android-back', handleBack);
+    return () => window.removeEventListener('kalandpolc:android-back', handleBack);
+  }, [adventure, createFor, genresOpen, searchOpen, section, settingsOpen]);
+
+  useEffect(() => {
     let active = true;
     void Promise.resolve()
       .then(() => {
@@ -505,7 +538,7 @@ export function Platform() {
                     onClick={() => setGenresOpen(!genresOpen)}
                   >
                     <ComicIcon name="filter" />
-                    {isHu ? 'Műfaj' : 'Genre'}
+                    <span>{isHu ? 'Műfaj' : 'Genre'}</span>
                   </button>
                   <button
                     type="button"

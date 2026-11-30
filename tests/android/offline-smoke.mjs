@@ -150,6 +150,16 @@ try {
         await settings();
         await count('[data-shelf-layout="' + layout + '"]');
         await capture("polc-" + layout);
+        const headerFits = await page.evaluate(() => {
+          const title = document.querySelector(".bookshelf-toolbar h1 span").getBoundingClientRect();
+          const tools = document.querySelector(".bookshelf-tools").getBoundingClientRect();
+          const label = document.querySelector(".bookshelf-tools .btn span");
+          const range = document.createRange();
+          range.selectNodeContents(label);
+          return (title.right <= tools.left || title.bottom <= tools.top)
+            && range.getClientRects().length === 1;
+        });
+        if (!headerFits) throw new Error("Shelf title overlaps the tools or the genre label wraps.");
         const shelf = measurements["polc-" + layout];
         const baseline = measurements["polc-album"];
         if (shelf.width !== baseline.width || shelf.documentWidth > shelf.width) {
@@ -191,6 +201,17 @@ try {
       await settings();
       await click("main button", "Térkép");
       await capture("terkep");
+      const back = () => execFileSync("adb", ["shell", "input", "keyevent", "KEYCODE_BACK"]);
+      back();
+      await count(".comic-journal", null, 0);
+      await count("#scene-heading", "A hideg lámpa");
+      back();
+      await count(".menu-screen");
+      back();
+      await count("main.bookshelf");
+      back();
+      await count("main.bookshelf");
+      await capture("polc-rendszer-vissza");
     }
     await page.reload();
     await capture("folytatas");

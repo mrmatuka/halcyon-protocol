@@ -410,6 +410,7 @@ export function App({
             <button
               type="button"
               className="btn btn--secondary"
+              data-android-back
               onClick={() => dispatch({ type: 'GO_MENU' })}
             >
               {t('Vissza', 'Back')}
@@ -425,6 +426,7 @@ export function App({
               type="button"
               className="comic-icon-button"
               aria-label={t('Vissza', 'Back')}
+              data-android-back
               onClick={() => {
                 if (showJournal) setJournalOpen(false);
                 else {
