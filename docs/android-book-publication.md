@@ -17,3 +17,9 @@ Select the published book IDs at the release source commit. Run `node --import t
 `npm run android:sync` verifies the snapshot and copies the selected editions to Capacitor. A digest mismatch stops the build so the release source can be corrected explicitly.
 
 A downloaded edition is checked against its declared size and SHA-256 digest, parsed with the content validator and stored locally before it opens. Its game saves use its edition digest. The public catalog retains previous editions so they remain addressable in Continue.
+
+## Signed GitHub APK
+
+The Android release workflow accepts stable `vMAJOR.MINOR.PATCH` releases. The `android-production` environment needs `ANDROID_RELEASE_APP_ID` and `ANDROID_RELEASE_CERT_SHA256` variables. Its secrets are `ANDROID_RELEASE_STORE_B64`, `ANDROID_RELEASE_STORE_PASSWORD`, `ANDROID_RELEASE_KEY_ALIAS`, and `ANDROID_RELEASE_KEY_PASSWORD`. Keep the signing key and a recoverable, protected backup outside Git.
+
+The workflow checks the signature, package and version before trying the APK on an Android 13 emulator. It attaches `kalandpolc.apk` first and `kalandpolc-android.json` last. The metadata describes the exact APK, including its SHA-256 digest and signing certificate. A publication with locked release assets requires a draft-first process before the release is public.

@@ -39,7 +39,9 @@ Minden sor önállóan átadható feladat. Induláskor ellenőrizd a main aktuá
 - [ ] 09 · APK-tartalom. A négy eredeti könyv ellenőrzött snapshotból épül be. A build kizárja a piszkozatokat és visszautasítja a snapshothoz képest módosított fájlokat. A publikált katalógussal egyeztetett kiadási tag és az összes könyvet külön megnyitó készülékpróba hátravan.
 - [ ] 10 · Katalógus és offline tárolás. Playwrightban új könyv jelenik meg, hiányos csomag után újrapróbálható, és sikeres letöltés után offline is megnyitható. A valódi katalógussal futó APK-próba hátravan.
 - [ ] 11 · Mentések. A letöltött kiadások saját mentéstárat kapnak. A Playwright teszt új kiadás érkezése után is a korábbi kiadás mentését folytatja offline. A már APK-ba csomagolt kiadások cseréje és archiválása külön munka.
-- [ ] 12–16 · Aláírás, alkalmazáskiadás, frissítés és átadás.
+- [ ] 12 · Aláírás. A stabil tagből képzett, növekvő Android-verziókód tesztelt. A kiadási build konfigurálható alkalmazásazonosítót és aláírókulcsot használ. A tényleges kiadási azonosító, kulcs és frissítési próba nyitott.
+- [ ] 13 · GitHub Release. A workflow stabil kiadásból épít, ellenőrzi a csomagazonosítót, az aláírást és az API 33 telepítést, majd feltölti az APK-t és a frissítési metaadatot. A repó release-beállítás és az első éles futás ellenőrzendő.
+- [ ] 14–16 · Frissítő, háttérmunka és átadás.
 
 **Webes lefedettség.** A polcot a shelf-layouts és az android-reference teszt fedi. A smoke ellenőrzi az indítófül és beállítások megtartását. A platform teszt a karaktereket, nyelvváltást és mentést, a gameplay és journey a választásokat, térképet és folytatást, a help és welcome a kétnyelvű súgót és az első indítást ellenőrzi. A jelenlegi webes kiadás regressziós tesztjei igazolják a történetszerkesztő és a mentésimport/export elérhetőségét. Az Android-hatókör megerősítve. Az Android játékosfelületből kimarad a történetszerkesztő, a kalandok ZIP-importja és -exportja, valamint a játékosmentés importja és exportja. A kézi mentések és az automentés elérhetők.
 

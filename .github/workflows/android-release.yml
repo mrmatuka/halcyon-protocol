@@ -1,0 +1,137 @@
+name: Publish Android APK
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-release-${{ github.event.release.id }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.event.release.draft == false && github.event.release.prerelease == false
+    runs-on: ubuntu-latest
+    environment: android-production
+    timeout-minutes: 20
+    env:
+      KALANDPOLC_RELEASE_TAG: ${{ github.event.release.tag_name }}
+      KALANDPOLC_RELEASE_APP_ID: ${{ vars.ANDROID_RELEASE_APP_ID }}
+      KALANDPOLC_RELEASE_CERT_SHA256: ${{ vars.ANDROID_RELEASE_CERT_SHA256 }}
+      VITE_BOOK_CATALOG_URL: https://raw.githubusercontent.com/${{ github.repository }}/refs/heads/book-catalog/
+    steps:
+      - name: Require a release that accepts assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_ID: ${{ github.event.release.id }}
+        run: |
+          immutable=$(gh api "repos/$GITHUB_REPOSITORY/releases/$RELEASE_ID" --jq .immutable)
+          if [ "$immutable" = "true" ]; then
+            echo 'This repository locks assets at publish time. Prepare assets in a draft before publishing.' >&2
+            exit 1
+          fi
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+      - run: npm ci
+      - id: version
+        run: node --import tsx tools/android-release.ts >> "$GITHUB_OUTPUT"
+      - run: npm run android:sync
+      - name: Assemble and verify signed APK
+        env:
+          KALANDPOLC_RELEASE_STORE_B64: ${{ secrets.ANDROID_RELEASE_STORE_B64 }}
+          KALANDPOLC_RELEASE_STORE_PASSWORD: ${{ secrets.ANDROID_RELEASE_STORE_PASSWORD }}
+          KALANDPOLC_RELEASE_KEY_ALIAS: ${{ secrets.ANDROID_RELEASE_KEY_ALIAS }}
+          KALANDPOLC_RELEASE_KEY_PASSWORD: ${{ secrets.ANDROID_RELEASE_KEY_PASSWORD }}
+          VERSION_CODE: ${{ steps.version.outputs.version_code }}
+          VERSION_NAME: ${{ steps.version.outputs.version_name }}
+        run: |
+          set -euo pipefail
+          umask 077
+          export KALANDPOLC_RELEASE_KEYSTORE
+          KALANDPOLC_RELEASE_KEYSTORE=$(mktemp "$RUNNER_TEMP/kalandpolc.XXXXXXXX")
+          trap 'rm -f "$KALANDPOLC_RELEASE_KEYSTORE"' EXIT
+          test -n "$KALANDPOLC_RELEASE_STORE_B64"
+          printf '%s' "$KALANDPOLC_RELEASE_STORE_B64" | base64 --decode > "$KALANDPOLC_RELEASE_KEYSTORE"
+          (cd android && bash gradlew :app:assembleRelease "-PreleaseAppId=$KALANDPOLC_RELEASE_APP_ID" "-PreleaseVersionCode=$VERSION_CODE" "-PreleaseVersionName=$VERSION_NAME")
+          mkdir -p android-release
+          cp android/app/build/outputs/apk/release/app-release.apk android-release/kalandpolc.apk
+          build_tools=$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)
+          node --import tsx tools/android-release.ts android-release/kalandpolc.apk "$build_tools/apksigner" "$build_tools/aapt" android-release/kalandpolc-android.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: signed-android-release
+          path: android-release/
+          if-no-files-found: error
+
+  verify-install:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: signed-android-release
+          path: android-release/
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Verify install on Android 13
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 33
+          arch: x86_64
+          disable-animations: true
+          script: >-
+            bash -euc '
+            id=$(jq -er .applicationId android-release/kalandpolc-android.json);
+            adb install android-release/kalandpolc.apk;
+            adb shell cmd connectivity airplane-mode enable;
+            adb shell svc wifi disable;
+            adb shell am start -W -n "$id/hu.kalandpolc.prototype.MainActivity" | tee /tmp/kalandpolc-release-launch.txt;
+            grep -q "Status: ok" /tmp/kalandpolc-release-launch.txt;
+            adb shell pidof "$id"'
+
+  attach:
+    needs: verify-install
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: signed-android-release
+          path: android-release/
+      - name: Attach verified assets to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          set -euo pipefail
+          existing=$(gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name')
+          if grep -Fxq 'kalandpolc.apk' <<< "$existing" && grep -Fxq 'kalandpolc-android.json' <<< "$existing"; then
+            gh release download "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --pattern 'kalandpolc-android.json' --output previous.json
+            cmp previous.json android-release/kalandpolc-android.json
+            exit
+          fi
+          if grep -Fxq 'kalandpolc.apk' <<< "$existing" || grep -Fxq 'kalandpolc-android.json' <<< "$existing"; then
+            echo 'The release has an incomplete Android asset pair; review it before retrying.' >&2
+            exit 1
+          fi
+          gh release upload "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" android-release/kalandpolc.apk
+          gh release upload "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" android-release/kalandpolc-android.json

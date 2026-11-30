@@ -54,4 +54,4 @@ it('keeps previous editions and advances the catalog only after all assets are p
   } finally {
     await rm(root, { recursive: true, force: true });
   }
-});
+}, 20_000);

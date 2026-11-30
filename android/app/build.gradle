@@ -1,20 +1,41 @@
 apply plugin: 'com.android.application'
 
+def productionAppId = providers.gradleProperty('releaseAppId').orNull
+def productionVersionCode = providers.gradleProperty('releaseVersionCode').orNull
+def productionVersionName = providers.gradleProperty('releaseVersionName').orNull
+def productionKeystore = providers.environmentVariable('KALANDPOLC_RELEASE_KEYSTORE').orNull
+if (productionAppId && (!productionVersionCode || !productionVersionName || !productionKeystore
+        || !System.getenv('KALANDPOLC_RELEASE_STORE_PASSWORD')
+        || !System.getenv('KALANDPOLC_RELEASE_KEY_ALIAS')
+        || !System.getenv('KALANDPOLC_RELEASE_KEY_PASSWORD'))) {
+    throw new GradleException('Production Android release signing or version configuration is incomplete.')
+}
+
 android {
     namespace = "hu.kalandpolc.prototype"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "hu.kalandpolc.prototype"
+        applicationId = productionAppId ?: "hu.kalandpolc.prototype"
         manifestPlaceholders = [kalandpolcLabel: "@string/app_name"]
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 1
-        versionName "1.0"
+        versionCode = productionVersionCode ? productionVersionCode.toInteger() : 1
+        versionName = productionVersionName ?: "1.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
              // Default: https://android.googlesource.com/platform/frameworks/base/+/282e181b58cf72b6ca770dc7ca5f91f135444502/tools/aapt/AaptAssets.cpp#61
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
+        }
+    }
+    signingConfigs {
+        if (productionAppId) {
+            production {
+                storeFile file(productionKeystore)
+                storePassword System.getenv('KALANDPOLC_RELEASE_STORE_PASSWORD')
+                keyAlias System.getenv('KALANDPOLC_RELEASE_KEY_ALIAS')
+                keyPassword System.getenv('KALANDPOLC_RELEASE_KEY_PASSWORD')
+            }
         }
     }
     buildTypes {
@@ -25,6 +46,7 @@ android {
             }
         }
         release {
+            if (productionAppId) signingConfig signingConfigs.production
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }
