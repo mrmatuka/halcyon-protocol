@@ -7,6 +7,24 @@ const browser = await chromium.connectOverCDP(
 try {
   const [context] = browser.contexts();
   const page = context.pages()[0] ?? (await context.waitForEvent('page'));
+  // Playwright's actionability checks use a DOM method missing on the stock API 33 WebView.
+  function supportActionabilityOnOlderWebView() {
+    if (typeof Element.prototype.checkVisibility === 'function') return;
+    Object.defineProperty(Element.prototype, 'checkVisibility', {
+      configurable: true,
+      value() {
+        if (this.getClientRects().length === 0) return false;
+        for (let node = this; node; node = node.parentElement) {
+          if (getComputedStyle(node).contentVisibility === 'hidden') return false;
+        }
+        return true;
+      },
+    });
+  }
+
+  await page.addInitScript(supportActionabilityOnOlderWebView);
+  await page.evaluate(supportActionabilityOnOlderWebView);
+
   const nav = page.getByRole('navigation', { name: 'Fő navigáció' });
   const settings = nav.getByRole('button', { name: 'Beállítások', exact: true });
   await page.getByRole('button', { name: 'Irány a Kalandpolc', exact: true }).click();
