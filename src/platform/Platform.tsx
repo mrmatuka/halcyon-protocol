@@ -20,13 +20,15 @@ import { localizedContent, localizedLabel, type Adventure, type Locale } from '.
 import { builtInCatalog, importedCatalogEntry, type CatalogEntry } from './catalog';
 import { releasedBooks, remoteBooks } from './remoteBooks';
 import { bookEngineVersion, type BookCatalog } from './bookRelease';
+import { archiveBundledBook, archivedBookEntry, remoteEditionOfBundledBook } from './bundledBooks';
+import { remoteBookStorage, type ArchivedBook } from './remoteBookStorage';
 import { AdventureEditor } from './AdventureEditor';
 import { HelpGuide } from './HelpGuide';
 import { WelcomeDialog } from './WelcomeDialog';
 import { brandName } from './brand';
 import { Language } from './language';
 import { listImportedAdventures, importAdventure, saveImportedAdventure } from './packages';
-import { adventureSaves, migrateSilentSignalSaves } from './saves';
+import { adventureSaves, migrateBundledBookSaves, migrateSilentSignalSaves } from './saves';
 import authoringGuide from '../../docs/adventure-authoring.md?url';
 import comicShore from './comic-shore.webp';
 import './platform.css';
@@ -95,6 +97,7 @@ export function Platform() {
   });
   const [imported, setImported] = useState<Adventure[]>([]);
   const [active, setActive] = useState<ActiveAdventure>();
+  const [archived, setArchived] = useState<ArchivedBook[]>([]);
   const [remoteCatalog, setRemoteCatalog] = useState<BookCatalog>({ version: 1, books: {} });
   const [createFor, setCreateFor] = useState<ActiveAdventure>();
   const [editing, setEditing] = useState<{ adventure: Adventure; builtIn: boolean } | 'new'>();
@@ -104,7 +107,11 @@ export function Platform() {
   const [ready, setReady] = useState(false);
   const adventures = useMemo(
     () => [
-      ...builtIn,
+      ...builtIn.map((entry) => {
+        if (!remote) return entry;
+        const edition = remoteEditionOfBundledBook(entry, remoteCatalog.books[entry.manifest.id] ?? []);
+        return edition ? remote.entry(edition) : entry;
+      }),
       ...(remote ? releasedBooks(remoteCatalog).filter(({ manifest }) => !bundledIds.has(manifest.id)).map(remote.entry) : []),
       ...imported
         .filter((entry) => !builtIn.some((built) => built.manifest.id === entry.manifest.id))
@@ -113,17 +120,23 @@ export function Platform() {
     [imported, remoteCatalog],
   );
   const progressEntries = useMemo(() => {
-    if (!remote) return adventures;
-    const editions = new Set(adventures.map(({ version }) => version));
-    return [
+    if (!androidBuild) return adventures;
+    const entries = [
       ...adventures,
-      ...Object.values(remoteCatalog.books).flat()
-        .filter(({ manifest, contentVersion, minEngineVersion }) =>
-          !bundledIds.has(manifest.id) && !editions.has(contentVersion)
-          && minEngineVersion <= bookEngineVersion)
-        .map(remote.entry),
+      ...builtIn,
+      ...archived.map(archivedBookEntry),
+      ...(remote ? Object.values(remoteCatalog.books).flat()
+        .filter(({ minEngineVersion }) => minEngineVersion <= bookEngineVersion)
+        .map(remote.entry) : []),
     ];
-  }, [adventures, remoteCatalog]);
+    const seen = new Set<string>();
+    return entries.filter(({ manifest, version }) => {
+      const key = manifest.id + ':' + (version ?? '');
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+  }, [adventures, archived, remoteCatalog]);
   const adventure = active?.adventure;
   const activeEntry = active?.entry ?? (adventure && adventures.find(({ manifest }) => manifest.id === adventure.manifest.id));
   const content = useMemo(
@@ -210,6 +223,13 @@ export function Platform() {
     void Promise.resolve()
       .then(async () => {
         migrateSilentSignalSaves();
+        if (androidBuild) {
+          for (const { manifest, version } of builtIn) {
+            if (version) migrateBundledBookSaves(manifest.id, version);
+          }
+          const copies = await remoteBookStorage.archived().catch(() => []);
+          if (active) setArchived(copies);
+        }
         if (remote) {
           const stored = await remote.readCatalog().catch(() => undefined);
           if (active && stored) setRemoteCatalog(stored);
@@ -286,6 +306,10 @@ export function Platform() {
     try {
       const adventure = await entry.load();
       if (action === 'play') {
+        if (androidBuild && entry.builtIn) {
+          // A storage error must not prevent playing the copy already inside the APK.
+          await archiveBundledBook(entry, adventure).catch(() => undefined);
+        }
         setSettingsOpen(false);
         setJournalOpen(false);
         setActive({ adventure, slot, entry });

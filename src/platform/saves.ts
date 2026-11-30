@@ -25,3 +25,19 @@ export function migrateSilentSignalSaves(storage: KeyValueStorage = playerStorag
   }
   storage.setItem(migrated, '1');
 }
+
+export function migrateBundledBookSaves(
+  id: string,
+  version: string,
+  storage: KeyValueStorage = playerStorage,
+) {
+  const marker = `kalandjatek:edition-migration:${id}`;
+  if (storage.getItem(marker)) return;
+  const prefix = `kalandjatek:adventure:${id}:`;
+  for (const slot of ALL_SLOT_IDS) {
+    const source = storage.getItem(prefix + slot);
+    const target = prefix + `edition:${version}:${slot}`;
+    if (source !== null && storage.getItem(target) === null) storage.setItem(target, source);
+  }
+  storage.setItem(marker, version);
+}

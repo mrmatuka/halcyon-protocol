@@ -13,3 +13,5 @@ export const assets = import.meta.glob<string>('/adventures/*/images/*', {
   query: '?url',
   import: 'default',
 });
+
+export const bundledVersions: Record<string, string> = {};

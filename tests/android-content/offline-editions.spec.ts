@@ -78,3 +78,34 @@ test('downloads a published book and continues its earlier edition while the cat
     await rm(directory, { recursive: true, force: true });
   }
 });
+
+test('restores a bundled edition from local archives after it leaves the APK snapshot', async ({
+  page,
+}) => {
+  await page.route('https://catalog.example.test/**', (route) =>
+    route.abort('internetdisconnected'),
+  );
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Irány a Kalandpolc', exact: true }).click();
+  await page
+    .getByRole('article')
+    .filter({ hasText: 'A ködlámpás őre' })
+    .getByRole('button', { name: 'Kaland megnyitása', exact: true })
+    .click();
+  await page.getByRole('button', { name: 'Új játék', exact: true }).click();
+  await page.getByRole('button', { name: 'Kaland indítása', exact: true }).click();
+  await page.getByRole('button', { name: /Felfutsz a toronyba/ }).click();
+  await expect(page.locator('#scene-heading')).toHaveText('A hideg lámpa');
+
+  // On the next launch the app has a different APK snapshot with no local copy of the old edition.
+  await page.route('**/.androidCatalogSources.ts*', (route) =>
+    route.fulfill({
+      contentType: 'application/javascript',
+      body: 'export const manifests = {}, json = {}, assets = {}, bundledVersions = {};',
+    }),
+  );
+  await page.reload();
+  await page.getByRole('button', { name: 'Folytatás – A ködlámpás őre', exact: true }).click();
+  await expect(page.locator('#scene-heading')).toHaveText('A hideg lámpa');
+  await expect(page.locator('main img[src^="data:image/"]').first()).toBeVisible();
+});

@@ -175,6 +175,27 @@ try {
 
     await openBook("A ködlámpás őre");
     await count(".offline-book__badge", "Offline elérhető");
+    const archived = await page.evaluate(() => new Promise((resolve, reject) => {
+      const open = indexedDB.open("kalandpolc-published-books", 2);
+      open.onerror = () => reject(open.error);
+      open.onsuccess = () => {
+        const db = open.result;
+        const tx = db.transaction("archived", "readonly");
+        const query = tx.objectStore("archived").getAll();
+        tx.oncomplete = () => {
+          db.close();
+          resolve(query.result.some((book) =>
+            book.manifest.id === "lantern-keeper" && book.coverUrl?.startsWith("data:image/"),
+          ));
+        };
+        tx.onabort = () => {
+          db.close();
+          reject(tx.error);
+        };
+      };
+    }));
+    if (!archived) throw new Error("Opening the bundled book did not retain an offline edition.");
+
     await click("main button", "Új játék");
     await capture("karaktervalasztas");
     await click("main button", "Kaland indítása");

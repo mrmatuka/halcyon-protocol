@@ -1,6 +1,6 @@
 # Android book publication
 
-The Android app reads the public catalog from the repository’s `book-catalog` branch. Android builds take the catalog base from `VITE_BOOK_CATALOG_URL`. Existing bundled titles keep their APK edition during this stage of the port. New titles can be downloaded on first open.
+The Android app reads the public catalog from the repository’s `book-catalog` branch. Android builds take the catalog base from `VITE_BOOK_CATALOG_URL`. A newer compatible edition can supersede a bundled edition after both appear in its publication history. New titles can be downloaded on first open.
 
 ## Publish an edition
 
@@ -16,7 +16,7 @@ Select the published book IDs at the release source commit. Run `node --import t
 
 `npm run android:sync` verifies the snapshot and copies the selected editions to Capacitor. A digest mismatch stops the build so the release source can be corrected explicitly.
 
-A downloaded edition is checked against its declared size and SHA-256 digest, parsed with the content validator and stored locally before it opens. Its game saves use its edition digest. The public catalog retains previous editions so they remain addressable in Continue.
+A downloaded edition is checked against its declared size and SHA-256 digest, parsed with the content validator and stored locally before it opens. Its game saves use its edition digest. The public catalog retains previous editions so they remain addressable in Continue. The app archives a bundled edition and its images on first open so Continue can reopen that edition after a later APK changes its snapshot. The APK copy remains playable if local storage rejects the archive.
 
 ## Signed GitHub APK
 

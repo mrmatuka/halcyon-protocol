@@ -7,7 +7,7 @@ import {
   type AdventureManifest,
 } from './adventure';
 
-import { assets, json, manifests } from './catalogSources';
+import { assets, bundledVersions, json, manifests } from './catalogSources';
 
 export interface CatalogEntry {
   manifest: AdventureManifest;
@@ -34,6 +34,7 @@ export function builtInCatalog(): CatalogEntry[] {
       return {
         manifest,
         builtIn: true,
+        version: bundledVersions[manifest.id],
         coverUrl:
           comicCovers[manifest.id] ?? (manifest.cover && assets[directory + manifest.cover]),
         load: () => {

@@ -9,12 +9,12 @@ import {
 } from './bookRelease';
 import type { CatalogEntry } from './catalog';
 import { importAdventure } from './packages';
-import { remoteBookStorage, type StoredContent } from './remoteBookStorage';
+import { remoteBookStorage, storedBookKey, type StoredContent } from './remoteBookStorage';
 
 const emptyCatalog: BookCatalog = { version: 1, books: {} };
 const catalogKey = 'catalog';
-const packageKey = (release: BookRelease) =>
-  `book:${release.manifest.id}:${release.contentVersion}`;
+const packageKey = ({ manifest, contentVersion }: BookRelease) =>
+  storedBookKey(manifest.id, contentVersion);
 
 export function remoteBooks(
   rawBase: string,

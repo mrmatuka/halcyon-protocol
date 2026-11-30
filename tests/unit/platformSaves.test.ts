@@ -2,7 +2,11 @@ import { expect, it } from 'vitest';
 import { createInitialState } from '../../src/engine/engine';
 import { createRng } from '../../src/engine/rng';
 import { LocalStorageSaveRepository } from '../../src/persistence/localStorageSaveRepository';
-import { adventureSaves, migrateSilentSignalSaves } from '../../src/platform/saves';
+import {
+  adventureSaves,
+  migrateBundledBookSaves,
+  migrateSilentSignalSaves,
+} from '../../src/platform/saves';
 import { sampleHeroes, sampleItems, sampleStory } from '../fixtures/sampleContent';
 
 it('preserves existing saves and migrates the old format once into the original adventure', async () => {
@@ -37,4 +41,25 @@ it('separates autosaves for two published editions of the same book', async () =
   await newer.save('autosave', state, createRng('newer'), metadata);
   expect((await older.load('autosave')).rng).toBe(createRng('older'));
   expect((await newer.load('autosave')).rng).toBe(createRng('newer'));
+});
+
+it('assigns a legacy save to its first bundled edition only', async () => {
+  const state = createInitialState(
+    { heroes: sampleHeroes, items: sampleItems, story: sampleStory },
+    sampleHeroes[0].id,
+  );
+  const metadata = { heroName: 'Hero', nodeTitle: 'Scene' };
+  const id = 'edition-migration-test';
+  const original = 'a'.repeat(64);
+  const replacement = 'b'.repeat(64);
+  await adventureSaves(id, localStorage).save(
+    'slot1',
+    state,
+    createRng('legacy edition'),
+    metadata,
+  );
+  migrateBundledBookSaves(id, original, localStorage);
+  migrateBundledBookSaves(id, replacement, localStorage);
+  expect((await adventureSaves(id, localStorage, original).load('slot1')).state).toEqual(state);
+  await expect(adventureSaves(id, localStorage, replacement).load('slot1')).rejects.toThrow();
 });
