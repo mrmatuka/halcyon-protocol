@@ -1,4 +1,4 @@
-import { createHash } from 'node:crypto';
+import { createHash, X509Certificate } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { createReadStream } from 'node:fs';
 import { stat, writeFile } from 'node:fs/promises';
@@ -25,10 +25,19 @@ if (!apk) {
 } else {
   if (!apksigner || !aapt || !metadata)
     throw new Error('Expected APK, apksigner, aapt and metadata output.');
-  const signing = execFileSync(apksigner, ['verify', '--print-certs', apk], { encoding: 'utf8' });
-  const signers = [...signing.matchAll(/^Signer #\d+ certificate SHA-256 digest: ([a-f0-9]+)$/gim)];
-  if (signers.length !== 1 || signers[0][1].toLowerCase() !== certificateSha256) {
-    throw new Error('APK signing certificate differs from the configured production certificate.');
+  const signing = execFileSync(apksigner, ['verify', '--print-certs-pem', apk], {
+    encoding: 'utf8',
+  });
+  const signers = new Set(
+    (signing.match(/-----BEGIN CERTIFICATE-----[\s\S]+?-----END CERTIFICATE-----/g) ?? []).map(
+      (pem) => new X509Certificate(pem).fingerprint256.replaceAll(':', '').toLowerCase(),
+    ),
+  );
+  if (signers.size !== 1 || !signers.has(certificateSha256)) {
+    throw new Error(
+      'APK signing certificate differs from the configured fingerprint. Observed: ' +
+        [...signers].join(', '),
+    );
   }
   const badging = execFileSync(aapt, ['dump', 'badging', apk], { encoding: 'utf8' });
   const attributes = Object.fromEntries(
