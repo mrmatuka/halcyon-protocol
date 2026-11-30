@@ -32,7 +32,7 @@ try {
     }, value);
   const openBook = async (name) => {
     const book = page.locator('article').filter({ hasText: name });
-    await book.locator('button').filter({ hasText: 'Kaland megnyitása' }).evaluate((button) => button.click());
+    await book.locator('button[aria-label="Kaland megnyitása"]').evaluate((button) => button.click());
   };
   const startGame = async () => {
     await click('main button', 'Új játék');
