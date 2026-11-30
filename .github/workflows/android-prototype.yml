@@ -26,10 +26,10 @@ jobs:
       - run: npm run android:sync
       - name: Build debug APK
         working-directory: android
-        run: bash gradlew :app:assembleDebug
+        run: bash gradlew :app:assembleDebug -PsideBySideQa
       - uses: actions/upload-artifact@v4
         with:
-          name: kalandpolc-android-prototype
+          name: kalandpolc-android-side-by-side
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
       - name: Enable KVM
@@ -43,7 +43,7 @@ jobs:
           api-level: 33
           arch: x86_64
           disable-animations: true
-          script: bash tests/android/run-offline-smoke.sh
+          script: bash tests/android/run-offline-smoke.sh hu.kalandpolc.prototype.qa
       - uses: actions/upload-artifact@v4
         if: always()
         with:

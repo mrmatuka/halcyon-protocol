@@ -5,6 +5,7 @@ android {
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
         applicationId "hu.kalandpolc.prototype"
+        manifestPlaceholders = [kalandpolcLabel: "@string/app_name"]
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1
@@ -17,6 +18,12 @@ android {
         }
     }
     buildTypes {
+        debug {
+            if (project.hasProperty('sideBySideQa')) {
+                applicationIdSuffix ".qa"
+                manifestPlaceholders = [kalandpolcLabel: "Kalandpolc QA"]
+            }
+        }
         release {
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
