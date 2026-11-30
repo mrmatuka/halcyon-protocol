@@ -1,3 +1,5 @@
+import { Capacitor, registerPlugin } from '@capacitor/core';
+import { z } from 'zod';
 import type { Adventure } from './adventure';
 import {
   bookCatalogSchema,
@@ -10,6 +12,20 @@ import {
 import type { CatalogEntry } from './catalog';
 import { importAdventure } from './packages';
 import { remoteBookStorage, storedBookKey, type StoredContent } from './remoteBookStorage';
+
+const catalogCacheSchema = z.object({
+  catalog: bookCatalogSchema,
+  fetchedAt: z.number().int().positive(),
+});
+const catalogBridge = registerPlugin<{
+  backgroundCatalog(): Promise<{ base?: string; snapshot?: unknown }>;
+}>('ReleaseUpdater');
+
+export async function readAndroidBookCatalog(base: string) {
+  if (!Capacitor.isNativePlatform()) return undefined;
+  const cached = await catalogBridge.backgroundCatalog().catch(() => undefined);
+  return cached?.base === base ? cached.snapshot : undefined;
+}
 
 const emptyCatalog: BookCatalog = { version: 1, books: {} };
 const catalogKey = 'catalog';
@@ -84,20 +100,41 @@ export function remoteBooks(
     return promise;
   }
 
+  let pendingCatalog = Promise.resolve();
+  function resolveCatalog(candidate?: unknown) {
+    const operation = pendingCatalog.then(async () => {
+      const stored = await storage.read(catalogKey);
+      const current = catalogCacheSchema.safeParse(stored);
+      const incoming = catalogCacheSchema.safeParse(candidate);
+      if (
+        incoming.success &&
+        (!current.success || incoming.data.fetchedAt > current.data.fetchedAt)
+      ) {
+        await storage.write(catalogKey, incoming.data);
+        return incoming.data.catalog;
+      }
+      if (current.success) return current.data.catalog;
+      const legacy = bookCatalogSchema.safeParse(stored);
+      return legacy.success ? legacy.data : emptyCatalog;
+    });
+    pendingCatalog = operation.then(
+      () => undefined,
+      () => undefined,
+    );
+    return operation;
+  }
+
   return {
-    async readCatalog() {
-      const data = bookCatalogSchema.safeParse(await storage.read(catalogKey));
-      return data.success ? data.data : emptyCatalog;
-    },
+    readCatalog: resolveCatalog,
     async refreshCatalog() {
+      const fetchedAt = Date.now();
       const response = await request(new URL('catalog.json', base), {
         cache: 'no-cache',
         signal: AbortSignal.timeout(12000),
       });
       if (!response.ok) throw new Error('Book catalog unavailable.');
       const catalog = bookCatalogSchema.parse(await response.json());
-      await storage.write(catalogKey, catalog);
-      return catalog;
+      return resolveCatalog({ catalog, fetchedAt });
     },
     entry(release: BookRelease): CatalogEntry {
       const cover = bookCoverPath(release);

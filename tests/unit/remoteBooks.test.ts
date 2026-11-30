@@ -49,3 +49,39 @@ it('rejects unfinished and corrupted packages, retries, and opens a verified cac
   expect((await restarted.entry(release).load()).manifest.id).toBe(manifest.id);
   expect(request).toHaveBeenCalledTimes(5);
 });
+
+it('uses a newer validated Android background catalog offline and keeps the last good catalog', async () => {
+  const manifest = adventureManifestSchema.parse(manifestFixture);
+  const oldCatalog = { version: 1, books: {} };
+  const catalog = bookCatalogSchema.parse({
+    version: 1,
+    books: {
+      [manifest.id]: [
+        {
+          manifest,
+          contentVersion: 'a'.repeat(64),
+          minEngineVersion: 1,
+          byteLength: 10,
+          coverVersion: manifest.cover ? 'b'.repeat(64) : undefined,
+        },
+      ],
+    },
+  });
+  const cache = new Map<string, StoredContent>();
+  const storage = {
+    read: async (key: string) => cache.get(key),
+    write: async (key: string, value: StoredContent) => {
+      cache.set(key, value);
+    },
+  };
+  const request = vi.fn<typeof fetch>().mockResolvedValueOnce(Response.json(oldCatalog));
+  const books = remoteBooks('https://example.test/books/', storage, request);
+  const stale = Date.now() - 60_000;
+  await books.refreshCatalog();
+
+  expect(await books.readCatalog({ catalog, fetchedAt: stale })).toEqual(oldCatalog);
+  expect(await books.readCatalog({ catalog, fetchedAt: Date.now() + 1_000 })).toEqual(catalog);
+  expect(await books.readCatalog({ catalog: {}, fetchedAt: Date.now() + 2_000 })).toEqual(catalog);
+  expect(await books.readCatalog()).toEqual(catalog);
+  expect(request).toHaveBeenCalledTimes(1);
+});

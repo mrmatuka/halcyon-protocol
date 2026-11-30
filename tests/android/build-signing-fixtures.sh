@@ -29,7 +29,7 @@ build_fixture() {
   version_name=$(sed -n 's/^version_name=//p' <<< "$version")
   (
     cd android
-    bash gradlew :app:assembleRelease       "-PreleaseAppId=$KALANDPOLC_RELEASE_APP_ID"       "-PreleaseVersionCode=$version_code" "-PreleaseVersionName=$version_name"
+    bash gradlew :app:assembleRelease "-PupdateRepository=$GITHUB_REPOSITORY" "-PreleaseAppId=$KALANDPOLC_RELEASE_APP_ID"       "-PreleaseVersionCode=$version_code" "-PreleaseVersionName=$version_name"
   )
   cp android/app/build/outputs/apk/release/app-release.apk "$output/$2.apk"
   node --import tsx tools/android-release.ts "$output/$2.apk" "$build_tools/apksigner"     "$build_tools/aapt" "$output/$2.json"

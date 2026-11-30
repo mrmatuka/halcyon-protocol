@@ -9,6 +9,7 @@ public class MainActivity extends BridgeActivity {
     protected void onCreate(Bundle savedInstanceState) {
         registerPlugin(ReleaseUpdater.class);
         super.onCreate(savedInstanceState);
+        ReleaseUpdateWorker.schedule(getApplicationContext());
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override
             public void handleOnBackPressed() {

@@ -1,7 +1,7 @@
 import type { Adventure, AdventureManifest } from './adventure';
 import type { BookCatalog } from './bookRelease';
 
-export type StoredContent = Adventure | BookCatalog;
+export type StoredContent = Adventure | BookCatalog | { catalog: BookCatalog; fetchedAt: number };
 export interface ArchivedBook {
   manifest: AdventureManifest;
   version: string;

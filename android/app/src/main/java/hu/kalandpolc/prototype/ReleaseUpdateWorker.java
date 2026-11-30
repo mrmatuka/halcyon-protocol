@@ -50,45 +50,55 @@ public final class ReleaseUpdateWorker extends Worker {
         return canNotify(context) ? "on" : "blocked";
     }
 
-    static void setEnabled(Context context, boolean enabled) {
+    static synchronized void setEnabled(Context context, boolean enabled) {
         preferences(context).edit().putBoolean(OPT_IN, enabled).apply();
-        WorkManager work = WorkManager.getInstance(context);
-        if (!enabled) {
-            work.cancelUniqueWork(WORK);
-            context.getSystemService(NotificationManager.class).cancel(NOTIFICATION_ID);
-            return;
-        }
-
         NotificationManager manager = context.getSystemService(NotificationManager.class);
-        manager.createNotificationChannel(new NotificationChannel(
-            CHANNEL, context.getString(R.string.update_notification_channel), NotificationManager.IMPORTANCE_DEFAULT
-        ));
+        if (enabled) {
+            manager.createNotificationChannel(new NotificationChannel(
+                CHANNEL, context.getString(R.string.update_notification_channel), NotificationManager.IMPORTANCE_DEFAULT
+            ));
+        } else {
+            manager.cancel(NOTIFICATION_ID);
+        }
+    }
+
+    static void schedule(Context context) {
+        if (context.getString(R.string.android_update_repository).isEmpty()) return;
         PeriodicWorkRequest check = new PeriodicWorkRequest.Builder(ReleaseUpdateWorker.class, 1, TimeUnit.DAYS)
             .setConstraints(new Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build())
             .build();
-        work.enqueueUniquePeriodicWork(WORK, ExistingPeriodicWorkPolicy.KEEP, check);
+        WorkManager.getInstance(context).enqueueUniquePeriodicWork(WORK, ExistingPeriodicWorkPolicy.KEEP, check);
     }
 
     @NonNull
     @Override
     public Result doWork() {
         Context context = getApplicationContext();
-        if (!"on".equals(notificationStatus(context))) return Result.success();
-        try {
-            ReleaseUpdater.Update update = ReleaseUpdater.findUpdate(
-                context, context.getString(R.string.android_update_repository)
-            );
-            if (update != null && !isStopped()) notifyUpdate(update);
-        } catch (IOException error) {
-            if (getRunAttemptCount() < 2) return Result.retry();
-        } catch (Exception error) {
-            // Invalid release metadata may be corrected before the next daily run.
+        String repository = context.getString(R.string.android_update_repository);
+        if (repository.isEmpty()) return Result.success();
+
+        boolean retry = false;
+        if ("on".equals(notificationStatus(context))) {
+            try {
+                ReleaseUpdater.Update update = ReleaseUpdater.findUpdate(context, repository);
+                if (update != null && !isStopped()) notifyUpdate(context, update);
+            } catch (IOException error) {
+                retry = true;
+            } catch (Exception error) {
+                // Invalid release metadata may be corrected before the next daily run.
+            }
         }
-        return Result.success();
+        try {
+            if (!isStopped()) BookCatalogCache.refresh(context, repository);
+        } catch (IOException error) {
+            retry = true;
+        } catch (org.json.JSONException error) {
+            // Keep the last catalogue if a publication contains malformed JSON.
+        }
+        return retry && getRunAttemptCount() < 2 ? Result.retry() : Result.success();
     }
 
-    private void notifyUpdate(ReleaseUpdater.Update update) {
-        Context context = getApplicationContext();
+    private static synchronized void notifyUpdate(Context context, ReleaseUpdater.Update update) {
         SharedPreferences preferences = preferences(context);
         if (!"on".equals(notificationStatus(context)) || update.code() <= preferences.getLong(LAST_VERSION, 0)) return;
 

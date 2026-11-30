@@ -19,7 +19,7 @@ import {
 import { ALL_SLOT_IDS, type SlotId } from '../persistence/saveRepository';
 import { localizedContent, localizedLabel, type Adventure, type Locale } from './adventure';
 import { builtInCatalog, importedCatalogEntry, type CatalogEntry } from './catalog';
-import { releasedBooks, remoteBooks } from './remoteBooks';
+import { readAndroidBookCatalog, releasedBooks, remoteBooks } from './remoteBooks';
 import { bookEngineVersion, type BookCatalog } from './bookRelease';
 import { archiveBundledBook, archivedBookEntry, remoteEditionOfBundledBook } from './bundledBooks';
 import { remoteBookStorage, type ArchivedBook } from './remoteBookStorage';
@@ -221,6 +221,16 @@ export function Platform() {
 
   useEffect(() => {
     let active = true;
+    const readStoredCatalog = async () => {
+      if (!remote || !catalogUrl) return;
+      const background = await readAndroidBookCatalog(catalogUrl);
+      const stored = await remote.readCatalog(background).catch(() => undefined);
+      if (active && stored) setRemoteCatalog(stored);
+    };
+    const resumeCatalog = () => {
+      if (document.visibilityState === 'visible') void readStoredCatalog();
+    };
+    document.addEventListener('visibilitychange', resumeCatalog);
     void Promise.resolve()
       .then(async () => {
         migrateSilentSignalSaves();
@@ -232,8 +242,7 @@ export function Platform() {
           if (active) setArchived(copies);
         }
         if (remote) {
-          const stored = await remote.readCatalog().catch(() => undefined);
-          if (active && stored) setRemoteCatalog(stored);
+          await readStoredCatalog();
           void remote.refreshCatalog().then((catalog) => {
             if (active) setRemoteCatalog(catalog);
           }).catch(() => undefined);
@@ -251,6 +260,7 @@ export function Platform() {
       });
     return () => {
       active = false;
+      document.removeEventListener('visibilitychange', resumeCatalog);
     };
   }, []);
   useEffect(() => {

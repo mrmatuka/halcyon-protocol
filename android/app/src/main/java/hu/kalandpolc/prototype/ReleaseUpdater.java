@@ -60,6 +60,13 @@ public class ReleaseUpdater extends Plugin {
     }
 
     @PluginMethod
+    public void backgroundCatalog(PluginCall call) {
+        Context context = getContext();
+        String repository = context.getString(R.string.android_update_repository);
+        call.resolve(repository.isEmpty() ? new JSObject() : BookCatalogCache.read(context, repository));
+    }
+
+    @PluginMethod
     public void notificationState(PluginCall call) {
         call.resolve(new JSObject().put("status", ReleaseUpdateWorker.notificationStatus(getContext())));
     }
