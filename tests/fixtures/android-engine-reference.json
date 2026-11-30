@@ -1,0 +1,29 @@
+{
+  "heroId": "dora",
+  "seed": 777,
+  "choices": ["c_bemegy", "c_fut"],
+  "saveAfterFirstChoice": {
+    "version": 1,
+    "state": {
+      "heroId": "dora",
+      "nodeId": "n02_zarlat",
+      "stats": { "eletero": 12, "reflex": 7, "technika": 10, "kitartas": 8, "szerencse": 8 },
+      "maxHp": 12,
+      "items": ["hopatron"],
+      "flags": {},
+      "cardUsed": false,
+      "endingId": null,
+      "route": { "nodeIds": ["n01_start", "n02_zarlat"], "partial": false }
+    },
+    "rng": 1020206737
+  },
+  "expectedAfterResume": {
+    "nodeId": "d2_vakuum",
+    "endingId": "d2_vakuum",
+    "health": 9,
+    "items": ["hopatron"],
+    "dice": [6, 4],
+    "total": 10,
+    "rng": 388371067
+  }
+}

@@ -26,6 +26,18 @@ A src/platform/catalog.ts build közben fedezi fel a könyveket. A vizsgált né
 
 Minden sor önállóan átadható feladat. Induláskor ellenőrizd a main aktuális állapotát és a hivatkozott meglévő teszteket. Először írd le az adott követelmény példáját adott állapot / művelet / várt eredmény formában. Új viselkedésnél előbb futtasd a tesztet és rögzítsd a várt hibát, majd készítsd el a legkisebb működő változást. A referenciafelvételeknél a jelenlegi működést igazoló zöld próba az alap. Refaktorálás csak zöld tesztek mellett történjen. Átadáskor add meg a követelményazonosítót, a futtatási parancsot, a tesztkörnyezetet és az eredményt. A készülékes próbánál csatolj képernyőképet vagy telepítési jegyzőkönyvet. A felhasználói folyamatot érintő PR ugyanabban a változtatásban frissítse a magyar és angol súgót (src/platform/helpContent.ts).
 
+## Végrehajtási állapot
+
+- [x] 01 · Webes referencia. A 393 × 760-as Playwright-próba 10 képet ment a hat polcnézetről, a karakterválasztásról, az olvasóról, a térképről és a Folytatás fülről. Rögzített játékút: A ködlámpás őre → Felfutsz a toronyba → A hideg lámpa. Újratöltés után ugyanaz a jelenet nyílik meg.
+- [ ] 02 · Web build. A gyökér és a Pages-alútvonal buildje elkészült helyben. A PR CI eredménye külön ellenőrizendő.
+- [ ] 03 · Repó / Pages. Az átnevezés az új buildkonfiguráció mainre kerülése után ellenőrizhető. A korábbi telepített PWA külön átállási próba.
+- [x] 04 · Játékmotor. A tests/fixtures/android-engine-reference.json rögzített döntéssort, kockadobást és köztes mentést tartalmaz. A replay teszt ellenőrzi az ismételhetőséget.
+- [ ] 05–16 · Android, tartalomkiadás, kiadási automatizmus és átadás.
+
+**Webes lefedettség.** A polcot a shelf-layouts és az android-reference teszt fedi. A smoke ellenőrzi az indítófül és beállítások megtartását. A platform teszt a karaktereket, nyelvváltást és mentést, a gameplay és journey a választásokat, térképet és folytatást, a help és welcome a kétnyelvű súgót és az első indítást ellenőrzi. A jelenlegi webes kiadás regressziós tesztjei igazolják a történetszerkesztő és a mentésimport/export elérhetőségét. Az 05-ös feladat előtt meg kell erősíteni ezen funkciók Android-hatókörét.
+
+**Refaktorálási határok.** A src/engine kezeli a szabályokat, az RNG-t és a mentés szerializálását. A src/platform/catalog.ts felel a tartalom betöltéséért, a src/persistence a mentéstárért. A React komponensek kezelik a játékosfelületet. A Capacitor-integráció a platform határán csatlakozzon. A JSON-referencia másik futtatókörnyezetből is felhasználható a viselkedés ellenőrzésére.
+
 ## Feladatok és függőségek
 
 | Feladat · felelős terület | Előfeltétel | Első teszt vagy próba | Kész állapot |

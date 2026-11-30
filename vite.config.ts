@@ -3,7 +3,7 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
 export default defineConfig({
-  base: process.env.GITHUB_ACTIONS ? '/halcyon-protocol/' : '/',
+  base: process.env.VITE_APP_BASE ?? '/',
   build: { manifest: 'asset-manifest.json' },
   plugins: [react()],
   test: {

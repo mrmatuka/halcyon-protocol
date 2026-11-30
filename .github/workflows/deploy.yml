@@ -30,6 +30,8 @@ jobs:
       - name: Typecheck & lint
         run: npm run typecheck && npm run lint
       - name: Build
+        env:
+          VITE_APP_BASE: /${{ github.event.repository.name }}/
         run: npm run build
       - name: Setup Pages
         uses: actions/configure-pages@v5
