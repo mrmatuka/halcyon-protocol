@@ -112,6 +112,7 @@ try {
   };
 
   if (process.argv.includes("--resume")) {
+    await count("main.comic-resume");
     await capture("folytatas-app-ujrainditas");
     await click("main button", "Folytatás – A ködlámpás őre");
     await count("#scene-heading", "A hideg lámpa");
@@ -122,14 +123,16 @@ try {
     await settings();
     await count("button", "Történetszerkesztő", 0);
     await count("summary", "Játékosmentés exportálása és importálása", 0);
-    await click("button", "Súgó");
+    await click(".comic-settings button", "Súgó");
     await count("dialog[open] dt", "Offline könyvek");
     await count("dialog[open] summary", "Telepítés alkalmazásként (PWA)", 0);
     await click("dialog[open] button", "Bezárás");
+    await count("dialog", null, 0);
     await chooseOption("Nyelv", "en");
-    await click("button", "Help");
+    await click(".comic-settings button", "Help");
     await count("dialog[open] dt", "Offline books");
     await click("dialog[open] button", "Close");
+    await count("dialog", null, 0);
     await chooseOption("Language", "hu");
     await settings();
 
