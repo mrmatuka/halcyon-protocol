@@ -13,10 +13,11 @@ test('az automatikus indítás csak a folyamatban lévő könyveket mutatja, a l
   await expect(nav.getByRole('button')).toHaveText(['Kalandpolc', 'Folytatás', 'Beállítások']);
   await expect(nav.getByRole('button', { name: 'Kalandpolc' })).toHaveAttribute('aria-current', 'page');
   const shelfHeading = page.getByRole('heading', { name: 'Kalandpolc', exact: true });
-  await expect(shelfHeading.locator('svg')).toBeVisible();
+  await expect(shelfHeading).toBeVisible();
+  const shelfY = (await shelfHeading.boundingBox())!.y;
   await page.evaluate(() => window.scrollTo(0, 250));
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
-  await expect.poll(async () => (await shelfHeading.boundingBox())?.y).toBeLessThanOrEqual(16);
+  await expect.poll(async () => (await shelfHeading.boundingBox())?.y).toBe(shelfY);
   await page.evaluate(() => window.scrollTo(0, 0));
 
   const start = async (title: string) => {

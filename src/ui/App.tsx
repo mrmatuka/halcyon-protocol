@@ -5,6 +5,7 @@ import { forkRun, readDiscoveries, recordDiscovery } from '../platform/discoveri
 import { RunJournal, RunRecap, SceneEvidence } from './components/RunJournal';
 import { canUseCardOnChoice, getAvailableChoices } from '../engine/engine';
 import type { Content } from '../engine/validate';
+import { BookDetails } from '../platform/BookDetails';
 import { portraitUrl } from '../platform/portraits';
 import type { GameState, Hero } from '../engine/schema';
 import { LocalStorageSaveRepository } from '../persistence/localStorageSaveRepository';
@@ -34,9 +35,9 @@ export interface AppProps {
   onLibrary?: () => void;
   initialSlot?: SlotId;
   initialRun?: { state: GameState; rng: RngState };
+  bookCover?: ReactNode;
   bookActions?: ReactNode;
   portableHero?: Hero;
-  onCreateCharacter?: () => void;
   journalOpen?: boolean;
   onJournalChange?: (open: boolean) => void;
   resolveIllustration?: (nodeId: string) => { url: string; alt: string } | undefined;
@@ -49,9 +50,9 @@ export function App({
   onLibrary,
   initialSlot,
   initialRun,
+  bookCover,
   bookActions,
   portableHero,
-  onCreateCharacter,
   journalOpen,
   onJournalChange,
   resolveIllustration,
@@ -68,8 +69,8 @@ export function App({
   const selectedHero = selectedPreset ?? portableHero ?? content.heroes[0];
   const customSelected = Boolean(portableHero && !selectedPreset);
   const heroOptions = [
-    ...(portableHero ? [{ hero: portableHero, custom: true }] : []),
     ...content.heroes.map((hero) => ({ hero, custom: false })),
+    ...(portableHero ? [{ hero: portableHero, custom: true }] : []),
   ];
   const [gameDifficulty, setGameDifficulty] = useState(0);
   const repo = useMemo(() => saveRepository ?? new LocalStorageSaveRepository(), [saveRepository]);
@@ -252,33 +253,11 @@ export function App({
   return (
     <div className={playing ? 'app-shell comic-reader' : 'app-shell comic-adventure'}>
       {ui.screen === 'menu' && (
-        <main className="menu-screen">
-          <h1 className="menu-screen__title">{title}</h1>
-          {manifest && (
-            <p className="muted">
-              {localizedLabel(manifest.genre, locale)} ·{' '}
-              {
-                {
-                  easy: t('Könnyű', 'Easy'),
-                  normal: t('Normál', 'Normal'),
-                  hard: t('Nehéz', 'Hard'),
-                }[manifest.difficulty]
-              }{' '}
-              · {manifest.minutes} {t('perc', 'min')}
-            </p>
-          )}
+        <BookDetails manifest={manifest} title={title} cover={bookCover}>
           {loadError && (
             <p role="alert" className="error-text">
               {t('A mentést nem sikerült betölteni.', 'The save could not be loaded.')}
             </p>
-          )}
-          <p className="menu-screen__subtitle">
-            {manifest
-              ? localizedLabel(manifest.description, locale)
-              : t('Elágazó, interaktív kalandjáték.', 'An interactive branching adventure.')}
-          </p>
-          {manifest?.contentNote && (
-            <p className="muted">{localizedLabel(manifest.contentNote, locale)}</p>
           )}
           {knownEndings.length > 0 && (
             <details className="journey-panel">
@@ -295,15 +274,10 @@ export function App({
             {selectedHero && (
               <button
                 type="button"
-                className="btn btn--primary"
+                className={latestSlot ? 'btn btn--secondary' : 'btn btn--primary'}
                 onClick={() => dispatch({ type: 'GO_HERO_SELECT' })}
               >
                 {t('Új játék', 'New game')}
-              </button>
-            )}
-            {!portableHero && onCreateCharacter && (
-              <button type="button" className="btn btn--secondary" onClick={onCreateCharacter}>
-                {t('Saját karakter létrehozása', 'Create your character')}
               </button>
             )}
             <button type="button" className="btn btn--secondary" onClick={openModal}>
@@ -316,7 +290,7 @@ export function App({
             )}
           </div>
           {bookActions}
-        </main>
+        </BookDetails>
       )}
 
       {ui.screen === 'heroSelect' && (
@@ -345,7 +319,6 @@ export function App({
                     {custom && `${t('Saját karakter', 'Custom character')} · `}
                     {hero.role}
                   </span>
-                  {!custom && hero.description && <span>{hero.description}</span>}
                   <span className="hero-card__stats">
                     {Object.entries(hero.stats)
                       .map(
@@ -359,11 +332,6 @@ export function App({
               );
             })}
           </div>
-          {onCreateCharacter && (
-            <button type="button" className="btn btn--secondary" onClick={onCreateCharacter}>
-              {t('Saját karakter létrehozása', 'Create your character')}
-            </button>
-          )}
           {manifest && (
             <label className="seed-row">
               {t('Játékmód', 'Difficulty mode')}
@@ -377,18 +345,21 @@ export function App({
               </select>
             </label>
           )}
-          <div className="seed-row">
-            <label htmlFor="seed-input">{t('Seed (opcionális):', 'Seed (optional):')}</label>
-            <input
-              id="seed-input"
-              type="text"
-              value={ui.seedInput}
-              placeholder={t('Üresen véletlen', 'Leave empty for a random seed')}
-              onChange={(e) => dispatch({ type: 'SET_SEED_INPUT', seed: e.target.value })}
-            />
-          </div>
+          <details className="hero-advanced">
+            <summary>{t('Haladó beállítások', 'Advanced settings')}</summary>
+            <div className="seed-row">
+              <label htmlFor="seed-input">{t('Seed (opcionális):', 'Seed (optional):')}</label>
+              <input
+                id="seed-input"
+                type="text"
+                value={ui.seedInput}
+                placeholder={t('Üresen véletlen', 'Leave empty for a random seed')}
+                onChange={(e) => dispatch({ type: 'SET_SEED_INPUT', seed: e.target.value })}
+              />
+            </div>
+          </details>
 
-          <div className="topbar__actions">
+          <div className="topbar__actions hero-actions">
             <button
               type="button"
               className="btn btn--primary"
@@ -461,8 +432,8 @@ export function App({
             <main className="comic-journal" aria-label={t('Napló', 'Journal')}>
               <div className="comic-journal-tabs" role="group" aria-label={t('Naplónézet', 'Journal view')}>
                 {([
-                  ['people', 'Társak', 'Companions'],
-                  ['bag', 'Eszközök', 'Equipment'],
+                  ['people', 'Karakter', 'Character'],
+                  ['bag', 'Felszerelés', 'Equipment'],
                   ['book', 'Jegyzetek', 'Notes'],
                   ['map', 'Térkép', 'Map'],
                 ] as const).map(([tab, hu, en]) => (
@@ -474,7 +445,6 @@ export function App({
               </div>
               {journalTab === 'people' && (
                 <div className="comic-journal-people">
-                  <h2>{t('Társak', 'Companions')}</h2>
                   <CharacterSheet
                     hero={currentHero}
                     statLabels={statLabels}
@@ -483,7 +453,7 @@ export function App({
                   />
                 </div>
               )}
-              {(journalTab === 'people' || journalTab === 'bag') && (
+              {journalTab === 'bag' && (
                 <InventoryPanel itemIds={ui.gameState.items} allItems={content.items} />
               )}
               {journalTab === 'map' && (

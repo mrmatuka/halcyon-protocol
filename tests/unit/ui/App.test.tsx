@@ -42,6 +42,7 @@ describe('F5.1, F5.8, F5.9 – App teljes folyamat, befejezés és hozzáférhet
     await user.click(screen.getByRole('button', { name: 'Új játék' }));
 
     // Hősválasztás + seed
+    await user.click(screen.getByText('Haladó beállítások'));
     const seedInput = screen.getByLabelText(/Seed/i);
     await user.clear(seedInput);
     await user.type(seedInput, winSeed);
@@ -56,6 +57,7 @@ describe('F5.1, F5.8, F5.9 – App teljes folyamat, befejezés és hozzáférhet
     await user.click(screen.getByRole('button', { name: /Bemész/i }));
     expect(screen.getByRole('heading', { name: 'Zárlat' })).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Napló megnyitása' }));
+    await user.click(screen.getByRole('button', { name: 'Felszerelés' }));
     expect(screen.getByText('Hőpatron')).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Vissza' }));
 

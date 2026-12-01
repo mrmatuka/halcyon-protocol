@@ -288,13 +288,9 @@ try {
         const headerFits = await page.evaluate(() => {
           const title = document.querySelector(".bookshelf-toolbar h1 span").getBoundingClientRect();
           const tools = document.querySelector(".bookshelf-tools").getBoundingClientRect();
-          const label = document.querySelector(".bookshelf-tools .btn span");
-          const range = document.createRange();
-          range.selectNodeContents(label);
-          return (title.right <= tools.left || title.bottom <= tools.top)
-            && range.getClientRects().length === 1;
+          return title.right <= tools.left && title.top < tools.bottom && tools.top < title.bottom;
         });
-        if (!headerFits) throw new Error("Shelf title overlaps the tools or the genre label wraps.");
+        if (!headerFits) throw new Error("Shelf title and tools must fit on the same row.");
         const shelf = measurements["polc-" + layout];
         const baseline = measurements["polc-album"];
         if (shelf.width !== baseline.width || shelf.documentWidth > shelf.width) {

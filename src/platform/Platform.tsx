@@ -3,6 +3,8 @@ import { AndroidUpdates } from './AndroidUpdates';
 import { playerStorage } from '../persistence/playerStorage';
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { BackupPanel } from './BackupPanel';
+import { BookArt } from './BookArt';
+import { BookDetails } from './BookDetails';
 import { Bookshelf } from './Bookshelf';
 import { readShelfLayout, shelfLayoutKey, shelfLayouts } from './shelfLayouts';
 import { OfflineBook } from './OfflineBook';
@@ -101,7 +103,8 @@ export function Platform() {
   const [bookDetails, setBookDetails] = useState<CatalogEntry>();
   const [archived, setArchived] = useState<ArchivedBook[]>([]);
   const [remoteCatalog, setRemoteCatalog] = useState<BookCatalog>({ version: 1, books: {} });
-  const [createFor, setCreateFor] = useState<ActiveAdventure>();
+  const [downloadedBytes, setDownloadedBytes] = useState(0);
+  const searchInput = useRef<HTMLInputElement>(null);
   const [editing, setEditing] = useState<{ adventure: Adventure; builtIn: boolean } | 'new'>();
   const [notice, setNotice] = useState('');
   const [error, setError] = useState('');
@@ -181,7 +184,6 @@ export function Platform() {
     setSettingsOpen(false);
     setGenresOpen(false);
     setJournalOpen(false);
-    setCreateFor(undefined);
     setActive(undefined);
     setBookDetails(undefined);
     setEditing(undefined);
@@ -213,10 +215,6 @@ export function Platform() {
         setSearch('');
       } else if (section === 'shelf' && genresOpen) {
         setGenresOpen(false);
-      } else if (createFor) {
-        setSection('shelf');
-        setActive(createFor);
-        setCreateFor(undefined);
       } else if (section === 'resume' || section === 'characters') {
         setSection('shelf');
       }
@@ -224,7 +222,7 @@ export function Platform() {
 
     window.addEventListener('kalandpolc:android-back', handleBack);
     return () => window.removeEventListener('kalandpolc:android-back', handleBack);
-  }, [adventure, bookDetails, busy, createFor, genresOpen, searchOpen, section, settingsOpen]);
+  }, [adventure, bookDetails, busy, genresOpen, searchOpen, section, settingsOpen]);
 
   useEffect(() => {
     let active = true;
@@ -328,6 +326,10 @@ export function Platform() {
     }
   }
 
+  useEffect(() => {
+    if (searchOpen) searchInput.current?.focus();
+  }, [searchOpen]);
+
   async function openAdventure(entry: CatalogEntry, action: 'play' | 'edit', slot?: SlotId) {
     setBusy(true);
     setError('');
@@ -337,7 +339,10 @@ export function Platform() {
         setBookDetails(entry);
         return;
       }
-      const adventure = await entry.load();
+      setDownloadedBytes(0);
+      const adventure = await (bookDetails === entry && entry.download
+        ? entry.download(setDownloadedBytes)
+        : entry.load());
       if (action === 'play') {
         if (androidBuild && entry.builtIn) {
           // A storage error must not prevent playing the copy already inside the APK.
@@ -512,11 +517,8 @@ export function Platform() {
             saveRepository={repo}
             initialSlot={active?.slot}
             portableHero={portableHero}
-            onCreateCharacter={() => {
-              navigate('characters');
-              setCreateFor(active);
-            }}
             onLibrary={() => navigate('shelf')}
+            bookCover={activeEntry && <BookArt key={activeEntry.version ?? activeEntry.manifest.id} entry={activeEntry} title={localizedLabel(activeEntry.manifest.title, locale)} />}
             bookActions={activeEntry && <OfflineBook entry={activeEntry} />}
             journalOpen={journalOpen}
             onJournalChange={setJournalOpen}
@@ -553,16 +555,10 @@ export function Platform() {
           <div className="comic-library-journal">
             <ProfileLibrary
               library={library}
-              createForAdventureId={createFor?.adventure.manifest.id}
               adventures={adventures}
               onChange={(next) => {
                 writeProfiles(next);
                 setLibrary(next);
-              }}
-              onCloseCreator={() => {
-                if (!createFor) return;
-                navigate('shelf');
-                setActive(createFor);
               }}
             />
           </div>
@@ -580,7 +576,7 @@ export function Platform() {
                   const title = localizedLabel(entry.manifest.title, locale);
                   return (
                     <article className="comic-resume__cover" key={entry.version ?? entry.manifest.id}>
-                      {entry.coverUrl && <img src={entry.coverUrl} alt="" />}
+                      <BookArt entry={entry} title={title} />
                       <div className="comic-resume__caption">
                         <h2>{title}</h2>
                         <OfflineBook entry={entry} statusOnly />
@@ -611,12 +607,22 @@ export function Platform() {
         )}
         {bookDetails && (
           <div className="app-shell comic-adventure">
-            <main className="menu-screen">
-              <h1 className="menu-screen__title">{localizedLabel(bookDetails.manifest.title, locale)}</h1>
-              <p className="muted">{localizedLabel(bookDetails.manifest.genre, locale)} · {bookDetails.manifest.minutes} {isHu ? 'perc' : 'min'}</p>
-              <p className="menu-screen__subtitle">{localizedLabel(bookDetails.manifest.description, locale)}</p>
-              {bookDetails.manifest.contentNote && <p className="muted">{localizedLabel(bookDetails.manifest.contentNote, locale)}</p>}
-              {busy && <p role="status">{isHu ? 'Könyv letöltése…' : 'Downloading book…'}</p>}
+            <BookDetails
+              manifest={bookDetails.manifest}
+              title={localizedLabel(bookDetails.manifest.title, locale)}
+              cover={<BookArt entry={bookDetails} title={localizedLabel(bookDetails.manifest.title, locale)} />}
+            >
+              {bookDetails.downloadBytes !== undefined && (
+                <p className="muted">{isHu ? 'Letöltés mérete' : 'Download size'} · {new Intl.NumberFormat(locale, { style: 'unit', unit: 'megabyte', maximumFractionDigits: 1 }).format(bookDetails.downloadBytes / 1_000_000)}</p>
+              )}
+              {busy && (
+                <div role="status" className="book-details__progress">
+                  <span>{bookDetails.downloadBytes && downloadedBytes >= bookDetails.downloadBytes
+                    ? (isHu ? 'Könyv ellenőrzése…' : 'Verifying book…')
+                    : (isHu ? 'Könyv letöltése…' : 'Downloading book…')}</span>
+                  <progress aria-label={isHu ? 'Letöltés állapota' : 'Download progress'} value={downloadedBytes} max={bookDetails.downloadBytes} />
+                </div>
+              )}
               {error && <p role="alert" className="error-text">{error}</p>}
               <div className="menu-screen__actions">
                 <button type="button" className="btn btn--primary" disabled={busy}
@@ -628,7 +634,7 @@ export function Platform() {
                   {isHu ? 'Vissza a Kalandpolcra' : 'Back to Adventure Shelf'}
                 </button>
               </div>
-            </main>
+            </BookDetails>
           </div>
         )}
         {!adventure && !bookDetails && section === 'shelf' && (
@@ -643,6 +649,7 @@ export function Platform() {
                   <button
                     type="button"
                     className="btn btn--secondary"
+                    aria-label={isHu ? 'Műfaj' : 'Genre'}
                     aria-expanded={genresOpen}
                     aria-pressed={genre ? true : undefined}
                     onClick={() => setGenresOpen(!genresOpen)}
@@ -667,7 +674,7 @@ export function Platform() {
               {searchOpen && (
                 <label className="comic-search">
                   {isHu ? 'Keresés a kalandok között' : 'Search adventures'}
-                  <input type="search" value={search} onChange={(event) => setSearch(event.target.value)} />
+                  <input ref={searchInput} type="search" value={search} onChange={(event) => setSearch(event.target.value)} />
                 </label>
               )}
               {genresOpen && (

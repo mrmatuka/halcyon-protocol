@@ -183,6 +183,7 @@ test('ships only Silent Signal and downloads the other starter books from the ca
     await expect(cover.locator(downloadable)).toBeVisible();
     await expect(cover).toHaveAccessibleDescription(/Letölthető a katalógusból/);
     await cover.click();
+    await expect(page.getByText(/Letöltés mérete/)).toBeVisible();
     await page.getByRole('button', { name: 'Letöltés', exact: true }).click();
     await expect(page.getByText('Offline elérhető', { exact: true })).toBeVisible({
       timeout: 15_000,
@@ -200,8 +201,19 @@ test('ships only Silent Signal and downloads the other starter books from the ca
     'orokolt-ejszaka',
   ]);
 
+  const lantern = page.getByRole('article').filter({ hasText: 'A ködlámpás őre' });
+  await lantern.getByRole('button', { name: 'Kaland megnyitása' }).click();
+  await page.getByRole('button', { name: 'Új játék', exact: true }).click();
+  await page.getByRole('button', { name: 'Kaland indítása', exact: true }).click();
+  await expect(page.locator('#scene-heading')).toBeVisible();
+
   online = false;
   await page.reload();
+  await page.getByRole('button', { name: 'Folytatás – A ködlámpás őre', exact: true }).waitFor();
+  const resumeCover = page.locator('.comic-resume__cover img');
+  await expect.poll(() => resumeCover.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+  await page.getByRole('navigation').getByRole('button', { name: 'Kalandpolc', exact: true }).click();
+  await expect.poll(() => lantern.locator('.book-cover img').evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
   await expect(page.getByRole('article')).toHaveCount(4);
   await page
     .getByRole('article')

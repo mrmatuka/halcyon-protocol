@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { openKalandpolc } from './openKalandpolc';
+import { openCharacterCreator, openKalandpolc, openShelfBook } from './openKalandpolc';
 
 test('a Súgó mobilon, magyarul és angolul is megnyitható játék közben', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 630 });
@@ -65,9 +65,10 @@ test('a Súgó mobilon, magyarul és angolul is megnyitható játék közben', a
     .filter({ hasText: 'Silent Signal' })
     .getByRole('button', { name: 'Open adventure' })
     .click();
-  await page.getByRole('button', { name: 'Create your character' }).click();
+  await openCharacterCreator(page, true);
   await page.getByLabel('Name', { exact: true }).fill('Alma');
   await page.getByRole('button', { name: 'Save character' }).click();
+  await openShelfBook(page, 'Silent Signal', true);
   await page.getByRole('button', { name: 'New game' }).click();
   await page.getByRole('button', { name: 'Start adventure' }).click();
   const scene = page.locator('#scene-heading');

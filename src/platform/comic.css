@@ -451,17 +451,13 @@
   gap: 0.3rem;
 }
 
-.bookshelf-toolbar {
-  flex-wrap: wrap;
-}
-
 .bookshelf-tools {
   flex: none;
 }
 
 .comic-platform .bookshelf-heading h1 {
   display: flex;
-  flex: 1 0 auto;
+  flex: 1 1 auto;
   max-width: 100%;
   align-items: center;
   gap: 0.2em;
@@ -497,9 +493,19 @@
   font-size: 1rem;
 }
 
-@media (max-width: 360px) {
+@media (max-width: 430px) {
   .comic-platform .bookshelf-heading h1 {
-    font-size: clamp(1.45rem, 7vw, 1.6rem);
+    font-size: clamp(1.05rem, 5.5vw, 2rem);
+    overflow-wrap: anywhere;
+  }
+
+  .bookshelf-heading h1 .comic-icon,
+  .bookshelf-tools .btn span {
+    display: none;
+  }
+
+  .comic-platform .bookshelf-tools .btn {
+    justify-content: center;
   }
 }
 
@@ -722,9 +728,9 @@ button.book-cover {
   --cover-ratio: 1 / 1;
 }
 
-@media (max-width: 380px) {
-  [data-shelf-layout='feature'] .book-card:not(:first-child) .book-card__caption {
-    padding-inline: 0.35rem;
+@media (max-width: 430px) {
+  [data-shelf-layout='feature'] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -1466,8 +1472,88 @@ button.book-cover {
   gap: 1rem;
 }
 
-@media (max-width: 380px) {
-  .comic-platform .bookshelf-heading h1 {
-    font-size: 1.4rem;
-  }
+
+.book-details__header {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+
+.book-details__cover {
+  position: relative;
+  flex: 0 0 clamp(4rem, 19vw, 7rem);
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border: 2px solid var(--comic-line);
+  border-radius: 0.45rem;
+  background: var(--surface-elevated);
+}
+
+.book-details__cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.book-details__header .menu-screen__title {
+  font-size: clamp(1.35rem, 5vw, 2.25rem);
+}
+
+.book-details__progress {
+  display: grid;
+  gap: 0.35rem;
+  margin-block: 0.75rem;
+}
+
+.book-details__progress progress {
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+.comic-resume__cover .book-emblem {
+  opacity: 0.35;
+}
+
+.comic-platform .hero-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  gap: 0.5rem;
+  margin-block: 0.75rem;
+}
+
+.comic-platform .hero-card {
+  gap: 0.25rem;
+  padding: 0.6rem;
+}
+
+.comic-platform .hero-card .profile-portrait {
+  width: 2.35rem;
+  height: 2.35rem;
+}
+
+.hero-actions {
+  position: sticky;
+  bottom: calc(var(--comic-nav-height) + env(safe-area-inset-bottom, 0px));
+  z-index: 1;
+  flex-wrap: wrap;
+  padding-block: 0.5rem;
+  background: var(--surface);
+}
+
+.hero-advanced,
+.character-advanced {
+  padding: 0.55rem;
+  border: 1px solid var(--border);
+  border-radius: 0.35rem;
+}
+
+.hero-advanced summary,
+.character-advanced summary {
+  cursor: pointer;
+}
+
+.character-advanced > :not(summary) {
+  margin-block-start: 0.65rem;
 }

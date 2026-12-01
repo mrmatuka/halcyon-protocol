@@ -64,7 +64,23 @@ export function remoteBooks(
     if (stored && 'content' in stored && stored.manifest.id === release.manifest.id) return stored;
   };
 
-  function load(release: BookRelease): Promise<Adventure> {
+  const localBookInfo = new Map<string, Promise<{ cover?: string } | undefined>>();
+
+  function localInfo(release: BookRelease) {
+    const key = packageKey(release);
+    const previous = localBookInfo.get(key);
+    if (previous) return previous;
+    const pending = readStored(release).then((book) => book && ({
+      cover: book.manifest.cover ? book.images?.[book.manifest.cover] : undefined,
+    })).catch((error: unknown) => {
+      localBookInfo.delete(key);
+      throw error;
+    });
+    localBookInfo.set(key, pending);
+    return pending;
+  }
+
+  function load(release: BookRelease, onProgress?: (bytes: number) => void): Promise<Adventure> {
     const key = packageKey(release);
     const pending = inFlight.get(key);
     if (pending) return pending;
@@ -84,6 +100,7 @@ export function remoteBooks(
             if (value.length > buffer.length - offset) throw new Error('Invalid book download size.');
             buffer.set(value, offset);
             offset += value.length;
+            onProgress?.(offset);
           }
         } catch (error) {
           await reader.cancel().catch(() => undefined);
@@ -108,6 +125,9 @@ export function remoteBooks(
         throw new Error('Book package does not match the catalog.');
       }
       await storage.write(key, adventure);
+      localBookInfo.set(key, Promise.resolve({
+        cover: adventure.manifest.cover ? adventure.images?.[adventure.manifest.cover] : undefined,
+      }));
       return adventure;
     })().finally(() => inFlight.delete(key));
     inFlight.set(key, promise);
@@ -156,7 +176,10 @@ export function remoteBooks(
         version: release.contentVersion,
         coverUrl: cover && new URL(cover, base).href,
         builtIn: false,
-        offlineAvailable: async () => Boolean(await readStored(release)),
+        localCover: async () => (await localInfo(release))?.cover,
+        downloadBytes: release.byteLength,
+        download: (onProgress) => load(release, onProgress),
+        offlineAvailable: async () => Boolean(await localInfo(release)),
         load: () => load(release),
       };
     },
