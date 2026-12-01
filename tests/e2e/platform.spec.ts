@@ -118,7 +118,7 @@ test('saját hős, angol nyelvváltás, nehézség és független automentések'
   await page.getByRole('button', { name: 'Vissza', exact: true }).click();
   await page.getByRole('button', { name: 'Beállítások', exact: true }).click();
   await page.getByLabel('Nyelv').selectOption('en');
-  await page.getByRole('button', { name: 'Settings', exact: true }).click();
+  await page.getByRole('button', { name: 'Return to game', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'The shore' })).toBeVisible();
   await page.getByRole('button', { name: 'Open journal' }).click();
   await expect(page.getByText('Alma', { exact: true })).toBeVisible();
@@ -279,7 +279,6 @@ test('üres kezdőállapot, elkülönülő böngészőprofilok és menthető sze
   await page.getByRole('button', { name: 'Kaland indítása' }).click();
   await page.getByRole('button', { name: 'Beállítások', exact: true }).click();
   await page.getByLabel('Nyelv').selectOption('en');
-  await page.getByRole('button', { name: 'Settings', exact: true }).click();
   await page.reload();
   await page.getByRole('button', { name: 'Adventure Shelf', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Adventure Shelf' })).toBeVisible();
@@ -413,7 +412,7 @@ test('a mobil polc és olvasó elfér, a karakterlap nyitható, és az arculat n
   const enManifestPath = huManifestPath.replace(/manifest\.webmanifest$/, 'manifest.en.webmanifest');
   await page.getByRole('button', { name: 'Beállítások', exact: true }).click();
   await page.getByLabel('Nyelv').selectOption('en');
-  await page.getByRole('button', { name: 'Settings', exact: true }).click();
+  await page.getByRole('button', { name: 'Adventure Shelf', exact: true }).click();
   const englishNav = page.getByRole('navigation', { name: 'Main navigation' });
   await expect(englishNav.getByRole('button')).toHaveText(['Adventure Shelf', 'Continue', 'Settings']);
   await expect(page).toHaveTitle('Adventure Shelf');

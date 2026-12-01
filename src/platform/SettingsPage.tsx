@@ -1,0 +1,227 @@
+import type { ReactNode } from 'react';
+import { playerStorage } from '../persistence/playerStorage';
+import { ComicIcon } from '../ui/components/ComicIcon';
+import type { Locale } from './adventure';
+import { androidBuild } from './environment';
+import { useLanguage } from './language';
+import { PlatformHeading } from './PlatformHeading';
+import { readShelfLayout, shelfLayoutKey, shelfLayouts, type ShelfLayout } from './shelfLayouts';
+
+import {
+  readingSizeKey,
+  readingStyleKey,
+  readReadingSize,
+  readReadingStyle,
+  startupKey,
+  startupOptions,
+  type StartupView,
+} from './settingsPreferences';
+
+function SettingsGroup({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <section className="settings-group">
+      <h2>{title}</h2>
+      <div className="settings-group__rows">{children}</div>
+    </section>
+  );
+}
+
+function SettingsSelect({
+  label,
+  value,
+  onChange,
+  children,
+}: {
+  label: string;
+  value: string;
+  onChange: (value: string) => void;
+  children: ReactNode;
+}) {
+  return (
+    <label className="settings-row settings-row--select">
+      <span>{label}</span>
+      <span className="settings-row__control">
+        <select value={value} onChange={(event) => onChange(event.target.value)}>
+          {children}
+        </select>
+        <ComicIcon name="next" />
+      </span>
+    </label>
+  );
+}
+
+function SettingsLink({ label, onClick }: { label: string; onClick: () => void }) {
+  return (
+    <button type="button" className="settings-row settings-row--link" onClick={onClick}>
+      <span>{label}</span>
+      <ComicIcon name="next" />
+    </button>
+  );
+}
+
+export function SettingsPage({
+  visible,
+  startupView,
+  onStartupView,
+  shelfLayout,
+  onShelfLayout,
+  onLocale,
+  readingStyle,
+  onReadingStyle,
+  readingSize,
+  onReadingSize,
+  onCharacters,
+  onStudio,
+  onReturn,
+  returningToBook,
+  onHelp,
+  backup,
+  updates,
+}: {
+  visible: boolean;
+  startupView: StartupView;
+  onStartupView: (value: StartupView) => void;
+  shelfLayout: ShelfLayout;
+  onShelfLayout: (value: ShelfLayout) => void;
+  onLocale: (locale: Locale) => void;
+  readingStyle: ReturnType<typeof readReadingStyle>;
+  onReadingStyle: (value: ReturnType<typeof readReadingStyle>) => void;
+  readingSize: ReturnType<typeof readReadingSize>;
+  onReadingSize: (value: ReturnType<typeof readReadingSize>) => void;
+  onCharacters: () => void;
+  onStudio: () => void;
+  onReturn?: () => void;
+  returningToBook: boolean;
+  onHelp: () => void;
+  backup: ReactNode;
+  updates: ReactNode;
+}) {
+  const { locale, t } = useLanguage();
+  const startupLabel = t('Indítási nézet', 'Startup view');
+  const currentStartup =
+    startupOptions.find(([value]) => value === startupView) ?? startupOptions[0];
+
+  return (
+    <main className="app-shell comic-settings" hidden={!visible}>
+      {visible && <PlatformHeading title={t('Beállítások', 'Settings')} onHelp={onHelp} />}
+      <div className="settings-content">
+        {visible && (
+          <>
+            <SettingsGroup title={t('Alkalmazás', 'App')}>
+              <details className="settings-startup">
+                <summary className="settings-row">
+                  <span>{startupLabel}</span>
+                  <span className="settings-row__value">
+                    {t(currentStartup[1], currentStartup[2])}
+                    <ComicIcon name="next" />
+                  </span>
+                </summary>
+                <fieldset className="settings-startup__choices" aria-label={startupLabel}>
+                  {startupOptions.map(([value, hu, en]) => (
+                    <label className="settings-startup__choice" key={value}>
+                      <input
+                        type="radio"
+                        name="startup-view"
+                        value={value}
+                        checked={startupView === value}
+                        aria-label={t(hu, en)}
+                        aria-describedby={
+                          value === 'automatic' ? 'startup-automatic-hint' : undefined
+                        }
+                        onChange={() => {
+                          playerStorage.setItem(startupKey, value);
+                          onStartupView(value);
+                        }}
+                      />
+                      <span>
+                        {t(hu, en)}
+                        {value === 'automatic' && (
+                          <small id="startup-automatic-hint">
+                            {t(
+                              'Ha van folyamatban lévő kaland, a Folytatás nyílik meg. Egyébként a Kalandpolc.',
+                              'Open Continue if an adventure is in progress. Otherwise, open Adventure Shelf.',
+                            )}
+                          </small>
+                        )}
+                      </span>
+                    </label>
+                  ))}
+                </fieldset>
+              </details>
+              <SettingsSelect
+                label={t('Nyelv', 'Language')}
+                value={locale}
+                onChange={(value) => onLocale(value === 'en' ? 'en' : 'hu')}
+              >
+                <option value="hu">Magyar</option>
+                <option value="en">English</option>
+              </SettingsSelect>
+            </SettingsGroup>
+            <SettingsGroup title={t('Könyvespolc', 'Bookshelf')}>
+              <SettingsSelect
+                label={t('Polc elrendezése', 'Shelf layout')}
+                value={shelfLayout}
+                onChange={(value) => {
+                  const layout = readShelfLayout(value);
+                  playerStorage.setItem(shelfLayoutKey, layout);
+                  onShelfLayout(layout);
+                }}
+              >
+                {Object.entries(shelfLayouts).map(([value, label]) => (
+                  <option key={value} value={value}>
+                    {label[locale]}
+                  </option>
+                ))}
+              </SettingsSelect>
+            </SettingsGroup>
+            <SettingsGroup title={t('Olvasás', 'Reading')}>
+              <SettingsSelect
+                label={t('Olvasási téma', 'Reading theme')}
+                value={readingStyle}
+                onChange={(value) => {
+                  playerStorage.setItem(readingStyleKey, value);
+                  onReadingStyle(readReadingStyle());
+                }}
+              >
+                <option value="standard">{t('Könyv témája', 'Book theme')}</option>
+                <option value="muted">{t('Meleg szürke', 'Warm grey')}</option>
+              </SettingsSelect>
+              <SettingsSelect
+                label={t('Betűméret', 'Text size')}
+                value={readingSize}
+                onChange={(value) => {
+                  playerStorage.setItem(readingSizeKey, value);
+                  onReadingSize(readReadingSize());
+                }}
+              >
+                <option value="default">{t('Alap', 'Default')}</option>
+                <option value="large">{t('Nagy', 'Large')}</option>
+                <option value="largest">{t('Extra nagy', 'Extra large')}</option>
+              </SettingsSelect>
+            </SettingsGroup>
+            <SettingsGroup title={t('Játék', 'Game')}>
+              {onReturn && (
+                <SettingsLink
+                  label={
+                    returningToBook
+                      ? t('Vissza a könyvhöz', 'Return to book')
+                      : t('Vissza a játékhoz', 'Return to game')
+                  }
+                  onClick={onReturn}
+                />
+              )}
+              <SettingsLink label={t('Karakterek', 'Characters')} onClick={onCharacters} />
+            </SettingsGroup>
+            {!androidBuild && (
+              <SettingsGroup title={t('Eszközök', 'Tools')}>
+                <SettingsLink label={t('Történetszerkesztő', 'Story editor')} onClick={onStudio} />
+                {backup}
+              </SettingsGroup>
+            )}
+          </>
+        )}
+        {updates}
+      </div>
+    </main>
+  );
+}

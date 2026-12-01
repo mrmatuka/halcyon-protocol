@@ -4,19 +4,27 @@ import { openCharacterCreator, openKalandpolc, openShelfBook } from './openKalan
 test('a Súgó mobilon, magyarul és angolul is megnyitható játék közben', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 630 });
   await openKalandpolc(page);
-  const settings = page.getByRole('button', { name: 'Beállítások', exact: true });
-  await settings.click();
-  await expect(settings).toHaveAttribute('aria-expanded', 'true');
-  const panel = page.getByRole('region', { name: 'Beállítások' });
-  await expect(panel).toBeInViewport({ ratio: 1 });
   const nav = page.getByRole('navigation', { name: 'Fő navigáció' });
-  const panelBox = (await panel.boundingBox())!;
-  const navBox = (await nav.boundingBox())!;
-  expect(panelBox.y + panelBox.height).toBeLessThanOrEqual(navBox.y);
-  await panel.getByRole('button', { name: 'Beállítások bezárása' }).click();
-  await expect(settings).toBeFocused();
-  await expect(settings).toHaveAttribute('aria-expanded', 'false');
+  const settings = nav.getByRole('button', { name: 'Beállítások', exact: true });
+  const header = page.locator('.platform-heading__bar:visible');
+  const headerBounds = await header.boundingBox();
+  const helpBounds = await header.getByRole('button', { name: 'Súgó' }).boundingBox();
+  for (const name of ['Folytatás', 'Beállítások']) {
+    await nav.getByRole('button', { name, exact: true }).click();
+    await expect(header.getByRole('heading', { name, exact: true })).toBeVisible();
+    expect(await header.boundingBox()).toEqual(headerBounds);
+    const button = header.getByRole('button', { name: 'Súgó' });
+    expect(await button.boundingBox()).toEqual(helpBounds);
+    if (name === 'Folytatás') {
+      await button.click();
+      await page.getByRole('dialog', { name: 'Súgó' }).getByRole('button', { name: 'Bezárás' }).click();
+      await expect(button).toBeFocused();
+    }
+  }
+  await expect(settings).toHaveAttribute('aria-current', 'page');
   await settings.click();
+  await expect(settings).toHaveAttribute('aria-current', 'page');
+  await expect(page.getByRole('button', { name: 'Beállítások bezárása' })).toHaveCount(0);
   const helpButton = page.getByRole('button', { name: 'Súgó', exact: true });
   await helpButton.click();
   const help = page.getByRole('dialog', { name: 'Súgó' });
@@ -25,10 +33,10 @@ test('a Súgó mobilon, magyarul és angolul is megnyitható játék közben', a
   await help.getByText('Tájékozódás a felületen', { exact: true }).click();
   await expect(help.locator('dt', { hasText: 'Folytatás' }).locator('svg')).toBeVisible();
   await expect(help.getByText(/fejléc görgetéskor felül marad/)).toBeVisible();
-  await expect(help.getByText(/Az alsó sáv harmadik ikonja.*Indítási nézet alatt beállíthatod/)).toBeVisible();
+  await expect(help.getByText(/Az alsó sáv harmadik ikonja.*Indítási nézet sorra/)).toBeVisible();
   await help.getByText('Kaland keresése és indítása', { exact: true }).click();
   await expect(help.getByText(/A cím és a műfaj legfeljebb két-két sort foglal/)).toBeVisible();
-  await expect(help.getByText(/A Beállítások → Polc elrendezése listában hat nézet/)).toBeVisible();
+  await expect(help.getByText(/A Beállítások → Könyvespolc → Polc elrendezése listában hat nézet/)).toBeVisible();
   await expect(help.getByText(/A Karakterválasztás kártyáin/)).toBeVisible();
   await expect(help.getByText(/Folytatás fül kártyáján is megjelenik az Offline letöltve/)).toBeVisible();
   await help.getByText('Térkép és haladás', { exact: true }).click();
@@ -49,7 +57,7 @@ test('a Súgó mobilon, magyarul és angolul is megnyitható játék közben', a
   await expect(englishHelp.getByText(/third icon in the bottom bar.*choose Automatic, Always Adventure Shelf/)).toBeVisible();
   await englishHelp.getByText('Finding and starting an adventure', { exact: true }).click();
   await expect(englishHelp.getByText(/The title and genre take up to two lines each/)).toBeVisible();
-  await expect(englishHelp.getByText(/In Settings → Shelf layout, choose from six layouts/)).toBeVisible();
+  await expect(englishHelp.getByText(/In Settings → Bookshelf → Shelf layout, choose from six layouts/)).toBeVisible();
   await expect(englishHelp.getByText(/The Choose a hero cards/)).toBeVisible();
   await englishHelp.getByText('Map and progress', { exact: true }).click();
   await expect(englishHelp.getByText(/Route graph draws only scenes visited/)).toBeVisible();
@@ -58,7 +66,6 @@ test('a Súgó mobilon, magyarul és angolul is megnyitható játék közben', a
   await page.keyboard.press('Escape');
   await expect(englishHelp).toHaveCount(0);
 
-  await page.getByRole('button', { name: 'Settings', exact: true }).click();
   await page.getByRole('button', { name: 'Adventure Shelf', exact: true }).click();
   await page
     .getByRole('article')
@@ -81,6 +88,8 @@ test('a Súgó mobilon, magyarul és angolul is megnyitható játék közben', a
   await englishHelp.getByText('Journal, equipment, and saves', { exact: true }).click();
   await expect(englishHelp.getByText('Save / load', { exact: true })).toBeVisible();
   await englishHelp.getByRole('button', { name: 'Close', exact: true }).click();
+  await expect(scene).toBeHidden();
+  await page.getByRole('button', { name: 'Return to game' }).click();
   await expect(scene).toHaveText(title);
   await expect(page.getByRole('region', { name: 'Choices' })).toBeVisible();
 });

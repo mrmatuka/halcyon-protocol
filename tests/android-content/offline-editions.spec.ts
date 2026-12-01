@@ -222,7 +222,20 @@ test('ships only Silent Signal and downloads the other starter books from the ca
     .click();
   await expect(page.getByText('Offline elérhető', { exact: true })).toBeVisible();
 
-  await page.getByRole('button', { name: 'Beállítások', exact: true }).click();
+  const settings = page.getByRole('button', { name: 'Beállítások', exact: true });
+  const androidBack = () => page.evaluate(() => {
+    window.dispatchEvent(new Event('kalandpolc:android-back'));
+  });
+  await settings.click();
+  const startup = page.locator('summary').filter({ hasText: 'Indítási nézet' });
+  await startup.click();
+  await expect(page.getByRole('radio', { name: 'Automatikus', exact: true })).toBeVisible();
+  await androidBack();
+  await expect(startup).toBeFocused();
+  await expect(page.getByRole('radio', { name: 'Automatikus', exact: true })).toBeHidden();
+  await androidBack();
+  await expect(page.getByText('Offline elérhető', { exact: true })).toBeVisible();
+  await settings.click();
   await page.getByRole('button', { name: 'Súgó', exact: true }).click();
   const help = page.getByRole('dialog', { name: 'Súgó' });
   await help.getByText('Kaland keresése és indítása', { exact: true }).click();

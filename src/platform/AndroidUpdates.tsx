@@ -111,7 +111,8 @@ export function AndroidUpdates({
   const version = 'version' in state ? state.version : undefined;
 
   return (
-    <div className="android-updates">
+    <section className="android-updates">
+      <h2>{t('Alkalmazásfrissítés', 'App updates')}</h2>
       <p role="status">
         {state.status === 'checking'
           ? t('Frissítés keresése…', 'Checking for an update…')
@@ -173,6 +174,6 @@ export function AndroidUpdates({
           )}
         </>
       )}
-    </div>
+    </section>
   );
 }

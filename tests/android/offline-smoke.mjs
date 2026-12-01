@@ -45,7 +45,7 @@ try {
       ({ label, value }) => {
         const select = [...document.querySelectorAll("label select")].find(
           (control) =>
-            control.parentElement.textContent.trim().startsWith(label),
+            control.closest("label").textContent.trim().startsWith(label),
         );
         if (!select) throw new Error("Missing language selector: " + label);
         select.value = value;
@@ -269,7 +269,7 @@ try {
     await click("dialog[open] button", "Close");
     await count("dialog", null, 0);
     await chooseOption("Language", "hu");
-    await settings();
+    await click("nav button", "Kalandpolc");
 
     if (evidenceDir) {
       for (const layout of [
@@ -282,16 +282,15 @@ try {
       ]) {
         await settings();
         await chooseOption("Polc elrendezése", layout);
-        await settings();
+        await click("nav button", "Kalandpolc");
         await count('[data-shelf-layout="' + layout + '"]');
         await capture("polc-" + layout);
         const header = await page.evaluate(() => {
-          const title = document.querySelector(".bookshelf-toolbar h1").getBoundingClientRect();
-          const text = document.querySelector(".bookshelf-toolbar h1 span").getBoundingClientRect();
-          const tools = document.querySelector(".bookshelf-tools").getBoundingClientRect();
-          return { title: title.toJSON(), text: text.toJSON(), tools: tools.toJSON() };
+          const title = document.querySelector(".bookshelf .platform-heading__bar h1").getBoundingClientRect();
+          const tools = document.querySelector(".bookshelf .platform-heading__actions").getBoundingClientRect();
+          return { title: title.toJSON(), tools: tools.toJSON() };
         });
-        if (header.title.right > header.tools.left || header.text.right > header.tools.left
+        if (header.title.right > header.tools.left
           || header.title.top >= header.tools.bottom || header.tools.top >= header.title.bottom) {
           throw new Error("Shelf title and tools must fit on the same row: " + JSON.stringify(header));
         }
@@ -321,7 +320,7 @@ try {
     if (evidenceDir) {
       await settings();
       await chooseOption("Betűméret", "largest");
-      await settings();
+      await click(".comic-settings button", "Vissza a játékhoz");
       await capture("olvaso-extra-nagy");
       if (
         !(
@@ -335,7 +334,7 @@ try {
       }
       await settings();
       await chooseOption("Betűméret", "default");
-      await settings();
+      await click(".comic-settings button", "Vissza a játékhoz");
       await click("main button", "Térkép");
       await capture("terkep");
       const back = () => execFileSync("adb", ["shell", "input", "keyevent", "KEYCODE_BACK"]);

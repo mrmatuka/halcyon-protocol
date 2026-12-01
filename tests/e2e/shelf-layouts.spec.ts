@@ -5,6 +5,7 @@ test('mind a hat polcelrendezés választható, szűrhető és elfér mobilon é
   await page.setViewportSize({ width: 320, height: 700 });
   await openKalandpolc(page);
   const settings = page.getByRole('button', { name: 'Beállítások', exact: true });
+  const shelfTab = page.getByRole('navigation').getByRole('button', { name: 'Kalandpolc', exact: true });
   const select = page.getByRole('combobox', { name: 'Polc elrendezése', exact: true });
   const layouts = [
     ['album', 'Albumrács'],
@@ -36,12 +37,12 @@ test('mind a hat polcelrendezés választható, szűrhető és elfér mobilon é
   await largeText.evaluate((style) => style.parentNode?.removeChild(style));
   await settings.click();
   await expect(select.locator('option')).toHaveText(layouts.map(([, label]) => label));
-  await settings.click();
+  await shelfTab.click();
 
   for (const [value] of layouts) {
     await settings.click();
     await select.selectOption(value);
-    await settings.click();
+    await shelfTab.click();
     await expect(shelf).toHaveAttribute('data-shelf-layout', value);
     await expect(books.getByRole('heading')).toHaveText([
       'A ködlámpás őre', 'Csendes Jel', 'A Háromszor Ellopott Óra', 'Örökölt éjszaka',
