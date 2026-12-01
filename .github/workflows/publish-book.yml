@@ -1,21 +1,9 @@
-name: Publish book catalog
+name: Seed the initial Android book catalog
 
 on:
-  workflow_dispatch:
-    inputs:
-      book:
-        description: Directory under adventures (single-book publication)
-        required: false
-        type: string
-      snapshot:
-        description: Publish exactly the books in the Android APK snapshot
-        type: boolean
-        default: false
-      min-engine:
-        description: Minimum book engine version
-        required: true
-        default: '1'
-        type: string
+  push:
+    branches: [ops/bootstrap-book-catalog]
+    paths: [.github/workflows/publish-book.yml]
 
 permissions:
   contents: write
@@ -26,11 +14,13 @@ concurrency:
 
 jobs:
   publish:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/ops/bootstrap-book-catalog'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: 26a4d573677be08c9fb0d962ba117aae6dcf61f7
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -38,9 +28,9 @@ jobs:
       - run: npm ci
       - name: Validate and publish
         env:
-          BOOK_ID: ${{ inputs.book }}
-          BOOK_SNAPSHOT: ${{ inputs.snapshot }}
-          BOOK_MIN_ENGINE: ${{ inputs.min-engine }}
+          BOOK_ID: ''
+          BOOK_SNAPSHOT: 'true'
+          BOOK_MIN_ENGINE: '1'
         run: |
           set -euo pipefail
           if [[ "$BOOK_SNAPSHOT" == true && -n "$BOOK_ID" || "$BOOK_SNAPSHOT" != true && -z "$BOOK_ID" ]]; then
@@ -53,10 +43,7 @@ jobs:
           status=0
           git ls-remote --exit-code origin "$catalog_ref" || status=$?
           case "$status" in
-            0)
-              git fetch --depth=1 origin "$catalog_ref"
-              git worktree add --detach "$output" FETCH_HEAD
-              ;;
+            0) echo 'Catalog already exists'; exit 0 ;;
             2)
               git worktree add --detach "$output" HEAD
               git -C "$output" switch --orphan book-catalog
