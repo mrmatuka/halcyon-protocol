@@ -75,6 +75,7 @@ export function Platform() {
   const [startupView, setStartupView] = useState(readStartupView);
   const [shelfLayout, setShelfLayout] = useState(() => readShelfLayout(playerStorage.getItem(shelfLayoutKey)));
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [shelfLayoutPickerOpen, setShelfLayoutPickerOpen] = useState(false);
   const previousScroll = useRef(0);
   const returnFromSettings = useRef(false);
   const [welcomeOpen, setWelcomeOpen] = useState(() => playerStorage.getItem(localeKey) === null);
@@ -193,6 +194,7 @@ export function Platform() {
 
   function navigate(next: Section) {
     setSection(next);
+    setShelfLayoutPickerOpen(false);
     setSettingsOpen(false);
     setGenresOpen(false);
     setJournalOpen(false);
@@ -210,6 +212,8 @@ export function Platform() {
       const dialog = dialogs[dialogs.length - 1];
       if (dialog) {
         dialog.close();
+      } else if (shelfLayoutPickerOpen) {
+        setShelfLayoutPickerOpen(false);
       } else if (settingsOpen) {
         const choices = document.querySelector<HTMLDetailsElement>('.settings-startup[open]');
         if (choices) {
@@ -237,7 +241,7 @@ export function Platform() {
 
     window.addEventListener('kalandpolc:android-back', handleBack);
     return () => window.removeEventListener('kalandpolc:android-back', handleBack);
-  }, [adventure, bookDetails, busy, genresOpen, searchOpen, section, settingsOpen]);
+  }, [adventure, bookDetails, busy, genresOpen, searchOpen, section, settingsOpen, shelfLayoutPickerOpen]);
 
   useEffect(() => {
     let active = true;
@@ -423,6 +427,9 @@ export function Platform() {
           onStartupView={setStartupView}
           shelfLayout={shelfLayout}
           onShelfLayout={setShelfLayout}
+          shelfLayoutPickerOpen={shelfLayoutPickerOpen}
+          onOpenShelfLayout={() => setShelfLayoutPickerOpen(true)}
+          onCloseShelfLayout={() => setShelfLayoutPickerOpen(false)}
           onLocale={setLocale}
           readingStyle={readingStyle}
           onReadingStyle={setReadingStyle}
