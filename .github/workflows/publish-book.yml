@@ -1,69 +1,72 @@
-name: Seed the initial Android book catalog
-
+name: Verify the live Android starter catalog
 on:
   push:
     branches: [ops/bootstrap-book-catalog]
     paths: [.github/workflows/publish-book.yml]
-
 permissions:
-  contents: write
-
-concurrency:
-  group: book-catalog-publication
-  cancel-in-progress: false
-
+  contents: read
 jobs:
-  publish:
-    if: github.ref == 'refs/heads/ops/bootstrap-book-catalog'
+  verify-live:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 26a4d573677be08c9fb0d962ba117aae6dcf61f7
+          ref: 96d97ba09aad2e14f3fc5f1deab6e47826f6af85
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
       - run: npm ci
-      - name: Validate and publish
-        env:
-          BOOK_ID: ''
-          BOOK_SNAPSHOT: 'true'
-          BOOK_MIN_ENGINE: '1'
+      - run: npx playwright install --with-deps chromium
+      - name: Test the actual published catalog
         run: |
           set -euo pipefail
-          if [[ "$BOOK_SNAPSHOT" == true && -n "$BOOK_ID" || "$BOOK_SNAPSHOT" != true && -z "$BOOK_ID" ]]; then
-            echo 'Choose either one book directory or the Android APK snapshot.' >&2
-            exit 1
-          fi
-          catalog_ref=refs/heads/book-catalog
-          output=$(mktemp -d)
-          trap 'git worktree remove --force "$output"' EXIT
-          status=0
-          git ls-remote --exit-code origin "$catalog_ref" || status=$?
-          case "$status" in
-            0) echo 'Catalog already exists'; exit 0 ;;
-            2)
-              git worktree add --detach "$output" HEAD
-              git -C "$output" switch --orphan book-catalog
-              ;;
-            *) exit "$status" ;;
-          esac
+          sed -i 's|https://catalog.example.test/|https://raw.githubusercontent.com/mrmatuka/halcyon-protocol/refs/heads/book-catalog/|' playwright.android-content.config.ts
+          cat > tests/android-content/live-starter.spec.ts <<'TS'
+          import { expect, test } from '@playwright/test';
+          import { readFile } from 'node:fs/promises';
+          import { bookCatalogSchema, bookPackagePath } from '../../src/platform/bookRelease';
 
-          if [[ "$BOOK_SNAPSHOT" == true ]]; then
-            node --import tsx tools/publish-book.ts --snapshot "$output"
-            publication='Android APK snapshot'
-          else
-            node --import tsx tools/publish-book.ts "$BOOK_ID" "$output" "$BOOK_MIN_ENGINE"
-            publication="$BOOK_ID"
-          fi
-          git -C "$output" add catalog.json books/
-          if git -C "$output" diff --cached --quiet; then
-            echo 'These editions are already published.'
-            exit 0
-          fi
-          git -C "$output" -c user.name='github-actions[bot]' \
-            -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
-            commit -m "Publish books: $publication"
-          git -C "$output" push origin "HEAD:$catalog_ref"
+          test('opens the actual public catalog with one built-in book and three downloads', async ({ page, request }) => {
+            test.setTimeout(180_000);
+            const base = 'https://raw.githubusercontent.com/mrmatuka/halcyon-protocol/refs/heads/book-catalog/';
+            const response = await request.get(base + 'catalog.json');
+            expect(response.ok()).toBe(true);
+            const actual = bookCatalogSchema.parse(await response.json());
+            const snapshot = JSON.parse(await readFile('content/android-catalog-books.json', 'utf8'));
+            const local = JSON.parse(await readFile('content/android-books.json', 'utf8'));
+            const titles = Object.entries(snapshot.books).filter(([id]) => !Object.hasOwn(local.books, id)).map(([id, digest]) => {
+              const release = actual.books[id].find((item) => item.contentVersion === digest);
+              if (!release) throw new Error('Public edition missing: ' + id);
+              return release;
+            });
+            const abort = route => route.abort('internetdisconnected');
+            await page.route(base + '**', abort);
+            await page.goto('/');
+            await page.getByRole('button', { name: 'Irány a Kalandpolc', exact: true }).click();
+            await expect(page.getByRole('article')).toHaveCount(1);
+            await expect(page.getByRole('heading', { name: 'Csendes Jel', exact: true })).toBeVisible();
+
+            await page.unroute(base + '**', abort);
+            await page.reload();
+            await expect(page.getByRole('article')).toHaveCount(4, { timeout: 25_000 });
+            const shelf = page.getByRole('navigation').getByRole('button', { name: 'Kalandpolc', exact: true });
+            const open = name => page.getByRole('article').filter({ hasText: name }).getByRole('button', { name: 'Kaland megnyitása', exact: true }).click();
+            for (const release of titles) {
+              const received = page.waitForResponse(base + bookPackagePath(release));
+              await open(release.manifest.title.hu);
+              expect((await received).ok()).toBe(true);
+              await expect(page.getByText('Offline elérhető', { exact: true })).toBeVisible({ timeout: 30_000 });
+              await shelf.click();
+            }
+            await page.route(base + '**', abort);
+            await page.reload();
+            await open('A ködlámpás őre');
+            await page.getByRole('button', { name: 'Új játék', exact: true }).click();
+            await page.getByRole('button', { name: 'Kaland indítása', exact: true }).click();
+            await expect(page.locator('#scene-heading')).toBeVisible();
+          });
+          TS
+          npx playwright test -c playwright.android-content.config.ts live-starter.spec.ts
