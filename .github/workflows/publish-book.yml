@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 96d97ba09aad2e14f3fc5f1deab6e47826f6af85
+          ref: a3909779e1936166b2e05a0f8892576b8bfa4143
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
@@ -55,8 +55,9 @@ jobs:
             const shelf = page.getByRole('navigation').getByRole('button', { name: 'Kalandpolc', exact: true });
             const open = name => page.getByRole('article').filter({ hasText: name }).getByRole('button', { name: 'Kaland megnyitása', exact: true }).click();
             for (const release of titles) {
-              const received = page.waitForResponse(base + bookPackagePath(release));
               await open(release.manifest.title.hu);
+              const received = page.waitForResponse(base + bookPackagePath(release));
+              await page.getByRole('button', { name: 'Letöltés', exact: true }).click();
               expect((await received).ok()).toBe(true);
               await expect(page.getByText('Offline elérhető', { exact: true })).toBeVisible({ timeout: 30_000 });
               await shelf.click();
