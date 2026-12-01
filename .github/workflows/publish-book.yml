@@ -8,7 +8,7 @@ on:
         required: false
         type: string
       snapshot:
-        description: Publish exactly the books in the Android APK snapshot
+        description: Publish the initial Android book catalog
         type: boolean
         default: false
       min-engine:
@@ -44,7 +44,7 @@ jobs:
         run: |
           set -euo pipefail
           if [[ "$BOOK_SNAPSHOT" == true && -n "$BOOK_ID" || "$BOOK_SNAPSHOT" != true && -z "$BOOK_ID" ]]; then
-            echo 'Choose either one book directory or the Android APK snapshot.' >&2
+            echo 'Choose either one book directory or the initial Android book catalog.' >&2
             exit 1
           fi
           catalog_ref=refs/heads/book-catalog
@@ -66,7 +66,7 @@ jobs:
 
           if [[ "$BOOK_SNAPSHOT" == true ]]; then
             node --import tsx tools/publish-book.ts --snapshot "$output"
-            publication='Android APK snapshot'
+            publication='Initial Android book catalog'
           else
             node --import tsx tools/publish-book.ts "$BOOK_ID" "$output" "$BOOK_MIN_ENGINE"
             publication="$BOOK_ID"

@@ -8,13 +8,13 @@ The Android app reads the public catalog from the repository’s `book-catalog` 
 2. Run **Publish book catalog** on `main` in GitHub Actions with the folder name and minimum book engine version. The current engine version is 1.
 3. Check the resulting `book-catalog` commit. The immutable package and cover become visible together with the catalog entry. An identical rerun keeps the public catalog unchanged.
 
-For the initial catalog, run **Publish book catalog** on `main` with **Publish exactly the books in the Android APK snapshot** enabled and the book directory empty. The job checks each package against `content/android-books.json` before updating the index, then pushes the entire snapshot in one commit. Repeating the run with the same snapshot keeps the catalog unchanged.
+For the initial catalog, run **Publish book catalog** on `main` with **Publish the initial Android book catalog** enabled and the book directory empty. The job checks each package against `content/android-catalog-books.json` before updating the index, then pushes the entire snapshot in one commit. Repeating the run with the same snapshot keeps the catalog unchanged.
 
 A local publication rehearsal can write to a scratch directory with `node --import tsx tools/publish-book.ts <book-id> <scratch-dir> 1`.
 
 ## Prepare an APK snapshot
 
-Select the published book IDs at the release source commit. Run `node --import tsx tools/prepare-android-books.ts --snapshot <book-id> ...` and commit `content/android-books.json` with that source. Compare the digests with the published catalog before creating the release tag. The initial prototype snapshot selects the four existing built-in books.
+Select the published book IDs at the release source commit. Run `node --import tsx tools/prepare-android-books.ts --snapshot <book-id> ...` and commit `content/android-books.json` with that source. Compare the digests with the published catalog before creating the release tag. The APK snapshot contains only Csendes Jel (Silent Signal). The other three starter titles ship through the catalog. The catalog also records the bundled edition of Silent Signal so future compatible editions can supersede it.
 
 `npm run android:sync` verifies the snapshot and copies the selected editions to Capacitor. A digest mismatch stops the build so the release source can be corrected explicitly.
 

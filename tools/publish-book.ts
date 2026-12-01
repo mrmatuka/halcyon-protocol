@@ -1,15 +1,15 @@
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { bookEngineVersion, bookIdSchema } from '../src/platform/bookRelease';
-import { androidBookSnapshotPath, publishBook, publishBookSnapshot } from './lib/bookPublication';
+import { publishBook, publishBookSnapshot } from './lib/bookPublication';
 
 const [id, output, engine] = process.argv.slice(2);
 if (!id || !output)
   throw new Error('Usage: publish-book.ts <book-id|--snapshot> <output> [min-engine-version]');
 
 if (id === '--snapshot') {
-  if (engine !== undefined) throw new Error('The APK snapshot uses the current book engine.');
-  const snapshot = JSON.parse(await readFile(androidBookSnapshotPath, 'utf8'));
+  if (engine !== undefined) throw new Error('The catalog snapshot uses the current book engine.');
+  const snapshot = JSON.parse(await readFile('content/android-catalog-books.json', 'utf8'));
   for (const { manifest, contentVersion } of await publishBookSnapshot(
     'adventures',
     output,
