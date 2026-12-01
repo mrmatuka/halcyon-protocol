@@ -98,6 +98,7 @@ export function Platform() {
   });
   const [imported, setImported] = useState<Adventure[]>([]);
   const [active, setActive] = useState<ActiveAdventure>();
+  const [bookDetails, setBookDetails] = useState<CatalogEntry>();
   const [archived, setArchived] = useState<ArchivedBook[]>([]);
   const [remoteCatalog, setRemoteCatalog] = useState<BookCatalog>({ version: 1, books: {} });
   const [createFor, setCreateFor] = useState<ActiveAdventure>();
@@ -182,6 +183,7 @@ export function Platform() {
     setJournalOpen(false);
     setCreateFor(undefined);
     setActive(undefined);
+    setBookDetails(undefined);
     setEditing(undefined);
     setNotice('');
     setError('');
@@ -197,6 +199,11 @@ export function Platform() {
       } else if (settingsOpen) {
         setSettingsOpen(false);
         settingsButton.current?.focus();
+      } else if (bookDetails) {
+        if (!busy) {
+          setBookDetails(undefined);
+          setError('');
+        }
       } else if (adventure) {
         const back = document.querySelector<HTMLButtonElement>('button[data-android-back]');
         if (back) back.click();
@@ -217,7 +224,7 @@ export function Platform() {
 
     window.addEventListener('kalandpolc:android-back', handleBack);
     return () => window.removeEventListener('kalandpolc:android-back', handleBack);
-  }, [adventure, createFor, genresOpen, searchOpen, section, settingsOpen]);
+  }, [adventure, bookDetails, busy, createFor, genresOpen, searchOpen, section, settingsOpen]);
 
   useEffect(() => {
     let active = true;
@@ -325,6 +332,11 @@ export function Platform() {
     setBusy(true);
     setError('');
     try {
+      if (androidBuild && action === 'play' && !slot && !bookDetails && !entry.builtIn
+        && entry.offlineAvailable && !(await entry.offlineAvailable().catch(() => false))) {
+        setBookDetails(entry);
+        return;
+      }
       const adventure = await entry.load();
       if (action === 'play') {
         if (androidBuild && entry.builtIn) {
@@ -333,10 +345,13 @@ export function Platform() {
         }
         setSettingsOpen(false);
         setJournalOpen(false);
+        setBookDetails(undefined);
         setActive({ adventure, slot, entry });
       } else setEditing({ adventure, builtIn: entry.builtIn });
     } catch (err) {
-      setError(String(err));
+      setError(bookDetails
+        ? (isHu ? 'A könyv letöltése nem sikerült. Próbáld újra.' : 'The book could not be downloaded. Try again.')
+        : String(err));
     } finally {
       setBusy(false);
     }
@@ -594,7 +609,29 @@ export function Platform() {
             )}
           </main>
         )}
-        {!adventure && section === 'shelf' && (
+        {bookDetails && (
+          <div className="app-shell comic-adventure">
+            <main className="menu-screen">
+              <h1 className="menu-screen__title">{localizedLabel(bookDetails.manifest.title, locale)}</h1>
+              <p className="muted">{localizedLabel(bookDetails.manifest.genre, locale)} · {bookDetails.manifest.minutes} {isHu ? 'perc' : 'min'}</p>
+              <p className="menu-screen__subtitle">{localizedLabel(bookDetails.manifest.description, locale)}</p>
+              {bookDetails.manifest.contentNote && <p className="muted">{localizedLabel(bookDetails.manifest.contentNote, locale)}</p>}
+              {busy && <p role="status">{isHu ? 'Könyv letöltése…' : 'Downloading book…'}</p>}
+              {error && <p role="alert" className="error-text">{error}</p>}
+              <div className="menu-screen__actions">
+                <button type="button" className="btn btn--primary" disabled={busy}
+                  onClick={() => void openAdventure(bookDetails, 'play')}>
+                  {isHu ? 'Letöltés' : 'Download'}
+                </button>
+                <button type="button" className="btn btn--secondary" disabled={busy}
+                  onClick={() => navigate('shelf')}>
+                  {isHu ? 'Vissza a Kalandpolcra' : 'Back to Adventure Shelf'}
+                </button>
+              </div>
+            </main>
+          </div>
+        )}
+        {!adventure && !bookDetails && section === 'shelf' && (
           <main className="app-shell bookshelf">
             <div className="bookshelf-heading">
               <div className="bookshelf-toolbar">

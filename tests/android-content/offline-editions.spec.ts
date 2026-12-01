@@ -52,8 +52,14 @@ test('downloads a published book and continues its earlier edition while the cat
     await page.goto('/');
     await page.getByRole('button', { name: 'Irány a Kalandpolc', exact: true }).click();
     await openFromShelf(firstTitle);
-    await expect(page.getByRole('alert')).toContainText('Incomplete book download');
-    await openFromShelf(firstTitle);
+    await expect(page.getByRole('heading', { name: firstTitle, exact: true })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Új játék', exact: true })).toHaveCount(0);
+    const download = page.getByRole('button', { name: 'Letöltés', exact: true });
+    await expect(download).toBeVisible();
+    expect(interrupted).toBe(true);
+    await download.click();
+    await expect(page.getByRole('alert')).toContainText('A könyv letöltése nem sikerült.');
+    await download.click();
     await expect(page.getByText('Offline elérhető', { exact: true })).toBeVisible({
       timeout: 15000,
     });
@@ -61,6 +67,16 @@ test('downloads a published book and continues its earlier edition while the cat
     await page.getByRole('button', { name: 'Kaland indítása', exact: true }).click();
     await page.getByRole('button', { name: /Felfutsz a toronyba/ }).click();
     await expect(page.locator('#scene-heading')).toHaveText('A hideg lámpa');
+    await page
+      .getByRole('navigation')
+      .getByRole('button', { name: 'Folytatás', exact: true })
+      .click();
+    await expect(
+      page
+        .getByRole('article')
+        .filter({ hasText: firstTitle })
+        .getByText('Offline elérhető', { exact: true }),
+    ).toBeVisible();
 
     editions = [second.release, first.release];
     await page.reload();
@@ -142,6 +158,13 @@ test('ships only Silent Signal and downloads the other starter books from the ca
   await page.getByRole('button', { name: 'Irány a Kalandpolc', exact: true }).click();
   await expect(page.getByRole('article')).toHaveCount(1);
   await expect(page.getByRole('heading', { name: 'Csendes Jel', exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Kaland megnyitása', exact: true }).click();
+  await expect(page.getByText('Offline elérhető', { exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Letöltés', exact: true })).toHaveCount(0);
+  await page
+    .getByRole('navigation')
+    .getByRole('button', { name: 'Kalandpolc', exact: true })
+    .click();
 
   online = true;
   await page.reload();
@@ -154,6 +177,7 @@ test('ships only Silent Signal and downloads the other starter books from the ca
       .filter({ hasText: release.manifest.title.hu })
       .getByRole('button', { name: 'Kaland megnyitása', exact: true })
       .click();
+    await page.getByRole('button', { name: 'Letöltés', exact: true }).click();
     await expect(page.getByText('Offline elérhető', { exact: true })).toBeVisible({
       timeout: 15_000,
     });
