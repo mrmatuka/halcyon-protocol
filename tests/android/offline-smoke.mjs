@@ -102,16 +102,34 @@ try {
       maxBuffer: 16 * 1024 * 1024,
     });
     writeFileSync(join(evidenceDir, name + ".png"), png);
-    const report = process.argv.includes("--resume")
-      ? "webview-relaunch.json"
-      : "webview-layout.json";
+    const report = process.argv.some((argument) => argument.startsWith("--upgrade-"))
+      ? name + ".json"
+      : process.argv.includes("--resume")
+        ? "webview-relaunch.json"
+        : "webview-layout.json";
     writeFileSync(
       join(evidenceDir, report),
       JSON.stringify(measurements, null, 2),
     );
   };
 
-  if (process.argv.includes("--resume")) {
+  if (process.argv.includes("--upgrade-start")) {
+    await click("dialog button", "Irány a Kalandpolc");
+    await count("article", null, 4);
+    await openBook("A ködlámpás őre");
+    await startGame();
+    await click("main button", "Felfutsz a toronyba");
+    await count("#scene-heading", "A hideg lámpa");
+    await capture("apk-frissites-elott");
+  } else if (process.argv.includes("--upgrade-resume")) {
+    await count("main.comic-resume");
+    await click("nav button", "Kalandpolc");
+    await count("article", null, 3);
+    await click("nav button", "Folytatás");
+    await click("main button", "Folytatás – A ködlámpás őre");
+    await count("#scene-heading", "A hideg lámpa");
+    await capture("apk-frissites-utan");
+  } else if (process.argv.includes("--resume")) {
     await count("main.comic-resume");
     await capture("folytatas-app-ujrainditas");
     await click("main button", "Folytatás – A ködlámpás őre");

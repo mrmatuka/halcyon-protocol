@@ -3,8 +3,21 @@ set -euo pipefail
 
 app=hu.kalandpolc.signingtest
 dir=android-signing-test
+export ANDROID_QA_DIR=android-qa
+mkdir -p "$ANDROID_QA_DIR"
+source tests/android/emulator-webview.sh
+adb shell cmd connectivity airplane-mode enable
+adb shell svc wifi disable
+trap 'adb forward --remove tcp:9222 >/dev/null 2>&1 || true; adb shell cmd connectivity airplane-mode disable' EXIT
+
 adb install "$dir/initial.apk"
+launch_webview "$app"
+node tests/android/offline-smoke.mjs --upgrade-start
+adb shell am force-stop "$app"
 adb install -r "$dir/upgraded.apk"
+launch_webview "$app"
+node tests/android/offline-smoke.mjs --upgrade-resume
+adb shell cmd connectivity airplane-mode disable
 adb shell dumpsys package "$app" | grep -F 'versionCode=1000001 '
 
 expect_rejection() {
