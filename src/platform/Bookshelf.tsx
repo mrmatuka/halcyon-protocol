@@ -1,4 +1,5 @@
-import { useRef, useState, type UIEvent } from 'react';
+import { useEffect, useRef, useState, type UIEvent } from 'react';
+import { ComicIcon } from '../ui/components/ComicIcon';
 import { localizedLabel } from './adventure';
 import type { CatalogEntry } from './catalog';
 import { useLanguage } from './language';
@@ -21,6 +22,21 @@ function AdventureCard({
 }) {
   const { manifest, coverUrl } = adventure;
   const { locale, t } = useLanguage();
+  const [downloadableEdition, setDownloadableEdition] = useState<CatalogEntry>();
+  const showDownloadIcon = downloadableEdition === adventure;
+  const titleId = `book-${manifest.id}`;
+  const downloadId = `book-download-${manifest.id}`;
+  const downloadLabel = t('Letölthető a katalógusból', 'Available to download from the catalog');
+
+  useEffect(() => {
+    if (adventure.builtIn || !adventure.offlineAvailable) return;
+    let active = true;
+    void adventure.offlineAvailable().catch(() => false).then((downloaded) => {
+      if (active) setDownloadableEdition(downloaded ? undefined : adventure);
+    });
+    return () => { active = false; };
+  }, [adventure]);
+
   const difficulty = {
     easy: t('Könnyű', 'Easy'),
     normal: t('Normál', 'Normal'),
@@ -34,13 +50,23 @@ function AdventureCard({
         type="button"
         className="book-cover"
         aria-label={t('Kaland megnyitása', 'Open adventure')}
-        aria-describedby={`book-${manifest.id}`}
+        aria-describedby={showDownloadIcon ? `${titleId} ${downloadId}` : titleId}
         onClick={onPlay}
       >
         <BookArt coverUrl={coverUrl} title={title} />
+        {showDownloadIcon && (
+          <span
+            id={downloadId}
+            className="book-cover__download"
+            role="img"
+            aria-label={downloadLabel}
+          >
+            <ComicIcon name="download" />
+          </span>
+        )}
       </button>
       <div className="book-card__caption">
-        <h2 id={`book-${manifest.id}`} title={title}>{title}</h2>
+        <h2 id={titleId} title={title}>{title}</h2>
         <p className="book-card__genre" title={genre}>{genre}</p>
         <p>{difficulty[manifest.difficulty]} · {manifest.minutes} {t('perc', 'min')}</p>
       </div>

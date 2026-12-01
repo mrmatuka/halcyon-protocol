@@ -129,6 +129,7 @@ test('restores a bundled edition from local archives after it leaves the APK sna
 test('ships only Silent Signal and downloads the other starter books from the catalog', async ({
   page,
 }) => {
+  await page.setViewportSize({ width: 360, height: 760 });
   const snapshot = JSON.parse(await readFile('content/android-catalog-books.json', 'utf8'));
   const published = await Promise.all(
     Object.entries(snapshot.books).map(async ([id, digest]) => {
@@ -169,14 +170,19 @@ test('ships only Silent Signal and downloads the other starter books from the ca
   online = true;
   await page.reload();
   await expect(page.getByRole('article')).toHaveCount(4);
+  const downloadable = page.getByRole('img', { name: 'Letölthető a katalógusból', exact: true });
+  await expect(downloadable).toHaveCount(3);
+  await expect(
+    page.getByRole('article').filter({ hasText: 'Csendes Jel' }).locator(downloadable),
+  ).toHaveCount(0);
   for (const { release } of published.filter(
     ({ release }) => release.manifest.id !== 'csendes-jel',
   )) {
-    await page
-      .getByRole('article')
-      .filter({ hasText: release.manifest.title.hu })
-      .getByRole('button', { name: 'Kaland megnyitása', exact: true })
-      .click();
+    const card = page.getByRole('article').filter({ hasText: release.manifest.title.hu });
+    const cover = card.getByRole('button', { name: 'Kaland megnyitása', exact: true });
+    await expect(cover.locator(downloadable)).toBeVisible();
+    await expect(cover).toHaveAccessibleDescription(/Letölthető a katalógusból/);
+    await cover.click();
     await page.getByRole('button', { name: 'Letöltés', exact: true }).click();
     await expect(page.getByText('Offline elérhető', { exact: true })).toBeVisible({
       timeout: 15_000,
@@ -185,6 +191,8 @@ test('ships only Silent Signal and downloads the other starter books from the ca
       .getByRole('navigation')
       .getByRole('button', { name: 'Kalandpolc', exact: true })
       .click();
+    await expect(card).toBeVisible();
+    await expect(card.locator(downloadable)).toHaveCount(0);
   }
   expect([...downloaded].sort()).toEqual([
     'haromszor-ellopott-ora',
@@ -201,4 +209,16 @@ test('ships only Silent Signal and downloads the other starter books from the ca
     .getByRole('button', { name: 'Kaland megnyitása', exact: true })
     .click();
   await expect(page.getByText('Offline elérhető', { exact: true })).toBeVisible();
+
+  await page.getByRole('button', { name: 'Beállítások', exact: true }).click();
+  await page.getByRole('button', { name: 'Súgó', exact: true }).click();
+  const help = page.getByRole('dialog', { name: 'Súgó' });
+  await help.getByText('Kaland keresése és indítása', { exact: true }).click();
+  await expect(help.getByText(/borító jobb felső sarkában lévő letöltés ikon/)).toBeVisible();
+  await help.getByRole('button', { name: 'Bezárás' }).click();
+  await page.getByLabel('Nyelv').selectOption('en');
+  await page.getByRole('button', { name: 'Help', exact: true }).click();
+  const englishHelp = page.getByRole('dialog', { name: 'Help' });
+  await englishHelp.getByText('Finding and starting an adventure', { exact: true }).click();
+  await expect(englishHelp.getByText(/download icon in the top-right corner/)).toBeVisible();
 });
