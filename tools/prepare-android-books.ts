@@ -1,16 +1,11 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { z } from 'zod';
-import { bookDigestSchema, bookIdSchema } from '../src/platform/bookRelease';
-import { buildBookRelease } from './lib/bookPublication';
-
-const snapshotPath = 'content/android-books.json';
-const snapshotSchema = z
-  .strictObject({
-    version: z.literal(1),
-    books: z.record(bookIdSchema, bookDigestSchema),
-  })
-  .refine(({ books }) => Object.keys(books).length > 0);
+import { bookIdSchema } from '../src/platform/bookRelease';
+import {
+  androidBookSnapshotPath as snapshotPath,
+  androidBookSnapshotSchema as snapshotSchema,
+  buildBookRelease,
+} from './lib/bookPublication';
 
 const [command, ...ids] = process.argv.slice(2);
 if (command && command !== '--snapshot') throw new Error('Expected --snapshot <book IDs>.');

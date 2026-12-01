@@ -9,7 +9,11 @@ import {
   bookPackagePath,
   newestCompatibleBook,
 } from '../../src/platform/bookRelease';
-import { buildBookRelease, publishBook } from '../../tools/lib/bookPublication';
+import {
+  buildBookRelease,
+  publishBook,
+  publishBookSnapshot,
+} from '../../tools/lib/bookPublication';
 
 it('keeps previous editions and advances the catalog only after all assets are published', async () => {
   const root = await mkdtemp(join(tmpdir(), 'kalandpolc-publish-'));
@@ -51,6 +55,47 @@ it('keeps previous editions and advances the catalog only after all assets are p
     await mkdir(join(output, coverPath), { recursive: true });
     await expect(publishBook(source, output, id, 2)).rejects.toThrow();
     expect(await readFile(index, 'utf8')).toBe(secondIndex);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+}, 20_000);
+
+it('publishes the whole APK snapshot only when every edition matches', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'kalandpolc-publish-snapshot-'));
+  const output = join(root, 'published');
+  const index = join(output, 'catalog.json');
+  try {
+    const ids = ['csendes-jel', 'lantern-keeper'];
+    const books = Object.fromEntries(
+      await Promise.all(
+        ids.map(async (id) => {
+          const { release } = await buildBookRelease(resolve('adventures', id), id);
+          return [id, release.contentVersion];
+        }),
+      ),
+    );
+
+    await expect(
+      publishBookSnapshot('adventures', output, {
+        version: 1,
+        books: { ...books, 'lantern-keeper': '0'.repeat(64) },
+      }),
+    ).rejects.toThrow('APK snapshot differs from the selected edition of lantern-keeper');
+    await expect(readFile(index)).rejects.toMatchObject({ code: 'ENOENT' });
+
+    const snapshot = { version: 1, books };
+    await publishBookSnapshot('adventures', output, snapshot);
+    const first = await readFile(index, 'utf8');
+    const catalog = bookCatalogSchema.parse(JSON.parse(first));
+    expect(Object.keys(catalog.books)).toEqual(ids);
+    for (const id of ids) {
+      expect(catalog.books[id][0].contentVersion).toBe(books[id]);
+      expect((await readFile(join(output, bookPackagePath(catalog.books[id][0])))).length).toBe(
+        catalog.books[id][0].byteLength,
+      );
+    }
+    await publishBookSnapshot('adventures', output, snapshot);
+    expect(await readFile(index, 'utf8')).toBe(first);
   } finally {
     await rm(root, { recursive: true, force: true });
   }

@@ -4,9 +4,13 @@ on:
   workflow_dispatch:
     inputs:
       book:
-        description: Directory under adventures
-        required: true
+        description: Directory under adventures (single-book publication)
+        required: false
         type: string
+      snapshot:
+        description: Publish exactly the books in the Android APK snapshot
+        type: boolean
+        default: false
       min-engine:
         description: Minimum book engine version
         required: true
@@ -35,9 +39,14 @@ jobs:
       - name: Validate and publish
         env:
           BOOK_ID: ${{ inputs.book }}
+          BOOK_SNAPSHOT: ${{ inputs.snapshot }}
           BOOK_MIN_ENGINE: ${{ inputs.min-engine }}
         run: |
           set -euo pipefail
+          if [[ "$BOOK_SNAPSHOT" == true && -n "$BOOK_ID" || "$BOOK_SNAPSHOT" != true && -z "$BOOK_ID" ]]; then
+            echo 'Choose either one book directory or the Android APK snapshot.' >&2
+            exit 1
+          fi
           catalog_ref=refs/heads/book-catalog
           output=$(mktemp -d)
           trap 'git worktree remove --force "$output"' EXIT
@@ -55,13 +64,19 @@ jobs:
             *) exit "$status" ;;
           esac
 
-          node --import tsx tools/publish-book.ts "$BOOK_ID" "$output" "$BOOK_MIN_ENGINE"
+          if [[ "$BOOK_SNAPSHOT" == true ]]; then
+            node --import tsx tools/publish-book.ts --snapshot "$output"
+            publication='Android APK snapshot'
+          else
+            node --import tsx tools/publish-book.ts "$BOOK_ID" "$output" "$BOOK_MIN_ENGINE"
+            publication="$BOOK_ID"
+          fi
           git -C "$output" add catalog.json books/
           if git -C "$output" diff --cached --quiet; then
-            echo 'This edition is already published.'
+            echo 'These editions are already published.'
             exit 0
           fi
           git -C "$output" -c user.name='github-actions[bot]' \
             -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
-            commit -m "Publish book: $BOOK_ID"
+            commit -m "Publish books: $publication"
           git -C "$output" push origin "HEAD:$catalog_ref"
