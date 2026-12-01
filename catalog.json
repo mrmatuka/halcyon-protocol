@@ -1,0 +1,228 @@
+{
+  "version": 1,
+  "books": {
+    "csendes-jel": [
+      {
+        "manifest": {
+          "version": 1,
+          "id": "csendes-jel",
+          "title": {
+            "hu": "Csendes Jel",
+            "en": "Silent Signal"
+          },
+          "description": {
+            "hu": "Négy hónapja néma egy kutatóállomás az Ébenholdon. A vészjel azonban még mindig szól.",
+            "en": "A research station on Ebony Moon has been silent for four months. Its distress beacon is still calling."
+          },
+          "genre": {
+            "hu": "Sci-fi horror",
+            "en": "Sci-fi horror"
+          },
+          "difficulty": "normal",
+          "minutes": 20,
+          "defaultLocale": "hu",
+          "statLabels": {
+            "reflex": {
+              "hu": "Reflex",
+              "en": "Reflex"
+            },
+            "technika": {
+              "hu": "Technika",
+              "en": "Technology"
+            },
+            "kitartas": {
+              "hu": "Kitartás",
+              "en": "Endurance"
+            },
+            "szerencse": {
+              "hu": "Szerencse",
+              "en": "Luck"
+            }
+          },
+          "theme": {
+            "background": "#0b121b",
+            "surface": "#121c29",
+            "accent": "#5cc8ff",
+            "text": "#e6eef7",
+            "font": "system"
+          },
+          "characterMode": "both",
+          "cover": "images/n01_leszallas.jpg"
+        },
+        "contentVersion": "e23469833c7c4cc91fba6ec7716462ec1b9022c00e5d597049e44f1139552f5f",
+        "minEngineVersion": 1,
+        "byteLength": 11470174,
+        "coverVersion": "475f15397b8d6db6f861b826139b87cfceeec4130d5c2d57f27cb5d2660ccc33"
+      }
+    ],
+    "haromszor-ellopott-ora": [
+      {
+        "manifest": {
+          "version": 1,
+          "id": "haromszor-ellopott-ora",
+          "title": {
+            "hu": "A Háromszor Ellopott Óra",
+            "en": "The Thrice-Stolen Watch"
+          },
+          "description": {
+            "hu": "Három korszak, egy budapesti bérpalota és egy lehetetlen lopás 1928-ban, 1979-ben és 2029-ben.",
+            "en": "Three eras, one Budapest tenement palace, and an impossible locked-room heist in 1928, 1979, and 2029."
+          },
+          "genre": {
+            "hu": "Időugrós nyomozós kaland",
+            "en": "Time-hopping mystery adventure"
+          },
+          "difficulty": "normal",
+          "minutes": 90,
+          "defaultLocale": "hu",
+          "statLabels": {
+            "esz": {
+              "hu": "Ész",
+              "en": "Wits"
+            },
+            "sarm": {
+              "hu": "Sárm",
+              "en": "Charm"
+            },
+            "ugyesseg": {
+              "hu": "Ügyesség",
+              "en": "Agility"
+            },
+            "idegek": {
+              "hu": "Idegek",
+              "en": "Nerve"
+            },
+            "szerencse": {
+              "hu": "Szerencse",
+              "en": "Luck"
+            }
+          },
+          "theme": {
+            "background": "#151118",
+            "surface": "#231c27",
+            "accent": "#e4b363",
+            "text": "#f4ede2",
+            "font": "serif"
+          },
+          "characterStatMap": {
+            "esz": "knowledge",
+            "sarm": "presence",
+            "ugyesseg": "agility",
+            "idegek": "resolve"
+          },
+          "characterMode": "both",
+          "cover": "images/cover.jpg"
+        },
+        "contentVersion": "b46e7a86f934870260a8586eeeba83b95bd0b88c9d91536b99e9d1226c8f84d6",
+        "minEngineVersion": 1,
+        "byteLength": 7213315,
+        "coverVersion": "34d7411a65fe6150df64945f0748c8d98a4123ac78221836eec1f2ec17c4b516"
+      }
+    ],
+    "lantern-keeper": [
+      {
+        "manifest": {
+          "version": 1,
+          "id": "lantern-keeper",
+          "title": {
+            "hu": "A ködlámpás őre",
+            "en": "The Lantern Keeper"
+          },
+          "description": {
+            "hu": "A torony kialszik, Lilla eltűnik. Keresd meg a húgodat és a halászokat a köd alá merült kikötőben.",
+            "en": "The lighthouse goes dark and Lilla vanishes. Search a drowned harbor for your sister and the missing fishermen."
+          },
+          "genre": {
+            "hu": "Misztikus fantasy",
+            "en": "Mystery fantasy"
+          },
+          "difficulty": "easy",
+          "minutes": 30,
+          "defaultLocale": "hu",
+          "statLabels": {
+            "figyelem": {
+              "hu": "Figyelem",
+              "en": "Awareness"
+            },
+            "batorsag": {
+              "hu": "Bátorság",
+              "en": "Courage"
+            }
+          },
+          "theme": {
+            "background": "#171a14",
+            "surface": "#292d21",
+            "accent": "#efce81",
+            "text": "#faf1d6",
+            "font": "serif"
+          },
+          "characterMode": "both",
+          "cover": "images/cover.webp"
+        },
+        "contentVersion": "a35d944453a768ddc618a696feab652f35680c0443d0cd77d9e7f13cb5021ea0",
+        "minEngineVersion": 1,
+        "byteLength": 13379967,
+        "coverVersion": "92f8bf3fe56118b6fb12bbc66354818f4eba4c4cc0850b1c18a47bef73186101"
+      }
+    ],
+    "orokolt-ejszaka": [
+      {
+        "manifest": {
+          "version": 1,
+          "id": "orokolt-ejszaka",
+          "title": {
+            "hu": "Örökölt éjszaka",
+            "en": "Inherited Night"
+          },
+          "description": {
+            "hu": "Egy eltűnt gyerek, egy harminc éve elárasztott falu és egy földönkívüli adás, amely válasznak veszi a halottak hangját. Felnőtteknek szóló kozmikus horror.",
+            "en": "A missing child, a village drowned thirty years ago, and an alien transmission that mistakes the voices of the dead for consent. Cosmic horror for mature audiences."
+          },
+          "genre": {
+            "hu": "Kozmikus horror · nyomozás",
+            "en": "Cosmic horror · investigation"
+          },
+          "contentNote": {
+            "hu": "Felnőtteknek · kozmikus horror és gyermek eltűnése",
+            "en": "Mature · cosmic horror and a missing child"
+          },
+          "difficulty": "normal",
+          "minutes": 150,
+          "defaultLocale": "hu",
+          "statLabels": {
+            "dedukcio": {
+              "hu": "Dedukció",
+              "en": "Deduction"
+            },
+            "jelenlet": {
+              "hu": "Lélekjelenlét",
+              "en": "Nerve"
+            },
+            "muszer": {
+              "hu": "Műszerismeret",
+              "en": "Instrumentation"
+            }
+          },
+          "theme": {
+            "background": "#11171b",
+            "surface": "#202c30",
+            "accent": "#e7bd89",
+            "text": "#eee9e0",
+            "font": "serif"
+          },
+          "characterStatMap": {
+            "dedukcio": "knowledge",
+            "jelenlet": "resolve",
+            "muszer": "agility"
+          },
+          "characterMode": "both",
+          "cover": "images/cover.webp"
+        },
+        "contentVersion": "8bae2a436289eab681fbf4549445f95b39d1686964538aa6f14daa40f277c70b",
+        "minEngineVersion": 1,
+        "byteLength": 5573402,
+        "coverVersion": "6bee48bb39f91b844739f2dd645c5e29d0b2ec1717e5b65a301083109aad26a9"
+      }
+    ]
+  }
+}
