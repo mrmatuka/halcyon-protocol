@@ -8,6 +8,7 @@ const drawings = {
   settings: <><path d="M10 3h4l1 3 3 .5 3 3-1.5 2.5L21 15l-3 3-3 .5-1 2.5h-4l-1-2.5-3-.5-3-3 1.5-3L3 9.5l3-3L9 6z" /><circle cx="12" cy="12" r="3" /></>,
   filter: <><path d="M4 6h16M6 12h12m-9 6h6" /><circle cx="8" cy="6" r="1.5" fill="currentColor" /><circle cx="15" cy="12" r="1.5" fill="currentColor" /></>,
   search: <><circle cx="10" cy="10" r="6" /><path d="m15 15 5 5" /></>,
+  download: <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" />,
   play: <path d="m7 4 14 8-14 8z" fill="currentColor" />,
   back: <path d="m14 5-7 7 7 7" />,
   next: <path d="m9 5 7 7-7 7" />,
