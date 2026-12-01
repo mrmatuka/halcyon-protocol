@@ -1,0 +1,67 @@
+name: Publish book catalog
+
+on:
+  workflow_dispatch:
+    inputs:
+      book:
+        description: Directory under adventures
+        required: true
+        type: string
+      min-engine:
+        description: Minimum book engine version
+        required: true
+        default: '1'
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: book-catalog-publication
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Validate and publish
+        env:
+          BOOK_ID: ${{ inputs.book }}
+          BOOK_MIN_ENGINE: ${{ inputs.min-engine }}
+        run: |
+          set -euo pipefail
+          catalog_ref=refs/heads/book-catalog
+          output=$(mktemp -d)
+          trap 'git worktree remove --force "$output"' EXIT
+          status=0
+          git ls-remote --exit-code origin "$catalog_ref" || status=$?
+          case "$status" in
+            0)
+              git fetch --depth=1 origin "$catalog_ref"
+              git worktree add --detach "$output" FETCH_HEAD
+              ;;
+            2)
+              git worktree add --detach "$output" HEAD
+              git -C "$output" switch --orphan book-catalog
+              ;;
+            *) exit "$status" ;;
+          esac
+
+          node --import tsx tools/publish-book.ts "$BOOK_ID" "$output" "$BOOK_MIN_ENGINE"
+          git -C "$output" add catalog.json books/
+          if git -C "$output" diff --cached --quiet; then
+            echo 'This edition is already published.'
+            exit 0
+          fi
+          git -C "$output" -c user.name='github-actions[bot]' \
+            -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -m "Publish book: $BOOK_ID"
+          git -C "$output" push origin "HEAD:$catalog_ref"

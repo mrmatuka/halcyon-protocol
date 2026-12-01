@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { createInitialState, applyChoice } from '../../src/engine/engine';
 import { createRng } from '../../src/engine/rng';
 import { serializeGame, deserializeGame } from '../../src/engine/serialization';
+import reference from '../fixtures/android-engine-reference.json';
 import { sampleHeroes, sampleItems, sampleStory } from '../fixtures/sampleContent';
 
 const content = { heroes: sampleHeroes, items: sampleItems, story: sampleStory };
@@ -39,4 +40,28 @@ describe('F3.9 – determinisztikus replay', () => {
     expect(step2.rng).toBe(full.rng);
     expect(step2.checkResult?.total).toBe(full.rolls[0]);
   });
+});
+
+it('megőrzi az Android-port platformfüggetlen játékmotor-referenciáját', () => {
+  const [first, second] = reference.choices;
+  const step = applyChoice(
+    content,
+    createInitialState(content, reference.heroId),
+    first,
+    createRng(reference.seed),
+  );
+  const saved = serializeGame(step.state, step.rng);
+  expect(JSON.parse(saved)).toEqual(reference.saveAfterFirstChoice);
+
+  const restored = deserializeGame(saved);
+  const end = applyChoice(content, restored.state, second, restored.rng);
+  expect({
+    nodeId: end.state.nodeId,
+    endingId: end.state.endingId,
+    health: end.state.stats.eletero,
+    items: end.state.items,
+    dice: end.checkResult?.dice,
+    total: end.checkResult?.total,
+    rng: end.rng,
+  }).toEqual(reference.expectedAfterResume);
 });

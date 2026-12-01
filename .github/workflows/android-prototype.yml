@@ -1,0 +1,57 @@
+name: Android prototype
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  prototype:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+      - run: npm ci
+      - run: npm run android:sync
+        env:
+          VITE_BOOK_CATALOG_URL: https://raw.githubusercontent.com/${{ github.repository }}/refs/heads/book-catalog/
+      - name: Build debug APK
+        working-directory: android
+        run: bash gradlew :app:assembleDebug -PsideBySideQa
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kalandpolc-android-side-by-side
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+      - name: Build signed update fixtures
+        run: bash tests/android/build-signing-fixtures.sh
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Run the offline Android 13 smoke test
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 33
+          arch: x86_64
+          disable-animations: true
+          script: bash tests/android/run-offline-smoke.sh hu.kalandpolc.prototype.qa && bash tests/android/check-signing-fixtures.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kalandpolc-android-qa
+          path: android-qa/

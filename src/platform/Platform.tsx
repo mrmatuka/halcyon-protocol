@@ -1,3 +1,5 @@
+import { androidBuild } from './environment';
+import { AndroidUpdates } from './AndroidUpdates';
 import { playerStorage } from '../persistence/playerStorage';
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { BackupPanel } from './BackupPanel';
@@ -17,19 +19,27 @@ import {
 import { ALL_SLOT_IDS, type SlotId } from '../persistence/saveRepository';
 import { localizedContent, localizedLabel, type Adventure, type Locale } from './adventure';
 import { builtInCatalog, importedCatalogEntry, type CatalogEntry } from './catalog';
+import { readAndroidBookCatalog, releasedBooks, remoteBooks } from './remoteBooks';
+import { bookEngineVersion, type BookCatalog } from './bookRelease';
+import { archiveBundledBook, archivedBookEntry, remoteEditionOfBundledBook } from './bundledBooks';
+import { remoteBookStorage, type ArchivedBook } from './remoteBookStorage';
 import { AdventureEditor } from './AdventureEditor';
 import { HelpGuide } from './HelpGuide';
 import { WelcomeDialog } from './WelcomeDialog';
 import { brandName } from './brand';
 import { Language } from './language';
 import { listImportedAdventures, importAdventure, saveImportedAdventure } from './packages';
-import { adventureSaves, migrateSilentSignalSaves } from './saves';
+import { adventureSaves, migrateBundledBookSaves, migrateSilentSignalSaves } from './saves';
 import authoringGuide from '../../docs/adventure-authoring.md?url';
 import comicShore from './comic-shore.webp';
 import './platform.css';
 import './comic.css';
 
 const builtIn = builtInCatalog();
+const catalogUrl = import.meta.env.VITE_BOOK_CATALOG_URL as string | undefined;
+const remote = androidBuild && catalogUrl ? remoteBooks(catalogUrl) : undefined;
+const bundledIds = new Set(builtIn.map(({ manifest }) => manifest.id));
+type ActiveAdventure = { adventure: Adventure; slot?: SlotId; entry?: CatalogEntry };
 const localeKey = 'kalandjatek:locale';
 
 const startupKey = 'kalandjatek:startup-view';
@@ -42,7 +52,7 @@ function readStartupView(): StartupView {
 }
 
 async function adventureProgress(entry: CatalogEntry) {
-  const repository = adventureSaves(entry.manifest.id);
+  const repository = adventureSaves(entry.manifest.id, playerStorage, entry.version);
   const results = await Promise.allSettled(ALL_SLOT_IDS.map((slot) => repository.load(slot)));
   const saves = results
     .flatMap((result) => result.status === 'fulfilled' ? [result.value] : [])
@@ -87,8 +97,10 @@ export function Platform() {
     }
   });
   const [imported, setImported] = useState<Adventure[]>([]);
-  const [active, setActive] = useState<{ adventure: Adventure; slot?: SlotId }>();
-  const [createFor, setCreateFor] = useState<Adventure>();
+  const [active, setActive] = useState<ActiveAdventure>();
+  const [archived, setArchived] = useState<ArchivedBook[]>([]);
+  const [remoteCatalog, setRemoteCatalog] = useState<BookCatalog>({ version: 1, books: {} });
+  const [createFor, setCreateFor] = useState<ActiveAdventure>();
   const [editing, setEditing] = useState<{ adventure: Adventure; builtIn: boolean } | 'new'>();
   const [notice, setNotice] = useState('');
   const [error, setError] = useState('');
@@ -96,20 +108,43 @@ export function Platform() {
   const [ready, setReady] = useState(false);
   const adventures = useMemo(
     () => [
-      ...builtIn,
+      ...builtIn.map((entry) => {
+        if (!remote) return entry;
+        const edition = remoteEditionOfBundledBook(entry, remoteCatalog.books[entry.manifest.id] ?? []);
+        return edition ? remote.entry(edition) : entry;
+      }),
+      ...(remote ? releasedBooks(remoteCatalog).filter(({ manifest }) => !bundledIds.has(manifest.id)).map(remote.entry) : []),
       ...imported
         .filter((entry) => !builtIn.some((built) => built.manifest.id === entry.manifest.id))
         .map(importedCatalogEntry),
     ],
-    [imported],
+    [imported, remoteCatalog],
   );
+  const progressEntries = useMemo(() => {
+    if (!androidBuild) return adventures;
+    const entries = [
+      ...adventures,
+      ...builtIn,
+      ...archived.map(archivedBookEntry),
+      ...(remote ? Object.values(remoteCatalog.books).flat()
+        .filter(({ minEngineVersion }) => minEngineVersion <= bookEngineVersion)
+        .map(remote.entry) : []),
+    ];
+    const seen = new Set<string>();
+    return entries.filter(({ manifest, version }) => {
+      const key = manifest.id + ':' + (version ?? '');
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+  }, [adventures, archived, remoteCatalog]);
   const adventure = active?.adventure;
-  const activeEntry = adventure && adventures.find(({ manifest }) => manifest.id === adventure.manifest.id);
+  const activeEntry = active?.entry ?? (adventure && adventures.find(({ manifest }) => manifest.id === adventure.manifest.id));
   const content = useMemo(
     () => adventure && localizedContent(adventure, locale),
     [adventure, locale],
   );
-  const repo = useMemo(() => active && adventureSaves(active.adventure.manifest.id), [active]);
+  const repo = useMemo(() => active && adventureSaves(active.adventure.manifest.id, playerStorage, active.entry?.version), [active]);
   const isHu = locale === 'hu';
   const genres = [...new Map(adventures.map(({ manifest }) => [manifest.genre.hu, manifest.genre])).values()];
   const spotlight = adventures.find(({ manifest }) => manifest.id === 'lantern-keeper')
@@ -152,11 +187,67 @@ export function Platform() {
     setError('');
   }
   useEffect(() => {
+    if (!androidBuild) return;
+
+    function handleBack() {
+      const dialogs = document.querySelectorAll<HTMLDialogElement>('dialog[open]');
+      const dialog = dialogs[dialogs.length - 1];
+      if (dialog) {
+        dialog.close();
+      } else if (settingsOpen) {
+        setSettingsOpen(false);
+        settingsButton.current?.focus();
+      } else if (adventure) {
+        const back = document.querySelector<HTMLButtonElement>('button[data-android-back]');
+        if (back) back.click();
+        else setActive(undefined);
+      } else if (section === 'shelf' && searchOpen) {
+        setSearchOpen(false);
+        setSearch('');
+      } else if (section === 'shelf' && genresOpen) {
+        setGenresOpen(false);
+      } else if (createFor) {
+        setSection('shelf');
+        setActive(createFor);
+        setCreateFor(undefined);
+      } else if (section === 'resume' || section === 'characters') {
+        setSection('shelf');
+      }
+    }
+
+    window.addEventListener('kalandpolc:android-back', handleBack);
+    return () => window.removeEventListener('kalandpolc:android-back', handleBack);
+  }, [adventure, createFor, genresOpen, searchOpen, section, settingsOpen]);
+
+  useEffect(() => {
     let active = true;
+    const readStoredCatalog = async () => {
+      if (!remote || !catalogUrl) return;
+      const background = await readAndroidBookCatalog(catalogUrl);
+      const stored = await remote.readCatalog(background).catch(() => undefined);
+      if (active && stored) setRemoteCatalog(stored);
+    };
+    const resumeCatalog = () => {
+      if (document.visibilityState === 'visible') void readStoredCatalog();
+    };
+    document.addEventListener('visibilitychange', resumeCatalog);
     void Promise.resolve()
-      .then(() => {
+      .then(async () => {
         migrateSilentSignalSaves();
-        return listImportedAdventures();
+        if (androidBuild) {
+          for (const { manifest, version } of builtIn) {
+            if (version) migrateBundledBookSaves(manifest.id, version);
+          }
+          const copies = await remoteBookStorage.archived().catch(() => []);
+          if (active) setArchived(copies);
+        }
+        if (remote) {
+          await readStoredCatalog();
+          void remote.refreshCatalog().then((catalog) => {
+            if (active) setRemoteCatalog(catalog);
+          }).catch(() => undefined);
+        }
+        return androidBuild ? [] : listImportedAdventures();
       })
       .then((entries) => {
         if (active) setImported(entries);
@@ -169,12 +260,13 @@ export function Platform() {
       });
     return () => {
       active = false;
+      document.removeEventListener('visibilitychange', resumeCatalog);
     };
   }, []);
   useEffect(() => {
     if (active || !ready) return;
     let current = true;
-    void Promise.all(adventures.map(adventureProgress)).then((progress) => {
+    void Promise.all(progressEntries.map(adventureProgress)).then((progress) => {
       if (!current) return;
       setSaved(progress);
       setSection((selected) =>
@@ -184,7 +276,7 @@ export function Platform() {
       );
     });
     return () => { current = false; };
-  }, [active, adventures, ready, backupRevision, startupView]);
+  }, [active, progressEntries, ready, backupRevision, startupView]);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -219,15 +311,29 @@ export function Platform() {
     ]);
   }
 
+  async function preserveBundledSaves() {
+    for (const entry of builtIn) {
+      if (!entry.version) continue;
+      const slots = await adventureSaves(entry.manifest.id, playerStorage, entry.version).listSlots();
+      if (slots.some(({ status }) => status !== 'empty')) {
+        await archiveBundledBook(entry, await entry.load());
+      }
+    }
+  }
+
   async function openAdventure(entry: CatalogEntry, action: 'play' | 'edit', slot?: SlotId) {
     setBusy(true);
     setError('');
     try {
       const adventure = await entry.load();
       if (action === 'play') {
+        if (androidBuild && entry.builtIn) {
+          // A storage error must not prevent playing the copy already inside the APK.
+          await archiveBundledBook(entry, adventure).catch(() => undefined);
+        }
         setSettingsOpen(false);
         setJournalOpen(false);
-        setActive({ adventure, slot });
+        setActive({ adventure, slot, entry });
       } else setEditing({ adventure, builtIn: entry.builtIn });
     } catch (err) {
       setError(String(err));
@@ -269,8 +375,9 @@ export function Platform() {
         {section === undefined && (
           <p className="app-shell" role="status">{isHu ? 'Kalandpolc betöltése…' : 'Loading Adventure Shelf…'}</p>
         )}
-        {settingsOpen && (
-          <section className="comic-settings" aria-label={settingsLabel}>
+        <section className="comic-settings" aria-label={settingsLabel} hidden={!settingsOpen}>
+          <AndroidUpdates visible={settingsOpen} preserveSaves={preserveBundledSaves} />
+          {settingsOpen && <>
             <header className="comic-settings__header">
               <h2>{settingsLabel}</h2>
               <button
@@ -343,16 +450,16 @@ export function Platform() {
                 playerStorage.setItem('kalandjatek:reading-size', event.target.value);
               }}><option value="default">{isHu ? 'Alap' : 'Default'}</option><option value="large">{isHu ? 'Nagy' : 'Large'}</option><option value="largest">{isHu ? 'Extra nagy' : 'Extra large'}</option></select>
             </label>
-            <BackupPanel ids={adventures.map((entry) => entry.manifest.id)} onRestore={(profiles) => {
+            {!androidBuild && <BackupPanel ids={adventures.map((entry) => entry.manifest.id)} onRestore={(profiles) => {
               setLibrary(profiles);
               setBackupRevision((revision) => revision + 1);
-            }} />
+            }} />}
             <button type="button" className="btn btn--secondary" onClick={() => navigate('characters')}>
               {isHu ? 'Karakterek' : 'Characters'}
             </button>
-            <button type="button" className="btn btn--secondary" onClick={() => navigate('studio')}>
+            {!androidBuild && <button type="button" className="btn btn--secondary" onClick={() => navigate('studio')}>
               {isHu ? 'Történetszerkesztő' : 'Story editor'}
-            </button>
+            </button>}
             <button
               type="button"
               className="btn btn--secondary"
@@ -361,8 +468,8 @@ export function Platform() {
             >
               {isHu ? 'Súgó' : 'Help'}
             </button>
-          </section>
-        )}
+          </>}
+        </section>
         {welcomeOpen && (
           <WelcomeDialog
             onClose={() => setWelcomeOpen(false)}
@@ -392,7 +499,7 @@ export function Platform() {
             portableHero={portableHero}
             onCreateCharacter={() => {
               navigate('characters');
-              setCreateFor(adventure);
+              setCreateFor(active);
             }}
             onLibrary={() => navigate('shelf')}
             bookActions={activeEntry && <OfflineBook entry={activeEntry} />}
@@ -418,7 +525,7 @@ export function Platform() {
             }}
           />
         )}
-        {!adventure && section === 'studio' && editing && (
+        {!adventure && !androidBuild && section === 'studio' && editing && (
           <AdventureEditor
             key={editing === 'new' ? 'new' : editing.adventure.manifest.id}
             adventure={editing === 'new' ? undefined : editing.adventure}
@@ -431,7 +538,7 @@ export function Platform() {
           <div className="comic-library-journal">
             <ProfileLibrary
               library={library}
-              createForAdventureId={createFor?.manifest.id}
+              createForAdventureId={createFor?.adventure.manifest.id}
               adventures={adventures}
               onChange={(next) => {
                 writeProfiles(next);
@@ -440,7 +547,7 @@ export function Platform() {
               onCloseCreator={() => {
                 if (!createFor) return;
                 navigate('shelf');
-                setActive({ adventure: createFor });
+                setActive(createFor);
               }}
             />
           </div>
@@ -457,7 +564,7 @@ export function Platform() {
                 {ongoing.map(({ entry, save }) => {
                   const title = localizedLabel(entry.manifest.title, locale);
                   return (
-                    <article className="comic-resume__cover" key={entry.manifest.id}>
+                    <article className="comic-resume__cover" key={entry.version ?? entry.manifest.id}>
                       {entry.coverUrl && <img src={entry.coverUrl} alt="" />}
                       <div className="comic-resume__caption">
                         <h2>{title}</h2>
@@ -504,7 +611,7 @@ export function Platform() {
                     onClick={() => setGenresOpen(!genresOpen)}
                   >
                     <ComicIcon name="filter" />
-                    {isHu ? 'Műfaj' : 'Genre'}
+                    <span>{isHu ? 'Műfaj' : 'Genre'}</span>
                   </button>
                   <button
                     type="button"
@@ -562,7 +669,7 @@ export function Platform() {
             )}
           </main>
         )}
-        {!adventure && section === 'studio' && !editing && (
+        {!adventure && !androidBuild && section === 'studio' && !editing && (
           <main className="app-shell">
             <div className="library-header">
               <h1>{isHu ? 'Történetszerkesztő' : 'Story editor'}</h1>

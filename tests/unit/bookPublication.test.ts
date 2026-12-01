@@ -1,0 +1,57 @@
+// @vitest-environment node
+import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
+import { expect, it } from 'vitest';
+import {
+  bookCatalogSchema,
+  bookCoverPath,
+  bookPackagePath,
+  newestCompatibleBook,
+} from '../../src/platform/bookRelease';
+import { buildBookRelease, publishBook } from '../../tools/lib/bookPublication';
+
+it('keeps previous editions and advances the catalog only after all assets are published', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'kalandpolc-publish-'));
+  const id = 'csendes-jel';
+  const source = join(root, 'source');
+  const output = join(root, 'published');
+  const index = join(output, 'catalog.json');
+  try {
+    await cp(resolve('adventures', id), source, { recursive: true });
+    const first = await publishBook(source, output, id, 1);
+    const firstIndex = await readFile(index, 'utf8');
+    const original = await readFile(join(output, bookPackagePath(first)));
+    expect(await publishBook(source, output, id, 1)).toEqual(first);
+    expect(await readFile(index, 'utf8')).toBe(firstIndex);
+
+    const manifestPath = join(source, 'manifest.json');
+    const manifest = JSON.parse(await readFile(manifestPath, 'utf8'));
+    manifest.title.hu += ' – új kiadás';
+    await writeFile(manifestPath, JSON.stringify(manifest));
+    const second = await publishBook(source, output, id, 2);
+    const secondIndex = await readFile(index, 'utf8');
+    const editions = bookCatalogSchema.parse(JSON.parse(secondIndex)).books[id];
+    expect(editions).toEqual([second, first]);
+    expect(newestCompatibleBook(editions, 1)).toEqual(first);
+    expect(newestCompatibleBook(editions, 2)).toEqual(second);
+    expect(await readFile(join(output, bookPackagePath(first)))).toEqual(original);
+
+    expect(
+      bookCatalogSchema.safeParse({ version: 1, books: { 'foreign-id': editions } }).success,
+    ).toBe(false);
+    expect(
+      bookCatalogSchema.safeParse({ version: 1, books: { [id]: [first, first] } }).success,
+    ).toBe(false);
+    manifest.title.hu += ' – sikertelen kiadás';
+    await writeFile(manifestPath, JSON.stringify(manifest));
+    const unpublished = await buildBookRelease(source, id, 2);
+    const coverPath = bookCoverPath(unpublished.release);
+    if (!coverPath) throw new Error('Missing fixture cover');
+    await mkdir(join(output, coverPath), { recursive: true });
+    await expect(publishBook(source, output, id, 2)).rejects.toThrow();
+    expect(await readFile(index, 'utf8')).toBe(secondIndex);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+}, 20_000);
