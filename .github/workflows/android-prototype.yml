@@ -13,6 +13,8 @@ jobs:
   prototype:
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    env:
+      VITE_BOOK_CATALOG_URL: https://raw.githubusercontent.com/${{ github.repository }}/refs/heads/book-catalog/
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -26,8 +28,6 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
       - run: npm ci
       - run: npm run android:sync
-        env:
-          VITE_BOOK_CATALOG_URL: https://raw.githubusercontent.com/${{ github.repository }}/refs/heads/book-catalog/
       - name: Build debug APK
         working-directory: android
         run: bash gradlew :app:assembleDebug -PsideBySideQa

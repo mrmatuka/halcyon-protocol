@@ -32,6 +32,19 @@ const catalogKey = 'catalog';
 const packageKey = ({ manifest, contentVersion }: BookRelease) =>
   storedBookKey(manifest.id, contentVersion);
 
+async function withRequestTimeout<T>(
+  milliseconds: number,
+  run: (signal: AbortSignal) => Promise<T>,
+): Promise<T> {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), milliseconds);
+  try {
+    return await run(controller.signal);
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
 export function remoteBooks(
   rawBase: string,
   storage: {
@@ -58,28 +71,29 @@ export function remoteBooks(
     const promise = (async () => {
       const cached = await readStored(release);
       if (cached) return cached;
-      const response = await request(new URL(bookPackagePath(release), base), {
-        signal: AbortSignal.timeout(60000),
-      });
-      if (!response.ok || !response.body) throw new Error('Book download failed.');
-      const reader = response.body.getReader();
-      const bytes = new Uint8Array(release.byteLength);
-      let offset = 0;
-      try {
-        for (;;) {
-          const { value, done } = await reader.read();
-          if (done) break;
-          if (value.length > bytes.length - offset) throw new Error('Invalid book download size.');
-          bytes.set(value, offset);
-          offset += value.length;
+      const bytes = await withRequestTimeout(60000, async (signal) => {
+        const response = await request(new URL(bookPackagePath(release), base), { signal });
+        if (!response.ok || !response.body) throw new Error('Book download failed.');
+        const reader = response.body.getReader();
+        const buffer = new Uint8Array(release.byteLength);
+        let offset = 0;
+        try {
+          for (;;) {
+            const { value, done } = await reader.read();
+            if (done) break;
+            if (value.length > buffer.length - offset) throw new Error('Invalid book download size.');
+            buffer.set(value, offset);
+            offset += value.length;
+          }
+        } catch (error) {
+          await reader.cancel().catch(() => undefined);
+          throw error;
+        } finally {
+          reader.releaseLock();
         }
-      } catch (error) {
-        await reader.cancel().catch(() => undefined);
-        throw error;
-      } finally {
-        reader.releaseLock();
-      }
-      if (offset !== bytes.length) throw new Error('Incomplete book download.');
+        if (offset !== buffer.length) throw new Error('Incomplete book download.');
+        return buffer;
+      });
       const hash = await crypto.subtle.digest('SHA-256', bytes);
       const digest = Array.from(new Uint8Array(hash), (byte) =>
         byte.toString(16).padStart(2, '0'),
@@ -128,12 +142,11 @@ export function remoteBooks(
     readCatalog: resolveCatalog,
     async refreshCatalog() {
       const fetchedAt = Date.now();
-      const response = await request(new URL('catalog.json', base), {
-        cache: 'no-cache',
-        signal: AbortSignal.timeout(12000),
+      const catalog = await withRequestTimeout(12000, async (signal) => {
+        const response = await request(new URL('catalog.json', base), { cache: 'no-cache', signal });
+        if (!response.ok) throw new Error('Book catalog unavailable.');
+        return bookCatalogSchema.parse(await response.json());
       });
-      if (!response.ok) throw new Error('Book catalog unavailable.');
-      const catalog = bookCatalogSchema.parse(await response.json());
       return resolveCatalog({ catalog, fetchedAt });
     },
     entry(release: BookRelease): CatalogEntry {

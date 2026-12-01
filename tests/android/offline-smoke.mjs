@@ -152,6 +152,27 @@ try {
   const showShelf = () => click("nav button", "Kalandpolc");
 
   if (process.argv.includes("--catalog-download")) {
+    const catalogUrl = new URL("catalog.json", process.env.VITE_BOOK_CATALOG_URL);
+    console.log("Catalog QA WebView:", await page.evaluate(() => ({
+      userAgent: navigator.userAgent,
+      nativeAbortTimeout: typeof AbortSignal.timeout,
+    })));
+    try {
+      await page.waitForFunction(
+        async (url) => {
+          try {
+            return (await fetch(url, { cache: "no-store" })).ok;
+          } catch {
+            return false;
+          }
+        },
+        catalogUrl.href,
+        { timeout: 45000, polling: 1000 },
+      );
+    } catch (error) {
+      throw new Error("The emulator could not reach the live catalog after enabling networking.", { cause: error });
+    }
+    await page.reload();
     await showShelf();
     for (const title of catalogTitles) {
       await count("article h2, article h3", title, 1, 30000);

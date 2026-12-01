@@ -7,6 +7,30 @@ import { bookCatalogSchema } from '../../src/platform/bookRelease';
 import type { StoredContent } from '../../src/platform/remoteBookStorage';
 import { remoteBooks } from '../../src/platform/remoteBooks';
 
+it('times out a catalog request on WebViews without AbortSignal.timeout', async () => {
+  vi.useFakeTimers();
+  const nativeTimeout = vi.spyOn(AbortSignal, 'timeout').mockImplementation(() => {
+    throw new TypeError('AbortSignal.timeout is unavailable');
+  });
+  try {
+    const storage = { read: vi.fn(), write: vi.fn() };
+    const request = vi.fn<typeof fetch>(
+      (_, options) => new Promise((_, reject) => {
+        options?.signal?.addEventListener('abort', () => reject(new Error('Request aborted')));
+      }),
+    );
+    const books = remoteBooks('https://example.test/books/', storage, request);
+    await Promise.all([
+      expect(books.refreshCatalog()).rejects.toThrow('Request aborted'),
+      vi.advanceTimersByTimeAsync(12000),
+    ]);
+    expect(storage.write).not.toHaveBeenCalled();
+  } finally {
+    nativeTimeout.mockRestore();
+    vi.useRealTimers();
+  }
+});
+
 it('rejects unfinished and corrupted packages, retries, and opens a verified cached edition offline', async () => {
   const manifest = adventureManifestSchema.parse(manifestFixture);
   const bytes = new Uint8Array([1, 2, 3]);
