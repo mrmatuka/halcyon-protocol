@@ -13,7 +13,13 @@ trap 'adb forward --remove tcp:9222 >/dev/null 2>&1 || true; adb shell cmd conne
 adb install "$dir/initial.apk"
 launch_webview "$app"
 node tests/android/offline-smoke.mjs --upgrade-start
+adb shell input keyevent KEYCODE_HOME
+# A normal departure gives WebView time to persist the save before testing a
+# separate process and replacing the binary.
+sleep 6
 adb shell am force-stop "$app"
+launch_webview "$app"
+node tests/android/offline-smoke.mjs --upgrade-baseline
 adb install -r "$dir/upgraded.apk"
 launch_webview "$app"
 node tests/android/offline-smoke.mjs --upgrade-resume

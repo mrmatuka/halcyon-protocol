@@ -113,21 +113,53 @@ try {
     );
   };
 
+  const checkLanternArchive = async () => {
+    const archived = await page.evaluate(() => new Promise((resolve, reject) => {
+      const open = indexedDB.open("kalandpolc-published-books", 2);
+      open.onerror = () => reject(open.error);
+      open.onsuccess = () => {
+        const db = open.result;
+        const tx = db.transaction("archived", "readonly");
+        const query = tx.objectStore("archived").getAll();
+        tx.oncomplete = () => {
+          db.close();
+          resolve(query.result.some((book) =>
+            book.manifest.id === "lantern-keeper" && book.coverUrl?.startsWith("data:image/"),
+          ));
+        };
+        tx.onabort = () => {
+          db.close();
+          reject(tx.error);
+        };
+      };
+    }));
+    if (!archived) throw new Error("Opening the bundled book did not retain an offline edition.");
+  };
+
+  const continueLantern = async () => {
+    await click("nav button", "Folytatás");
+    await click("main button", "Folytatás – A ködlámpás őre");
+    await count("#scene-heading", "A hideg lámpa");
+  };
+
   if (process.argv.includes("--upgrade-start")) {
     await click("dialog button", "Irány a Kalandpolc");
     await count("article", null, 4);
     await openBook("A ködlámpás őre");
+    await count(".offline-book__badge", "Offline elérhető");
+    await checkLanternArchive();
     await startGame();
     await click("main button", "Felfutsz a toronyba");
     await count("#scene-heading", "A hideg lámpa");
     await capture("apk-frissites-elott");
+  } else if (process.argv.includes("--upgrade-baseline")) {
+    await checkLanternArchive();
+    await continueLantern();
   } else if (process.argv.includes("--upgrade-resume")) {
-    await count("main.comic-resume");
+    await checkLanternArchive();
     await click("nav button", "Kalandpolc");
     await count("article", null, 3);
-    await click("nav button", "Folytatás");
-    await click("main button", "Folytatás – A ködlámpás őre");
-    await count("#scene-heading", "A hideg lámpa");
+    await continueLantern();
     await capture("apk-frissites-utan");
   } else if (process.argv.includes("--resume")) {
     await count("main.comic-resume");
@@ -193,26 +225,7 @@ try {
 
     await openBook("A ködlámpás őre");
     await count(".offline-book__badge", "Offline elérhető");
-    const archived = await page.evaluate(() => new Promise((resolve, reject) => {
-      const open = indexedDB.open("kalandpolc-published-books", 2);
-      open.onerror = () => reject(open.error);
-      open.onsuccess = () => {
-        const db = open.result;
-        const tx = db.transaction("archived", "readonly");
-        const query = tx.objectStore("archived").getAll();
-        tx.oncomplete = () => {
-          db.close();
-          resolve(query.result.some((book) =>
-            book.manifest.id === "lantern-keeper" && book.coverUrl?.startsWith("data:image/"),
-          ));
-        };
-        tx.onabort = () => {
-          db.close();
-          reject(tx.error);
-        };
-      };
-    }));
-    if (!archived) throw new Error("Opening the bundled book did not retain an offline edition.");
+    await checkLanternArchive();
 
     await click("main button", "Új játék");
     await capture("karaktervalasztas");
