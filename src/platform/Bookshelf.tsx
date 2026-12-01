@@ -6,16 +6,14 @@ import type { CatalogEntry } from './catalog';
 import { useLanguage } from './language';
 import type { ShelfLayout } from './shelfLayouts';
 
-function AdventureCard({
-  adventure,
-  onPlay,
-}: {
-  adventure: CatalogEntry;
-  onPlay: () => void;
-}) {
+type ShelfBook = Pick<CatalogEntry, 'coverUrl' | 'localCover' | 'builtIn' | 'offlineAvailable'> & {
+  manifest: Pick<CatalogEntry['manifest'], 'id' | 'title' | 'genre' | 'difficulty' | 'minutes'>;
+};
+
+function AdventureCard({ adventure, onPlay }: { adventure: ShelfBook; onPlay?: () => void }) {
   const { manifest } = adventure;
   const { locale, t } = useLanguage();
-  const [downloadableEdition, setDownloadableEdition] = useState<CatalogEntry>();
+  const [downloadableEdition, setDownloadableEdition] = useState<ShelfBook>();
   const showDownloadIcon = downloadableEdition === adventure;
   const titleId = `book-${manifest.id}`;
   const downloadId = `book-download-${manifest.id}`;
@@ -24,10 +22,15 @@ function AdventureCard({
   useEffect(() => {
     if (adventure.builtIn || !adventure.offlineAvailable) return;
     let active = true;
-    void adventure.offlineAvailable().catch(() => false).then((downloaded) => {
-      if (active) setDownloadableEdition(downloaded ? undefined : adventure);
-    });
-    return () => { active = false; };
+    void adventure
+      .offlineAvailable()
+      .catch(() => false)
+      .then((downloaded) => {
+        if (active) setDownloadableEdition(downloaded ? undefined : adventure);
+      });
+    return () => {
+      active = false;
+    };
   }, [adventure]);
 
   const difficulty = {
@@ -39,40 +42,52 @@ function AdventureCard({
   const genre = localizedLabel(manifest.genre, locale);
   return (
     <article className="book-card">
-      <button
-        type="button"
-        className="book-cover"
-        aria-label={t('Kaland megnyitása', 'Open adventure')}
-        aria-describedby={showDownloadIcon ? `${titleId} ${downloadId}` : titleId}
-        onClick={onPlay}
-      >
-        <BookArt entry={adventure} title={title} />
-        {showDownloadIcon && (
-          <span
-            id={downloadId}
-            className="book-cover__download"
-            role="img"
-            aria-label={downloadLabel}
-          >
-            <ComicIcon name="download" />
-          </span>
-        )}
-      </button>
+      {onPlay ? (
+        <button
+          type="button"
+          className="book-cover"
+          aria-label={t('Kaland megnyitása', 'Open adventure')}
+          aria-describedby={showDownloadIcon ? `${titleId} ${downloadId}` : titleId}
+          onClick={onPlay}
+        >
+          <BookArt entry={adventure} title={title} />
+          {showDownloadIcon && (
+            <span
+              id={downloadId}
+              className="book-cover__download"
+              role="img"
+              aria-label={downloadLabel}
+            >
+              <ComicIcon name="download" />
+            </span>
+          )}
+        </button>
+      ) : (
+        <div className="book-cover">
+          <BookArt entry={adventure} title={title} />
+        </div>
+      )}
       <div className="book-card__caption">
-        <h2 id={titleId} title={title}>{title}</h2>
-        <p className="book-card__genre" title={genre}>{genre}</p>
-        <p>{difficulty[manifest.difficulty]} · {manifest.minutes} {t('perc', 'min')}</p>
+        <h2 id={onPlay ? titleId : undefined} title={title}>
+          {title}
+        </h2>
+        <p className="book-card__genre" title={genre}>
+          {genre}
+        </p>
+        <p>
+          {difficulty[manifest.difficulty]} · {manifest.minutes} {t('perc', 'min')}
+        </p>
       </div>
     </article>
   );
 }
 
-type ShelfBooksProps = {
-  entries: CatalogEntry[];
-  onPlay: (entry: CatalogEntry) => void;
+type ShelfBooksProps<Entry extends ShelfBook> = {
+  entries: readonly Entry[];
+  onPlay?: (entry: Entry) => void;
 };
 
-function ShelfCarousel({ entries, onPlay }: ShelfBooksProps) {
+function ShelfCarousel<Entry extends ShelfBook>({ entries, onPlay }: ShelfBooksProps<Entry>) {
   const { locale, t } = useLanguage();
   const track = useRef<HTMLDivElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
@@ -106,11 +121,19 @@ function ShelfCarousel({ entries, onPlay }: ShelfBooksProps) {
     <div data-shelf-layout="carousel">
       <div className="book-carousel__track" ref={track} onScroll={updateSelection}>
         {entries.map((entry) => (
-          <AdventureCard key={entry.manifest.id} adventure={entry} onPlay={() => onPlay(entry)} />
+          <AdventureCard
+            key={entry.manifest.id}
+            adventure={entry}
+            onPlay={onPlay && (() => onPlay(entry))}
+          />
         ))}
       </div>
       {entries.length > 1 && (
-        <div className="book-carousel__controls" role="group" aria-label={t('Polc lapozása', 'Browse covers')}>
+        <div
+          className="book-carousel__controls"
+          role="group"
+          aria-label={t('Polc lapozása', 'Browse covers')}
+        >
           <button
             type="button"
             className="btn btn--secondary"
@@ -152,17 +175,21 @@ function ShelfCarousel({ entries, onPlay }: ShelfBooksProps) {
   );
 }
 
-export function Bookshelf({
+export function Bookshelf<Entry extends ShelfBook>({
   entries,
   layout,
   onPlay,
-}: ShelfBooksProps & { layout: ShelfLayout }) {
+}: ShelfBooksProps<Entry> & { layout: ShelfLayout }) {
   if (layout === 'carousel') return <ShelfCarousel entries={entries} onPlay={onPlay} />;
 
   return (
     <div className="book-grid" data-shelf-layout={layout}>
       {entries.map((entry) => (
-        <AdventureCard key={entry.manifest.id} adventure={entry} onPlay={() => onPlay(entry)} />
+        <AdventureCard
+          key={entry.manifest.id}
+          adventure={entry}
+          onPlay={onPlay && (() => onPlay(entry))}
+        />
       ))}
     </div>
   );

@@ -104,8 +104,8 @@ export const helpTopics: readonly GuideTopic[] = [
         icon: 'settings' as const,
         title: ['Visszalépés és frissítés Androidon', 'Going back and updating on Android'],
         text: [
-          'A rendszer Vissza gombja vagy gesztusa először a nyitott párbeszédablakot vagy az Indítási nézet választóját zárja be. A Beállításokból az előző képernyőre visz. A játékból a könyv adatlapjára, onnan a polcra vagy a Folytatás fülre lép vissza. A GitHubról kiadott Android-app frissítéseit és a frissítési értesítéseket a Beállítások alján, az Alkalmazásfrissítés résznél találod.',
-          'The Android Back button or gesture closes an open dialog or the Startup view chooser first. From Settings, it returns to the previous screen. From a game, it returns to the book details, then to the shelf or Continue. For the Android build distributed on GitHub, find updates and update notifications under App updates at the bottom of Settings.',
+          'A rendszer Vissza gombja vagy gesztusa először a nyitott párbeszédablakot vagy az Indítási nézet választóját zárja be. A Polc elrendezése előnézetéből mentés nélkül tér vissza a Beállításokhoz. A Beállításokból az előző képernyőre visz. A játékból a könyv adatlapjára, onnan a polcra vagy a Folytatás fülre lép vissza. A GitHubról kiadott Android-app frissítéseit és a frissítési értesítéseket a Beállítások alján, az Alkalmazásfrissítés résznél találod.',
+          'The Android Back button or gesture closes an open dialog or the Startup view chooser first. From the Shelf layout preview, it returns to Settings without saving. From Settings, it returns to the previous screen. From a game, it returns to the book details, then to the shelf or Continue. For the Android build distributed on GitHub, find updates and update notifications under App updates at the bottom of Settings.',
         ] as const,
       }] as const : []),
       {
@@ -144,8 +144,8 @@ export const helpTopics: readonly GuideTopic[] = [
         icon: 'settings',
         title: ['Polc elrendezése', 'Shelf layout'],
         text: [
-          'A Beállítások → Könyvespolc → Polc elrendezése listában hat nézet közül választhatsz. Az Albumrács az alapértelmezett. A választás azonnal érvényes a Kalandpolcon, és ezen a böngészőn megmarad. A Lapozható polcon húzd oldalra a borítókat, használd a nyilakat, vagy koppints az alsó kis borítókra. A Kiemelt borító a találatok első könyvét mutatja nagyban, a további könyveket keskeny kijelzőn két oszlopban.',
-          'In Settings → Bookshelf → Shelf layout, choose from six layouts. Album grid is the default. The shelf updates immediately, and the choice is saved in this browser. On Swipeable shelf, swipe sideways, use the arrows, or select a thumbnail. Featured cover shows the first matching book in a larger format and uses two columns for the remaining books on compact screens.',
+          'A Beállítások → Könyvespolc → Polc elrendezése sor megnyitása után hat nézet közül választhatsz. Egy név megérintése rögtön frissíti a mintakönyveket mutató előnézetet. Az Alkalmazás elmenti a választást és visszavisz a Beállításokhoz. A bal felső Vissza gomb elveti a változtatást. Az Albumrács az alapértelmezett. A Lapozható polcon húzd oldalra a borítókat, használd a nyilakat, vagy koppints az alsó kis borítókra. A Kiemelt borító a találatok első könyvét mutatja nagyban, a további könyveket keskeny kijelzőn két oszlopban.',
+          'In Settings → Bookshelf → Shelf layout, choose from six layouts. Selecting a name updates the sample books in the preview immediately. Apply saves the layout and returns you to Settings. The Back button at the top left discards the change. Album grid is the default. On Swipeable shelf, swipe sideways, use the arrows, or select a thumbnail. Featured cover shows the first matching book in a larger format and uses two columns for the remaining books on compact screens.',
         ],
       },
       {

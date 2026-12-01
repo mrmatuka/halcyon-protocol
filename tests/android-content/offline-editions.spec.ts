@@ -227,6 +227,13 @@ test('ships only Silent Signal and downloads the other starter books from the ca
     window.dispatchEvent(new Event('kalandpolc:android-back'));
   });
   await settings.click();
+  const layoutRow = page.getByRole('button', { name: /Polc elrendezése/ });
+  await layoutRow.click();
+  await page.getByRole('radio', { name: 'Kiemelt borító', exact: true }).check();
+  await expect(page.getByRole('region', { name: 'Előnézet' }).getByRole('article')).toHaveCount(4);
+  await androidBack();
+  await expect(layoutRow).toBeFocused();
+  await expect(layoutRow).toContainText('Albumrács');
   const startup = page.locator('summary').filter({ hasText: 'Indítási nézet' });
   await startup.click();
   await expect(page.getByRole('radio', { name: 'Automatikus', exact: true })).toBeVisible();

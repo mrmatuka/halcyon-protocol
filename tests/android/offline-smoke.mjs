@@ -272,16 +272,19 @@ try {
     await click("nav button", "Kalandpolc");
 
     if (evidenceDir) {
-      for (const layout of [
-        "album",
-        "index",
-        "feature",
-        "panels",
-        "strips",
-        "carousel",
+      for (const [layout, label] of [
+        ["album", "Albumrács"],
+        ["index", "Katalógus"],
+        ["feature", "Kiemelt borító"],
+        ["panels", "Képregényoldal"],
+        ["strips", "Képes sávok"],
+        ["carousel", "Lapozható polc"],
       ]) {
         await settings();
-        await chooseOption("Polc elrendezése", layout);
+        await click(".comic-settings button", "Polc elrendezése");
+        await click(".shelf-picker__option", label);
+        await count('.shelf-picker__viewport [data-shelf-layout="' + layout + '"]');
+        await click(".comic-settings button", "Alkalmazás");
         await click("nav button", "Kalandpolc");
         await count('[data-shelf-layout="' + layout + '"]');
         await capture("polc-" + layout);

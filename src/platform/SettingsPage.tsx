@@ -1,11 +1,12 @@
-import type { ReactNode } from 'react';
+import { useLayoutEffect, useRef, type ReactNode } from 'react';
 import { playerStorage } from '../persistence/playerStorage';
 import { ComicIcon } from '../ui/components/ComicIcon';
 import type { Locale } from './adventure';
 import { androidBuild } from './environment';
 import { useLanguage } from './language';
 import { PlatformHeading } from './PlatformHeading';
-import { readShelfLayout, shelfLayoutKey, shelfLayouts, type ShelfLayout } from './shelfLayouts';
+import { ShelfLayoutPicker } from './ShelfLayoutPicker';
+import { shelfLayoutKey, shelfLayouts, type ShelfLayout } from './shelfLayouts';
 
 import {
   readingSizeKey,
@@ -65,6 +66,9 @@ export function SettingsPage({
   onStartupView,
   shelfLayout,
   onShelfLayout,
+  shelfLayoutPickerOpen,
+  onOpenShelfLayout,
+  onCloseShelfLayout,
   onLocale,
   readingStyle,
   onReadingStyle,
@@ -83,6 +87,9 @@ export function SettingsPage({
   onStartupView: (value: StartupView) => void;
   shelfLayout: ShelfLayout;
   onShelfLayout: (value: ShelfLayout) => void;
+  shelfLayoutPickerOpen: boolean;
+  onOpenShelfLayout: () => void;
+  onCloseShelfLayout: () => void;
   onLocale: (locale: Locale) => void;
   readingStyle: ReturnType<typeof readReadingStyle>;
   onReadingStyle: (value: ReturnType<typeof readReadingStyle>) => void;
@@ -97,14 +104,42 @@ export function SettingsPage({
   updates: ReactNode;
 }) {
   const { locale, t } = useLanguage();
+  const shelfLayoutRow = useRef<HTMLButtonElement>(null);
+  const settingsScroll = useRef<number | null>(null);
+
+  useLayoutEffect(() => {
+    if (!visible) {
+      settingsScroll.current = null;
+    } else if (shelfLayoutPickerOpen) {
+      window.scrollTo(0, 0);
+    } else if (settingsScroll.current !== null) {
+      window.scrollTo(0, settingsScroll.current);
+      settingsScroll.current = null;
+      shelfLayoutRow.current?.focus({ preventScroll: true });
+    }
+  }, [visible, shelfLayoutPickerOpen]);
+
   const startupLabel = t('Indítási nézet', 'Startup view');
   const currentStartup =
     startupOptions.find(([value]) => value === startupView) ?? startupOptions[0];
 
   return (
     <main className="app-shell comic-settings" hidden={!visible}>
-      {visible && <PlatformHeading title={t('Beállítások', 'Settings')} onHelp={onHelp} />}
-      <div className="settings-content">
+      {visible && shelfLayoutPickerOpen && (
+        <ShelfLayoutPicker
+          current={shelfLayout}
+          onBack={onCloseShelfLayout}
+          onApply={(layout) => {
+            playerStorage.setItem(shelfLayoutKey, layout);
+            onShelfLayout(layout);
+            onCloseShelfLayout();
+          }}
+        />
+      )}
+      {visible && !shelfLayoutPickerOpen && (
+        <PlatformHeading title={t('Beállítások', 'Settings')} onHelp={onHelp} />
+      )}
+      <div className="settings-content" hidden={shelfLayoutPickerOpen}>
         {visible && (
           <>
             <SettingsGroup title={t('Alkalmazás', 'App')}>
@@ -158,21 +193,21 @@ export function SettingsPage({
               </SettingsSelect>
             </SettingsGroup>
             <SettingsGroup title={t('Könyvespolc', 'Bookshelf')}>
-              <SettingsSelect
-                label={t('Polc elrendezése', 'Shelf layout')}
-                value={shelfLayout}
-                onChange={(value) => {
-                  const layout = readShelfLayout(value);
-                  playerStorage.setItem(shelfLayoutKey, layout);
-                  onShelfLayout(layout);
+              <button
+                type="button"
+                ref={shelfLayoutRow}
+                className="settings-row settings-row--link"
+                onClick={() => {
+                  settingsScroll.current = window.scrollY;
+                  onOpenShelfLayout();
                 }}
               >
-                {Object.entries(shelfLayouts).map(([value, label]) => (
-                  <option key={value} value={value}>
-                    {label[locale]}
-                  </option>
-                ))}
-              </SettingsSelect>
+                <span>{t('Polc elrendezése', 'Shelf layout')}</span>
+                <span className="settings-row__value">
+                  {shelfLayouts[shelfLayout][locale]}
+                  <ComicIcon name="next" />
+                </span>
+              </button>
             </SettingsGroup>
             <SettingsGroup title={t('Olvasás', 'Reading')}>
               <SettingsSelect

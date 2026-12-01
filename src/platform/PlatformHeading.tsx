@@ -5,11 +5,13 @@ import { useLanguage } from './language';
 export function PlatformHeading({
   title,
   onHelp,
+  onBack,
   actions,
   children,
 }: {
   title: string;
-  onHelp: () => void;
+  onHelp?: () => void;
+  onBack?: () => void;
   actions?: ReactNode;
   children?: ReactNode;
 }) {
@@ -17,18 +19,33 @@ export function PlatformHeading({
   return (
     <header className="platform-heading">
       <div className="platform-heading__bar">
-        <h1>{title}</h1>
+        <div className="platform-heading__title">
+          {onBack && (
+            <button
+              type="button"
+              className="comic-icon-button"
+              aria-label={t('Vissza', 'Back')}
+              onClick={onBack}
+              autoFocus
+            >
+              <ComicIcon name="back" />
+            </button>
+          )}
+          <h1>{title}</h1>
+        </div>
         <div className="platform-heading__actions">
           {actions}
-          <button
-            type="button"
-            className="comic-icon-button"
-            aria-label={t('Súgó', 'Help')}
-            aria-haspopup="dialog"
-            onClick={onHelp}
-          >
-            <ComicIcon name="help" />
-          </button>
+          {onHelp && (
+            <button
+              type="button"
+              className="comic-icon-button"
+              aria-label={t('Súgó', 'Help')}
+              aria-haspopup="dialog"
+              onClick={onHelp}
+            >
+              <ComicIcon name="help" />
+            </button>
+          )}
         </div>
       </div>
       {children && <div className="platform-heading__extras">{children}</div>}
