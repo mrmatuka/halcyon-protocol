@@ -150,6 +150,25 @@ try {
     "A ködlámpás őre",
   ];
   const showShelf = () => click("nav button", "Kalandpolc");
+  const checkOfflineResumeCard = async () => {
+    await click("nav button", "Folytatás");
+    try {
+      await page.waitForFunction(
+        () => [...document.querySelectorAll(".comic-resume__cover")].some(
+          (card) => card.querySelector('[aria-label="Folytatás – A ködlámpás őre"]')
+            && card.querySelector(".offline-book__badge")?.textContent.trim() === "Offline elérhető",
+        ),
+        undefined,
+        { timeout: 10000 },
+      );
+    } catch (error) {
+      console.log("Catalog QA resume state:", await page.evaluate(() => ({
+        cards: [...document.querySelectorAll(".comic-resume__caption")].map((card) => card.textContent),
+        lanternSaveKeys: Object.keys(localStorage).filter((key) => key.startsWith("kalandjatek:adventure:lantern-keeper:")),
+      })));
+      throw error;
+    }
+  };
 
   if (process.argv.includes("--catalog-download")) {
     const catalogUrl = new URL("catalog.json", process.env.VITE_BOOK_CATALOG_URL);
@@ -185,12 +204,10 @@ try {
     await startGame();
     await click("main button", "Felfutsz a toronyba");
     await count("#scene-heading", "A hideg lámpa");
+    await page.reload();
+    await checkOfflineResumeCard();
   } else if (process.argv.includes("--catalog-resume")) {
-    await click("nav button", "Folytatás");
-    await page.waitForFunction(() => [...document.querySelectorAll(".comic-resume__cover")].some(
-      (card) => card.querySelector('[aria-label="Folytatás – A ködlámpás őre"]')
-        && card.querySelector(".offline-book__badge")?.textContent.trim() === "Offline elérhető",
-    ), undefined, { timeout: 10000 });
+    await checkOfflineResumeCard();
     await continueLantern();
     await capture("katalogus-mentes-offline");
     for (const title of catalogTitles) {

@@ -35,9 +35,12 @@ if [[ ${2:-} == --live-catalog ]]; then
   launch_webview "$app_id"
   node tests/android/offline-smoke.mjs --catalog-download
 
-  adb shell am force-stop "$app_id"
+  adb shell input keyevent KEYCODE_HOME
   adb shell cmd connectivity airplane-mode enable
   adb shell svc wifi disable
+  # Let WebView flush player data before simulating a cold restart.
+  sleep 5
+  adb shell am force-stop "$app_id"
   launch_webview "$app_id"
   node tests/android/offline-smoke.mjs --catalog-resume
 fi
