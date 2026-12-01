@@ -54,7 +54,7 @@ try {
       { label, value },
     );
   const openBook = (name) => click("article button", "Kaland megnyitása", name);
-  const count = (selector, text, expected = 1) =>
+  const count = (selector, text, expected = 1, timeout = 10000) =>
     page.waitForFunction(
       ({ selector, text, expected }) => {
         const matches = [...document.querySelectorAll(selector)].filter(
@@ -63,7 +63,7 @@ try {
         return matches.length === expected;
       },
       { selector, text, expected },
-      { timeout: 10000 },
+      { timeout },
     );
   const startGame = async () => {
     await click("main button", "Új játék");
@@ -102,7 +102,9 @@ try {
       maxBuffer: 16 * 1024 * 1024,
     });
     writeFileSync(join(evidenceDir, name + ".png"), png);
-    const report = process.argv.some((argument) => argument.startsWith("--upgrade-"))
+    const report = process.argv.some((argument) =>
+      argument.startsWith("--upgrade-") || argument.startsWith("--catalog-"),
+    )
       ? name + ".json"
       : process.argv.includes("--resume")
         ? "webview-relaunch.json"
@@ -142,7 +144,38 @@ try {
     await count("#scene-heading", "A hideg lámpa");
   };
 
-  if (process.argv.includes("--upgrade-start")) {
+  const catalogTitles = [
+    "A Háromszor Ellopott Óra",
+    "Örökölt éjszaka",
+    "A ködlámpás őre",
+  ];
+  const showShelf = () => click("nav button", "Kalandpolc");
+
+  if (process.argv.includes("--catalog-download")) {
+    await showShelf();
+    for (const title of catalogTitles) {
+      await count("article h2, article h3", title, 1, 30000);
+      await openBook(title);
+      await count(".menu-screen button", "Letöltés");
+      await click(".menu-screen button", "Letöltés");
+      await count(".offline-book__badge", "Offline elérhető", 1, 45000);
+      if (title !== "A ködlámpás őre") await showShelf();
+    }
+    await startGame();
+    await click("main button", "Felfutsz a toronyba");
+    await count("#scene-heading", "A hideg lámpa");
+  } else if (process.argv.includes("--catalog-resume")) {
+    await click("nav button", "Folytatás");
+    await count("article .offline-book__badge", "Offline elérhető", 2);
+    await continueLantern();
+    await capture("katalogus-mentes-offline");
+    for (const title of catalogTitles) {
+      await showShelf();
+      await openBook(title);
+      await count(".offline-book__badge", "Offline elérhető");
+      await count(".menu-screen button", "Letöltés", 0);
+    }
+  } else if (process.argv.includes("--upgrade-start")) {
     await click("dialog button", "Irány a Kalandpolc");
     await count("article", null, 4);
     await openBook("A ködlámpás őre");
