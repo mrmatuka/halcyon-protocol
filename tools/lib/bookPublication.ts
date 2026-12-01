@@ -2,16 +2,27 @@ import { createHash } from 'node:crypto';
 import { mkdir, readFile, readdir, rename, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { zipSync, type Zippable } from 'fflate';
+import { z } from 'zod';
 import { imagePath, parseAdventure } from '../../src/platform/adventure';
 import {
   bookCatalogSchema,
   bookCoverPath,
+  bookDigestSchema,
+  bookIdSchema,
   bookEngineVersion,
   bookPackageLimit,
   bookPackagePath,
   bookReleaseSchema,
   type BookCatalog,
 } from '../../src/platform/bookRelease';
+
+export const androidBookSnapshotPath = 'content/android-books.json';
+export const androidBookSnapshotSchema = z
+  .strictObject({
+    version: z.literal(1),
+    books: z.record(bookIdSchema, bookDigestSchema),
+  })
+  .refine(({ books }) => Object.keys(books).length > 0);
 
 const sha256 = (bytes: Uint8Array) => createHash('sha256').update(bytes).digest('hex');
 const jsonNames = [
@@ -101,28 +112,61 @@ async function writeImmutable(path: string, bytes: Uint8Array) {
   }
 }
 
-export async function publishBook(directory: string, output: string, id: string, engine: number) {
-  const { release, archive, cover } = await buildBookRelease(directory, id, engine);
+async function publishReleases(
+  output: string,
+  books: Awaited<ReturnType<typeof buildBookRelease>>[],
+) {
   const index = join(output, 'catalog.json');
   const previous = await readOptional(index);
   const catalog: BookCatalog = previous
     ? bookCatalogSchema.parse(JSON.parse(previous.toString('utf8')))
     : { version: 1, books: {} };
-  const editions = Object.hasOwn(catalog.books, id) ? catalog.books[id] : [];
-  const existing = editions.find(({ contentVersion }) => contentVersion === release.contentVersion);
-  if (existing && existing.minEngineVersion !== engine) {
-    throw new Error('An existing edition has a different engine requirement.');
+  let updated = false;
+
+  for (const { release, archive, cover } of books) {
+    const id = release.manifest.id;
+    const editions = Object.hasOwn(catalog.books, id) ? catalog.books[id] : [];
+    const existing = editions.find(
+      ({ contentVersion }) => contentVersion === release.contentVersion,
+    );
+    if (existing && existing.minEngineVersion !== release.minEngineVersion) {
+      throw new Error('An existing edition has a different engine requirement.');
+    }
+    await writeImmutable(join(output, bookPackagePath(release)), archive);
+    const coverPath = bookCoverPath(release);
+    if (cover && coverPath) await writeImmutable(join(output, coverPath), cover);
+    if (!existing) {
+      catalog.books = { ...catalog.books, [id]: [release, ...editions] };
+      updated = true;
+    }
   }
-  await writeImmutable(join(output, bookPackagePath(release)), archive);
-  const coverPath = bookCoverPath(release);
-  if (cover && coverPath) await writeImmutable(join(output, coverPath), cover);
-  if (!existing) {
-    const next = bookCatalogSchema.parse({
-      version: 1,
-      books: { ...catalog.books, [id]: [release, ...editions] },
-    });
+
+  if (updated) {
+    const next = bookCatalogSchema.parse(catalog);
     await writeFile(index + '.tmp', JSON.stringify(next, null, 2) + '\n');
     await rename(index + '.tmp', index);
   }
+  return books.map(({ release }) => release);
+}
+
+export async function publishBook(directory: string, output: string, id: string, engine: number) {
+  const book = await buildBookRelease(directory, id, engine);
+  const [release] = await publishReleases(output, [book]);
   return release;
+}
+
+export async function publishBookSnapshot(directory: string, output: string, snapshot: unknown) {
+  const { books } = androidBookSnapshotSchema.parse(snapshot);
+  const selected = await Promise.all(
+    Object.entries(books)
+      .sort(([first], [second]) => first.localeCompare(second))
+      .map(async ([id, digest]) => {
+        const book = await buildBookRelease(join(directory, id), id);
+        if (book.release.contentVersion !== digest) {
+          throw new Error('APK snapshot differs from the selected edition of ' + id);
+        }
+        return book;
+      }),
+  );
+  return publishReleases(output, selected);
 }
