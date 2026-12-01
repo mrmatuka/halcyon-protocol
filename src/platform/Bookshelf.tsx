@@ -1,17 +1,10 @@
 import { useEffect, useRef, useState, type UIEvent } from 'react';
+import { BookArt } from './BookArt';
 import { ComicIcon } from '../ui/components/ComicIcon';
 import { localizedLabel } from './adventure';
 import type { CatalogEntry } from './catalog';
 import { useLanguage } from './language';
 import type { ShelfLayout } from './shelfLayouts';
-
-function BookArt({ coverUrl, title }: { coverUrl?: string; title: string }) {
-  return coverUrl ? (
-    <img src={coverUrl} alt="" loading="lazy" />
-  ) : (
-    <span className="book-emblem" aria-hidden="true">{title.slice(0, 1)}</span>
-  );
-}
 
 function AdventureCard({
   adventure,
@@ -20,7 +13,7 @@ function AdventureCard({
   adventure: CatalogEntry;
   onPlay: () => void;
 }) {
-  const { manifest, coverUrl } = adventure;
+  const { manifest } = adventure;
   const { locale, t } = useLanguage();
   const [downloadableEdition, setDownloadableEdition] = useState<CatalogEntry>();
   const showDownloadIcon = downloadableEdition === adventure;
@@ -53,7 +46,7 @@ function AdventureCard({
         aria-describedby={showDownloadIcon ? `${titleId} ${downloadId}` : titleId}
         onClick={onPlay}
       >
-        <BookArt coverUrl={coverUrl} title={title} />
+        <BookArt entry={adventure} title={title} />
         {showDownloadIcon && (
           <span
             id={downloadId}
@@ -128,7 +121,8 @@ function ShelfCarousel({ entries, onPlay }: ShelfBooksProps) {
             ‹
           </button>
           <div className="book-carousel__thumbs">
-            {entries.map(({ manifest, coverUrl }, index) => {
+            {entries.map((entry, index) => {
+              const { manifest } = entry;
               const title = localizedLabel(manifest.title, locale);
               return (
                 <button
@@ -138,7 +132,7 @@ function ShelfCarousel({ entries, onPlay }: ShelfBooksProps) {
                   aria-current={selectedIndex === index ? 'true' : undefined}
                   onClick={() => showBook(index)}
                 >
-                  <BookArt coverUrl={coverUrl} title={title} />
+                  <BookArt entry={entry} title={title} />
                 </button>
               );
             })}

@@ -1,6 +1,6 @@
 import { continueLegacyRun } from './legacySave';
 import { test, expect } from '@playwright/test';
-import { openKalandpolc } from './openKalandpolc';
+import { openCharacterCreator, openKalandpolc, openShelfBook } from './openKalandpolc';
 
 test.describe('F9 – Teljes End-to-End tesztek', () => {
   test('F9.1 – Régi mentés betöltése és első döntés', async ({ page }) => {
@@ -115,6 +115,7 @@ test.describe('F9 – Teljes End-to-End tesztek', () => {
 
     // A tárgylistában megjelenik a Parancsnoki kártya
     await page.getByRole('button', { name: 'Napló megnyitása' }).click();
+    await page.getByRole('button', { name: 'Felszerelés', exact: true }).click();
     await expect(page.getByText('Parancsnoki kártya', { exact: true })).toBeVisible();
     await page.getByRole('button', { name: 'Vissza', exact: true }).click();
 
@@ -140,9 +141,10 @@ test('a felfedezési sáv és a térkép mentés után is a bejárt jeleneteket 
     .filter({ hasText: 'A ködlámpás őre' })
     .getByRole('button', { name: 'Kaland megnyitása' })
     .click();
-  await page.getByRole('button', { name: 'Saját karakter létrehozása' }).click();
+  await openCharacterCreator(page);
   await page.getByLabel('Név', { exact: true }).fill('Alma');
   await page.getByRole('button', { name: 'Karakter mentése' }).click();
+  await openShelfBook(page, 'A ködlámpás őre');
   await page.getByRole('button', { name: 'Új játék' }).click();
   await page.getByRole('button', { name: 'Kaland indítása' }).click();
 

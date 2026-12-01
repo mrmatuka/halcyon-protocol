@@ -5,6 +5,7 @@ test('mind a hat polcelrendezés választható, szűrhető és elfér mobilon é
   await page.setViewportSize({ width: 320, height: 700 });
   await openKalandpolc(page);
   const settings = page.getByRole('button', { name: 'Beállítások', exact: true });
+  const shelfTab = page.getByRole('navigation').getByRole('button', { name: 'Kalandpolc', exact: true });
   const select = page.getByRole('combobox', { name: 'Polc elrendezése', exact: true });
   const layouts = [
     ['album', 'Albumrács'],
@@ -17,7 +18,7 @@ test('mind a hat polcelrendezés választható, szűrhető és elfér mobilon é
   const mobileRows: Record<string, number[]> = {
     album: [2, 2],
     index: [1, 1, 1, 1],
-    feature: [1, 3],
+    feature: [1, 2, 1],
     panels: [1, 2, 1],
     strips: [1, 1, 1, 1],
     carousel: [4],
@@ -27,14 +28,21 @@ test('mind a hat polcelrendezés választható, szűrhető és elfér mobilon é
   const searchToggle = page.getByRole('button', { name: 'Keresés', exact: true });
 
   await expect(shelf).toHaveAttribute('data-shelf-layout', 'album');
+  const largeText = await page.addStyleTag({ content: 'html { font-size: 150%; }' });
+  const title = await page.getByRole('heading', { name: 'Kalandpolc', exact: true }).boundingBox();
+  const search = await searchToggle.boundingBox();
+  expect(title!.x + title!.width).toBeLessThanOrEqual(search!.x);
+  expect(title!.y).toBeLessThan(search!.y + search!.height);
+  expect(search!.y).toBeLessThan(title!.y + title!.height);
+  await largeText.evaluate((style) => style.parentNode?.removeChild(style));
   await settings.click();
   await expect(select.locator('option')).toHaveText(layouts.map(([, label]) => label));
-  await settings.click();
+  await shelfTab.click();
 
   for (const [value] of layouts) {
     await settings.click();
     await select.selectOption(value);
-    await settings.click();
+    await shelfTab.click();
     await expect(shelf).toHaveAttribute('data-shelf-layout', value);
     await expect(books.getByRole('heading')).toHaveText([
       'A ködlámpás őre', 'Csendes Jel', 'A Háromszor Ellopott Óra', 'Örökölt éjszaka',
@@ -53,6 +61,7 @@ test('mind a hat polcelrendezés választható, szűrhető és elfér mobilon é
     });
     expect(rows).toEqual(mobileRows[value]);
     await searchToggle.click();
+    await expect(page.getByRole('searchbox')).toBeFocused();
     await page.getByRole('searchbox').fill('150x');
     await expect(page.getByText('Nincs találat.')).toBeVisible();
     await page.getByRole('searchbox').fill('Örökölt');

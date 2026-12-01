@@ -72,8 +72,8 @@ export const helpTopics: readonly GuideTopic[] = [
         icon: 'book',
         title: ['Kalandpolc', 'Adventure Shelf'],
         text: [
-          'Az alsó sáv bal oldali fülén találod a beépített és a saját könyvtáradba felvett kalandokat. A fejlécben a nyitott könyv a Kalandpolc logója. Automatikus indításkor ez nyílik meg, ha nincs folyamatban lévő kalandod.',
-          'The left tab in the bottom bar shows built-in adventures and books you added to your library. The open book in the heading is the Adventure Shelf logo. In Automatic mode, it opens at startup when you have no adventures in progress.',
+          'Az alsó sáv bal oldali fülén találod a beépített és a saját könyvtáradba felvett kalandokat. Automatikus indításkor ez nyílik meg, ha nincs folyamatban lévő kalandod.',
+          'The left tab in the bottom bar shows built-in adventures and books you added to your library. In Automatic mode, it opens at startup when you have no adventures in progress.',
         ],
       },
       {
@@ -87,12 +87,33 @@ export const helpTopics: readonly GuideTopic[] = [
       {
         icon: 'settings',
         title: ['Beállítások', 'Settings'],
-        text: androidBuild ? [
-          'A Beállítások fogaskerék az alsó sáv harmadik ikonja, játék közben is elérhető. Itt állíthatod be az indítási nézetet, a nyelvet és az olvasási beállításokat. Itt nyithatod meg a Karaktereket és a Súgót is. Androidon a rendszer Vissza gombja vagy gesztusa először a nyitott panelt zárja be. A játékból a könyv adatlapjára, onnan a polcra vagy a Folytatás fülre lép vissza. A polcon az alkalmazás nyitva marad. A GitHubról kiadott Android-app frissítése a Beállításokban érhető el. A Beállításokban a frissítési értesítéseket is bekapcsolhatod. Az Android engedélyével az app nagyjából naponta ellenőrzi az új verziót a háttérben. A polc az időközben letöltött könyvkatalógust az alkalmazás újbóli megnyitásakor használja. Az új könyv tartalmát az adatlapján töltheted le offline használatra. A telepítéshez kövesd az Android jóváhagyási lépéseit.',
-          'Settings is the third icon in the bottom bar and is available while playing. Use it to set the startup view, language and reading preferences, or open Characters and Help. On Android, the system Back button or gesture closes an open panel first. From a game it returns to the book details, then to the shelf or Continue tab. Back keeps the app open on the shelf. The GitHub Android build offers updates in Settings. You can turn on update notifications in Settings. With Android permission, the app checks for new versions in the background about once a day. The shelf uses the latest downloaded book catalog when the app reopens. Download a new book from its details to play offline. Follow the Android confirmation steps to install an update.',
-        ] : [
-          'Az alsó sáv harmadik ikonja a Beállítások fogaskerék. Játék közben is megnyithatod. Az Indítási nézet alatt beállíthatod az Automatikus, Mindig Kalandpolc vagy Mindig Folytatás lehetőséget. Ha a Folytatás üres, a Tovább a Kalandpolcra gombbal választhatsz könyvet. Itt vannak a Karakterek, a nyelvváltás, a Történetszerkesztő és a Súgó is.',
-          'Settings is the third icon in the bottom bar. You can also open it while playing. In Settings, choose Automatic, Always Adventure Shelf, or Always Continue under Startup view. If Continue is empty, use Browse Adventure Shelf to pick a book. The gear also opens Characters, language settings, Story editor, and Help.',
+        text: [
+          'Az alsó sáv harmadik ikonja a Beállítások fogaskerék. Az Alkalmazás csoportban koppints az Indítási nézet sorra, majd válaszd az Automatikus, Mindig Kalandpolc vagy Mindig Folytatás beállítást. Itt állíthatod át a nyelvet is. A Könyvespolc csoportban a polc elrendezését, az Olvasás csoportban a témát és a betűméretet választhatod ki. A Játék csoportban nyisd meg a Karaktereket. Ha játék közben nyitottad meg a Beállításokat, a Vissza a játékhoz az aktuális kalandhoz visz vissza.',
+          'Settings is the third icon in the bottom bar. In App, open the Startup view row, then choose Automatic, Always Adventure Shelf, or Always Continue. You can also change the language there. Use Bookshelf to pick a shelf layout and Reading to set the theme and text size. Open Characters in Game. If you opened Settings while playing, select Return to game to return to the current adventure.',
+        ],
+      },
+      {
+        icon: 'help',
+        title: ['Súgó megnyitása', 'Opening Help'],
+        text: [
+          'Koppints a jobb felső kérdőjelre a Kalandpolc, a Folytatás vagy a Beállítások fülön. A Bezárás visszavisz ugyanarra a képernyőre. Játék közben a Beállítások fül jobb felső kérdőjelével éred el a Súgót.',
+          'Tap the question mark at the top right of Adventure Shelf, Continue, or Settings. Close returns you to the same screen. While playing, open Settings and tap the question mark at the top right.',
+        ],
+      },
+      ...(androidBuild ? [{
+        icon: 'settings' as const,
+        title: ['Visszalépés és frissítés Androidon', 'Going back and updating on Android'],
+        text: [
+          'A rendszer Vissza gombja vagy gesztusa először a nyitott párbeszédablakot vagy az Indítási nézet választóját zárja be. A Beállításokból az előző képernyőre visz. A játékból a könyv adatlapjára, onnan a polcra vagy a Folytatás fülre lép vissza. A GitHubról kiadott Android-app frissítéseit és a frissítési értesítéseket a Beállítások alján, az Alkalmazásfrissítés résznél találod.',
+          'The Android Back button or gesture closes an open dialog or the Startup view chooser first. From Settings, it returns to the previous screen. From a game, it returns to the book details, then to the shelf or Continue. For the Android build distributed on GitHub, find updates and update notifications under App updates at the bottom of Settings.',
+        ] as const,
+      }] as const : []),
+      {
+        webOnly: true,
+        title: ['Történetszerkesztő és játékosmentés', 'Story editor and player data'],
+        text: [
+          'A böngészős változatban a Beállítások Eszközök csoportjában nyithatod meg a Történetszerkesztőt, illetve exportálhatod és importálhatod a játékosadataidat.',
+          'In the browser version, use Tools in Settings to open Story editor or export and import your player data.',
         ],
       },
     ],
@@ -104,8 +125,8 @@ export const helpTopics: readonly GuideTopic[] = [
         title: ['Offline könyvek', 'Offline books'],
         icon: androidBuild ? 'download' : undefined,
         text: androidBuild ? [
-          'A Csendes Jel az alkalmazás része, és az első indításkor is játszható internet nélkül. A polcon a borító jobb felső sarkában lévő letöltés ikon jelzi, ha a könyv a katalógusból tölthető le. Nyisd meg a könyv adatlapját, és internetkapcsolat mellett koppints a Letöltés gombra. A letöltés után az ikon eltűnik. Az adatlapon és a megkezdett könyv Folytatás kártyáján az Offline elérhető jelzés mutatja, hogy a könyv az alkalmazás újraindítása után is játszható internet nélkül.',
-          'Silent Signal is included in the app and is available offline from the first launch. On the shelf, the download icon in the top-right corner of a cover marks a book available to download from the catalog. Open the book details and select Download while connected to the internet. The icon disappears after the download. Available offline on the book details page and on its Continue card means you can play without internet access after restarting the app.',
+          'A Csendes Jel az alkalmazás része, és az első indításkor is játszható internet nélkül. A polcon a borító jobb felső sarkában lévő letöltés ikon jelzi, ha a könyv a katalógusból tölthető le. Nyisd meg a könyv adatlapját, és internetkapcsolat mellett koppints a Letöltés gombra. Letöltés előtt az adatlap kiírja a csomag méretét, letöltés közben pedig mutatja a haladást. Utána az ikon eltűnik, és a borító internet nélkül is látszik. Az adatlapon és a megkezdett könyv Folytatás kártyáján az Offline elérhető jelzés mutatja, hogy a könyv az alkalmazás újraindítása után is játszható internet nélkül.',
+          'Silent Signal is included in the app and is available offline from the first launch. On the shelf, the download icon in the top-right corner of a cover marks a book available to download from the catalog. Open the book details and select Download while connected to the internet. The details page shows the download size and progress. Once the book is downloaded, the icon disappears and the cover is available offline. Available offline on the book details page and on its Continue card means you can play without internet access after restarting the app.',
         ] : [
           'A beépített könyv adatlapján a Letöltés offline játékhoz gomb elmenti a könyvet a képeivel együtt, ha a böngésző támogatja. Ha a könyv folyamatban van, a Folytatás fül kártyáján is megjelenik az Offline letöltve jelzés. A letöltést a könyv adatlapján az Offline példány törlése gombbal távolíthatod el.',
           'On a built-in book’s details page, Download for offline play stores the book and its images when the browser supports it. If the book is in progress, its card in Continue also shows Downloaded for offline play. To remove the download, select Remove offline copy on the book’s details page.',
@@ -115,16 +136,16 @@ export const helpTopics: readonly GuideTopic[] = [
         icon: 'search',
         title: ['Keresés a polcon', 'Search the bookshelf'],
         text: [
-          'A Kalandpolc címe mellett nyomd meg a Műfaj gombot a műfajok megjelenítéséhez. A Mind törli a műfajszűrőt. A nagyító megnyitja a cím vagy műfaj szerinti keresést. Újabb koppintás törli a keresést.',
-          'Select Genre next to the Adventure Shelf heading to see the filters. All clears the genre filter. Select the magnifier to search by title or genre. Select it again to clear the search.',
+          'A Kalandpolc címe mellett koppints a Műfaj szűrőikonjára. A Mind törli a műfajszűrőt. A nagyító megnyitja és kijelöli a cím vagy műfaj szerinti keresőmezőt. Újabb koppintás törli a keresést.',
+          'Select the Genre filter icon next to the Adventure Shelf heading. All clears the genre filter. The magnifier opens and focuses the search field for titles and genres. Select it again to clear the search.',
         ],
       },
       {
         icon: 'settings',
         title: ['Polc elrendezése', 'Shelf layout'],
         text: [
-          'A Beállítások → Polc elrendezése listában hat nézet közül választhatsz. Az Albumrács az alapértelmezett. A választás azonnal érvényes a Kalandpolcon, és ezen a böngészőn megmarad. A Lapozható polcon húzd oldalra a borítókat, használd a nyilakat, vagy koppints az alsó kis borítókra. A Kiemelt borító a találatok első könyvét mutatja nagyban.',
-          'In Settings → Shelf layout, choose from six layouts. Album grid is the default. The shelf updates immediately, and the choice is saved in this browser. On Swipeable shelf, swipe sideways, use the arrows, or select a thumbnail. Featured cover shows the first matching book in a larger format.',
+          'A Beállítások → Könyvespolc → Polc elrendezése listában hat nézet közül választhatsz. Az Albumrács az alapértelmezett. A választás azonnal érvényes a Kalandpolcon, és ezen a böngészőn megmarad. A Lapozható polcon húzd oldalra a borítókat, használd a nyilakat, vagy koppints az alsó kis borítókra. A Kiemelt borító a találatok első könyvét mutatja nagyban, a további könyveket keskeny kijelzőn két oszlopban.',
+          'In Settings → Bookshelf → Shelf layout, choose from six layouts. Album grid is the default. The shelf updates immediately, and the choice is saved in this browser. On Swipeable shelf, swipe sideways, use the arrows, or select a thumbnail. Featured cover shows the first matching book in a larger format and uses two columns for the remaining books on compact screens.',
         ],
       },
       {
@@ -137,8 +158,8 @@ export const helpTopics: readonly GuideTopic[] = [
       {
         title: ['Új játék', 'New game'],
         text: [
-          'A kaland adatlapján válaszd az Új játék gombot. A Karakterválasztás kártyáin láthatod a kaland hőseinek tulajdonságait és képességét. Válassz közülük vagy koppints a hozzárendelt saját karakteredre. A Saját karakter létrehozása megnyitja a generátort. Állítsd be a Játékmódot. A Könnyű +2-t ad, a Nehéz −2-t von le a próbák célszámából. Az opcionális Seed a véletlen dobások kezdőértéke. Koppints a Kaland indítása gombra.',
-          'Select New game on the adventure details page. The Choose a hero cards show each preset hero’s attributes and ability. Select a preset or your assigned custom character. Create your character opens the creator. Then choose a Difficulty mode. Easy adds 2 to check targets, and Hard subtracts 2. The optional Seed sets the starting point for random rolls. Select Start adventure.',
+          'A kaland adatlapján válaszd az Új játék gombot. A Karakterválasztás kártyáin láthatod a kaland hőseinek tulajdonságait és képességét. Válassz közülük vagy koppints a hozzárendelt saját karakteredre. Saját karaktert a Beállítások → Játék → Karakterek nézetben hozhatsz létre. Állítsd be a Játékmódot. Könnyű módban +2, Nehéz módban −2 módosító jár a próbákhoz. A Haladó beállítások alatti opcionális Seed a véletlen dobások kezdőértéke. Koppints a Kaland indítása gombra.',
+          'Select New game on the adventure details page. The Choose a hero cards show each preset hero’s attributes and ability. Select a preset or your assigned custom character. Create a custom character in Settings → Game → Characters. Then choose a Difficulty mode. Easy adds 2 to check results, and Hard subtracts 2. The optional Seed in Advanced settings sets the starting point for random rolls. Select Start adventure.',
         ],
       },
     ],
@@ -149,8 +170,8 @@ export const helpTopics: readonly GuideTopic[] = [
       {
         title: ['Karaktergenerátor', 'Character creator'],
         text: [
-          'Az alsó sáv Beállítások ikonján keresztül nyisd meg a Karakterek nézetet, majd válaszd az Új karakter gombot. Írj be egy nevet, válassz kasztot és egyéni adottságot. A Véletlen karakter gomb kitölti a nevet, a kasztot, az adottságot, a pontokat és a portrét.',
-          'Open Characters from Settings in the bottom bar and select New character. Enter a name and choose a class and personal trait. Random character fills in the name, class, trait, points, and portrait.',
+          'A Beállítások Játék csoportjában nyisd meg a Karakterek nézetet, majd válaszd az Új karakter gombot. Írj be egy nevet és válassz kasztot. Az adottság, a pontok, a portré és a kalandok hozzárendelése a Haladó beállítások alatt nyitható meg. A Véletlen karakter gomb kitölti a nevet, a kasztot, az adottságot, a pontokat és a portrét.',
+          'Open Characters from Settings in the bottom bar and select New character. Enter a name and choose a class. Open Advanced settings for traits, points, portraits, and adventure assignments. Random character fills in the name, class, trait, points, and portrait.',
         ],
       },
       {
@@ -163,8 +184,8 @@ export const helpTopics: readonly GuideTopic[] = [
       {
         title: ['Összes kaland és mentés', 'All stories and saving'],
         text: [
-          'Az Összes kaland bejelölésével ez lesz a közös alapértelmezett karakter. Kikapcsolva pipáld be a kiválasztott kalandokat. Az űrlap tetején nyomd meg a Karakter mentése gombot. Ha kalandból nyitottad meg a generátort, visszajutsz a kaland indítómenüjébe.',
-          'Check All stories to make this the shared default character. With it off, tick the adventures you want to assign. Select Save character at the top of the form. If you opened the creator from an adventure, you return to that adventure’s start menu.',
+          'Az Összes kaland bejelölésével ez lesz a közös alapértelmezett karakter. Kikapcsolva pipáld be a kiválasztott kalandokat. Az űrlap tetején nyomd meg a Karakter mentése gombot. A mentett karakter a hozzárendelt könyvek Új játék képernyőjén jelenik meg.',
+          'Check All stories to make this the shared default character. With it off, tick the adventures you want to assign. Select Save character at the top of the form. The saved character appears on the New game screen for the assigned adventures.',
         ],
       },
       {
@@ -266,8 +287,8 @@ export const helpTopics: readonly GuideTopic[] = [
         icon: 'book',
         title: ['Napló játék közben', 'Journal during play'],
         text: [
-          'Az olvasó fejlécében nyomd meg a Napló ikont. A Társak fülön látod a Karakterlapot, az életerőt és a képességet. Az Eszközök fül a tárgyakat mutatja. A Jegyzetek fülön láthatod a helyszínt és megnyithatod a mentéseket. A visszanyíl bezárja a Naplót.',
-          'Select Journal in the reader header. Companions shows the character sheet, health, and ability. Equipment lists your items. Notes shows the location and gives access to saves. The back arrow closes the Journal.',
+          'Az olvasó fejlécében nyomd meg a Napló ikont. A Karakter fülön látod a Karakterlapot, az életerőt és a képességet. A Felszerelés fül a tárgyakat mutatja. A Jegyzetek fülön láthatod a helyszínt és megnyithatod a mentéseket. A visszanyíl bezárja a Naplót.',
+          'Select Journal in the reader header. Character shows the character sheet, health, and ability. Equipment lists your items. Notes shows the location and gives access to saves. The back arrow closes the Journal.',
         ],
       },
       {

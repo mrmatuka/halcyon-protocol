@@ -34,7 +34,7 @@ test('Android vizuális referencia: a hat polcnézet és egy mentett játék', a
   for (const layout of ['album', 'index', 'feature', 'panels', 'strips', 'carousel']) {
     await settings.click();
     await page.getByRole('combobox', { name: 'Polc elrendezése' }).selectOption(layout);
-    await settings.click();
+    await nav.getByRole('button', { name: 'Kalandpolc', exact: true }).click();
     await expect(page.locator('[data-shelf-layout]')).toHaveAttribute('data-shelf-layout', layout);
     await capture('polc-' + layout);
   }

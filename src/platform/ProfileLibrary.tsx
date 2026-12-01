@@ -54,23 +54,15 @@ export function ProfileLibrary({
   library,
   adventures,
   onChange,
-  createForAdventureId,
-  onCloseCreator,
 }: {
   library: Profiles;
   adventures: CatalogEntry[];
   onChange: (next: Profiles) => void;
-  createForAdventureId?: string;
-  onCloseCreator?: () => void;
 }) {
   const { locale, t } = useLanguage();
-  const [draft, setDraft] = useState<Profile | undefined>(() =>
-    createForAdventureId ? blankProfile() : undefined,
-  );
+  const [draft, setDraft] = useState<Profile>();
   const [allAdventures, setAllAdventures] = useState(library.defaultId === null);
-  const [selectedAdventures, setSelectedAdventures] = useState<string[]>(() =>
-    createForAdventureId ? [createForAdventureId] : [],
-  );
+  const [selectedAdventures, setSelectedAdventures] = useState<string[]>([]);
   const [removeId, setRemoveId] = useState<string>();
   const [error, setError] = useState('');
   const [uploading, setUploading] = useState(false);
@@ -88,9 +80,7 @@ export function ProfileLibrary({
     setSelectedAdventures(
       profile
         ? Object.keys(library.assignments).filter((id) => library.assignments[id] === profile.id)
-        : createForAdventureId
-          ? [createForAdventureId]
-          : [],
+        : [],
     );
     setDraft(profile ?? blankProfile());
   }
@@ -146,7 +136,6 @@ export function ProfileLibrary({
   function closeCreator() {
     setDraft(undefined);
     setError('');
-    onCloseCreator?.();
   }
 
   const errorMessage = error && (
@@ -221,68 +210,32 @@ export function ProfileLibrary({
               onChange={(e) => setDraft({ ...draft, name: e.target.value })}
             />
           </label>
-          <fieldset className="character-adventures">
-            <legend>{t('Kalandok', 'Adventures')}</legend>
-            <label>
-              <input
-                type="checkbox"
-                checked={allAdventures}
-                onChange={(event) => setAllAdventures(event.target.checked)}
-              />
-              {t('Összes kaland', 'All stories')}
-            </label>
-            {allAdventures ? (
-              <p className="muted">
-                {t(
-                  'Ez lesz az alapértelmezett karakter. A külön hozzárendelések elsőbbséget élveznek.',
-                  'This becomes the default character. Individual adventure assignments take precedence.',
-                )}
-              </p>
-            ) : (
-              adventures.map(({ manifest }) => (
-                <label key={manifest.id}>
-                  <input
-                    type="checkbox"
-                    checked={selectedAdventures.includes(manifest.id)}
-                    onChange={(event) => {
-                      const checked = event.target.checked;
-                      setSelectedAdventures((current) =>
-                        checked
-                          ? [...current, manifest.id]
-                          : current.filter((id) => id !== manifest.id),
-                      );
-                    }}
-                  />
-                  {localizedLabel(manifest.title, locale)}
-                </label>
-              ))
-            )}
-          </fieldset>
-          <div className="character-selects">
-            <label className="editor-field">
-              {t('Kaszt', 'Class')}
-              <select
-                value={draft.classId}
-                onChange={(e) => {
-                  const classId = e.target.value as Profile['classId'];
-                  setDraft(
-                    capAllocatedPoints({
-                      ...draft,
-                      classId,
-                      portrait: draft.portrait.startsWith('preset:')
-                        ? `preset:${classId}-1`
-                        : draft.portrait,
-                    }),
-                  );
-                }}
-              >
-                {classIds.map((id) => (
-                  <option value={id} key={id}>
-                    {classes[id][locale]}
-                  </option>
-                ))}
-              </select>
-            </label>
+          <label className="editor-field">
+            {t('Kaszt', 'Class')}
+            <select
+              value={draft.classId}
+              onChange={(e) => {
+                const classId = e.target.value as Profile['classId'];
+                setDraft(
+                  capAllocatedPoints({
+                    ...draft,
+                    classId,
+                    portrait: draft.portrait.startsWith('preset:')
+                      ? `preset:${classId}-1`
+                      : draft.portrait,
+                  }),
+                );
+              }}
+            >
+              {classIds.map((id) => (
+                <option value={id} key={id}>
+                  {classes[id][locale]}
+                </option>
+              ))}
+            </select>
+          </label>
+          <details className="character-advanced" key={draft.id}>
+            <summary>{t('Haladó beállítások', 'Advanced settings')}</summary>
             <label className="editor-field">
               {t('Egyéni adottság', 'Personal trait')}
               <select
@@ -300,100 +253,137 @@ export function ProfileLibrary({
                 ))}
               </select>
             </label>
-          </div>
-          <p>
-            {t('Kasztképesség', 'Class ability')}:{' '}
-            <strong>{classes[draft.classId].ability[locale]}</strong>
-          </p>
-          <div className="topbar__actions">
             <p>
-              {t('Elosztható pontok', 'Points remaining')}:{' '}
-              <strong>{pointBudget - spentPoints(draft.points)}</strong>
+              {t('Kasztképesség', 'Class ability')}:{' '}
+              <strong>{classes[draft.classId].ability[locale]}</strong>
             </p>
-            <button
-              className="btn btn--secondary"
-              type="button"
-              onClick={() => setDraft({ ...draft, points: rollPoints(draft) })}
-            >
-              {t('Pontok sorsolása', 'Roll attributes')}
-            </button>
-          </div>
-          <div className="profile-attributes">
-            {attributes.map((stat) => {
-              const max = Math.min(
-                allocationCap(draft, stat),
-                draft.points[stat] + pointBudget - spentPoints(draft.points),
-              );
-              return (
-                <label className="editor-field" key={stat}>
-                  {attributeLabels[stat][locale]}{' '}
-                  <strong>
-                    {attributeValue(draft, stat)} / {attributeCap}
-                  </strong>
-                  <input
-                    type="number"
-                    min={0}
-                    max={max}
-                    value={draft.points[stat]}
-                    onChange={(e) =>
-                      setDraft({
-                        ...draft,
-                        points: {
-                          ...draft.points,
-                          [stat]: Math.max(
-                            0,
-                            Math.min(max, Number.parseInt(e.target.value, 10) || 0),
-                          ),
-                        },
-                      })
-                    }
-                  />
-                </label>
-              );
-            })}
-          </div>
-          <div className="topbar__actions">
-            <img className="profile-portrait" src={portraitUrl(draft.portrait)} alt="" />
-            <button
-              className="btn btn--secondary"
-              type="button"
-              disabled={uploading}
-              onClick={() => {
-                const first = `preset:${draft.classId}-1`;
-                setDraft({
-                  ...draft,
-                  portrait: draft.portrait === first ? `preset:${draft.classId}-2` : first,
-                });
-              }}
-            >
-              {t('Kasztportré cseréje', 'Change class portrait')}
-            </button>
-            <label className="btn btn--secondary zip-upload">
-              {t('Saját portré feltöltése', 'Upload portrait')}
-              <input
-                type="file"
-                accept="image/png,image/jpeg,image/webp"
+            <div className="topbar__actions">
+              <p>
+                {t('Elosztható pontok', 'Points remaining')}:{' '}
+                <strong>{pointBudget - spentPoints(draft.points)}</strong>
+              </p>
+              <button
+                className="btn btn--secondary"
+                type="button"
+                onClick={() => setDraft({ ...draft, points: rollPoints(draft) })}
+              >
+                {t('Pontok sorsolása', 'Roll attributes')}
+              </button>
+            </div>
+            <div className="profile-attributes">
+              {attributes.map((stat) => {
+                const max = Math.min(
+                  allocationCap(draft, stat),
+                  draft.points[stat] + pointBudget - spentPoints(draft.points),
+                );
+                return (
+                  <label className="editor-field" key={stat}>
+                    {attributeLabels[stat][locale]}{' '}
+                    <strong>
+                      {attributeValue(draft, stat)} / {attributeCap}
+                    </strong>
+                    <input
+                      type="number"
+                      min={0}
+                      max={max}
+                      value={draft.points[stat]}
+                      onChange={(e) =>
+                        setDraft({
+                          ...draft,
+                          points: {
+                            ...draft.points,
+                            [stat]: Math.max(
+                              0,
+                              Math.min(max, Number.parseInt(e.target.value, 10) || 0),
+                            ),
+                          },
+                        })
+                      }
+                    />
+                  </label>
+                );
+              })}
+            </div>
+            <div className="topbar__actions">
+              <img className="profile-portrait" src={portraitUrl(draft.portrait)} alt="" />
+              <button
+                className="btn btn--secondary"
+                type="button"
                 disabled={uploading}
-                onChange={async (event) => {
-                  const file = event.target.files?.[0];
-                  event.target.value = '';
-                  if (!file) return;
-                  setUploading(true);
-                  try {
-                    const portrait = await uploadPortrait(file);
-                    setDraft((current) =>
-                      current?.id === draft.id ? { ...current, portrait } : current,
-                    );
-                    setError('');
-                  } catch (err) {
-                    setError(String(err));
-                  } finally {
-                    setUploading(false);
-                  }
+                onClick={() => {
+                  const first = `preset:${draft.classId}-1`;
+                  setDraft({
+                    ...draft,
+                    portrait: draft.portrait === first ? `preset:${draft.classId}-2` : first,
+                  });
                 }}
-              />
-            </label>
-          </div>
+              >
+                {t('Kasztportré cseréje', 'Change class portrait')}
+              </button>
+              <label className="btn btn--secondary zip-upload">
+                {t('Saját portré feltöltése', 'Upload portrait')}
+                <input
+                  type="file"
+                  accept="image/png,image/jpeg,image/webp"
+                  disabled={uploading}
+                  onChange={async (event) => {
+                    const file = event.target.files?.[0];
+                    event.target.value = '';
+                    if (!file) return;
+                    setUploading(true);
+                    try {
+                      const portrait = await uploadPortrait(file);
+                      setDraft((current) =>
+                        current?.id === draft.id ? { ...current, portrait } : current,
+                      );
+                      setError('');
+                    } catch (err) {
+                      setError(String(err));
+                    } finally {
+                      setUploading(false);
+                    }
+                  }}
+                />
+              </label>
+            </div>
+            <fieldset className="character-adventures">
+              <legend>{t('Kalandok', 'Adventures')}</legend>
+              <label>
+                <input
+                  type="checkbox"
+                  checked={allAdventures}
+                  onChange={(event) => setAllAdventures(event.target.checked)}
+                />
+                {t('Összes kaland', 'All stories')}
+              </label>
+              {allAdventures ? (
+                <p className="muted">
+                  {t(
+                    'Ez lesz az alapértelmezett karakter. A külön hozzárendelések elsőbbséget élveznek.',
+                    'This becomes the default character. Individual adventure assignments take precedence.',
+                  )}
+                </p>
+              ) : (
+                adventures.map(({ manifest }) => (
+                  <label key={manifest.id}>
+                    <input
+                      type="checkbox"
+                      checked={selectedAdventures.includes(manifest.id)}
+                      onChange={(event) => {
+                        const checked = event.target.checked;
+                        setSelectedAdventures((current) =>
+                          checked
+                            ? [...current, manifest.id]
+                            : current.filter((id) => id !== manifest.id),
+                        );
+                      }}
+                    />
+                    {localizedLabel(manifest.title, locale)}
+                  </label>
+                ))
+              )}
+            </fieldset>
+          </details>
         </form>
       )}
       <div className="profile-grid">

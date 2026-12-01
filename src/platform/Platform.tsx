@@ -3,12 +3,17 @@ import { AndroidUpdates } from './AndroidUpdates';
 import { playerStorage } from '../persistence/playerStorage';
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { BackupPanel } from './BackupPanel';
+import { BookArt } from './BookArt';
+import { BookDetails } from './BookDetails';
 import { Bookshelf } from './Bookshelf';
-import { readShelfLayout, shelfLayoutKey, shelfLayouts } from './shelfLayouts';
+import { readShelfLayout, shelfLayoutKey } from './shelfLayouts';
 import { OfflineBook } from './OfflineBook';
 import { App } from '../ui/App';
 import { ComicIcon } from '../ui/components/ComicIcon';
 import { ProfileLibrary } from './ProfileLibrary';
+import { PlatformHeading } from './PlatformHeading';
+import { SettingsPage } from './SettingsPage';
+import { readReadingSize, readReadingStyle, readStartupView } from './settingsPreferences';
 import {
   adaptProfile,
   assignedProfile,
@@ -42,14 +47,7 @@ const bundledIds = new Set(builtIn.map(({ manifest }) => manifest.id));
 type ActiveAdventure = { adventure: Adventure; slot?: SlotId; entry?: CatalogEntry };
 const localeKey = 'kalandjatek:locale';
 
-const startupKey = 'kalandjatek:startup-view';
-type StartupView = 'automatic' | 'shelf' | 'resume';
 type Section = 'shelf' | 'resume' | 'characters' | 'studio';
-
-function readStartupView(): StartupView {
-  const value = playerStorage.getItem(startupKey);
-  return value === 'shelf' || value === 'resume' ? value : 'automatic';
-}
 
 async function adventureProgress(entry: CatalogEntry) {
   const repository = adventureSaves(entry.manifest.id, playerStorage, entry.version);
@@ -77,7 +75,8 @@ export function Platform() {
   const [startupView, setStartupView] = useState(readStartupView);
   const [shelfLayout, setShelfLayout] = useState(() => readShelfLayout(playerStorage.getItem(shelfLayoutKey)));
   const [settingsOpen, setSettingsOpen] = useState(false);
-  const settingsButton = useRef<HTMLButtonElement>(null);
+  const previousScroll = useRef(0);
+  const returnFromSettings = useRef(false);
   const [welcomeOpen, setWelcomeOpen] = useState(() => playerStorage.getItem(localeKey) === null);
   const [helpView, setHelpView] = useState<'general' | 'install'>();
   const [journalOpen, setJournalOpen] = useState(false);
@@ -86,8 +85,8 @@ export function Platform() {
   const [search, setSearch] = useState('');
   const [genre, setGenre] = useState('');
   const [backupRevision, setBackupRevision] = useState(0);
-  const [readingStyle, setReadingStyle] = useState(() => playerStorage.getItem('kalandjatek:reading') ?? 'standard');
-  const [readingSize, setReadingSize] = useState(() => playerStorage.getItem('kalandjatek:reading-size') ?? 'default');
+  const [readingStyle, setReadingStyle] = useState<ReturnType<typeof readReadingStyle>>(readReadingStyle);
+  const [readingSize, setReadingSize] = useState<ReturnType<typeof readReadingSize>>(readReadingSize);
   const [saved, setSaved] = useState<Awaited<ReturnType<typeof adventureProgress>>[]>([]);
   const [library, setLibrary] = useState<Profiles>(() => {
     try {
@@ -101,7 +100,8 @@ export function Platform() {
   const [bookDetails, setBookDetails] = useState<CatalogEntry>();
   const [archived, setArchived] = useState<ArchivedBook[]>([]);
   const [remoteCatalog, setRemoteCatalog] = useState<BookCatalog>({ version: 1, books: {} });
-  const [createFor, setCreateFor] = useState<ActiveAdventure>();
+  const [downloadedBytes, setDownloadedBytes] = useState(0);
+  const searchInput = useRef<HTMLInputElement>(null);
   const [editing, setEditing] = useState<{ adventure: Adventure; builtIn: boolean } | 'new'>();
   const [notice, setNotice] = useState('');
   const [error, setError] = useState('');
@@ -176,12 +176,26 @@ export function Platform() {
     [profile, adventure, content, locale],
   );
 
+  function openSettings() {
+    if (settingsOpen) return;
+    previousScroll.current = window.scrollY;
+    setSettingsOpen(true);
+  }
+
+  function closeSettings() {
+    returnFromSettings.current = true;
+    setSettingsOpen(false);
+  }
+
+  function showHelp() {
+    setHelpView('general');
+  }
+
   function navigate(next: Section) {
     setSection(next);
     setSettingsOpen(false);
     setGenresOpen(false);
     setJournalOpen(false);
-    setCreateFor(undefined);
     setActive(undefined);
     setBookDetails(undefined);
     setEditing(undefined);
@@ -197,8 +211,11 @@ export function Platform() {
       if (dialog) {
         dialog.close();
       } else if (settingsOpen) {
-        setSettingsOpen(false);
-        settingsButton.current?.focus();
+        const choices = document.querySelector<HTMLDetailsElement>('.settings-startup[open]');
+        if (choices) {
+          choices.open = false;
+          choices.querySelector('summary')?.focus();
+        } else closeSettings();
       } else if (bookDetails) {
         if (!busy) {
           setBookDetails(undefined);
@@ -213,10 +230,6 @@ export function Platform() {
         setSearch('');
       } else if (section === 'shelf' && genresOpen) {
         setGenresOpen(false);
-      } else if (createFor) {
-        setSection('shelf');
-        setActive(createFor);
-        setCreateFor(undefined);
       } else if (section === 'resume' || section === 'characters') {
         setSection('shelf');
       }
@@ -224,7 +237,7 @@ export function Platform() {
 
     window.addEventListener('kalandpolc:android-back', handleBack);
     return () => window.removeEventListener('kalandpolc:android-back', handleBack);
-  }, [adventure, bookDetails, busy, createFor, genresOpen, searchOpen, section, settingsOpen]);
+  }, [adventure, bookDetails, busy, genresOpen, searchOpen, section, settingsOpen]);
 
   useEffect(() => {
     let active = true;
@@ -290,6 +303,14 @@ export function Platform() {
   }, [section, adventure, journalOpen]);
 
   useEffect(() => {
+    if (settingsOpen) window.scrollTo(0, 0);
+    else if (returnFromSettings.current) {
+      returnFromSettings.current = false;
+      window.scrollTo(0, previousScroll.current);
+    } else window.scrollTo(0, 0);
+  }, [settingsOpen]);
+
+  useEffect(() => {
     playerStorage.setItem(localeKey, locale);
     document.documentElement.lang = locale;
     document.title = brandName[locale];
@@ -328,6 +349,10 @@ export function Platform() {
     }
   }
 
+  useEffect(() => {
+    if (searchOpen) searchInput.current?.focus();
+  }, [searchOpen]);
+
   async function openAdventure(entry: CatalogEntry, action: 'play' | 'edit', slot?: SlotId) {
     setBusy(true);
     setError('');
@@ -337,7 +362,10 @@ export function Platform() {
         setBookDetails(entry);
         return;
       }
-      const adventure = await entry.load();
+      setDownloadedBytes(0);
+      const adventure = await (bookDetails === entry && entry.download
+        ? entry.download(setDownloadedBytes)
+        : entry.load());
       if (action === 'play') {
         if (androidBuild && entry.builtIn) {
           // A storage error must not prevent playing the copy already inside the APK.
@@ -377,11 +405,10 @@ export function Platform() {
             </button>
           ))}
           <button
-            ref={settingsButton}
             type="button"
-            aria-expanded={settingsOpen}
+            aria-current={settingsOpen ? 'page' : undefined}
             disabled={busy}
-            onClick={() => setSettingsOpen(!settingsOpen)}
+            onClick={openSettings}
           >
             <ComicIcon name="settings" />
             <span>{settingsLabel}</span>
@@ -390,101 +417,28 @@ export function Platform() {
         {section === undefined && (
           <p className="app-shell" role="status">{isHu ? 'Kalandpolc betöltése…' : 'Loading Adventure Shelf…'}</p>
         )}
-        <section className="comic-settings" aria-label={settingsLabel} hidden={!settingsOpen}>
-          <AndroidUpdates visible={settingsOpen} preserveSaves={preserveBundledSaves} />
-          {settingsOpen && <>
-            <header className="comic-settings__header">
-              <h2>{settingsLabel}</h2>
-              <button
-                type="button"
-                className="comic-icon-button"
-                aria-label={isHu ? 'Beállítások bezárása' : 'Close settings'}
-                onClick={() => {
-                  setSettingsOpen(false);
-                  settingsButton.current?.focus();
-                }}
-              >
-                ×
-              </button>
-            </header>
-            <fieldset className="comic-settings__startup">
-              <legend>{isHu ? 'Indítási nézet' : 'Startup view'}</legend>
-              {([
-                ['automatic', 'Automatikus', 'Automatic'],
-                ['shelf', 'Mindig Kalandpolc', 'Always Adventure Shelf'],
-                ['resume', 'Mindig Folytatás', 'Always Continue'],
-              ] as const).map(([value, hu, en]) => (
-                <div key={value}>
-                  <label>
-                    <input
-                      type="radio"
-                      name="startup-view"
-                      value={value}
-                      checked={startupView === value}
-                      onChange={() => {
-                        playerStorage.setItem(startupKey, value);
-                        setStartupView(value);
-                      }}
-                    />
-                    {isHu ? hu : en}
-                  </label>
-                  {value === 'automatic' && <p>{isHu
-                    ? 'Ha van folyamatban lévő kaland, a Folytatás nyílik meg. Egyébként a Kalandpolc.'
-                    : 'Open Continue if an adventure is in progress. Otherwise, open Adventure Shelf.'}</p>}
-                </div>
-              ))}
-            </fieldset>
-            <label>
-              {isHu ? 'Polc elrendezése' : 'Shelf layout'}
-              <select value={shelfLayout} onChange={(event) => {
-                const layout = readShelfLayout(event.target.value);
-                playerStorage.setItem(shelfLayoutKey, layout);
-                setShelfLayout(layout);
-              }}>
-                {Object.entries(shelfLayouts).map(([value, label]) => (
-                  <option key={value} value={value}>{label[locale]}</option>
-                ))}
-              </select>
-            </label>
-            <label>
-              {isHu ? 'Nyelv' : 'Language'}{' '}
-              <select value={locale} onChange={(event) => setLocale(event.target.value as Locale)}>
-                <option value="hu">Magyar</option>
-                <option value="en">English</option>
-              </select>
-            </label>
-            <label>{isHu ? 'Olvasási téma' : 'Reading theme'}
-              <select value={readingStyle} onChange={(event) => {
-                setReadingStyle(event.target.value);
-                playerStorage.setItem('kalandjatek:reading', event.target.value);
-              }}><option value="standard">{isHu ? 'Könyv témája' : 'Book theme'}</option><option value="muted">{isHu ? 'Meleg szürke' : 'Warm grey'}</option></select>
-            </label>
-            <label>{isHu ? 'Betűméret' : 'Text size'}
-              <select value={readingSize} onChange={(event) => {
-                setReadingSize(event.target.value);
-                playerStorage.setItem('kalandjatek:reading-size', event.target.value);
-              }}><option value="default">{isHu ? 'Alap' : 'Default'}</option><option value="large">{isHu ? 'Nagy' : 'Large'}</option><option value="largest">{isHu ? 'Extra nagy' : 'Extra large'}</option></select>
-            </label>
-            {!androidBuild && <BackupPanel ids={adventures.map((entry) => entry.manifest.id)} onRestore={(profiles) => {
-              setLibrary(profiles);
-              setBackupRevision((revision) => revision + 1);
-            }} />}
-            <button type="button" className="btn btn--secondary" onClick={() => navigate('characters')}>
-              {isHu ? 'Karakterek' : 'Characters'}
-            </button>
-            {!androidBuild && <button type="button" className="btn btn--secondary" onClick={() => navigate('studio')}>
-              {isHu ? 'Történetszerkesztő' : 'Story editor'}
-            </button>}
-            <button
-              type="button"
-              className="btn btn--secondary"
-              aria-haspopup="dialog"
-              onClick={() => setHelpView('general')}
-            >
-              {isHu ? 'Súgó' : 'Help'}
-            </button>
-          </>}
-        </section>
+        <SettingsPage
+          visible={settingsOpen}
+          startupView={startupView}
+          onStartupView={setStartupView}
+          shelfLayout={shelfLayout}
+          onShelfLayout={setShelfLayout}
+          onLocale={setLocale}
+          readingStyle={readingStyle}
+          onReadingStyle={setReadingStyle}
+          readingSize={readingSize}
+          onReadingSize={setReadingSize}
+          onCharacters={() => navigate('characters')}
+          onStudio={() => navigate('studio')}
+          onReturn={adventure || bookDetails ? closeSettings : undefined}
+          returningToBook={!!bookDetails}
+          onHelp={showHelp}
+          backup={<BackupPanel ids={adventures.map(({ manifest }) => manifest.id)} onRestore={(profiles) => {
+            setLibrary(profiles);
+            setBackupRevision((revision) => revision + 1);
+          }} />}
+          updates={<AndroidUpdates visible={settingsOpen} preserveSaves={preserveBundledSaves} />}
+        />
         {welcomeOpen && (
           <WelcomeDialog
             onClose={() => setWelcomeOpen(false)}
@@ -504,300 +458,303 @@ export function Platform() {
               : 'The browser cannot persist all player data. Temporary data may be lost when you close or reload the page.'}
           </p>
         )}
-        {adventure && content && repo && (
-          <App
-            key={adventure.manifest.id}
-            content={content}
-            manifest={adventure.manifest}
-            saveRepository={repo}
-            initialSlot={active?.slot}
-            portableHero={portableHero}
-            onCreateCharacter={() => {
-              navigate('characters');
-              setCreateFor(active);
-            }}
-            onLibrary={() => navigate('shelf')}
-            bookActions={activeEntry && <OfflineBook entry={activeEntry} />}
-            journalOpen={journalOpen}
-            onJournalChange={setJournalOpen}
-            resolveIllustration={(nodeId) => {
-              const image = adventure.illustrations[nodeId];
-              if (!image && adventure.manifest.id === 'lantern-keeper' && nodeId === content.story.startNodeId) {
-                return {
-                  url: comicShore,
-                  alt: isHu ? 'Lámpás a ködös mólón, a távolban világítótoronnyal.' : 'A lantern on the misty pier with a lighthouse in the distance.',
-                };
-              }
-              return (
-                image && {
-                  url: adventure.images[image.path],
-                  alt:
-                    locale === adventure.manifest.defaultLocale
-                      ? image.alt
-                      : (adventure.translations[`image.${nodeId}.alt`] ?? image.alt),
+        {/* Keep the current adventure or editor mounted while Settings is selected. */}
+        <div hidden={settingsOpen}>
+          {adventure && content && repo && (
+            <App
+              key={adventure.manifest.id}
+              content={content}
+              manifest={adventure.manifest}
+              saveRepository={repo}
+              initialSlot={active?.slot}
+              portableHero={portableHero}
+              onLibrary={() => navigate('shelf')}
+              bookCover={activeEntry && <BookArt key={activeEntry.version ?? activeEntry.manifest.id} entry={activeEntry} title={localizedLabel(activeEntry.manifest.title, locale)} />}
+              bookActions={activeEntry && <OfflineBook entry={activeEntry} />}
+              journalOpen={journalOpen}
+              onJournalChange={setJournalOpen}
+              resolveIllustration={(nodeId) => {
+                const image = adventure.illustrations[nodeId];
+                if (!image && adventure.manifest.id === 'lantern-keeper' && nodeId === content.story.startNodeId) {
+                  return {
+                    url: comicShore,
+                    alt: isHu ? 'Lámpás a ködös mólón, a távolban világítótoronnyal.' : 'A lantern on the misty pier with a lighthouse in the distance.',
+                  };
                 }
-              );
-            }}
-          />
-        )}
-        {!adventure && !androidBuild && section === 'studio' && editing && (
-          <AdventureEditor
-            key={editing === 'new' ? 'new' : editing.adventure.manifest.id}
-            adventure={editing === 'new' ? undefined : editing.adventure}
-            isBuiltIn={editing !== 'new' && editing.builtIn}
-            onSave={storeAdventure}
-            onClose={() => setEditing(undefined)}
-          />
-        )}
-        {!adventure && section === 'characters' && (
-          <div className="comic-library-journal">
-            <ProfileLibrary
-              library={library}
-              createForAdventureId={createFor?.adventure.manifest.id}
-              adventures={adventures}
-              onChange={(next) => {
-                writeProfiles(next);
-                setLibrary(next);
-              }}
-              onCloseCreator={() => {
-                if (!createFor) return;
-                navigate('shelf');
-                setActive(createFor);
+                return (
+                  image && {
+                    url: adventure.images[image.path],
+                    alt:
+                      locale === adventure.manifest.defaultLocale
+                        ? image.alt
+                        : (adventure.translations[`image.${nodeId}.alt`] ?? image.alt),
+                  }
+                );
               }}
             />
-          </div>
-        )}
-        {!adventure && section === 'resume' && (
-          <main className="app-shell comic-resume">
-            <header className="comic-resume__heading">
-              <h1>{resumeLabel}</h1>
-            </header>
-            {busy && <p role="status">{isHu ? 'Kaland betöltése…' : 'Loading adventure…'}</p>}
-            {error && <p role="alert" className="error-text">{error}</p>}
-            {ongoing.length > 0 ? (
-              <div className="comic-resume__grid" data-count={Math.min(ongoing.length, 3)}>
-                {ongoing.map(({ entry, save }) => {
-                  const title = localizedLabel(entry.manifest.title, locale);
-                  return (
-                    <article className="comic-resume__cover" key={entry.version ?? entry.manifest.id}>
-                      {entry.coverUrl && <img src={entry.coverUrl} alt="" />}
-                      <div className="comic-resume__caption">
-                        <h2>{title}</h2>
-                        <OfflineBook entry={entry} statusOnly />
-                        <button
-                          type="button"
-                          className="btn btn--primary"
-                          aria-label={isHu ? `Folytatás – ${title}` : `Continue – ${title}`}
-                          disabled={busy}
-                          onClick={() => void openAdventure(entry, 'play', save.slotId)}
-                        >
-                          <ComicIcon name="play" />
-                          {resumeLabel}
-                        </button>
-                      </div>
-                    </article>
-                  );
-                })}
-              </div>
-            ) : (
-              <div className="comic-resume__empty">
-                <p>{isHu ? 'Nincs folyamatban lévő kalandod.' : 'You have no adventures in progress.'}</p>
-                <button type="button" className="btn btn--secondary" onClick={() => navigate('shelf')}>
-                  {isHu ? 'Tovább a Kalandpolcra' : 'Browse Adventure Shelf'}
-                </button>
-              </div>
-            )}
-          </main>
-        )}
-        {bookDetails && (
-          <div className="app-shell comic-adventure">
-            <main className="menu-screen">
-              <h1 className="menu-screen__title">{localizedLabel(bookDetails.manifest.title, locale)}</h1>
-              <p className="muted">{localizedLabel(bookDetails.manifest.genre, locale)} · {bookDetails.manifest.minutes} {isHu ? 'perc' : 'min'}</p>
-              <p className="menu-screen__subtitle">{localizedLabel(bookDetails.manifest.description, locale)}</p>
-              {bookDetails.manifest.contentNote && <p className="muted">{localizedLabel(bookDetails.manifest.contentNote, locale)}</p>}
-              {busy && <p role="status">{isHu ? 'Könyv letöltése…' : 'Downloading book…'}</p>}
-              {error && <p role="alert" className="error-text">{error}</p>}
-              <div className="menu-screen__actions">
-                <button type="button" className="btn btn--primary" disabled={busy}
-                  onClick={() => void openAdventure(bookDetails, 'play')}>
-                  {isHu ? 'Letöltés' : 'Download'}
-                </button>
-                <button type="button" className="btn btn--secondary" disabled={busy}
-                  onClick={() => navigate('shelf')}>
-                  {isHu ? 'Vissza a Kalandpolcra' : 'Back to Adventure Shelf'}
-                </button>
-              </div>
-            </main>
-          </div>
-        )}
-        {!adventure && !bookDetails && section === 'shelf' && (
-          <main className="app-shell bookshelf">
-            <div className="bookshelf-heading">
-              <div className="bookshelf-toolbar">
-                <h1>
-                  <ComicIcon name="book" />
-                  <span>{shelfLabel}</span>
-                </h1>
-                <div className="bookshelf-tools">
-                  <button
-                    type="button"
-                    className="btn btn--secondary"
-                    aria-expanded={genresOpen}
-                    aria-pressed={genre ? true : undefined}
-                    onClick={() => setGenresOpen(!genresOpen)}
-                  >
-                    <ComicIcon name="filter" />
-                    <span>{isHu ? 'Műfaj' : 'Genre'}</span>
-                  </button>
-                  <button
-                    type="button"
-                    className="btn btn--secondary"
-                    aria-label={isHu ? 'Keresés' : 'Search'}
-                    aria-expanded={searchOpen}
-                    onClick={() => {
-                      setSearchOpen(!searchOpen);
-                      if (searchOpen) setSearch('');
-                    }}
-                  >
-                    <ComicIcon name="search" />
-                  </button>
-                </div>
-              </div>
-              {searchOpen && (
-                <label className="comic-search">
-                  {isHu ? 'Keresés a kalandok között' : 'Search adventures'}
-                  <input type="search" value={search} onChange={(event) => setSearch(event.target.value)} />
-                </label>
-              )}
-              {genresOpen && (
-                <div className="comic-filters" role="group" aria-label={isHu ? 'Műfajok' : 'Genres'}>
-                  <button type="button" aria-pressed={!genre} onClick={() => setGenre('')}>
-                    {isHu ? 'Mind' : 'All'}
-                  </button>
-                  {genres.map((label) => (
-                    <button key={label.hu} type="button" aria-pressed={genre === label.hu} onClick={() => setGenre(label.hu)}>
-                      {localizedLabel(label, locale)}
-                    </button>
-                  ))}
-                </div>
-              )}
-            </div>
-            {busy && <p role="status">{isHu ? 'Kaland betöltése…' : 'Loading adventure…'}</p>}
-            {error && (
-              <p role="alert" className="error-text">
-                {error}
-              </p>
-            )}
-            {ready && visibleAdventures.length > 0 && (
-              <Bookshelf
-                key={shelfLayout === 'carousel'
-                  ? JSON.stringify(visibleAdventures.map(({ manifest }) => manifest.id))
-                  : shelfLayout}
-                entries={visibleAdventures}
-                layout={shelfLayout}
-                onPlay={(entry) => {
-                  if (!busy) void openAdventure(entry, 'play');
+          )}
+          {!adventure && !androidBuild && section === 'studio' && editing && (
+            <AdventureEditor
+              key={editing === 'new' ? 'new' : editing.adventure.manifest.id}
+              adventure={editing === 'new' ? undefined : editing.adventure}
+              isBuiltIn={editing !== 'new' && editing.builtIn}
+              onSave={storeAdventure}
+              onClose={() => setEditing(undefined)}
+            />
+          )}
+          {!adventure && section === 'characters' && (
+            <div className="comic-library-journal">
+              <ProfileLibrary
+                library={library}
+                adventures={adventures}
+                onChange={(next) => {
+                  writeProfiles(next);
+                  setLibrary(next);
                 }}
               />
-            )}
-            {ready && !visibleAdventures.length && (
-              <p>{isHu ? 'Nincs találat.' : 'No adventures found.'}</p>
-            )}
-          </main>
-        )}
-        {!adventure && !androidBuild && section === 'studio' && !editing && (
-          <main className="app-shell">
-            <div className="library-header">
-              <h1>{isHu ? 'Történetszerkesztő' : 'Story editor'}</h1>
-              <div className="topbar__actions">
-                <button
-                  type="button"
-                  className="btn btn--secondary"
-                  onClick={() => setEditing('new')}
-                >
-                  {isHu ? 'Új kaland szerkesztése' : 'Create an adventure'}
-                </button>
-                <a
-                  href={authoringGuide}
-                  download="adventure-authoring.md"
-                  className="btn btn--secondary"
-                >
-                  {isHu ? 'AI szerzői útmutató' : 'AI authoring guide'}
-                </a>
-                <label className="btn btn--secondary zip-upload">
-                  {isHu ? 'ZIP importálása' : 'Import ZIP'}
-                  <input
-                    type="file"
-                    accept=".zip,application/zip"
-                    disabled={busy}
-                    onChange={async (event) => {
-                      const file = event.target.files?.[0];
-                      event.target.value = '';
-                      if (!file) return;
-                      setBusy(true);
-                      setError('');
-                      setNotice('');
-                      try {
-                        const entry = await importAdventure(file);
-                        if (adventures.some(({ manifest }) => manifest.id === entry.manifest.id))
-                          throw new Error(
-                            isHu
-                              ? 'Már van ilyen azonosítójú kaland. A szerkesztőben adj új azonosítót a csomagnak.'
-                              : 'An adventure with this ID already exists. Give the package a new ID in the editor.',
-                          );
-                        await storeAdventure(entry);
-                        setNotice(
-                          isHu
-                            ? 'A kaland bekerült a helyi könyvtárba.'
-                            : 'Adventure added to your local library.',
-                        );
-                      } catch (err) {
-                        setError(String(err));
-                      } finally {
-                        setBusy(false);
-                      }
-                    }}
-                  />
-                </label>
-              </div>
             </div>
-            {busy && <p role="status">{isHu ? 'Kaland betöltése…' : 'Loading adventure…'}</p>}
-            {notice && <p role="status">{notice}</p>}
-            {(error || editorStorageError) && (
-              <p role="alert" className="error-text">
-                {error || editorStorageError}
-              </p>
-            )}
-            <div className="studio-list">
-              {ready &&
-                adventures.map((entry) => (
-                  <article className="studio-row" key={entry.manifest.id}>
-                    <div>
-                      <h2>{localizedLabel(entry.manifest.title, locale)}</h2>
-                      <p className="muted">
-                        {entry.builtIn
-                          ? isHu
-                            ? 'Beépített · másolatként szerkeszthető'
-                            : 'Built in · edit a copy'
-                          : isHu
-                            ? 'Helyi kaland'
-                            : 'Local adventure'}
-                      </p>
-                    </div>
+          )}
+          {!adventure && section === 'resume' && (
+            <main className="app-shell comic-resume">
+              <PlatformHeading title={resumeLabel} onHelp={showHelp} />
+              <div className="comic-resume__content">
+                {busy && <p role="status">{isHu ? 'Kaland betöltése…' : 'Loading adventure…'}</p>}
+                {error && <p role="alert" className="error-text">{error}</p>}
+                {ongoing.length > 0 ? (
+                  <div className="comic-resume__grid" data-count={Math.min(ongoing.length, 3)}>
+                    {ongoing.map(({ entry, save }) => {
+                      const title = localizedLabel(entry.manifest.title, locale);
+                      return (
+                        <article className="comic-resume__cover" key={entry.version ?? entry.manifest.id}>
+                          <BookArt entry={entry} title={title} />
+                          <div className="comic-resume__caption">
+                            <h2>{title}</h2>
+                            <OfflineBook entry={entry} statusOnly />
+                            <button
+                              type="button"
+                              className="btn btn--primary"
+                              aria-label={isHu ? `Folytatás – ${title}` : `Continue – ${title}`}
+                              disabled={busy}
+                              onClick={() => void openAdventure(entry, 'play', save.slotId)}
+                            >
+                              <ComicIcon name="play" />
+                              {resumeLabel}
+                            </button>
+                          </div>
+                        </article>
+                      );
+                    })}
+                  </div>
+                ) : (
+                  <div className="comic-resume__empty">
+                    <p>{isHu ? 'Nincs folyamatban lévő kalandod.' : 'You have no adventures in progress.'}</p>
+                    <button type="button" className="btn btn--secondary" onClick={() => navigate('shelf')}>
+                      {isHu ? 'Tovább a Kalandpolcra' : 'Browse Adventure Shelf'}
+                    </button>
+                  </div>
+                )}
+              </div>
+            </main>
+          )}
+          {bookDetails && (
+            <div className="app-shell comic-adventure">
+              <BookDetails
+                manifest={bookDetails.manifest}
+                title={localizedLabel(bookDetails.manifest.title, locale)}
+                cover={<BookArt entry={bookDetails} title={localizedLabel(bookDetails.manifest.title, locale)} />}
+              >
+                {bookDetails.downloadBytes !== undefined && (
+                  <p className="muted">{isHu ? 'Letöltés mérete' : 'Download size'} · {new Intl.NumberFormat(locale, { style: 'unit', unit: 'megabyte', maximumFractionDigits: 1 }).format(bookDetails.downloadBytes / 1_000_000)}</p>
+                )}
+                {busy && (
+                  <div role="status" className="book-details__progress">
+                    <span>{bookDetails.downloadBytes && downloadedBytes >= bookDetails.downloadBytes
+                      ? (isHu ? 'Könyv ellenőrzése…' : 'Verifying book…')
+                      : (isHu ? 'Könyv letöltése…' : 'Downloading book…')}</span>
+                    <progress aria-label={isHu ? 'Letöltés állapota' : 'Download progress'} value={downloadedBytes} max={bookDetails.downloadBytes} />
+                  </div>
+                )}
+                {error && <p role="alert" className="error-text">{error}</p>}
+                <div className="menu-screen__actions">
+                  <button type="button" className="btn btn--primary" disabled={busy}
+                    onClick={() => void openAdventure(bookDetails, 'play')}>
+                    {isHu ? 'Letöltés' : 'Download'}
+                  </button>
+                  <button type="button" className="btn btn--secondary" disabled={busy}
+                    onClick={() => navigate('shelf')}>
+                    {isHu ? 'Vissza a Kalandpolcra' : 'Back to Adventure Shelf'}
+                  </button>
+                </div>
+              </BookDetails>
+            </div>
+          )}
+          {!adventure && !bookDetails && section === 'shelf' && (
+            <main className="app-shell bookshelf">
+              <PlatformHeading
+                title={shelfLabel}
+                onHelp={showHelp}
+                actions={
+                  <>
                     <button
                       type="button"
-                      className="btn btn--secondary"
-                      disabled={busy}
-                      onClick={() => void openAdventure(entry, 'edit')}
+                      className="comic-icon-button"
+                      aria-label={isHu ? 'Műfaj' : 'Genre'}
+                      aria-expanded={genresOpen}
+                      data-filtered={genre ? true : undefined}
+                      onClick={() => setGenresOpen(!genresOpen)}
                     >
-                      {isHu ? 'Szerkesztés' : 'Edit'}
+                      <ComicIcon name="filter" />
                     </button>
-                  </article>
-                ))}
-            </div>
-          </main>
-        )}
+                    <button
+                      type="button"
+                      className="comic-icon-button"
+                      aria-label={isHu ? 'Keresés' : 'Search'}
+                      aria-expanded={searchOpen}
+                      onClick={() => {
+                        setSearchOpen(!searchOpen);
+                        if (searchOpen) setSearch('');
+                      }}
+                    >
+                      <ComicIcon name="search" />
+                    </button>
+                  </>
+                }
+              >
+                {searchOpen && (
+                  <label className="comic-search">
+                    {isHu ? 'Keresés a kalandok között' : 'Search adventures'}
+                    <input ref={searchInput} type="search" value={search} onChange={(event) => setSearch(event.target.value)} />
+                  </label>
+                )}
+                {genresOpen && (
+                  <div className="comic-filters" role="group" aria-label={isHu ? 'Műfajok' : 'Genres'}>
+                    <button type="button" aria-pressed={!genre} onClick={() => setGenre('')}>
+                      {isHu ? 'Mind' : 'All'}
+                    </button>
+                    {genres.map((label) => (
+                      <button key={label.hu} type="button" aria-pressed={genre === label.hu} onClick={() => setGenre(label.hu)}>
+                        {localizedLabel(label, locale)}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </PlatformHeading>
+              {busy && <p role="status">{isHu ? 'Kaland betöltése…' : 'Loading adventure…'}</p>}
+              {error && (
+                <p role="alert" className="error-text">
+                  {error}
+                </p>
+              )}
+              {ready && visibleAdventures.length > 0 && (
+                <Bookshelf
+                  key={shelfLayout === 'carousel'
+                    ? JSON.stringify(visibleAdventures.map(({ manifest }) => manifest.id))
+                    : shelfLayout}
+                  entries={visibleAdventures}
+                  layout={shelfLayout}
+                  onPlay={(entry) => {
+                    if (!busy) void openAdventure(entry, 'play');
+                  }}
+                />
+              )}
+              {ready && !visibleAdventures.length && (
+                <p>{isHu ? 'Nincs találat.' : 'No adventures found.'}</p>
+              )}
+            </main>
+          )}
+          {!adventure && !androidBuild && section === 'studio' && !editing && (
+            <main className="app-shell">
+              <div className="library-header">
+                <h1>{isHu ? 'Történetszerkesztő' : 'Story editor'}</h1>
+                <div className="topbar__actions">
+                  <button
+                    type="button"
+                    className="btn btn--secondary"
+                    onClick={() => setEditing('new')}
+                  >
+                    {isHu ? 'Új kaland szerkesztése' : 'Create an adventure'}
+                  </button>
+                  <a
+                    href={authoringGuide}
+                    download="adventure-authoring.md"
+                    className="btn btn--secondary"
+                  >
+                    {isHu ? 'AI szerzői útmutató' : 'AI authoring guide'}
+                  </a>
+                  <label className="btn btn--secondary zip-upload">
+                    {isHu ? 'ZIP importálása' : 'Import ZIP'}
+                    <input
+                      type="file"
+                      accept=".zip,application/zip"
+                      disabled={busy}
+                      onChange={async (event) => {
+                        const file = event.target.files?.[0];
+                        event.target.value = '';
+                        if (!file) return;
+                        setBusy(true);
+                        setError('');
+                        setNotice('');
+                        try {
+                          const entry = await importAdventure(file);
+                          if (adventures.some(({ manifest }) => manifest.id === entry.manifest.id))
+                            throw new Error(
+                              isHu
+                                ? 'Már van ilyen azonosítójú kaland. A szerkesztőben adj új azonosítót a csomagnak.'
+                                : 'An adventure with this ID already exists. Give the package a new ID in the editor.',
+                            );
+                          await storeAdventure(entry);
+                          setNotice(
+                            isHu
+                              ? 'A kaland bekerült a helyi könyvtárba.'
+                              : 'Adventure added to your local library.',
+                          );
+                        } catch (err) {
+                          setError(String(err));
+                        } finally {
+                          setBusy(false);
+                        }
+                      }}
+                    />
+                  </label>
+                </div>
+              </div>
+              {busy && <p role="status">{isHu ? 'Kaland betöltése…' : 'Loading adventure…'}</p>}
+              {notice && <p role="status">{notice}</p>}
+              {(error || editorStorageError) && (
+                <p role="alert" className="error-text">
+                  {error || editorStorageError}
+                </p>
+              )}
+              <div className="studio-list">
+                {ready &&
+                  adventures.map((entry) => (
+                    <article className="studio-row" key={entry.manifest.id}>
+                      <div>
+                        <h2>{localizedLabel(entry.manifest.title, locale)}</h2>
+                        <p className="muted">
+                          {entry.builtIn
+                            ? isHu
+                              ? 'Beépített · másolatként szerkeszthető'
+                              : 'Built in · edit a copy'
+                            : isHu
+                              ? 'Helyi kaland'
+                              : 'Local adventure'}
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        className="btn btn--secondary"
+                        disabled={busy}
+                        onClick={() => void openAdventure(entry, 'edit')}
+                      >
+                        {isHu ? 'Szerkesztés' : 'Edit'}
+                      </button>
+                    </article>
+                  ))}
+              </div>
+            </main>
+          )}
+        </div>
       </div>
     </Language.Provider>
   );

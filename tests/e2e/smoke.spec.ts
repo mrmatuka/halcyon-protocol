@@ -13,10 +13,11 @@ test('az automatikus indítás csak a folyamatban lévő könyveket mutatja, a l
   await expect(nav.getByRole('button')).toHaveText(['Kalandpolc', 'Folytatás', 'Beállítások']);
   await expect(nav.getByRole('button', { name: 'Kalandpolc' })).toHaveAttribute('aria-current', 'page');
   const shelfHeading = page.getByRole('heading', { name: 'Kalandpolc', exact: true });
-  await expect(shelfHeading.locator('svg')).toBeVisible();
+  await expect(shelfHeading).toBeVisible();
+  const shelfY = (await shelfHeading.boundingBox())!.y;
   await page.evaluate(() => window.scrollTo(0, 250));
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
-  await expect.poll(async () => (await shelfHeading.boundingBox())?.y).toBeLessThanOrEqual(16);
+  await expect.poll(async () => (await shelfHeading.boundingBox())?.y).toBe(shelfY);
   await page.evaluate(() => window.scrollTo(0, 0));
 
   const start = async (title: string) => {
@@ -54,6 +55,7 @@ test('az automatikus indítás csak a folyamatban lévő könyveket mutatja, a l
   await expect(page.locator('#scene-heading')).toHaveText('Leszállás az Ébenholdon');
 
   await page.getByRole('button', { name: 'Beállítások', exact: true }).click();
+  await page.locator('summary').filter({ hasText: 'Indítási nézet' }).click();
   await page.getByRole('radio', { name: 'Mindig Kalandpolc' }).check();
   await page.reload();
   await expect(nav.getByRole('button', { name: 'Kalandpolc' })).toHaveAttribute('aria-current', 'page');
@@ -65,6 +67,7 @@ test('a kézi indítási nézet újratöltés után is megmarad', async ({ page 
   await openKalandpolc(page);
   const settings = page.getByRole('button', { name: 'Beállítások', exact: true });
   await settings.click();
+  await page.locator('summary').filter({ hasText: 'Indítási nézet' }).click();
   await expect(page.getByRole('radio', { name: 'Automatikus' })).toBeChecked();
   await page.getByRole('radio', { name: 'Mindig Folytatás' }).check();
   await page.reload();
@@ -73,6 +76,7 @@ test('a kézi indítási nézet újratöltés után is megmarad', async ({ page 
   await expect(page.getByRole('heading', { name: 'Kalandpolc', exact: true })).toBeVisible();
 
   await settings.click();
+  await page.locator('summary').filter({ hasText: 'Indítási nézet' }).click();
   await expect(page.getByRole('radio', { name: 'Mindig Folytatás' })).toBeChecked();
   await page.getByRole('radio', { name: 'Mindig Kalandpolc' }).check();
   await page.reload();
