@@ -54,7 +54,7 @@ try {
       { label, value },
     );
   const openBook = (name) => click("article button", "Kaland megnyitása", name);
-  const count = (selector, text, expected = 1) =>
+  const count = (selector, text, expected = 1, timeout = 10000) =>
     page.waitForFunction(
       ({ selector, text, expected }) => {
         const matches = [...document.querySelectorAll(selector)].filter(
@@ -63,7 +63,7 @@ try {
         return matches.length === expected;
       },
       { selector, text, expected },
-      { timeout: 10000 },
+      { timeout },
     );
   const startGame = async () => {
     await click("main button", "Új játék");
@@ -102,7 +102,9 @@ try {
       maxBuffer: 16 * 1024 * 1024,
     });
     writeFileSync(join(evidenceDir, name + ".png"), png);
-    const report = process.argv.some((argument) => argument.startsWith("--upgrade-"))
+    const report = process.argv.some((argument) =>
+      argument.startsWith("--upgrade-") || argument.startsWith("--catalog-"),
+    )
       ? name + ".json"
       : process.argv.includes("--resume")
         ? "webview-relaunch.json"
@@ -142,7 +144,79 @@ try {
     await count("#scene-heading", "A hideg lámpa");
   };
 
-  if (process.argv.includes("--upgrade-start")) {
+  const catalogTitles = [
+    "A Háromszor Ellopott Óra",
+    "Örökölt éjszaka",
+    "A ködlámpás őre",
+  ];
+  const showShelf = () => click("nav button", "Kalandpolc");
+  const checkOfflineResumeCard = async () => {
+    await click("nav button", "Folytatás");
+    try {
+      await page.waitForFunction(
+        () => [...document.querySelectorAll(".comic-resume__cover")].some(
+          (card) => card.querySelector('[aria-label="Folytatás – A ködlámpás őre"]')
+            && card.querySelector(".offline-book__badge")?.textContent.trim() === "Offline elérhető",
+        ),
+        undefined,
+        { timeout: 10000 },
+      );
+    } catch (error) {
+      console.log("Catalog QA resume state:", await page.evaluate(() => ({
+        cards: [...document.querySelectorAll(".comic-resume__caption")].map((card) => card.textContent),
+        lanternSaveKeys: Object.keys(localStorage).filter((key) => key.startsWith("kalandjatek:adventure:lantern-keeper:")),
+      })));
+      throw error;
+    }
+  };
+
+  if (process.argv.includes("--catalog-download")) {
+    const catalogUrl = new URL("catalog.json", process.env.VITE_BOOK_CATALOG_URL);
+    console.log("Catalog QA WebView:", await page.evaluate(() => ({
+      userAgent: navigator.userAgent,
+      nativeAbortTimeout: typeof AbortSignal.timeout,
+    })));
+    try {
+      await page.waitForFunction(
+        async (url) => {
+          try {
+            return (await fetch(url, { cache: "no-store" })).ok;
+          } catch {
+            return false;
+          }
+        },
+        catalogUrl.href,
+        { timeout: 45000, polling: 1000 },
+      );
+    } catch (error) {
+      throw new Error("The emulator could not reach the live catalog after enabling networking.", { cause: error });
+    }
+    await page.reload();
+    await showShelf();
+    for (const title of catalogTitles) {
+      await count("article h2, article h3", title, 1, 30000);
+      await openBook(title);
+      await count(".menu-screen button", "Letöltés");
+      await click(".menu-screen button", "Letöltés");
+      await count(".offline-book__badge", "Offline elérhető", 1, 45000);
+      if (title !== "A ködlámpás őre") await showShelf();
+    }
+    await startGame();
+    await click("main button", "Felfutsz a toronyba");
+    await count("#scene-heading", "A hideg lámpa");
+    await page.reload();
+    await checkOfflineResumeCard();
+  } else if (process.argv.includes("--catalog-resume")) {
+    await checkOfflineResumeCard();
+    await continueLantern();
+    await capture("katalogus-mentes-offline");
+    for (const title of catalogTitles) {
+      await showShelf();
+      await openBook(title);
+      await count(".offline-book__badge", "Offline elérhető");
+      await count(".menu-screen button", "Letöltés", 0);
+    }
+  } else if (process.argv.includes("--upgrade-start")) {
     await click("dialog button", "Irány a Kalandpolc");
     await count("article", null, 4);
     await openBook("A ködlámpás őre");
