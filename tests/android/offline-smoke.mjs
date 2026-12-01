@@ -113,8 +113,8 @@ try {
     );
   };
 
-  const checkLanternArchive = async () => {
-    const archived = await page.evaluate(() => new Promise((resolve, reject) => {
+  const checkArchive = async (id) => {
+    const archived = await page.evaluate((id) => new Promise((resolve, reject) => {
       const open = indexedDB.open("kalandpolc-published-books", 2);
       open.onerror = () => reject(open.error);
       open.onsuccess = () => {
@@ -124,7 +124,7 @@ try {
         tx.oncomplete = () => {
           db.close();
           resolve(query.result.some((book) =>
-            book.manifest.id === "lantern-keeper" && book.coverUrl?.startsWith("data:image/"),
+            book.manifest.id === id && book.coverUrl?.startsWith("data:image/"),
           ));
         };
         tx.onabort = () => {
@@ -132,7 +132,7 @@ try {
           reject(tx.error);
         };
       };
-    }));
+    }), id);
     if (!archived) throw new Error("Opening the bundled book did not retain an offline edition.");
   };
 
@@ -147,29 +147,40 @@ try {
     await count("article", null, 4);
     await openBook("A ködlámpás őre");
     await count(".offline-book__badge", "Offline elérhető");
-    await checkLanternArchive();
+    await checkArchive("lantern-keeper");
     await startGame();
     await click("main button", "Felfutsz a toronyba");
     await count("#scene-heading", "A hideg lámpa");
     await capture("apk-frissites-elott");
   } else if (process.argv.includes("--upgrade-baseline")) {
-    await checkLanternArchive();
+    await checkArchive("lantern-keeper");
     await continueLantern();
   } else if (process.argv.includes("--upgrade-resume")) {
-    await checkLanternArchive();
+    await checkArchive("lantern-keeper");
     await click("nav button", "Kalandpolc");
-    await count("article", null, 3);
+    await count("article", null, 1);
     await continueLantern();
     await capture("apk-frissites-utan");
   } else if (process.argv.includes("--resume")) {
     await count("main.comic-resume");
     await capture("folytatas-app-ujrainditas");
-    await click("main button", "Folytatás – A ködlámpás őre");
-    await count("#scene-heading", "A hideg lámpa");
+    await click("main button", "Folytatás – Csendes Jel");
+    await count("#scene-heading", "Főzsilip");
     await capture("olvaso-app-ujrainditas");
+    for (const choice of [
+      "lakókörlet felé",
+      "Magadhoz veszed a Parancsnoki kártyát",
+      "Benézel az orvosi blokkba",
+      "bezárod az ajtót és magára hagyod Feldet",
+      "Meghallgatod az ajánlatot",
+      "Felkapod a mintatartályt",
+    ]) {
+      await click("main button", choice);
+    }
+    await count("h1, h2, h3", "Szállítmány");
   } else {
     await click("dialog button", "Irány a Kalandpolc");
-    await count("article", null, 4);
+    await count("article", null, 1);
     await settings();
     await count("button", "Történetszerkesztő", 0);
     await count("summary", "Játékosmentés exportálása és importálása", 0);
@@ -223,15 +234,15 @@ try {
       await page.evaluate(() => window.scrollTo(0, 0));
     }
 
-    await openBook("A ködlámpás őre");
+    await openBook("Csendes Jel");
     await count(".offline-book__badge", "Offline elérhető");
-    await checkLanternArchive();
+    await checkArchive("csendes-jel");
 
     await click("main button", "Új játék");
     await capture("karaktervalasztas");
     await click("main button", "Kaland indítása");
-    await click("main button", "Felfutsz a toronyba");
-    await count("#scene-heading", "A hideg lámpa");
+    await click("main button", "főbejáraton");
+    await count("#scene-heading", "Főzsilip");
     await capture("olvaso");
     if (evidenceDir) {
       await settings();
@@ -256,7 +267,7 @@ try {
       const back = () => execFileSync("adb", ["shell", "input", "keyevent", "KEYCODE_BACK"]);
       back();
       await count(".comic-journal", null, 0);
-      await count("#scene-heading", "A hideg lámpa");
+      await count("#scene-heading", "Főzsilip");
       back();
       await count(".menu-screen");
       back();
@@ -267,24 +278,8 @@ try {
     }
     await page.reload();
     await capture("folytatas");
-    await click("main button", "Folytatás – A ködlámpás őre");
-    await count("#scene-heading", "A hideg lámpa");
-
-    await click("nav button", "Kalandpolc");
-    await openBook("Csendes Jel");
-    await startGame();
-    for (const choice of [
-      "főbejáraton",
-      "lakókörlet felé",
-      "Magadhoz veszed a Parancsnoki kártyát",
-      "Benézel az orvosi blokkba",
-      "bezárod az ajtót és magára hagyod Feldet",
-      "Meghallgatod az ajánlatot",
-      "Felkapod a mintatartályt",
-    ]) {
-      await click("main button", choice);
-    }
-    await count("h1, h2, h3", "Szállítmány");
+    await click("main button", "Folytatás – Csendes Jel");
+    await count("#scene-heading", "Főzsilip");
   }
 } finally {
   await browser.close();

@@ -54,16 +54,18 @@ build_fixture() {
   node --import tsx tools/android-release.ts "$output/$2.apk" "$build_tools/apksigner"     "$build_tools/aapt" "$output/$2.json"
 }
 
-make_signer trusted
-enable_fixture_webview
-build_fixture v1.0.0 initial
-
-# Build a changed bundle to prove that Android can reopen the archived
-# edition after installing a newer APK over the existing installation.
-node --import tsx tools/prepare-android-books.ts --snapshot csendes-jel haromszor-ellopott-ora orokolt-ejszaka
+# Reproduce the earlier bundle on the older APK, then upgrade to the
+# current APK with only Csendes Jel embedded.
 if [[ -n "${GITHUB_REPOSITORY:-}" ]]; then
   export VITE_BOOK_CATALOG_URL="https://raw.githubusercontent.com/$GITHUB_REPOSITORY/refs/heads/book-catalog/"
 fi
+make_signer trusted
+cp content/android-catalog-books.json "$snapshot"
+npm run android:sync
+enable_fixture_webview
+build_fixture v1.0.0 initial
+
+cp "$keys/snapshot.json" "$snapshot"
 npm run android:sync
 enable_fixture_webview
 build_fixture v1.0.1 upgraded

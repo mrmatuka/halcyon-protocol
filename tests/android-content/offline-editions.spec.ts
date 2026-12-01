@@ -89,13 +89,13 @@ test('restores a bundled edition from local archives after it leaves the APK sna
   await page.getByRole('button', { name: 'Irány a Kalandpolc', exact: true }).click();
   await page
     .getByRole('article')
-    .filter({ hasText: 'A ködlámpás őre' })
+    .filter({ hasText: 'Csendes Jel' })
     .getByRole('button', { name: 'Kaland megnyitása', exact: true })
     .click();
   await page.getByRole('button', { name: 'Új játék', exact: true }).click();
   await page.getByRole('button', { name: 'Kaland indítása', exact: true }).click();
-  await page.getByRole('button', { name: /Felfutsz a toronyba/ }).click();
-  await expect(page.locator('#scene-heading')).toHaveText('A hideg lámpa');
+  await page.getByRole('button', { name: /főbejáraton/ }).click();
+  await expect(page.locator('#scene-heading')).toHaveText('Főzsilip');
 
   // On the next launch the app has a different APK snapshot with no local copy of the old edition.
   await page.route('**/.androidCatalogSources.ts*', (route) =>
@@ -105,7 +105,76 @@ test('restores a bundled edition from local archives after it leaves the APK sna
     }),
   );
   await page.reload();
-  await page.getByRole('button', { name: 'Folytatás – A ködlámpás őre', exact: true }).click();
-  await expect(page.locator('#scene-heading')).toHaveText('A hideg lámpa');
+  await page.getByRole('button', { name: 'Folytatás – Csendes Jel', exact: true }).click();
+  await expect(page.locator('#scene-heading')).toHaveText('Főzsilip');
   await expect(page.locator('main img[src^="data:image/"]').first()).toBeVisible();
+});
+
+test('ships only Silent Signal and downloads the other starter books from the catalog', async ({
+  page,
+}) => {
+  const snapshot = JSON.parse(await readFile('content/android-catalog-books.json', 'utf8'));
+  const published = await Promise.all(
+    Object.entries(snapshot.books).map(async ([id, digest]) => {
+      const book = await buildBookRelease(resolve('adventures', id), id);
+      expect(book.release.contentVersion).toBe(digest);
+      return book;
+    }),
+  );
+  const catalog = {
+    version: 1,
+    books: Object.fromEntries(published.map(({ release }) => [release.manifest.id, [release]])),
+  };
+  let online = false;
+  const downloaded = new Set<string>();
+  await page.route('https://catalog.example.test/**', async (route) => {
+    if (!online) return route.abort('internetdisconnected');
+    const path = new URL(route.request().url()).pathname.slice(1);
+    const headers = { 'Access-Control-Allow-Origin': '*' };
+    if (path === 'catalog.json') return route.fulfill({ json: catalog, headers });
+    const book = published.find(({ release }) => bookPackagePath(release) === path);
+    if (!book) return route.fulfill({ status: 404, headers });
+    downloaded.add(book.release.manifest.id);
+    return route.fulfill({ body: Buffer.from(book.archive), headers });
+  });
+
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Irány a Kalandpolc', exact: true }).click();
+  await expect(page.getByRole('article')).toHaveCount(1);
+  await expect(page.getByRole('heading', { name: 'Csendes Jel', exact: true })).toBeVisible();
+
+  online = true;
+  await page.reload();
+  await expect(page.getByRole('article')).toHaveCount(4);
+  for (const { release } of published.filter(
+    ({ release }) => release.manifest.id !== 'csendes-jel',
+  )) {
+    await page
+      .getByRole('article')
+      .filter({ hasText: release.manifest.title.hu })
+      .getByRole('button', { name: 'Kaland megnyitása', exact: true })
+      .click();
+    await expect(page.getByText('Offline elérhető', { exact: true })).toBeVisible({
+      timeout: 15_000,
+    });
+    await page
+      .getByRole('navigation')
+      .getByRole('button', { name: 'Kalandpolc', exact: true })
+      .click();
+  }
+  expect([...downloaded].sort()).toEqual([
+    'haromszor-ellopott-ora',
+    'lantern-keeper',
+    'orokolt-ejszaka',
+  ]);
+
+  online = false;
+  await page.reload();
+  await expect(page.getByRole('article')).toHaveCount(4);
+  await page
+    .getByRole('article')
+    .filter({ hasText: 'A ködlámpás őre' })
+    .getByRole('button', { name: 'Kaland megnyitása', exact: true })
+    .click();
+  await expect(page.getByText('Offline elérhető', { exact: true })).toBeVisible();
 });
