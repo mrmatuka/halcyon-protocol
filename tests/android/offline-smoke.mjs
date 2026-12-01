@@ -285,12 +285,16 @@ try {
         await settings();
         await count('[data-shelf-layout="' + layout + '"]');
         await capture("polc-" + layout);
-        const headerFits = await page.evaluate(() => {
-          const title = document.querySelector(".bookshelf-toolbar h1 span").getBoundingClientRect();
+        const header = await page.evaluate(() => {
+          const title = document.querySelector(".bookshelf-toolbar h1").getBoundingClientRect();
+          const text = document.querySelector(".bookshelf-toolbar h1 span").getBoundingClientRect();
           const tools = document.querySelector(".bookshelf-tools").getBoundingClientRect();
-          return title.right <= tools.left && title.top < tools.bottom && tools.top < title.bottom;
+          return { title: title.toJSON(), text: text.toJSON(), tools: tools.toJSON() };
         });
-        if (!headerFits) throw new Error("Shelf title and tools must fit on the same row.");
+        if (header.title.right > header.tools.left || header.text.right > header.tools.left
+          || header.title.top >= header.tools.bottom || header.tools.top >= header.title.bottom) {
+          throw new Error("Shelf title and tools must fit on the same row: " + JSON.stringify(header));
+        }
         const shelf = measurements["polc-" + layout];
         const baseline = measurements["polc-album"];
         if (shelf.width !== baseline.width || shelf.documentWidth > shelf.width) {

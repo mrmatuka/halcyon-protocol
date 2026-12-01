@@ -443,22 +443,21 @@
   background: linear-gradient(165deg, #dca6c3, #f5d3ce 33%, #f8e6ce 73%);
 }
 
-.bookshelf-toolbar,
-.bookshelf-tools {
-  display: flex;
+.bookshelf-toolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
   align-items: center;
-  justify-content: space-between;
   gap: 0.3rem;
 }
 
 .bookshelf-tools {
-  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
 }
 
 .comic-platform .bookshelf-heading h1 {
   display: flex;
-  flex: 1 1 auto;
-  max-width: 100%;
   align-items: center;
   gap: 0.2em;
   min-width: 0;
@@ -468,6 +467,11 @@
   font-style: italic;
   font-weight: 900;
   line-height: 1.05;
+}
+
+.bookshelf-heading h1 span {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .bookshelf-heading h1 .comic-icon {
