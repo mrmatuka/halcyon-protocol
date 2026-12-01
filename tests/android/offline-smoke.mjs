@@ -187,7 +187,10 @@ try {
     await count("#scene-heading", "A hideg lámpa");
   } else if (process.argv.includes("--catalog-resume")) {
     await click("nav button", "Folytatás");
-    await count("article .offline-book__badge", "Offline elérhető", 2);
+    await page.waitForFunction(() => [...document.querySelectorAll(".comic-resume__cover")].some(
+      (card) => card.querySelector('[aria-label="Folytatás – A ködlámpás őre"]')
+        && card.querySelector(".offline-book__badge")?.textContent.trim() === "Offline elérhető",
+    ), undefined, { timeout: 10000 });
     await continueLantern();
     await capture("katalogus-mentes-offline");
     for (const title of catalogTitles) {
