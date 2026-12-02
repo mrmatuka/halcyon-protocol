@@ -106,6 +106,7 @@ export function Platform() {
   const ongoing = saved
     .flatMap(({ entry, unfinished }) => unfinished ? [{ entry, save: unfinished }] : [])
     .sort((a, b) => b.save.savedAt.localeCompare(a.save.savedAt));
+  const ongoingIds = new Set(ongoing.map(({ entry }) => entry.manifest.id));
   const shelfLabel = brandName[locale];
   const resumeLabel = isHu ? 'Folytatás' : 'Continue';
   const settingsLabel = isHu ? 'Beállítások' : 'Settings';
@@ -489,6 +490,7 @@ export function Platform() {
               visibleAdventures={visibleAdventures}
               shelfLayout={shelfLayout}
               onHelp={showHelp}
+              ongoingIds={ongoingIds}
               onPlay={(entry) => void openAdventure(entry, 'play')}
             />
           )}

@@ -26,6 +26,7 @@ type ShelfScreenProps = {
   shelfLayout: ReturnType<typeof readShelfLayout>;
   onHelp: () => void;
   onPlay: (entry: CatalogEntry) => void;
+  ongoingIds?: ReadonlySet<string>;
 };
 
 export function ShelfScreen(p: ShelfScreenProps) {
@@ -44,6 +45,7 @@ export function ShelfScreen(p: ShelfScreenProps) {
     shelfLayout,
     onHelp,
     onPlay,
+    ongoingIds,
   } = p;
   const isHu = locale === 'hu';
   const shelfLabel = brandName[locale];
@@ -123,6 +125,7 @@ export function ShelfScreen(p: ShelfScreenProps) {
           }
           entries={visibleAdventures}
           layout={shelfLayout}
+          ongoingIds={ongoingIds}
           onPlay={(entry) => {
             if (!busy) onPlay(entry);
           }}

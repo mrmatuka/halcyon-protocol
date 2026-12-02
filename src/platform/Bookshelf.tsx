@@ -6,11 +6,19 @@ import type { CatalogEntry } from './catalog';
 import { useLanguage } from './language';
 import type { ShelfLayout } from './shelfLayouts';
 
-type ShelfBook = Pick<CatalogEntry, 'coverUrl' | 'localCover' | 'builtIn' | 'offlineAvailable'> & {
+type ShelfBook = Pick<CatalogEntry, 'coverUrl' | 'localCover' | 'builtIn' | 'offlineAvailable' | 'downloadBytes'> & {
   manifest: Pick<CatalogEntry['manifest'], 'id' | 'title' | 'genre' | 'difficulty' | 'minutes'>;
 };
 
-function AdventureCard({ adventure, onPlay }: { adventure: ShelfBook; onPlay?: () => void }) {
+function AdventureCard({
+  adventure,
+  onPlay,
+  ongoing = false,
+}: {
+  adventure: ShelfBook;
+  onPlay?: () => void;
+  ongoing?: boolean;
+}) {
   const { manifest } = adventure;
   const { locale, t } = useLanguage();
   const [downloadableEdition, setDownloadableEdition] = useState<ShelfBook>();
@@ -18,6 +26,14 @@ function AdventureCard({ adventure, onPlay }: { adventure: ShelfBook; onPlay?: (
   const titleId = `book-${manifest.id}`;
   const downloadId = `book-download-${manifest.id}`;
   const downloadLabel = t('Letölthető a katalógusból', 'Available to download from the catalog');
+  const size =
+    adventure.downloadBytes === undefined
+      ? undefined
+      : new Intl.NumberFormat(locale, { style: 'unit', unit: 'megabyte', maximumFractionDigits: 1 }).format(
+          adventure.downloadBytes / 1_000_000,
+        );
+  const showOngoing = ongoing && !showDownloadIcon;
+  const ongoingId = `book-ongoing-${manifest.id}`;
 
   useEffect(() => {
     if (adventure.builtIn || !adventure.offlineAvailable) return;
@@ -41,24 +57,36 @@ function AdventureCard({ adventure, onPlay }: { adventure: ShelfBook; onPlay?: (
   const title = localizedLabel(manifest.title, locale);
   const genre = localizedLabel(manifest.genre, locale);
   return (
-    <article className="book-card">
+    <article className="book-card" data-downloadable={showDownloadIcon ? '' : undefined}>
       {onPlay ? (
         <button
           type="button"
           className="book-cover"
           aria-label={t('Kaland megnyitása', 'Open adventure')}
-          aria-describedby={showDownloadIcon ? `${titleId} ${downloadId}` : titleId}
+          aria-describedby={
+            showDownloadIcon ? `${titleId} ${downloadId}` : showOngoing ? `${titleId} ${ongoingId}` : titleId
+          }
           onClick={onPlay}
         >
           <BookArt entry={adventure} title={title} />
           {showDownloadIcon && (
-            <span
-              id={downloadId}
-              className="book-cover__download"
-              role="img"
-              aria-label={downloadLabel}
-            >
+            <span id={downloadId} className="book-cover__status" role="img" aria-label={downloadLabel}>
               <ComicIcon name="download" />
+              <span aria-hidden="true">
+                {t('Letölthető', 'Downloadable')}
+                {size && ` · ${size}`}
+              </span>
+            </span>
+          )}
+          {showOngoing && (
+            <span
+              id={ongoingId}
+              className="book-cover__status book-cover__status--ongoing"
+              role="img"
+              aria-label={t('Folyamatban lévő játék', 'Game in progress')}
+            >
+              <ComicIcon name="play" />
+              <span aria-hidden="true">{t('Folyamatban', 'In progress')}</span>
             </span>
           )}
         </button>
@@ -85,9 +113,11 @@ function AdventureCard({ adventure, onPlay }: { adventure: ShelfBook; onPlay?: (
 type ShelfBooksProps<Entry extends ShelfBook> = {
   entries: readonly Entry[];
   onPlay?: (entry: Entry) => void;
+  /** IDs of books that have an unfinished game; their covers get a progress strip. */
+  ongoingIds?: ReadonlySet<string>;
 };
 
-function ShelfCarousel<Entry extends ShelfBook>({ entries, onPlay }: ShelfBooksProps<Entry>) {
+function ShelfCarousel<Entry extends ShelfBook>({ entries, onPlay, ongoingIds }: ShelfBooksProps<Entry>) {
   const { locale, t } = useLanguage();
   const track = useRef<HTMLDivElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
@@ -125,6 +155,7 @@ function ShelfCarousel<Entry extends ShelfBook>({ entries, onPlay }: ShelfBooksP
             key={entry.manifest.id}
             adventure={entry}
             onPlay={onPlay && (() => onPlay(entry))}
+            ongoing={ongoingIds?.has(entry.manifest.id)}
           />
         ))}
       </div>
@@ -179,8 +210,9 @@ export function Bookshelf<Entry extends ShelfBook>({
   entries,
   layout,
   onPlay,
+  ongoingIds,
 }: ShelfBooksProps<Entry> & { layout: ShelfLayout }) {
-  if (layout === 'carousel') return <ShelfCarousel entries={entries} onPlay={onPlay} />;
+  if (layout === 'carousel') return <ShelfCarousel entries={entries} onPlay={onPlay} ongoingIds={ongoingIds} />;
 
   return (
     <div className="book-grid" data-shelf-layout={layout}>
@@ -189,6 +221,7 @@ export function Bookshelf<Entry extends ShelfBook>({
           key={entry.manifest.id}
           adventure={entry}
           onPlay={onPlay && (() => onPlay(entry))}
+          ongoing={ongoingIds?.has(entry.manifest.id)}
         />
       ))}
     </div>
