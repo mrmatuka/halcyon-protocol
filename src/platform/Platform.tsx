@@ -6,6 +6,7 @@ import { readShelfLayout, shelfLayoutKey } from './shelfLayouts';
 import { OfflineBook } from './OfflineBook';
 import { App } from '../ui/App';
 import { ComicIcon } from '../ui/components/ComicIcon';
+import { readDiscoveries } from './discoveries';
 import { readReadingSize, readReadingStyle, readStartupView, readingSizeKey } from './settingsPreferences';
 import {
   adaptProfile,
@@ -107,6 +108,10 @@ export function Platform() {
     .flatMap(({ entry, unfinished }) => unfinished ? [{ entry, save: unfinished }] : [])
     .sort((a, b) => b.save.savedAt.localeCompare(a.save.savedAt));
   const ongoingIds = new Set(ongoing.map(({ entry }) => entry.manifest.id));
+  // For an empty Continue tab: the shortest built-in book that has not been started or finished.
+  const suggestion = adventures
+    .filter((entry) => entry.builtIn && !ongoingIds.has(entry.manifest.id) && readDiscoveries(entry.manifest.id).length === 0)
+    .sort((a, b) => a.manifest.minutes - b.manifest.minutes)[0];
   const shelfLabel = brandName[locale];
   const resumeLabel = isHu ? 'Folytatás' : 'Continue';
   const settingsLabel = isHu ? 'Beállítások' : 'Settings';
@@ -476,6 +481,8 @@ export function Platform() {
               onHelp={showHelp}
               onContinue={(entry, slot) => void openAdventure(entry, 'play', slot)}
               onBrowse={() => navigate('shelf')}
+              suggestion={suggestion}
+              onStart={(entry) => void openAdventure(entry, 'play')}
             />
           )}
           {bookDetails && (

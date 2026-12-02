@@ -18,6 +18,8 @@ type ResumeScreenProps = {
   onHelp: () => void;
   onContinue: (entry: CatalogEntry, slot: SlotId) => void;
   onBrowse: () => void;
+  suggestion?: CatalogEntry;
+  onStart?: (entry: CatalogEntry) => void;
 };
 
 function relativeTime(iso: string, locale: string): string | undefined {
@@ -32,7 +34,7 @@ function relativeTime(iso: string, locale: string): string | undefined {
 }
 
 export function ResumeScreen(p: ResumeScreenProps) {
-  const { locale, ongoing, busy, error, onHelp, onContinue, onBrowse } = p;
+  const { locale, ongoing, busy, error, onHelp, onContinue, onBrowse, suggestion, onStart } = p;
   const isHu = locale === 'hu';
   const resumeLabel = isHu ? 'Folytatás' : 'Continue';
   return (
@@ -103,6 +105,27 @@ export function ResumeScreen(p: ResumeScreenProps) {
             <p>
               {isHu ? 'Nincs folyamatban lévő kalandod.' : 'You have no adventures in progress.'}
             </p>
+            {suggestion && onStart && (
+              <article className="comic-resume__cover comic-resume__suggestion">
+                <BookArt entry={suggestion} title={localizedLabel(suggestion.manifest.title, locale)} />
+                <div className="comic-resume__caption">
+                  <h2>{localizedLabel(suggestion.manifest.title, locale)}</h2>
+                  <p className="comic-resume__last">
+                    {isHu ? 'Ajánlott kezdés' : 'Suggested start'} · {suggestion.manifest.minutes} {isHu ? 'perc' : 'min'}
+                  </p>
+                  <button
+                    type="button"
+                    className="btn btn--primary"
+                    aria-label={isHu ? `Kezdés – ${localizedLabel(suggestion.manifest.title, locale)}` : `Start – ${localizedLabel(suggestion.manifest.title, locale)}`}
+                    disabled={busy}
+                    onClick={() => onStart(suggestion)}
+                  >
+                    <ComicIcon name="play" />
+                    {isHu ? 'Kezdés' : 'Start'}
+                  </button>
+                </div>
+              </article>
+            )}
             <button type="button" className="btn btn--secondary" onClick={onBrowse}>
               {isHu ? 'Tovább a Kalandpolcra' : 'Browse Adventure Shelf'}
             </button>
