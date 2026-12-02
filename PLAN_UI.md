@@ -64,9 +64,9 @@ Globális `@media (prefers-reduced-motion: reduce)` blokk a `styles.css` végén
 
 ## F2 – Teljesítmény és karbantarthatóság
 
-### U5. Jelenetkép keretaránya – ✅ kész (a `focus` mező nélkül)
+### U5. Jelenetkép keretaránya – ✅ kész (a `focus` mezővel)
 
-> Kész: 16:9 + `cover` a comic témában. Nincs kész: az opcionális `focus` / `object-position` mező (csak importált, nem 16:9-es képeknél kellene).
+> Kész: 16:9 + `cover` a comic témában. Kész: az `illustrations.json` bejegyzéseinek opcionális `focus` mezője (pl. `"center top"`, csak kulcsszavak és százalékok) → `object-position`; a szerkesztő exportja is megőrzi.
 
 **Probléma:** `src/platform/comic.css` kb. 1112–1119. sor: `.scene-card__illustration img { aspect-ratio: 4 / 3; object-fit: contain; }`. A képek 16:9-esek (1376 × 768/774, lásd `docs/art-style-guide.md`), ezért a kép felett és alatt sötét sáv marad, a keret kb. negyede kárba megy.
 

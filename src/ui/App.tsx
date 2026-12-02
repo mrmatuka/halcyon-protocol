@@ -45,7 +45,7 @@ export interface AppProps {
   onJournalChange?: (open: boolean) => void;
   readingSize?: 'default' | 'large' | 'largest';
   onReadingSize?: (size: 'default' | 'large' | 'largest') => void;
-  resolveIllustration?: (nodeId: string) => { url: string; alt: string } | undefined;
+  resolveIllustration?: (nodeId: string) => { url: string; alt: string; focus?: string } | undefined;
 }
 
 export function App({
@@ -622,6 +622,7 @@ export function App({
                     lastCheck={ui.lastCheck}
                     imageUrl={image?.url}
                     imageAlt={image?.alt}
+                    imageFocus={image?.focus}
                     passage={passage}
                     extras={<SceneEvidence node={currentNode} image={image} />}
                     hud={
@@ -648,6 +649,7 @@ export function App({
                     lastCheck={ui.lastCheck}
                     imageUrl={image?.url}
                     imageAlt={image?.alt}
+                    imageFocus={image?.focus}
                     onRestart={() => {
                       rememberRun();
                       dispatch({ type: 'GO_HERO_SELECT' });
