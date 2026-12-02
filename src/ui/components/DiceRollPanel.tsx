@@ -3,6 +3,7 @@ import { useLanguage } from '../../platform/language';
 import { successProbability, type CheckResult } from '../../engine/checks';
 import { fallbackStatLabel } from '../labels';
 import { ComicIcon } from './ComicIcon';
+import { rollHaptic } from '../../platform/haptics';
 
 export interface DiceRollPanelProps {
   statLabels?: Record<string, string>;
@@ -23,6 +24,11 @@ export function DiceRollPanel({ result, statLabels }: DiceRollPanelProps) {
   useEffect(() => {
     if (!hidden && dialog.current && !dialog.current.open) dialog.current.showModal();
   }, [hidden]);
+
+  const success = result.success;
+  useEffect(() => {
+    rollHaptic(success);
+  }, [result, success]);
 
   if (hidden) return null;
 

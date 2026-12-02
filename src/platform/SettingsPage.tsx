@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, type ReactNode } from 'react';
+import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { playerStorage } from '../persistence/playerStorage';
 import { ComicIcon } from '../ui/components/ComicIcon';
 import type { Locale } from './adventure';
@@ -10,6 +10,8 @@ import { shelfLayoutKey, shelfLayouts, type ShelfLayout } from './shelfLayouts';
 
 import {
   readingSizeKey,
+  hapticsKey,
+  readHaptics,
   readingStyleKey,
   readReadingSize,
   readReadingStyle,
@@ -106,6 +108,7 @@ export function SettingsPage({
   const { locale, t } = useLanguage();
   const shelfLayoutRow = useRef<HTMLButtonElement>(null);
   const settingsScroll = useRef<number | null>(null);
+  const [haptics, setHaptics] = useState(readHaptics);
 
   useLayoutEffect(() => {
     if (!visible) {
@@ -244,6 +247,19 @@ export function SettingsPage({
                   }
                   onClick={onReturn}
                 />
+              )}
+              {androidBuild && (
+                <SettingsSelect
+                  label={t('Rezgés kockadobásnál', 'Vibration on dice rolls')}
+                  value={haptics ? 'on' : 'off'}
+                  onChange={(value) => {
+                    playerStorage.setItem(hapticsKey, value);
+                    setHaptics(readHaptics());
+                  }}
+                >
+                  <option value="on">{t('Be', 'On')}</option>
+                  <option value="off">{t('Ki', 'Off')}</option>
+                </SettingsSelect>
               )}
               <SettingsLink label={t('Karakterek', 'Characters')} onClick={onCharacters} />
             </SettingsGroup>
