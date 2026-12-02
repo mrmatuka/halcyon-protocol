@@ -22,6 +22,7 @@ import { CharacterSheet } from './components/CharacterSheet';
 import { EndingView } from './components/EndingView';
 import { InventoryPanel } from './components/InventoryPanel';
 import { SaveLoadModal } from './components/SaveLoadModal';
+import { GameHud } from './components/GameHud';
 import { SceneView } from './components/SceneView';
 import { createInitialUiState, gameReducer } from './gameReducer';
 import { fallbackStatLabel, slotLabel } from './labels';
@@ -501,6 +502,17 @@ export function App({
                     imageAlt={image?.alt}
                     passage={passage}
                     extras={<SceneEvidence node={currentNode} image={image} />}
+                    hud={
+                      <GameHud
+                        hero={currentHero}
+                        state={ui.gameState}
+                        statLabels={statLabels}
+                        onOpen={() => {
+                          setJournalTab('people');
+                          setJournalOpen(true);
+                        }}
+                      />
+                    }
                     onChoose={(choiceId, useCard) => {
                       setRecapOpen(false);
                       dispatch({ type: 'CHOOSE', content, choiceId, useCard });

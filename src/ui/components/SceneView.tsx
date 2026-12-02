@@ -23,6 +23,8 @@ export interface SceneViewProps {
   imageAlt?: string;
   passage?: string;
   extras?: ReactNode;
+  /** Status row shown right under the illustration. */
+  hud?: ReactNode;
   onChoose: (choiceId: string, useCard: boolean) => void;
 }
 
@@ -38,6 +40,7 @@ export function SceneView({
   imageAlt,
   passage,
   extras,
+  hud,
   onChoose,
 }: SceneViewProps) {
   const { locale, t } = useLanguage();
@@ -68,6 +71,7 @@ export function SceneView({
           </div>
         )}
       </figure>}
+      {hud}
 
       <h1 id="scene-heading" ref={headingRef} tabIndex={-1} className="scene-card__title">
         {node.title}

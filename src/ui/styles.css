@@ -318,6 +318,43 @@ input {
   white-space: nowrap;
 }
 
+.game-hud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  align-items: center;
+  width: 100%;
+  margin: 0.5rem 0;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface-elevated);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.game-hud__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+}
+
+.game-hud__hp {
+  flex: 1 1 10rem;
+}
+
+.game-hud__hp .hp-bar {
+  flex: 1;
+  min-width: 3rem;
+}
+
+.game-hud__used {
+  color: var(--text-muted);
+}
+
 .choice-odds {
   margin: 0.15rem 0 0;
   font-size: 0.85rem;

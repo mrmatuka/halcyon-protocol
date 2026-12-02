@@ -287,8 +287,8 @@ export const helpTopics: readonly GuideTopic[] = [
         icon: 'book',
         title: ['Napló játék közben', 'Journal during play'],
         text: [
-          'Az olvasó fejlécében nyomd meg a Napló ikont. A Karakter fülön látod a Karakterlapot, az életerőt és a képességet. A Felszerelés fül a tárgyakat mutatja. A Jegyzetek fülön láthatod a helyszínt és megnyithatod a mentéseket. A visszanyíl bezárja a Naplót.',
-          'Select Journal in the reader header. Character shows the character sheet, health, and ability. Equipment lists your items. Notes shows the location and gives access to saves. The back arrow closes the Journal.',
+          'Az olvasó fejlécében nyomd meg a Napló ikont, vagy koppints a kép alatti állapotsorra, amely az életerőt, a szerencsét és a képességkártya állapotát (Kész vagy Elhasználva) mutatja. A Karakter fülön látod a Karakterlapot, az életerőt és a képességet. A Felszerelés fül a tárgyakat mutatja. A Jegyzetek fülön láthatod a helyszínt és megnyithatod a mentéseket. A visszanyíl bezárja a Naplót.',
+          'Select Journal in the reader header, or tap the status row under the image, which shows health, luck and whether your ability card is Ready or Used. Character shows the character sheet, health, and ability. Equipment lists your items. Notes shows the location and gives access to saves. The back arrow closes the Journal.',
         ],
       },
       {
