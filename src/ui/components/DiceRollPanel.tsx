@@ -8,13 +8,15 @@ import { rollHaptic } from '../../platform/haptics';
 export interface DiceRollPanelProps {
   statLabels?: Record<string, string>;
   result: CheckResult;
+  /** Offered after a failed check when the hero card can still be used on it. */
+  reroll?: { label: string; onReroll: () => void };
 }
 
 /**
  * Bottom sheet with the outcome of a 2d6 check. It is a native modal <dialog>, so focus is trapped,
  * Escape closes it and the Android back button (which closes the open dialog) works too.
  */
-export function DiceRollPanel({ result, statLabels }: DiceRollPanelProps) {
+export function DiceRollPanel({ result, statLabels, reroll }: DiceRollPanelProps) {
   const { locale, t } = useLanguage();
   const dialog = useRef<HTMLDialogElement>(null);
   const titleId = useId();
@@ -101,6 +103,18 @@ export function DiceRollPanel({ result, statLabels }: DiceRollPanelProps) {
         </div>
         <span>{t(`Esély: kb. ${percent}%`, `Chance: about ${percent}%`)}</span>
       </div>
+      {reroll && !result.success && (
+        <button
+          type="button"
+          className="btn btn--card"
+          onClick={() => {
+            dialog.current?.close();
+            reroll.onReroll();
+          }}
+        >
+          {reroll.label}
+        </button>
+      )}
       <button type="button" className="btn btn--primary" onClick={() => dialog.current?.close()}>
         {t('Tovább a történetben', 'Continue the story')}
       </button>

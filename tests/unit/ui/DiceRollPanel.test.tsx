@@ -82,4 +82,25 @@ describe('F5.4 – DiceRollPanel', () => {
     await user.click(screen.getByRole('button', { name: 'Tovább a történetben' }));
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
+
+  it('kudarc után felkínálja az újradobást, siker után nem', async () => {
+    const failure: CheckResult = {
+      stat: 'reflex', dice: [1, 2], total: 3, baseStat: 2, modifier: 0, target: 2,
+      success: false, cardUsed: null, rerolledFrom: null,
+    };
+    let rerolled = 0;
+    const { unmount } = render(
+      <DiceRollPanel result={failure} reroll={{ label: 'Kártya: Adrenalin – újradobás', onReroll: () => rerolled++ }} />,
+    );
+    await userEvent.click(screen.getByRole('button', { name: /újradobás/ }));
+    expect(rerolled).toBe(1);
+    unmount();
+    render(
+      <DiceRollPanel
+        result={{ ...failure, success: true }}
+        reroll={{ label: 'Kártya: Adrenalin – újradobás', onReroll: () => rerolled++ }}
+      />,
+    );
+    expect(screen.queryByRole('button', { name: /újradobás/ })).toBeNull();
+  });
 });

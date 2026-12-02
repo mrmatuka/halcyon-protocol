@@ -14,6 +14,7 @@ export interface SceneViewProps {
   statLabels?: Record<string, string>;
   node: SceneNode;
   choices: Choice[];
+  onReroll?: () => void;
   canUseCard: (choiceId: string) => boolean;
   cardName?: string;
   /** A próba célszáma az aktuális állapotban; a próbacímke ebből számolja az esélyt. */
@@ -32,6 +33,7 @@ export function SceneView({
   node,
   statLabels,
   choices,
+  onReroll,
   canUseCard,
   cardName,
   checkTarget,
@@ -103,7 +105,13 @@ export function SceneView({
         {node.title}
       </h1>
 
-      {lastCheck && <DiceRollPanel result={lastCheck} statLabels={statLabels} />}
+      {lastCheck && (
+        <DiceRollPanel
+          result={lastCheck}
+          statLabels={statLabels}
+          reroll={onReroll ? { label: `${t('Kártya:', 'Card:')} ${cardName ?? t('Képesség', 'Ability')} – ${t('újradobás', 'reroll')}`, onReroll } : undefined}
+        />
+      )}
 
       <div className="scene-card__text">
         {(passage ? `${passage}\n\n${node.text}` : node.text).split('\n').map((para, idx) => (
