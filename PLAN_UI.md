@@ -1,0 +1,256 @@
+# Kalandpolc – UI- és optimalizálási terv
+
+Rögzítve: 2026-12-02. Státusz: **elfogadva, megvalósításra vár.**
+
+> Látványterv (Design canvas): https://claude.ai/artifact/KArUpSX7huPpmGcr96n4F9
+> A képernyőkre a terv `[Dn]` jelöléssel hivatkozik (pl. `[D2]` = 2 · Kockadobás pillanata).
+
+## 0. Rögzített döntések
+
+| Téma           | Döntés                                                                                                                                     |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| Célplatform    | Natív Android-app (Capacitor), PWA másodlagos. **Asztali nézetre nem tervezünk.**                                                          |
+| Tájolás        | Álló telefon az alap. Elforgatott telefonra és tabletre (álló és fekvő) külön elrendezés készül.                                           |
+| Alsó navigáció | Marad a három fül: **Kalandpolc · Folytatás · Beállítások**. A Folytatás nem költözik a polcra.                                            |
+| Polc           | A borítókon csak kis állapotjelzők jelennek meg, a polc nem kap nagy „Folytatom” kártyát.                                                  |
+| Kockadobás     | Alulról felcsúszó panel nagy kockákkal, célszámmal és esélysávval `[D2]`.                                                                  |
+| Stílus         | A meglévő „comic” paletta és a `comic.css` változói maradnak. Új színt csak a hozzáférhetőség miatt vezetünk be.                           |
+| Módszertan     | Mint a `PLAN.md`-ben: spec → bukó teszt → implementáció → refaktor.                                                                        |
+| Súgó           | Az `AGENTS.md` szerint minden felhasználói változás ugyanabban a PR-ben frissíti a `src/platform/helpContent.ts` magyar és angol szövegét. |
+
+## 1. Fázisok áttekintése
+
+| Fázis | Tartalom                                                                     | Kockázat | Javasolt PR-ek |
+| ----- | ---------------------------------------------------------------------------- | -------- | -------------- |
+| F1    | Hibajavítások (vissza gomb, mentéstörlés, kontraszt, mozgáscsökkentés)       | alacsony | 2–3            |
+| F2    | Teljesítmény (képkeret, képtömörítés, lazy betöltés, `Platform.tsx` bontása) | közepes  | 3              |
+| F3    | Játékképernyő (HUD, próbacímke, kockapanel, mentések)                        | közepes  | 3              |
+| F4    | Polc, Folytatás, hősválasztás, befejezés, Napló                              | közepes  | 3–4            |
+| F5    | Fekvő telefon és tablet                                                      | közepes  | 2              |
+| F6    | Apróságok (haptika, billentyűk, gyors betűméret)                             | alacsony | 1–2            |
+
+Sorrend: F1 → F2 → F3 → F4 → F5 → F6. Az F5 az F2.4 (`Platform.tsx` bontása) után a legegyszerűbb.
+
+---
+
+## F1 – Hibajavítások
+
+### U1. Vissza gomb (Android és böngésző)
+
+**Probléma:** a kód nem kezeli a böngészőelőzményeket, és az Android vissza gombot sem (`src/` alatt nincs `history`, `popstate` vagy `backButton`). Játék közben a vissza gomb kilépteti az appot, ahelyett hogy egy szinttel feljebb vinne.
+
+**Megoldás:**
+
+1. Kis navigációs réteg a `src/platform/navigation.ts`-ben: a képernyőváltások (`section`, megnyitott könyv, adatlap, Napló, Beállítások, modális ablakok) `history.pushState` bejegyzést kapnak, a `popstate` pedig visszaállítja az előző állapotot. Külső router nem kell.
+2. Androidon `@capacitor/app` → `App.addListener('backButton', …)`: ha van mit visszalépni, `history.back()`, különben a Kalandpolcon `App.minimizeApp()`, nem kilépés.
+3. Nyitott modális ablaknál (Mentések, Súgó, Napló) a vissza gomb először az ablakot zárja be.
+
+**Elfogadás:**
+
+- Jelenet → vissza → könyv adatlapja → vissza → Kalandpolc → vissza → az app a háttérbe kerül.
+- Nyitott Mentések ablak → vissza → az ablak bezárul, a játék marad.
+- Új e2e teszt (`tests/e2e/navigation.spec.ts`): `page.goBack()` a fenti sorrendben.
+- Androidon kézi teszt emulátorban.
+
+**Súgó:** új bekezdés az Alapok részbe: mit csinál a vissza gomb.
+
+### U2. Mentés törlésének megerősítése
+
+**Probléma:** a `src/ui/components/SaveLoadModal.tsx` Törlés gombja (kb. 104–112. sor) azonnal töröl. A karaktertörlésnél van megerősítés (`ProfileLibrary.tsx`), itt nincs.
+
+**Megoldás:** a karaktertárral azonos minta. A Törlés után a slot helyén inline kérdés jelenik meg: „Törlöd a(z) N. mentést?”, Mégse / Törlés gombbal `[D8]`. A fókusz a Mégse gombra kerül.
+
+**Elfogadás:** RTL-teszt: első kattintásra `onDelete` nem hívódik meg, megerősítés után igen. Az Escape billentyű a megerősítést vonja vissza, az ablakot nem zárja be.
+
+### U3. Kockadobás-sáv kontrasztja
+
+**Probléma:** a comic témában a `.dice-banner` címsora (`Reflex-próba: Siker`) sötét tintaszínt örököl a `--surface-elevated` (#543354) háttéren. A kontraszt kb. 1,7:1, a WCAG AA-hoz 4,5:1 kell.
+
+**Megoldás:** gyors javításként a `comic.css`-ben a `.comic-platform .dice-banner` kapjon explicit `color: var(--text)` értéket, a siker és a kudarc pedig ikont és szöveget is (ne csak színt). Végleges megoldás az U11 kockapanel.
+
+**Elfogadás:** automatikus kontrasztellenőrzés (axe) a Playwright-tesztben a dobás utáni jelenetre.
+
+### U4. Mozgáscsökkentés
+
+A `comic.css`-ben nincs `prefers-reduced-motion` szabály. Kell egy globális blokk, ami az átmeneteket és a később érkező kockaanimációt kikapcsolja vagy statikus állapotra cseréli. Ez az U11 előfeltétele.
+
+---
+
+## F2 – Teljesítmény és karbantarthatóság
+
+### U5. Jelenetkép keretaránya
+
+**Probléma:** `src/platform/comic.css` kb. 1112–1119. sor: `.scene-card__illustration img { aspect-ratio: 4 / 3; object-fit: contain; }`. A képek 16:9-esek (1376 × 768/774, lásd `docs/art-style-guide.md`), ezért a kép felett és alatt sötét sáv marad, a keret kb. negyede kárba megy.
+
+**Megoldás:** `aspect-ratio: 16 / 9; object-fit: cover;`. A nem 16:9-es egyedi (importált) képeknél a `cover` vághat, ezt az `illustrations.json` opcionális `focus` mezője (pl. `"center top"`) kezeli → `object-position`.
+
+**Elfogadás:** a meglévő `illustrations.test.ts` zöld. Vizuális ellenőrzés 390 × 844-en: nincs sáv a kép körül.
+
+### U6. Képek tömörítése és méretváltozatai
+
+**Mért állapot:** a `vite build` után a `dist/` 38 MB, a jelenetképek 700–900 KB-os JPEG-ek (`adventures/*/images`, összesen kb. 36 MB).
+
+**Megoldás:**
+
+1. Új build-eszköz: `tools/optimize-images.ts` (`sharp`, devDependency). Minden `adventures/*/images/*.jpg`-ből két változat készül: `-960.webp` és `-1376.webp`, minőség kb. 78. Az eredeti a repóban marad, a buildbe csak a WebP kerül.
+2. `catalogSources.ts` / `SceneView.tsx`: `<img srcset="…-960.webp 960w, …-1376.webp 1376w" sizes="(orientation: landscape) 50vw, 100vw">`.
+3. A `tools/publish-book.ts` és a `tools/prepare-android-books.ts` a letölthető könyvcsomagba is a WebP-változatokat teszi, így kisebb lesz a `downloadBytes`.
+4. Az Android WebView (Chrome 105+, lásd `android:sync`) támogatja a WebP-et, külön tartalék formátum nem kell.
+
+**Cél:** a `dist/` és a könyvcsomagok mérete legalább 60%-kal kisebb. A `tests/unit/bookPublication.test.ts` kiegészül egy méretkorláttal.
+
+### U7. Lazy betöltés
+
+**Mért állapot:** az `index-*.js` 511 KB (gzip 161 KB), egyetlen darabban. A `Platform.tsx` statikusan importálja az `AdventureEditor`, `SettingsPage`, `ProfileLibrary`, `BackupPanel`, `HelpGuide` és `AndroidUpdates` komponenst.
+
+**Megoldás:** `React.lazy` + `Suspense` ezekre, valamint az `fflate`-et használó import/export útvonalra. A `zod` a mentésellenőrzés miatt a fő csomagban marad.
+
+**Cél:** a fő JS gzip mérete 100 KB alatt. A `vite build` kimenetét a CI egy egyszerű küszöbbel ellenőrzi (`tools/verify-build-base.mjs` bővítése).
+
+### U8. `Platform.tsx` bontása
+
+**Probléma:** 768 sor, kb. 35 `useState`, a navigáció, a katalógus, a mentések és a modális ablakok egy komponensben vannak.
+
+**Megoldás (viselkedésváltozás nélküli refaktor):**
+
+- `usePlatformNavigation()` (U1-gyel együtt): `section`, aktív könyv, adatlap, modális ablakok.
+- `useCatalog()`: beépített, távoli és importált könyvek, archív kiadások, letöltési állapot.
+- `useAdventureProgress()`: a mostani `adventureProgress()` és a `saved` állapot.
+- Képernyőnként külön komponens: `ShelfScreen`, `ResumeScreen`, `BookDetailsScreen`, `SettingsScreen`.
+
+**Elfogadás:** minden meglévő unit- és e2e-teszt változtatás nélkül zöld (`npm run test:all`).
+
+---
+
+## F3 – Játékképernyő
+
+### U9. Állapotsáv a jelenet tetején `[D1]`
+
+A kép alatt egy sor: **Életerő** (sáv + `aktuális / max`), **Szerencse**, **Képességkártya** (Kész / Elhasználva). Koppintásra megnyílik a Napló Karakter füle. A HUD a `CharacterSheet` adataiból dolgozik, új állapot nem kell.
+
+A jelenet felső része: a kép teljes szélességű, a fejléc (vissza, cím, Napló) áttetsző sávként rajta van, alatta vékony haladássáv (`Felfedezett jelenetek`). A mostani nagy „Érkezés / Térkép” kártya összezsugorodik, a Térkép a Naplóba költözik.
+
+### U10. Próbacímke a választásokon `[D1]`
+
+Ha egy választás `checkedChoiceSchema` típusú, a gomb alatt egy címke jelenik meg: `<Tulajdonság>-próba · 2d6 ≤ <célszám> · kb. <p>% esély`.
+
+- A célszám ugyanabból a számításból jön, mint a dobásé (`src/engine/checks.ts`). Új tiszta függvény: `successProbability(target: number): number` a 2d6 eloszlására (`checks.test.ts`: 2 → 1/36, 7 → 21/36, 12 → 1).
+- A nem teljesülő feltételű választások most rejtve maradnak (`getAvailableChoices`). Ezek megjelenítése **opcionális, könyvenként bekapcsolható** (`manifest.showLockedChoices`, alapértéke `false`), mert spoilerezhet. Bekapcsolva szaggatott keretes, nem kattintható gomb, a feltétel szöveges leírásával.
+
+### U11. Kockadobás-panel `[D2]`
+
+A `DiceRollBanner` helyére alulról felcsúszó panel (`role="dialog"`, `aria-modal`, fókuszcsapda):
+
+- két nagy kocka a tényleges értékekkel, összeg, célszám, a módosítók felbontásával (`8 + 2 felszerelés`);
+- Siker / Kudarc felirat, ikon is (nem csak szín);
+- esélysáv: a sikeres tartomány és a valószínűség;
+- kudarcnál, ha a képességkártya `reroll` vagy `autoSuccess` és még elérhető: „Gyors reakció – újradobás” gomb a panelen;
+- „Tovább a történetben” bezárja a panelt, a jelenet szövege mögötte már frissült.
+- Animáció: kb. 600 ms gurulás, `prefers-reduced-motion` mellett nincs (U4).
+- Az `aria-live` bejelentés megmarad („Reflex-próba: siker, 6 + 4 = 10, célszám 10”).
+
+**Tesztek:** RTL a sikerre, a kudarcra, a kártyás újradobásra és az automatikus sikerre. Az e2e-tesztek a `role="status"` helyett a panel dialógusát keresik.
+
+### U12. Mentések áthelyezése és frissítése `[D8]`
+
+- A „Mentés / Betöltés” gomb a választások alól a fejlécbe (vagy a Napló menüjébe) kerül, és a neve „Mentések” lesz.
+- A Mentések alsó panel: Automentés felül „legutóbbi” címkével, alatta a 3 kézi hely a jelenet bélyegképével, helyszínével és relatív idejével; üres helynél „Mentés ide: <jelenet>”. A törlés az U2 szerint.
+- A bélyegkép a jelenet meglévő illusztrációja (`resolveIllustration(nodeId)`), új adat nem kell.
+
+---
+
+## F4 – Polc, Folytatás, hősválasztás, befejezés
+
+### U13. Borító-állapotsáv a polcon `[D3]` `[D4c]`
+
+A borító alján egy állapotsáv, amiben **egyszerre csak egy** állapot látszik, ebben a sorrendben:
+
+| Állapot                | Megjelenés                                                    | Adatforrás                                                          |
+| ---------------------- | ------------------------------------------------------------- | ------------------------------------------------------------------- |
+| Letölthető             | felhő ikon + „Letölthető · 5,4 MB”, a borító kissé halványabb | `entry.offlineAvailable()` = false és `entry.downloadBytes`         |
+| Letöltés folyamatban   | „Letöltés… 62%” + haladássáv                                  | `entry.download(onProgress)` haladása (közös állapot az adatlappal) |
+| Folyamatban lévő játék | narancs haladássáv alul                                       | `adventureProgress()` → `unfinished` + felfedezett jelenetek aránya |
+| Letöltött, nem kezdett | nincs sáv                                                     | –                                                                   |
+
+A bal felső sarokba csak egy címke kerül: „Új” (még nem nyitott könyv) vagy „N / M befejezés” (`readDiscoveries`).
+
+- A mostani jobb felső `book-cover__download` ikon (`Bookshelf.tsx`, `comic.css` kb. 804. sor) megszűnik, mert a sáv kiváltja. Az `aria-describedby` a sáv szövegére mutat.
+- Webes buildben (nem Android) a letöltési állapot nem jelenik meg, ahogy most sem.
+
+**Súgó:** a `helpContent.ts` 128. sor körüli bekezdését át kell írni („a borító jobb felső sarkában lévő letöltés ikon” → „a borító alján a Letölthető sáv”).
+
+### U14. Folytatás fül `[D5]` és jelvény `[D3]`
+
+- Az alsó menü Folytatás ikonján egy szám mutatja, hány félbehagyott kaland van (0-nál nincs jelvény).
+- A Folytatás fül felső kártyája a legutóbbi kaland: az aktuális jelenet képe és címe, a mentés relatív ideje és típusa, a hős portréja, neve és életereje, egy „Legutóbb:” sor az utolsó választás szövegével (`state.route.nodeIds` utolsó két eleméből és a választás szövegéből), haladás (jelenetek, befejezések), valamint **Folytatom** és **Mentések** gomb. Az „Offline elérhető” jelzés megmarad.
+- Alatta kisebb sorokban a többi félbehagyott kaland.
+- Üres állapot: a „Nincs folyamatban lévő kalandod” mellé ajánlás: a legrövidebb, még nem kezdett, letöltött könyv kártyája egy „Kezdés” gombbal.
+
+### U15. Hősválasztás `[D6]`
+
+- A választott hős nagy kártyán jelenik meg: portré, név, szerep, a négy tulajdonság értéke sávval (0–12), a képességkártya leírása.
+- A többi hős egy-egy sorban, a két legerősebb tulajdonság címkéjével. Koppintásra ő lesz a kiválasztott.
+- A „Kaland indítása <név>val/vel” gomb lent fix helyen marad, nem kell érte görgetni.
+- A mostani tördelt statsor (`Életerő 12 · Reflex 7 · …`) megszűnik.
+
+### U16. Befejezés összegzővel `[D7]`
+
+- Fejléc: a befejezés képe, típusa (pl. túlélés, halál), címe.
+- **Megtalált befejezések:** N / M rács, a még nem megtalált befejezések „?” jellel. Forrás: `readDiscoveries(bookId)` és a könyv `ending` csomópontjai, új tárolás nem kell.
+- Statisztika: felfedezett jelenetek / összes, végső életerő, sikeres próbák aránya.
+  - A próbák száma **új adat**: a `GameState` kap egy `checkLog` mezőt (`{ stat, success }[]`). Ehhez a `serialization.ts`-ben verzióemelés és migráció kell (a régi mentésekben a mező üres), és teszt a `serialization.test.ts`-ben.
+- „Elágazás, ahol másképp is dönthettél”: a route-ban az utolsó olyan jelenet, ahol volt még be nem járt választás.
+- Gombok: „Új játék – ugyanezzel a hőssel”, „Vissza az elágazáshoz” (a megfelelő checkpointból tölt be, ha van), „Kalandpolc”.
+
+### U17. Napló → Térkép nézetváltó
+
+Az „Útvonallista / Útvonalgráf / Helyszíntérkép” gombok 390 px-en két sorba törnek. Ezek helyére egysoros, egymáshoz tapadó választógombok jönnek, rövidebb címkékkel (Lista / Gráf / Térkép), `role="radiogroup"`.
+
+---
+
+## F5 – Elforgatott telefon és tablet
+
+### U18. Fekvő telefon `[D4a]`
+
+**Mért állapot:** az `AndroidManifest.xml` nem rögzíti a tájolást, és nincs fekvő elrendezés. Elforgatva a fejléc és az alsó menüsor együtt kb. 136 px-t foglal el a 390 px-ből.
+
+**Feltétel:** `@media (orientation: landscape) and (max-height: 540px)`.
+
+- Az alsó navigáció helyére **bal oldali menüsáv** kerül (64 px, csak ikonok + `aria-label`), a jelenetnél vissza / Napló / Térkép / Mentések.
+- A jelenet két oszlopos: bal oldalt a kép teljes magasságban, rajta az állapotsáv (U9), jobb oldalt a szöveg és alatta a választások egymás mellett.
+- `env(safe-area-inset-left/right)` a kivágás felőli oldalon.
+- A kockapanel (U11) fekve középre igazított lap, max. 420 px széles.
+
+### U19. Tablet `[D4b]` `[D4c]`
+
+**Feltétel:** `@media (min-width: 840px)` (a meglévő 840 px-es töréspont, `docs/ui-spec.md`).
+
+- **Fekvő tablet:** bal oldali menüsáv felirattal (80 px). A jelenetnél kép és szöveg egymás mellett egy kártyán, jobb oldalon fixen a karakterlap, a felszerelés és az útvonal (280 px) – a Napló gomb itt el is hagyható.
+- **Álló tablet:** a polc 4 oszlopos, az alsó menüsor marad. A jelenet egy oszlopban marad, de a kép max. 720 px széles és középre kerül.
+- A szövegsor hossza legfeljebb kb. 70 karakter (`max-width: 38rem` a szövegdobozon).
+
+**Tesztek:** Playwright-projektek a `playwright.config.ts`-ben a következő méretekkel: 390 × 844, 844 × 390, 834 × 1194, 1194 × 834. Mindegyiken lefut a polc → könyv → jelenet → Napló útvonal, és ellenőrzi, hogy a választások és a navigáció görgetés nélkül láthatók-e.
+
+---
+
+## F6 – Apróságok
+
+- **U20. Haptika:** `@capacitor/haptics` – rövid rezgés a kockadobás eredményénél (siker: könnyű, kudarc: közepes). Beállításokban kikapcsolható; webes buildben nincs.
+- **U21. Billentyűk:** csatlakoztatott billentyűzetnél (tablet) 1–9 a választásokhoz, Enter a „Tovább”-hoz, Esc a panelek bezárásához. Csak a játékképernyőn aktív, és szövegmezőben nem.
+- **U22. Gyors betűméret:** a Napló menüjéből A− / A+ a meglévő `readingSize` beállításhoz, nem kell érte a Beállításokba menni.
+
+---
+
+## 2. Ellenőrzés minden PR-ben
+
+1. `npm run test:all` (typecheck, lint, unit, e2e) zöld.
+2. A `src/platform/helpContent.ts` magyar és angol szövege frissítve; **Beállítások → Súgó** megnyitva és összevetve, mobilon is.
+3. Az érintett képernyők képernyőképe a PR leírásában, a 4 méretben (lásd U19).
+4. Android-érintettségnél (U1, U13, U18, U20) próba-APK az `android-prototype.yml` workflow-val, és kézi teszt emulátoron.
+5. Mentésformátum-változásnál (U16) a régi mentés betöltése tesztelve (`tests/e2e/legacySave.ts` minta).
+
+## 3. Nyitott kérdések
+
+- **U10:** melyik könyvben legyen bekapcsolva a zárolt választások megjelenítése (alapból mindenhol ki)?
+- **U16:** a „Vissza az elágazáshoz” csak akkor jelenjen meg, ha van ottani mentés, vagy minden futás kapjon automatikus checkpointot az elágazásoknál?
+- **U6:** a Git-repóban maradjanak-e az eredeti JPEG-ek, vagy csak a WebP-változatok?
