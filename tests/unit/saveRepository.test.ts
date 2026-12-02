@@ -92,6 +92,7 @@ describe('F4.2–F4.3 – SaveRepository és LocalStorageSaveRepository', () => 
       slotId: 'slot1',
       status: 'ok',
       metadata: savedMeta,
+      nodeId: state.nodeId,
     });
     expect(slots.find((s) => s.slotId === 'slot2')).toEqual({
       slotId: 'slot2',

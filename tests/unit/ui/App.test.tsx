@@ -81,7 +81,7 @@ describe('F5.1, F5.8, F5.9 – App teljes folyamat, befejezés és hozzáférhet
     await user.click(screen.getByRole('button', { name: /Bemész/i }));
 
     // Mentés 1. slotba
-    await user.click(screen.getByRole('button', { name: /Mentés \/ Betöltés/i }));
+    await user.click(screen.getByRole('button', { name: /^Mentések$/ }));
     await user.click(screen.getByRole('button', { name: /Mentés.*1\. mentés/i }));
     expect(await screen.findByText(/Mentve/i)).toBeInTheDocument();
 

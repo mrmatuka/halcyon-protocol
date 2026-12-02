@@ -151,7 +151,9 @@ A `DiceRollBanner` helyére alulról felcsúszó panel (`role="dialog"`, `aria-m
 
 **Tesztek:** RTL a sikerre, a kudarcra, a kártyás újradobásra és az automatikus sikerre. Az e2e-tesztek a `role="status"` helyett a panel dialógusát keresik.
 
-### U12. Mentések áthelyezése és frissítése `[D8]`
+### U12. Mentések áthelyezése és frissítése `[D8]` – ✅ kész
+
+> Kész: a „Mentések” gomb a játék fejlécében (a választások alatti „Mentés / Betöltés” gomb megszűnt, a Napló Jegyzetek fülén is „Mentések”), az ablak neve „Mentések”, az Automentés „legutóbbi” címkével, bélyegkép (a mentés jelenetének illusztrációja, a `SaveSlotSummary.nodeId` a mentett állapotból jön, tárolási formátum nem változott), relatív idő, üres helyen „Mentés ide: <jelenet>”; tesztek és Súgó (HU+EN). Nem külön alsó panel, hanem a meglévő modális ablak korszerűsítve.
 
 - A „Mentés / Betöltés” gomb a választások alól a fejlécbe (vagy a Napló menüjébe) kerül, és a neve „Mentések” lesz.
 - A Mentések alsó panel: Automentés felül „legutóbbi” címkével, alatta a 3 kézi hely a jelenet bélyegképével, helyszínével és relatív idejével; üres helynél „Mentés ide: <jelenet>”. A törlés az U2 szerint.

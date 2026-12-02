@@ -20,9 +20,9 @@ test('az Android vissza gomb a legfelső réteget zárja: Mentések ablak, jelen
   await page.getByRole('button', { name: 'Kaland indítása' }).click();
   await expect(page.locator('#scene-heading')).toBeVisible();
 
-  const saveDialog = page.getByRole('dialog', { name: 'Mentés és betöltés' });
+  const saveDialog = page.getByRole('dialog', { name: 'Mentések' });
   await page
-    .getByRole('button', { name: /Mentés/ })
+    .getByRole('button', { name: 'Mentések', exact: true })
     .first()
     .click();
   await expect(saveDialog).toBeVisible();
@@ -53,11 +53,11 @@ test('az Android vissza gomb a mentés törlésének megerősítését is külö
   await page.getByRole('button', { name: 'Új játék', exact: true }).click();
   await page.getByRole('button', { name: 'Kaland indítása' }).click();
   await page
-    .getByRole('button', { name: /Mentés/ })
+    .getByRole('button', { name: 'Mentések', exact: true })
     .first()
     .click();
 
-  const saveDialog = page.getByRole('dialog', { name: 'Mentés és betöltés' });
+  const saveDialog = page.getByRole('dialog', { name: 'Mentések' });
   await saveDialog.getByRole('button', { name: /Mentés: 1\. mentés/ }).click();
   await saveDialog.getByRole('button', { name: /Törlés: 1\. mentés/ }).click();
   await expect(saveDialog.getByText('Biztosan törlöd ezt a mentést?')).toBeVisible();

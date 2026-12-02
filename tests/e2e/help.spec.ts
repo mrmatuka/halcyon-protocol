@@ -86,7 +86,7 @@ test('a Súgó mobilon, magyarul és angolul is megnyitható játék közben', a
     .getByRole('button', { name: 'Settings', exact: true }).click();
   await page.getByRole('button', { name: 'Help', exact: true }).click();
   await englishHelp.getByText('Journal, equipment, and saves', { exact: true }).click();
-  await expect(englishHelp.getByText('Save / load', { exact: true })).toBeVisible();
+  await expect(englishHelp.getByText('Saves', { exact: true })).toBeVisible();
   await englishHelp.getByRole('button', { name: 'Close', exact: true }).click();
   await expect(scene).toBeHidden();
   await page.getByRole('button', { name: 'Return to game' }).click();

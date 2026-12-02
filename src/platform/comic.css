@@ -1076,7 +1076,7 @@ button.book-cover {
 
 .comic-reader-header {
   display: grid;
-  grid-template-columns: minmax(44px, 4rem) minmax(0, 1fr) auto;
+  grid-template-columns: minmax(44px, 4rem) minmax(0, 1fr) auto auto;
   align-items: center;
   gap: 0.1rem;
   min-height: 3.5rem;

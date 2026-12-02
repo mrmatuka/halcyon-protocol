@@ -39,7 +39,7 @@ test.describe('F9 – Teljes End-to-End tesztek', () => {
     await choose(page, /lakókörlet felé/i);
     await expect(page.getByRole('heading', { name: 'Lakókörlet' })).toBeVisible();
 
-    await page.getByRole('button', { name: /Mentés \/ Betöltés/i }).click();
+    await page.getByRole('button', { name: 'Mentések', exact: true }).click();
     await choose(page, /Mentés: 1\. mentés/i);
     await expect(page.getByText(/Mentve: 1\. mentés/i)).toBeVisible();
 
@@ -71,7 +71,7 @@ test.describe('F9 – Teljes End-to-End tesztek', () => {
     await expect(page.getByRole('heading', { name: 'Főzsilip' })).toBeVisible();
 
     // Slot 1: Főzsilip
-    await page.getByRole('button', { name: /Mentés \/ Betöltés/i }).click();
+    await page.getByRole('button', { name: 'Mentések', exact: true }).click();
     await choose(page, /Mentés: 1\. mentés/i);
     await page.getByRole('button', { name: 'Bezárás' }).click();
 
@@ -79,7 +79,7 @@ test.describe('F9 – Teljes End-to-End tesztek', () => {
     await choose(page, /laboratórium felé/i);
     await expect(page.getByRole('heading', { name: 'Laboratórium' })).toBeVisible();
 
-    await page.getByRole('button', { name: /Mentés \/ Betöltés/i }).click();
+    await page.getByRole('button', { name: 'Mentések', exact: true }).click();
     await choose(page, /Mentés: 2\. mentés/i);
 
     // Visszatöltés Slot 1-ből -> Főzsilip
@@ -87,7 +87,7 @@ test.describe('F9 – Teljes End-to-End tesztek', () => {
     await expect(page.getByRole('heading', { name: 'Főzsilip' })).toBeVisible();
 
     // Visszatöltés Slot 2-ből -> Laboratórium
-    await page.getByRole('button', { name: /Mentés \/ Betöltés/i }).click();
+    await page.getByRole('button', { name: 'Mentések', exact: true }).click();
     await choose(page, /Betöltés: 2\. mentés/i);
     await expect(page.getByRole('heading', { name: 'Laboratórium' })).toBeVisible();
   });
