@@ -6,7 +6,16 @@ import { DiceRollPanel } from './DiceRollPanel';
 
 type EndingNode = Extract<StoryNode, { kind: 'ending' }>;
 
+export interface EndingSummary {
+  endings: { id: string; title: string; found: boolean; current: boolean }[];
+  scenes: { visited: number; total: number };
+  hp: { current: number; max: number };
+  /** Counted from the run timeline, so runs loaded from old saves may show fewer. */
+  checks: { passed: number; total: number };
+}
+
 export interface EndingViewProps {
+  summary?: EndingSummary;
   statLabels?: Record<string, string>;
   node: EndingNode;
   lastCheck: CheckResult | null;
@@ -17,6 +26,7 @@ export interface EndingViewProps {
 }
 
 export function EndingView({
+  summary,
   node,
   statLabels,
   lastCheck,
@@ -74,6 +84,37 @@ export function EndingView({
           <p key={idx}>{para}</p>
         ))}
       </div>
+
+      {summary && (
+        <section className="ending-summary" aria-label={t('Összegzés', 'Summary')}>
+          <dl className="ending-summary__stats">
+            <div>
+              <dt>{t('Jelenetek', 'Scenes')}</dt>
+              <dd>{summary.scenes.visited} / {summary.scenes.total}</dd>
+            </div>
+            <div>
+              <dt>{t('Életerő', 'Health')}</dt>
+              <dd>{summary.hp.current} / {summary.hp.max}</dd>
+            </div>
+            {summary.checks.total > 0 && (
+              <div>
+                <dt>{t('Sikeres próbák', 'Checks passed')}</dt>
+                <dd>{summary.checks.passed} / {summary.checks.total}</dd>
+              </div>
+            )}
+          </dl>
+          <h2 className="ending-summary__title">
+            {t('Megtalált befejezések', 'Endings found')} · {summary.endings.filter((ending) => ending.found).length} / {summary.endings.length}
+          </h2>
+          <ul className="ending-summary__grid">
+            {summary.endings.map((ending) => (
+              <li key={ending.id} data-found={ending.found} aria-current={ending.current ? 'true' : undefined}>
+                {ending.found ? ending.title : <span aria-label={t('Még nem találtad meg', 'Not found yet')}>?</span>}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <div className="ending-card__actions">
         <button type="button" className="btn btn--primary" onClick={onRestart}>

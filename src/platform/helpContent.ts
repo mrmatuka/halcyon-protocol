@@ -279,8 +279,8 @@ export const helpTopics: readonly GuideTopic[] = [
       {
         title: ['Összefoglaló, dosszié és új ág', 'Recap, dossier and forks'],
         text: [
-          'A Napló Jegyzetek fülén van az Eddig történt összefoglaló és a Bizonyítékdosszié. A Döntések történetében az Új ág innen az akkori állapotot nyitja meg. Az eredeti menethez kell egy szabad kézi mentéshely. A kaland adatlapján a Befejezésalbum mutatja az elért végeket.',
-          'Journal → Notes contains Story so far and the Evidence dossier. In Choice history, Fork from here restores that point in the run. The original run needs a free manual save slot. The Ending album on the adventure page lists discovered endings.',
+          'A Napló Jegyzetek fülén van az Eddig történt összefoglaló és a Bizonyítékdosszié. A Döntések történetében az Új ág innen az akkori állapotot nyitja meg. Az eredeti menethez kell egy szabad kézi mentéshely. A kaland adatlapján a Befejezésalbum mutatja az elért végeket. A befejezésnél az Összegzés a bejárt jeleneteket, a végső életerőt, a sikeres próbákat és a megtalált befejezéseket mutatja, a még nem megtaláltakat kérdőjellel.',
+          'Journal → Notes contains Story so far and the Evidence dossier. In Choice history, Fork from here restores that point in the run. The original run needs a free manual save slot. The Ending album on the adventure page lists discovered endings. At the ending, Summary shows scenes visited, final health, checks passed and endings found, with ? for the ones you have not found.',
         ],
       },
       {
