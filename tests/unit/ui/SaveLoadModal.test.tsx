@@ -122,4 +122,35 @@ describe('F5.7 – SaveLoadModal', () => {
     expect(onClose).toHaveBeenCalledTimes(1);
     expect(onDelete).not.toHaveBeenCalled();
   });
+
+  it('U12 – az automentésen legutóbbi címke, a megtelt helyen bélyegkép és relatív idő, az üres helyen „Mentés ide”', () => {
+    const recent = new Date(Date.now() - 5 * 60_000).toISOString();
+    const withNode: SaveSlotSummary[] = [
+      {
+        slotId: 'autosave',
+        status: 'ok',
+        nodeId: 'n14',
+        metadata: { slotId: 'autosave', savedAt: recent, nodeTitle: 'Zárlat', heroName: 'Vass Dóra' },
+      },
+      { slotId: 'slot1', status: 'empty' },
+    ];
+    const { container } = render(
+      <SaveLoadModal
+        slots={withNode}
+        canSave
+        message={null}
+        onSave={vi.fn()}
+        onLoad={vi.fn()}
+        onDelete={vi.fn()}
+        onClose={vi.fn()}
+        currentTitle="Szervizakna"
+        thumbnail={(nodeId) => (nodeId === 'n14' ? { url: '/kep.webp' } : undefined)}
+      />,
+    );
+    expect(screen.getByText('legutóbbi')).toBeInTheDocument();
+    expect(container.querySelector('img.slot-item__thumb')).toHaveAttribute('src', '/kep.webp');
+    expect(container.querySelector('time')).toHaveTextContent(/5 perc/);
+    expect(screen.getByText(/Mentés ide:/)).toHaveTextContent('Szervizakna');
+  });
 });
+

@@ -164,7 +164,7 @@ export class LocalStorageSaveRepository implements SaveRepository {
       }
       try {
         const loaded = this.parseSlot(slotId, raw);
-        return { slotId, status: 'ok', metadata: loaded.metadata };
+        return { slotId, status: 'ok', metadata: loaded.metadata, nodeId: loaded.state.nodeId };
       } catch (err) {
         const message = err instanceof Error ? err.message : 'Sérült mentés.';
         return { slotId, status: 'corrupted', error: message };

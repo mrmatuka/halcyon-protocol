@@ -22,7 +22,7 @@ export interface SaveInputMetadata {
 
 export type SaveSlotSummary =
   | { slotId: SlotId; status: 'empty' }
-  | { slotId: SlotId; status: 'ok'; metadata: SaveMetadata }
+  | { slotId: SlotId; status: 'ok'; metadata: SaveMetadata; nodeId?: string }
   | { slotId: SlotId; status: 'corrupted'; error: string };
 
 export interface LoadedSave {

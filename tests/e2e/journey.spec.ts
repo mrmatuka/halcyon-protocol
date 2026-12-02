@@ -23,7 +23,7 @@ test('a döntés új ága megőrzi az eredeti menetet', async ({ page }) => {
   await expect(page.getByText(/Felfutsz a toronyba.*A hideg lámpa/)).toBeVisible();
   await page.getByRole('button', { name: 'Új ág innen' }).click();
   await expect(page.getByRole('heading', { name: 'A part', exact: true })).toBeVisible();
-  await page.getByRole('button', { name: 'Mentés / Betöltés' }).click();
+  await page.getByRole('button', { name: 'Mentések', exact: true }).click();
   await expect(page.getByRole('dialog')).toContainText('A hideg lámpa');
 });
 

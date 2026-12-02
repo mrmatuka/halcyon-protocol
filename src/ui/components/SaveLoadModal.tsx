@@ -15,11 +15,31 @@ export interface SaveLoadModalProps {
   onLoad: (slotId: SlotId) => void;
   onDelete: (slotId: SlotId) => void;
   onClose: () => void;
+  /** Title of the scene a manual save would store; shown on empty slots. */
+  currentTitle?: string;
+  /** Scene illustration used as the thumbnail of a save. */
+  thumbnail?: (nodeId: string) => { url: string } | undefined;
 }
 
 function formatDate(iso: string, locale: string): string {
   const d = new Date(iso);
   return Number.isNaN(d.getTime()) ? iso : d.toLocaleString(locale);
+}
+
+function relativeTime(iso: string, locale: string): string | undefined {
+  const then = new Date(iso).getTime();
+  if (Number.isNaN(then)) return undefined;
+  const seconds = Math.round((then - Date.now()) / 1000);
+  const formatter = new Intl.RelativeTimeFormat(locale, { numeric: 'auto' });
+  const units = [
+    ['day', 86400],
+    ['hour', 3600],
+    ['minute', 60],
+  ] as const;
+  for (const [unit, size] of units) {
+    if (Math.abs(seconds) >= size) return formatter.format(Math.round(seconds / size), unit);
+  }
+  return formatter.format(0, 'minute');
 }
 
 export function SaveLoadModal({
@@ -30,6 +50,8 @@ export function SaveLoadModal({
   onLoad,
   onDelete,
   onClose,
+  currentTitle,
+  thumbnail,
 }: SaveLoadModalProps) {
   const { locale, t } = useLanguage();
   const [confirmId, setConfirmId] = useState<SlotId | null>(null);
@@ -65,7 +87,7 @@ export function SaveLoadModal({
         onClick={(e) => e.stopPropagation()}
       >
         <div className="modal__header">
-          <h2 id="save-modal-title">{t('Mentés és betöltés', 'Save and load')}</h2>
+          <h2 id="save-modal-title">{t('Mentések', 'Saves')}</h2>
           <button type="button" className="btn btn--secondary" onClick={onClose}>
             {t('Bezárás', 'Close')}
           </button>
@@ -84,13 +106,30 @@ export function SaveLoadModal({
 
             return (
               <li key={slot.slotId} className="slot-item">
+                {slot.status === 'ok' && slot.nodeId && thumbnail?.(slot.nodeId) && (
+                  <img className="slot-item__thumb" src={thumbnail(slot.nodeId)!.url} alt="" />
+                )}
                 <div className="slot-item__info">
-                  <strong>{label}</strong>
-                  {slot.status === 'empty' && <span className="muted">{t('Üres', 'Empty')}</span>}
+                  <strong>
+                    {label}
+                    {slot.slotId === AUTOSAVE_SLOT_ID && slot.status === 'ok' && (
+                      <span className="badge badge--accent">{t('legutóbbi', 'latest')}</span>
+                    )}
+                  </strong>
+                  {slot.status === 'empty' && (
+                    <span className="muted">
+                      {t('Üres', 'Empty')}
+                      {canSave && isManual && currentTitle && (
+                        <> · {t('Mentés ide:', 'Save here:')} {currentTitle}</>
+                      )}
+                    </span>
+                  )}
                   {slot.status === 'ok' && (
                     <span>
                       {slot.metadata.heroName} – {slot.metadata.nodeTitle} ·{' '}
-                      {formatDate(slot.metadata.savedAt, locale)}
+                      <time dateTime={slot.metadata.savedAt} title={formatDate(slot.metadata.savedAt, locale)}>
+                        {relativeTime(slot.metadata.savedAt, locale) ?? formatDate(slot.metadata.savedAt, locale)}
+                      </time>
                     </span>
                   )}
                   {slot.status === 'corrupted' && <span className="error-text">{slot.error}</span>}

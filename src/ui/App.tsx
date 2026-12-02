@@ -415,6 +415,17 @@ export function App({
               <button
                 type="button"
                 className="comic-icon-button comic-reader-journal"
+                aria-label={t('Mentések', 'Saves')}
+                onClick={openModal}
+              >
+                <ComicIcon name="save" />
+                <small>{t('Mentések', 'Saves')}</small>
+              </button>
+            )}
+            {!showJournal && (
+              <button
+                type="button"
+                className="comic-icon-button comic-reader-journal"
                 aria-label={t('Napló megnyitása', 'Open journal')}
                 onClick={() => setJournalOpen(true)}
               >
@@ -473,7 +484,7 @@ export function App({
                   <RunJournal key={ui.gameState.runId} state={ui.gameState} content={content} adventureId={initialRun ? undefined : manifest?.id} imageAt={resolveIllustration} onFork={initialRun || forking ? undefined : (index) => void handleFork(index)} />
                   {forkMessage && <p role="status">{forkMessage}</p>}
                   <button type="button" className="btn btn--secondary" onClick={openModal}>
-                    {t('Mentés / Betöltés', 'Save / load')}
+                    {t('Mentések', 'Saves')}
                   </button>
                 </>
               )}
@@ -535,9 +546,6 @@ export function App({
                     }}
                   />
                 )}
-              <button type="button" className="btn btn--secondary comic-save" onClick={openModal}>
-                {t('Mentés / Betöltés', 'Save / load')}
-              </button>
             </main>
           )}
         </>
@@ -552,6 +560,8 @@ export function App({
           onLoad={handleLoad}
           onDelete={handleDelete}
           onClose={() => setModalOpen(false)}
+          currentTitle={currentNode?.title}
+          thumbnail={resolveIllustration}
         />
       )}
     </div>
