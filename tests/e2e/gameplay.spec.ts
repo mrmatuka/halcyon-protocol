@@ -105,6 +105,32 @@ test.describe('F9 – Teljes End-to-End tesztek', () => {
     await expect(banner).toContainText(/(Siker|Kudarc)/i);
   });
 
+  test('F9.5b – A kockadobás-sáv szövege olvasható kontrasztú (WCAG AA, legalább 4,5:1)', async ({
+    page,
+  }) => {
+    await continueLegacyRun(page, 'ko_bence', 'e2e-dice-contrast');
+    await page.getByRole('button', { name: /szervizaknába/i }).click();
+    await page.getByRole('button', { name: /Hőpatront/i }).click();
+    const banner = page.getByRole('status');
+    await expect(banner).toContainText(/Dobás:/i);
+
+    const ratio = await banner.evaluate((element) => {
+      const channels = (color: string) => (color.match(/[\d.]+/g) ?? []).slice(0, 3).map(Number);
+      const luminance = ([r, g, b]: number[]) => {
+        const linear = (value: number) => {
+          const v = value / 255;
+          return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+        };
+        return 0.2126 * linear(r) + 0.7152 * linear(g) + 0.0722 * linear(b);
+      };
+      const style = getComputedStyle(element);
+      const text = luminance(channels(style.color));
+      const background = luminance(channels(style.backgroundColor));
+      return (Math.max(text, background) + 0.05) / (Math.min(text, background) + 0.05);
+    });
+    expect(ratio).toBeGreaterThanOrEqual(4.5);
+  });
+
   test('F9.6 – Tárgy megszerzése új választást nyit meg (Parancsnoki kártya -> Reaktor túlterhelés)', async ({
     page,
   }) => {

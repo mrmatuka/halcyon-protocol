@@ -294,8 +294,8 @@ export const helpTopics: readonly GuideTopic[] = [
       {
         title: ['Mentés / Betöltés', 'Save / load'],
         text: [
-          'A jelenet alján vagy a Napló Jegyzetek fülén nyisd meg a mentésablakot. A játék kalandonként egy automentést és három kézi helyet kezel. A Mentés felülírja a kiválasztott kézi helyet, a Betöltés visszaállítja az ott tárolt állást, a Törlés kiüríti a helyet. A kaland indítómenüjében a Betöltés gombbal is elérheted a mentéseket.',
-          'Open the save dialog at the end of a scene or from the Journal’s Notes tab. Each adventure has one autosave and three manual slots. Save overwrites the selected manual slot, Load restores that progress, and Delete clears the slot. You can also reach saves from the adventure’s start menu using Load.',
+          'A jelenet alján vagy a Napló Jegyzetek fülén nyisd meg a mentésablakot. A játék kalandonként egy automentést és három kézi helyet kezel. A Mentés felülírja a kiválasztott kézi helyet, a Betöltés visszaállítja az ott tárolt állást, a Törlés megerősítést kér, és a Mentés törlése gombbal ürül ki a hely; a Mégse, az Escape vagy az Android vissza gomb visszalép. A kaland indítómenüjében a Betöltés gombbal is elérheted a mentéseket.',
+          'Open the save dialog at the end of a scene or from the Journal’s Notes tab. Each adventure has one autosave and three manual slots. Save overwrites the selected manual slot, Load restores that progress, and Delete asks you to confirm, then Delete save clears the slot; Cancel, Escape or the Android back button backs out. You can also reach saves from the adventure’s start menu using Load.',
         ],
       },
       {

@@ -1,5 +1,5 @@
 import { useLanguage } from '../../platform/language';
-import { useEffect } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   AUTOSAVE_SLOT_ID,
   type SaveSlotSummary,
@@ -32,16 +32,31 @@ export function SaveLoadModal({
   onClose,
 }: SaveLoadModalProps) {
   const { locale, t } = useLanguage();
+  const [confirmId, setConfirmId] = useState<SlotId | null>(null);
+  const cancelRef = useRef<HTMLButtonElement>(null);
   useEffect(() => {
+    // Escape and the Android back button both step back one level: first out of the delete
+    // confirmation, then out of the dialog.
+    const dismiss = () => {
+      if (confirmId !== null) setConfirmId(null);
+      else onClose();
+    };
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape') dismiss();
     };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [onClose]);
+    window.addEventListener('kalandpolc:android-back', dismiss);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('kalandpolc:android-back', dismiss);
+    };
+  }, [onClose, confirmId]);
+  useEffect(() => {
+    if (confirmId !== null) cancelRef.current?.focus();
+  }, [confirmId]);
 
   return (
-    <div className="modal-backdrop" onClick={onClose}>
+    <div className="modal-backdrop" data-android-back-layer onClick={onClose}>
       <div
         role="dialog"
         aria-modal="true"
@@ -101,17 +116,41 @@ export function SaveLoadModal({
                       {t('Betöltés', 'Load')}
                     </button>
                   )}
-                  {slot.status !== 'empty' && (
+                  {slot.status !== 'empty' && confirmId !== slot.slotId && (
                     <button
                       type="button"
                       className="btn btn--danger"
                       aria-label={`${t('Törlés:', 'Delete:')} ${label}`}
-                      onClick={() => onDelete(slot.slotId)}
+                      onClick={() => setConfirmId(slot.slotId)}
                     >
                       {t('Törlés', 'Delete')}
                     </button>
                   )}
                 </div>
+                {confirmId === slot.slotId && (
+                  <div className="slot-item__confirm" role="group" aria-label={label}>
+                    <p>{t('Biztosan törlöd ezt a mentést?', 'Delete this save for good?')}</p>
+                    <button
+                      type="button"
+                      className="btn btn--danger"
+                      aria-label={`${t('Mentés törlése:', 'Delete save:')} ${label}`}
+                      onClick={() => {
+                        setConfirmId(null);
+                        onDelete(slot.slotId);
+                      }}
+                    >
+                      {t('Mentés törlése', 'Delete save')}
+                    </button>
+                    <button
+                      ref={cancelRef}
+                      type="button"
+                      className="btn btn--secondary"
+                      onClick={() => setConfirmId(null)}
+                    >
+                      {t('Mégse', 'Cancel')}
+                    </button>
+                  </div>
+                )}
               </li>
             );
           })}
