@@ -1794,3 +1794,83 @@ button.book-cover {
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+/* Rotated phone: short, wide viewport. The bottom bar becomes a left rail and the scene gets two columns. */
+@media (orientation: landscape) and (max-height: 540px) {
+  .comic-platform {
+    --comic-nav-height: 0rem;
+    padding-bottom: env(safe-area-inset-bottom);
+    padding-left: calc(4rem + env(safe-area-inset-left));
+    padding-right: env(safe-area-inset-right);
+  }
+
+  .comic-platform .platform-nav {
+    inset: 0 auto 0 0;
+    width: calc(4rem + env(safe-area-inset-left));
+    min-height: 0;
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+    padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom) env(safe-area-inset-left);
+    border-top: 0;
+    border-right: 3px solid #100a12;
+    box-shadow: 2px 0 0 #875778;
+  }
+
+  .comic-platform .platform-nav button {
+    min-height: 0;
+    border-top: 0;
+    border-left: 3px solid transparent;
+  }
+
+  .comic-platform .platform-nav button[aria-current='page'] {
+    border-left-color: #ff9a3c;
+  }
+
+  /* Icon-only rail: the text stays available to assistive technology. */
+  .comic-platform .platform-nav button > span:not(.platform-nav__badge) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .platform-nav__badge {
+    top: 0.3rem;
+    left: calc(50% + 0.3rem);
+  }
+
+  .comic-platform .scene-card {
+    display: grid;
+    grid-template-columns: minmax(0, 42%) minmax(0, 1fr);
+    column-gap: 1rem;
+    align-items: start;
+  }
+
+  .comic-platform .scene-card > * {
+    grid-column: 2;
+  }
+
+  .comic-platform .scene-card > .scene-card__media {
+    grid-column: 1;
+    grid-row: 1 / span 99;
+    position: sticky;
+    top: 3.5rem;
+  }
+
+  .comic-platform .comic-resume,
+  .comic-platform .comic-settings {
+    min-height: 100svh;
+  }
+
+  .dice-panel {
+    max-width: 26rem;
+    max-height: 100dvh;
+    overflow-y: auto;
+  }
+
+  .hero-actions {
+    bottom: env(safe-area-inset-bottom, 0px);
+  }
+}

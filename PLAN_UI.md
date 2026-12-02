@@ -220,7 +220,7 @@ Az „Útvonallista / Útvonalgráf / Helyszíntérkép” gombok 390 px-en két
 
 ## F5 – Elforgatott telefon és tablet
 
-### U18. Fekvő telefon `[D4a]`
+### U18. Fekvő telefon `[D4a]` ✅ kész (a gombok rövid felirata rejtett, de elérhető; a kockapanel max. 26 rem)
 
 **Mért állapot:** az `AndroidManifest.xml` nem rögzíti a tájolást, és nincs fekvő elrendezés. Elforgatva a fejléc és az alsó menüsor együtt kb. 136 px-t foglal el a 390 px-ből.
 
