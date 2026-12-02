@@ -7,6 +7,7 @@ import { OfflineBook } from './OfflineBook';
 import { App } from '../ui/App';
 import { ComicIcon } from '../ui/components/ComicIcon';
 import { readDiscoveries } from './discoveries';
+import { useAndroidBack } from './useAndroidBack';
 import { readReadingSize, readReadingStyle, readStartupView, readingSizeKey } from './settingsPreferences';
 import {
   adaptProfile,
@@ -161,46 +162,29 @@ export function Platform() {
     setNotice('');
     setError('');
   }
-  useEffect(() => {
-    if (!androidBuild) return;
-
-    function handleBack() {
-      // A layer that is not a native <dialog> (the save dialog) handles the event itself.
-      if (document.querySelector('[data-android-back-layer]')) return;
-      const dialogs = document.querySelectorAll<HTMLDialogElement>('dialog[open]');
-      const dialog = dialogs[dialogs.length - 1];
-      if (dialog) {
-        dialog.close();
-      } else if (shelfLayoutPickerOpen) {
-        setShelfLayoutPickerOpen(false);
-      } else if (settingsOpen) {
-        const choices = document.querySelector<HTMLDetailsElement>('.settings-startup[open]');
-        if (choices) {
-          choices.open = false;
-          choices.querySelector('summary')?.focus();
-        } else closeSettings();
-      } else if (bookDetails) {
-        if (!busy) {
-          setBookDetails(undefined);
-          setError('');
-        }
-      } else if (adventure) {
-        const back = document.querySelector<HTMLButtonElement>('button[data-android-back]');
-        if (back) back.click();
-        else setActive(undefined);
-      } else if (section === 'shelf' && searchOpen) {
-        setSearchOpen(false);
-        setSearch('');
-      } else if (section === 'shelf' && genresOpen) {
-        setGenresOpen(false);
-      } else if (section === 'resume' || section === 'characters') {
-        setSection('shelf');
-      }
-    }
-
-    window.addEventListener('kalandpolc:android-back', handleBack);
-    return () => window.removeEventListener('kalandpolc:android-back', handleBack);
-  }, [adventure, bookDetails, busy, genresOpen, searchOpen, section, settingsOpen, shelfLayoutPickerOpen]);
+  useAndroidBack({
+    adventure: Boolean(adventure),
+    bookDetails: Boolean(bookDetails),
+    busy,
+    genresOpen,
+    searchOpen,
+    section,
+    settingsOpen,
+    shelfLayoutPickerOpen,
+    closeSettings,
+    closeShelfLayoutPicker: () => setShelfLayoutPickerOpen(false),
+    closeBookDetails: () => {
+      setBookDetails(undefined);
+      setError('');
+    },
+    leaveAdventure: () => setActive(undefined),
+    closeSearch: () => {
+      setSearchOpen(false);
+      setSearch('');
+    },
+    closeGenres: () => setGenresOpen(false),
+    goToShelf: () => setSection('shelf'),
+  });
 
   useEffect(() => {
     window.scrollTo(0, 0);
