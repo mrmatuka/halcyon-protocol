@@ -20,14 +20,14 @@ Rögzítve: 2026-12-02. Státusz: **elfogadva, megvalósításra vár.**
 
 ## 1. Fázisok áttekintése
 
-| Fázis | Tartalom                                                                     | Kockázat | Javasolt PR-ek |
-| ----- | ---------------------------------------------------------------------------- | -------- | -------------- |
-| F1    | Hibajavítások (vissza gomb, mentéstörlés, kontraszt, mozgáscsökkentés) ✅    | alacsony | 2–3            |
-| F2    | Teljesítmény (képkeret, képtömörítés, lazy betöltés, `Platform.tsx` bontása) | közepes  | 3              |
-| F3    | Játékképernyő (HUD, próbacímke, kockapanel, mentések)                        | közepes  | 3              |
-| F4    | Polc, Folytatás, hősválasztás, befejezés, Napló                              | közepes  | 3–4            |
-| F5    | Fekvő telefon és tablet                                                      | közepes  | 2              |
-| F6    | Apróságok (haptika, billentyűk, gyors betűméret)                             | alacsony | 1–2            |
+| Fázis | Tartalom                                                                           | Kockázat | Javasolt PR-ek |
+| ----- | ---------------------------------------------------------------------------------- | -------- | -------------- |
+| F1    | Hibajavítások (vissza gomb, mentéstörlés, kontraszt, mozgáscsökkentés) ✅          | alacsony | 2–3            |
+| F2    | Teljesítmény (képkeret, képtömörítés, lazy betöltés, `Platform.tsx` bontása) ✅/⏳ | közepes  | 3              |
+| F3    | Játékképernyő (HUD, próbacímke, kockapanel, mentések)                              | közepes  | 3              |
+| F4    | Polc, Folytatás, hősválasztás, befejezés, Napló                                    | közepes  | 3–4            |
+| F5    | Fekvő telefon és tablet                                                            | közepes  | 2              |
+| F6    | Apróságok (haptika, billentyűk, gyors betűméret)                                   | alacsony | 1–2            |
 
 Sorrend: F1 → F2 → F3 → F4 → F5 → F6. Az F5 az F2.4 (`Platform.tsx` bontása) után a legegyszerűbb.
 
@@ -99,7 +99,9 @@ Globális `@media (prefers-reduced-motion: reduce)` blokk a `styles.css` végén
 
 **Cél:** a fő JS gzip mérete 100 KB alatt. A `vite build` kimenetét a CI egy egyszerű küszöbbel ellenőrzi (`tools/verify-build-base.mjs` bővítése).
 
-### U8. `Platform.tsx` bontása
+### U8. `Platform.tsx` bontása – ⏳ nagyrészt kész, a navigációs hook hátravan
+
+> Kész (viselkedésváltozás nélkül, a meglévő tesztek változtatás nélkül zöldek): `Platform.tsx` 779 → 513 sor. `useCatalog()` (`useCatalog.ts`: beépített, távoli és importált könyvek, archív kiadások, betöltés), `useAdventureProgress()` (`useAdventureProgress.ts`), képernyőnként külön komponens a `src/platform/screens/` alatt: `ShelfScreen`, `ResumeScreen`, `BookDetailsScreen`, `StudioScreen`. Nincs kész: `usePlatformNavigation()` (`section`, aktív könyv, modális ablakok, Android vissza kezelő); szorosan összefügg a vissza-eseménnyel és a görgetés-visszaállítással, külön, óvatos lépésben érdemes.
 
 **Probléma:** 768 sor, kb. 35 `useState`, a navigáció, a katalógus, a mentések és a modális ablakok egy komponensben vannak.
 
