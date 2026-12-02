@@ -8,6 +8,7 @@ import { App } from '../ui/App';
 import { ComicIcon } from '../ui/components/ComicIcon';
 import { readDiscoveries } from './discoveries';
 import { useAndroidBack } from './useAndroidBack';
+import { useBrowserBack } from './useBrowserBack';
 import { readReadingSize, readReadingStyle, readStartupView, readingSizeKey } from './settingsPreferences';
 import {
   adaptProfile,
@@ -187,6 +188,9 @@ export function Platform() {
     setNotice('');
     setError('');
   }
+  useBrowserBack(
+    Number(Boolean(adventure)) + Number(Boolean(bookDetails)) + Number(settingsOpen) + Number(section !== undefined && section !== 'shelf'),
+  );
   useAndroidBack({
     adventure: Boolean(adventure),
     bookDetails: Boolean(bookDetails),

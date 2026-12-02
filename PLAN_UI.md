@@ -35,7 +35,7 @@ Sorrend: F1 → F2 → F3 → F4 → F5 → F6. Az F5 az F2.4 (`Platform.tsx` bo
 
 ## F1 – Hibajavítások
 
-### U1. Vissza gomb (Android és böngésző) – ✅ Android kész, böngészős réteg opcionális
+### U1. Vissza gomb (Android és böngésző) ✅ kész (a böngészős / PWA réteg a `useBrowserBack()` hookkal)
 
 **Javítás (korrekció):** a terv korábbi változata tévesen azt állította, hogy a kód az Android vissza gombot egyáltalán nem kezeli. Valójában a `MainActivity.java` a `kalandpolc:android-back` JS-eseményt küldi, a `Platform.tsx` pedig kezeli (`dialog[open]`, `button[data-android-back]`). A valódi hiány csak a Mentések ablak volt, mert az nem natív `<dialog>`: vissza gombra a játék bezárult, az ablak nyitva maradt. Ezért `@capacitor/app` és külön history-réteg Androidra nem kell.
 
@@ -46,7 +46,7 @@ Sorrend: F1 → F2 → F3 → F4 → F5 → F6. Az F5 az F2.4 (`Platform.tsx` bo
 - ✅ Android e2e (`tests/android-content/android-back.spec.ts`): jelenet → vissza → adatlap → vissza → polc; nyitott Mentések / megerősítés → vissza.
 - ✅ Súgó (HU+EN) frissítve.
 
-**Nincs kész (opcionális):** böngészős / PWA `history.pushState` + `popstate` réteg (`src/platform/navigation.ts`). Natív Android appnál nem szükséges; csak akkor érdemes, ha lesz webes kiadás.
+**Kész:** böngészős / PWA réteg: `src/platform/useBrowserBack.ts` – minden nyitott réteg (adatlap, beállítások, kaland, nem-polc fül) egy előzményt kap (`pushState`), a `popstate` ugyanazt a kezelőt hívja, mint az Android vissza. Androidon nem fut. Teszt: `tests/e2e/browser-back.spec.ts`.
 
 ### U2. Mentés törlésének megerősítése – ✅ kész
 
@@ -99,7 +99,7 @@ Globális `@media (prefers-reduced-motion: reduce)` blokk a `styles.css` végén
 
 **Cél:** a fő JS gzip mérete 100 KB alatt. A `vite build` kimenetét a CI egy egyszerű küszöbbel ellenőrzi (`tools/verify-build-base.mjs` bővítése).
 
-### U8. `Platform.tsx` bontása – ⏳ nagyrészt kész, a navigációs hook hátravan
+### U8. `Platform.tsx` bontása ✅ kész a megvalósított bontással (a teljes `usePlatformNavigation()` szándékosan elmarad: a `navigate()` 10 állapotot nulláz és a görgetés-visszaállítással függ össze, a nyereség kisebb a kockázatnál; a böngészős vissza külön `useBrowserBack()`)
 
 > Kész (viselkedésváltozás nélkül, a meglévő tesztek változtatás nélkül zöldek): `Platform.tsx` 779 → 513 sor. `useCatalog()` (`useCatalog.ts`: beépített, távoli és importált könyvek, archív kiadások, betöltés), `useAdventureProgress()` (`useAdventureProgress.ts`), képernyőnként külön komponens a `src/platform/screens/` alatt: `ShelfScreen`, `ResumeScreen`, `BookDetailsScreen`, `StudioScreen`. Kész: az Android vissza-kezelő `useAndroidBack()` hookba (`useAndroidBack.ts`) kiemelve, viselkedésváltozás nélkül (android-content és e2e tesztek zöldek); `Platform.tsx` 541 → 525 sor. Nincs kész: a teljes `usePlatformNavigation()` (`section`, aktív könyv, modális ablakok), mert szorosan összefügg a görgetés-visszaállítással és a `navigate()` mellékhatásaival; a további kiemelés már több kockázatot hozna, mint amennyi olvashatóságot nyer.
 
@@ -118,7 +118,7 @@ Globális `@media (prefers-reduced-motion: reduce)` blokk a `styles.css` végén
 
 ## F3 – Játékképernyő
 
-### U9. Állapotsáv a jelenet tetején `[D1]` – ⏳ az állapotsor kész, az elrendezés-átalakítás hátravan
+### U9. Állapotsáv a jelenet tetején `[D1]` ✅ kész (az olvasó fejléce rögzített és áttetsző, a haladássáv alatta tapad; a Térkép gomb szándékosan a jelenet felett marad gyors elérésként, a Napló Térkép füle mellett)
 
 > Kész: `GameHud` a kép alatt (Életerő sávval és `aktuális / max`, Szerencse, képességkártya Kész / Elhasználva), koppintásra megnyílik a Napló Karakter füle; tesztek, Súgó (HU+EN). Kész: a rögzített (sticky) haladáskártya tömörítve (a fejezet és a darabszám egy sorban, vékonyabb sáv, kisebb Térkép gomb; 390 px-en kb. 40 px-szel több olvasótér). Nincs kész, szándékosan: a teljes szélességű kép áttetsző fejléccel és a Térkép Naplóba költöztetése, mert a Napló Térkép füle már létezik, a jelenet feletti Térkép gomb pedig a gyors elérés; a Súgó, a tesztek és a szokás ehhez kötődik, a nyereség pedig kicsi.
 
