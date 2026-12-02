@@ -1982,3 +1982,13 @@ button.book-cover {
 .comic-resume__cover[data-latest] {
   position: relative;
 }
+
+/* Several adventures in progress: the latest one takes a full-width row, the rest sit below it. */
+.comic-resume__grid[data-count='3'] > [data-latest] {
+  grid-column: 1 / -1;
+  grid-row: span 2;
+}
+
+.comic-resume__grid[data-count='3'] > [data-latest] ~ :last-child:nth-child(odd) {
+  grid-column: auto;
+}
