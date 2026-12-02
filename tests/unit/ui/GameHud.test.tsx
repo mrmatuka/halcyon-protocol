@@ -31,7 +31,13 @@ describe('U9 – GameHud', () => {
   });
 
   it('elhasznált kártyánál Elhasználva feliratot mutat', () => {
-    render(<GameHud hero={sampleHeroes[0]} state={{ ...state, cardUsed: true }} onOpen={() => undefined} />);
+    render(
+      <GameHud
+        hero={sampleHeroes[0]}
+        state={{ ...state, cardUsed: true }}
+        onOpen={() => undefined}
+      />,
+    );
     expect(screen.getByTestId('game-hud')).toHaveTextContent('Elhasználva');
   });
 });
