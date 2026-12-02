@@ -203,8 +203,8 @@ export const helpTopics: readonly GuideTopic[] = [
       {
         title: ['Olvasómód és feladványsegítség', 'Reading mode and puzzle help'],
         text: [
-          'A Beállításokban a Betűméret és az Olvasási téma az olvasónézetet állítja. A Rejtvénysúgó alatt egyenként nyithatod meg a tippeket és külön a Megoldást. Egyes leletek a jelenetben megvizsgálhatók, és a Naplóban visszaolvashatók.',
-          'Text size and Reading theme in Settings change the reader. In Puzzle hints, reveal hints one at a time or open Solution separately. Some evidence can be inspected in the scene and reread in the Journal.',
+          'A Beállításokban a Betűméret és az Olvasási téma az olvasónézetet állítja. A Napló fejlécében az A− és A+ gombbal gyorsan átállíthatod a betűméretet. A Rejtvénysúgó alatt egyenként nyithatod meg a tippeket és külön a Megoldást. Egyes leletek a jelenetben megvizsgálhatók, és a Naplóban visszaolvashatók.',
+          'Text size and Reading theme in Settings change the reader. In the Journal header, A− and A+ change the text size quickly. In Puzzle hints, reveal hints one at a time or open Solution separately. Some evidence can be inspected in the scene and reread in the Journal.',
         ],
       },
       {

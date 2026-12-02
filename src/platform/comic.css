@@ -1929,3 +1929,19 @@ button.book-cover {
     max-width: none;
   }
 }
+
+.comic-reader-size {
+  display: inline-flex;
+  gap: 0.25rem;
+  grid-column: 3 / span 2;
+  justify-self: end;
+}
+
+.comic-reader-size button {
+  min-width: 2.75rem;
+  font-weight: 900;
+}
+
+.comic-reader-size button:disabled {
+  opacity: 0.4;
+}
