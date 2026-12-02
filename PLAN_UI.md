@@ -165,7 +165,7 @@ A `DiceRollBanner` helyére alulról felcsúszó panel (`role="dialog"`, `aria-m
 
 ### U13. Borító-állapotsáv a polcon `[D3]` `[D4c]` – ⏳ részben kész
 
-> Kész: a borító alján „Letölthető · 5,4 MB” sáv felhő/letöltés ikonnal és halványabb borítóval, „Folyamatban” sáv narancs szegéllyel a félbehagyott játékú könyvön; a régi jobb felső ikon megszűnt, az `aria-describedby` a sávra mutat; Súgó (HU+EN) és android-content teszt frissítve. Nincs kész: a letöltés közbeni „Letöltés… 62%” állapot (a letöltés állapota most csak az adatlapon él, közös állapot kellene), a folyamatban lévő játék arányos haladássávja (a polcnak nincs meg a könyv jelenetszáma) és a bal felső „Új” / „N / M befejezés” címke.
+> Kész: a borító alján „Letölthető · 5,4 MB” sáv felhő/letöltés ikonnal és halványabb borítóval, „Folyamatban” sáv narancs szegéllyel a félbehagyott játékú könyvön; a régi jobb felső ikon megszűnt, az `aria-describedby` a sávra mutat; Súgó (HU+EN) és android-content teszt frissítve. Kész: bal felső „Új” címke azon a könyvön, amelynek nincs rögzített befejezése és nincs folyamatban lévő játéka (az „N / M befejezés” változat nincs meg, mert a polc nem ismeri a könyv befejezéseinek számát). Nincs kész: a letöltés közbeni „Letöltés… 62%” állapot (a letöltés állapota most csak az adatlapon él, közös állapot kellene), a folyamatban lévő játék arányos haladássávja (a polcnak nincs meg a könyv jelenetszáma) és a bal felső „Új” / „N / M befejezés” címke.
 
 A borító alján egy állapotsáv, amiben **egyszerre csak egy** állapot látszik, ebben a sorrendben:
 
