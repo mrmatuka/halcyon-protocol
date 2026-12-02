@@ -80,8 +80,8 @@ export const helpTopics: readonly GuideTopic[] = [
         icon: 'play',
         title: ['Folytatás', 'Continue'],
         text: [
-          'Az alsó sáv középső füle a megkezdett, folyamatban lévő kalandokat mutatja, a legutóbb mentettel elöl; az ikonon lévő szám a félbehagyott kalandok száma. Minden kártya kiírja a mentett jelenetet, a mentés típusát és relatív idejét. A fejléc görgetéskor felül marad. A borítón látható Folytatás gomb az adott kaland folyamatban lévő mentését tölti be. Automatikus indításkor ez a fül nyílik meg, ha van ilyen kalandod.',
-          'The middle tab in the bottom bar shows adventures in progress, most recently saved first; the number on its icon counts the unfinished adventures. Each card names the saved scene, the save type and how long ago it was saved. The heading stays at the top as you scroll. The Continue button on each cover loads that adventure’s in-progress save. In Automatic mode, this tab opens at startup when you have an adventure in progress.',
+          'Az alsó sáv középső füle a megkezdett, folyamatban lévő kalandokat mutatja, a legutóbb mentettel elöl; az ikonon lévő szám a félbehagyott kalandok száma. Minden kártya kiírja a hős nevét, életerejét és a bejárt jelenetek számát, a mentett jelenetet, a mentés típusát és relatív idejét; a legutóbbi kaland borítóján Legutóbbi címke áll. A fejléc görgetéskor felül marad. A borítón látható Folytatás gomb az adott kaland folyamatban lévő mentését tölti be. Automatikus indításkor ez a fül nyílik meg, ha van ilyen kalandod.',
+          'The middle tab in the bottom bar shows adventures in progress, most recently saved first; the number on its icon counts the unfinished adventures. Each card shows the hero’s name, health and scenes visited, the saved scene, the save type and how long ago it was saved; the most recent adventure’s cover carries a Latest tag. The heading stays at the top as you scroll. The Continue button on each cover loads that adventure’s in-progress save. In Automatic mode, this tab opens at startup when you have an adventure in progress.',
         ],
       },
       {

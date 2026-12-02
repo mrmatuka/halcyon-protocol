@@ -9,7 +9,10 @@ import { PlatformHeading } from '../PlatformHeading';
 
 type ResumeScreenProps = {
   locale: Locale;
-  ongoing: { entry: CatalogEntry; save: { slotId: SlotId; nodeTitle: string; savedAt: string } }[];
+  ongoing: {
+    entry: CatalogEntry;
+    save: { slotId: SlotId; nodeTitle: string; savedAt: string; heroName?: string; hp?: number; maxHp?: number; scenes?: number };
+  }[];
   busy: boolean;
   error: string;
   onHelp: () => void;
@@ -44,13 +47,37 @@ export function ResumeScreen(p: ResumeScreenProps) {
         )}
         {ongoing.length > 0 ? (
           <div className="comic-resume__grid" data-count={Math.min(ongoing.length, 3)}>
-            {ongoing.map(({ entry, save }) => {
+            {ongoing.map(({ entry, save }, index) => {
               const title = localizedLabel(entry.manifest.title, locale);
               return (
-                <article className="comic-resume__cover" key={entry.version ?? entry.manifest.id}>
+                <article
+                  className="comic-resume__cover"
+                  data-latest={index === 0 ? '' : undefined}
+                  key={entry.version ?? entry.manifest.id}
+                >
+                  {index === 0 && ongoing.length > 1 && (
+                    <p className="comic-resume__badge">{isHu ? 'Legutóbbi' : 'Latest'}</p>
+                  )}
                   <BookArt entry={entry} title={title} />
                   <div className="comic-resume__caption">
                     <h2>{title}</h2>
+                    {save.heroName && (
+                      <p className="comic-resume__hero">
+                        {save.heroName}
+                        {save.hp !== undefined && save.maxHp !== undefined && (
+                          <>
+                            {' · '}
+                            {isHu ? 'Életerő' : 'Health'} {save.hp} / {save.maxHp}
+                          </>
+                        )}
+                        {save.scenes !== undefined && (
+                          <>
+                            {' · '}
+                            {save.scenes} {isHu ? 'jelenet' : save.scenes === 1 ? 'scene' : 'scenes'}
+                          </>
+                        )}
+                      </p>
+                    )}
                     <p className="comic-resume__last">
                       {save.nodeTitle} · {slotLabel(save.slotId, locale)} ·{' '}
                       <time dateTime={save.savedAt}>{relativeTime(save.savedAt, locale)}</time>
