@@ -87,26 +87,29 @@ export function AdventureProgress({
               type="button"
               className="btn btn--secondary"
               aria-pressed={view === 'list'}
+              aria-label={t('Útvonallista', 'Route list')}
               onClick={() => setView('list')}
             >
-              {t('Útvonallista', 'Route list')}
+              <span aria-hidden="true">{t('Lista', 'List')}</span>
             </button>
             <button
               type="button"
               className="btn btn--secondary"
               aria-pressed={view === 'graph'}
+              aria-label={t('Útvonalgráf', 'Route graph')}
               onClick={() => setView('graph')}
             >
-              {t('Útvonalgráf', 'Route graph')}
+              <span aria-hidden="true">{t('Gráf', 'Graph')}</span>
             </button>
             {hasPlaces && (
               <button
                 type="button"
                 className="btn btn--secondary"
                 aria-pressed={view === 'places'}
+                aria-label={t('Helyszíntérkép', 'Location map')}
                 onClick={() => setView('places')}
               >
-                {t('Helyszíntérkép', 'Location map')}
+                <span aria-hidden="true">{t('Helyszínek', 'Places')}</span>
               </button>
             )}
           </div>
