@@ -874,3 +874,15 @@ input {
   font-size: 0.85rem;
   opacity: 0.85;
 }
+
+.btn--locked {
+  border-style: dashed;
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.choice-locked-reason {
+  margin: 0.25rem 0 0;
+  font-size: 0.85rem;
+  opacity: 0.8;
+}

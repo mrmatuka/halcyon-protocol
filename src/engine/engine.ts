@@ -57,6 +57,16 @@ export function getAvailableChoices(content: Content, state: GameState): Choice[
   );
 }
 
+/** A jelenet azon választásai, amelyek feltétele jelenleg nem teljesül (opcionális megjelenítéshez). */
+export function getLockedChoices(content: Content, state: GameState): Choice[] {
+  if (state.endingId !== null) return [];
+  const node = getNode(content, state.nodeId);
+  if (node.kind !== 'scene') return [];
+  return node.choices.filter(
+    (choice) => choice.condition !== undefined && !evaluateCondition(choice.condition, state),
+  );
+}
+
 /** Ellenőrzi, hogy a hős még el nem használt kártyája bevethető-e az adott választáson. */
 export function canUseCardOnChoice(content: Content, state: GameState, choiceId: string): boolean {
   if (state.cardUsed || state.endingId !== null) return false;
