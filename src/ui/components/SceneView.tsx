@@ -51,6 +51,30 @@ export function SceneView({
     headingRef.current?.focus();
   }, [node.id]);
 
+  // Hardware keyboard (tablet): 1-9 pick a choice, Enter takes the only choice.
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey) return;
+      const target = event.target as HTMLElement | null;
+      if (target?.closest('input, textarea, select, [contenteditable="true"], dialog[open]')) return;
+      if (document.querySelector('dialog[open]')) return;
+      if (!headingRef.current?.offsetParent) return;
+      const list = choices;
+      if (/^[1-9]$/.test(event.key)) {
+        const choice = list[Number(event.key) - 1];
+        if (choice) {
+          event.preventDefault();
+          onChoose(choice.id, false);
+        }
+      } else if (event.key === 'Enter' && list.length === 1 && !target?.closest('button, a, summary')) {
+        event.preventDefault();
+        onChoose(list[0].id, false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [choices, onChoose]);
+
   const showImage = Boolean(imageUrl && imageUrl !== failedUrl);
 
   return (
