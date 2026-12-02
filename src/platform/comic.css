@@ -1729,3 +1729,7 @@ button.book-cover {
 .character-advanced > :not(summary) {
   margin-block-start: 0.65rem;
 }
+
+.comic-platform .choice-odds {
+  color: var(--comic-ink);
+}

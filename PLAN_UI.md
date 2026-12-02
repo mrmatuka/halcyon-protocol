@@ -118,7 +118,9 @@ Globális `@media (prefers-reduced-motion: reduce)` blokk a `styles.css` végén
 
 ## F3 – Játékképernyő
 
-### U9. Állapotsáv a jelenet tetején `[D1]`
+### U9. Állapotsáv a jelenet tetején `[D1]` – ⏳ az állapotsor kész, az elrendezés-átalakítás hátravan
+
+> Kész: `GameHud` a kép alatt (Életerő sávval és `aktuális / max`, Szerencse, képességkártya Kész / Elhasználva), koppintásra megnyílik a Napló Karakter füle; tesztek, Súgó (HU+EN). Nincs kész: a teljes szélességű kép áttetsző fejléccel, a „Felfedezett jelenetek” haladássáv átalakítása és a Térkép Naplóba költöztetése (nagyobb elrendezésváltozás, külön lépésben).
 
 A kép alatt egy sor: **Életerő** (sáv + `aktuális / max`), **Szerencse**, **Képességkártya** (Kész / Elhasználva). Koppintásra megnyílik a Napló Karakter füle. A HUD a `CharacterSheet` adataiból dolgozik, új állapot nem kell.
 
