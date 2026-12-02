@@ -231,7 +231,7 @@ Az „Útvonallista / Útvonalgráf / Helyszíntérkép” gombok 390 px-en két
 - `env(safe-area-inset-left/right)` a kivágás felőli oldalon.
 - A kockapanel (U11) fekve középre igazított lap, max. 420 px széles.
 
-### U19. Tablet `[D4b]` `[D4c]` ◐ részben kész (menüsáv, kétoszlopos fekvő jelenet, álló olvasási szélesség; az albumrácsos polc 800 px-től 4 oszlopos; a jobb oldali karakterlap-sáv nincs kész)
+### U19. Tablet `[D4b]` `[D4c]` ✅ kész (menüsáv, kétoszlopos fekvő jelenet, jobb oldali karakterlap és felszerelés sáv fekvő táblagépen, álló olvasási szélesség; az albumrácsos polc 800 px-től 4 oszlopos)
 
 **Feltétel:** `@media (min-width: 840px)` (a meglévő 840 px-es töréspont, `docs/ui-spec.md`).
 

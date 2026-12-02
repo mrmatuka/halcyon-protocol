@@ -30,6 +30,7 @@ import { fallbackStatLabel, slotLabel } from './labels';
 import { localizedLabel, type AdventureManifest } from '../platform/adventure';
 import { brandName } from '../platform/brand';
 import { useLanguage } from '../platform/language';
+import { LANDSCAPE_TABLET_QUERY, useMediaQuery } from '../platform/useMediaQuery';
 
 export interface AppProps {
   content: Content;
@@ -93,6 +94,7 @@ export function App({
   const [localJournalOpen, setLocalJournalOpen] = useState(false);
   const [journalTab, setJournalTab] = useState<'people' | 'bag' | 'book' | 'map'>('people');
   const showJournal = journalOpen ?? localJournalOpen;
+  const sidePanel = useMediaQuery(LANDSCAPE_TABLET_QUERY);
   const setJournalOpen = onJournalChange ?? setLocalJournalOpen;
   const [slots, setSlots] = useState<SaveSlotSummary[]>([]);
   const bookMenuOpen = Boolean(onLibrary) && ui.screen === 'menu';
@@ -583,7 +585,18 @@ export function App({
               )}
             </main>
           ) : (
-            <main className="reading-column">
+            <main className={sidePanel && currentNode.kind === 'scene' ? 'reading-column reading-column--with-side' : 'reading-column'}>
+                {sidePanel && currentNode.kind === 'scene' && (
+                  <aside className="side-panel" data-testid="side-panel" aria-label={t('Karakter és felszerelés', 'Character and gear')}>
+                    <CharacterSheet
+                      hero={currentHero}
+                      statLabels={statLabels}
+                      state={ui.gameState}
+                      onUseHealCard={() => dispatch({ type: 'USE_HEAL_CARD', content })}
+                    />
+                    <InventoryPanel itemIds={ui.gameState.items} allItems={content.items} />
+                  </aside>
+                )}
                 {recapOpen && <RunRecap state={ui.gameState} content={content} open />}
                 <AdventureProgress
                   state={ui.gameState}
