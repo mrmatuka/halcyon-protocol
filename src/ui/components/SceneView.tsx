@@ -55,6 +55,7 @@ export function SceneView({
 
   return (
     <article className="scene-card" aria-labelledby="scene-heading">
+      <div className="scene-card__media">
       {(showImage || imageUrl) && <figure className="scene-card__illustration" data-testid="scene-illustration">
         {showImage ? (
           <img
@@ -72,6 +73,7 @@ export function SceneView({
         )}
       </figure>}
       {hud}
+      </div>
 
       <h1 id="scene-heading" ref={headingRef} tabIndex={-1} className="scene-card__title">
         {node.title}
