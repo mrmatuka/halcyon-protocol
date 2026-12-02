@@ -101,7 +101,7 @@ Globális `@media (prefers-reduced-motion: reduce)` blokk a `styles.css` végén
 
 ### U8. `Platform.tsx` bontása – ⏳ nagyrészt kész, a navigációs hook hátravan
 
-> Kész (viselkedésváltozás nélkül, a meglévő tesztek változtatás nélkül zöldek): `Platform.tsx` 779 → 513 sor. `useCatalog()` (`useCatalog.ts`: beépített, távoli és importált könyvek, archív kiadások, betöltés), `useAdventureProgress()` (`useAdventureProgress.ts`), képernyőnként külön komponens a `src/platform/screens/` alatt: `ShelfScreen`, `ResumeScreen`, `BookDetailsScreen`, `StudioScreen`. Nincs kész: `usePlatformNavigation()` (`section`, aktív könyv, modális ablakok, Android vissza kezelő); szorosan összefügg a vissza-eseménnyel és a görgetés-visszaállítással, külön, óvatos lépésben érdemes.
+> Kész (viselkedésváltozás nélkül, a meglévő tesztek változtatás nélkül zöldek): `Platform.tsx` 779 → 513 sor. `useCatalog()` (`useCatalog.ts`: beépített, távoli és importált könyvek, archív kiadások, betöltés), `useAdventureProgress()` (`useAdventureProgress.ts`), képernyőnként külön komponens a `src/platform/screens/` alatt: `ShelfScreen`, `ResumeScreen`, `BookDetailsScreen`, `StudioScreen`. Kész: az Android vissza-kezelő `useAndroidBack()` hookba (`useAndroidBack.ts`) kiemelve, viselkedésváltozás nélkül (android-content és e2e tesztek zöldek); `Platform.tsx` 541 → 525 sor. Nincs kész: a teljes `usePlatformNavigation()` (`section`, aktív könyv, modális ablakok), mert szorosan összefügg a görgetés-visszaállítással és a `navigate()` mellékhatásaival; a további kiemelés már több kockázatot hozna, mint amennyi olvashatóságot nyer.
 
 **Probléma:** 768 sor, kb. 35 `useState`, a navigáció, a katalógus, a mentések és a modális ablakok egy komponensben vannak.
 
