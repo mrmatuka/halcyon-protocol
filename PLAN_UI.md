@@ -74,7 +74,9 @@ Globális `@media (prefers-reduced-motion: reduce)` blokk a `styles.css` végén
 
 **Elfogadás:** a meglévő `illustrations.test.ts` zöld. Vizuális ellenőrzés 390 × 844-en: nincs sáv a kép körül.
 
-### U6. Képek tömörítése és méretváltozatai
+### U6. Képek tömörítése és méretváltozatai – ⏳ eszköz kész, a képek átalakítása kiadási döntésre vár
+
+> Kész: `tools/optimize-images.ts` (`npm run optimize:images -- [--write] [könyv]`; `--write` nélkül csak jelent). Mérés: Csendes Jel és A háromszöri ellopott óra képei 18,1 MB → 2,6 MB (−85%); a másik két könyv képei már WebP-k, újrakódolva csak kb. 20%-ot spórolnának. Nincs kész: az átalakítás lefuttatása és a `srcset`. Ok: a könyv képeinek cseréje megváltoztatja a kiadás digestjét, így a `content/android-books.json` pillanatkép nem egyezik, és új kiadást kell publikálni (`docs/android-book-publication.md`). Egy kiadásonként egyszer, a publikálás előtt futtatandó. A `srcset` a 1376 px-es WebP mellett nem sokat adna.
 
 **Mért állapot:** a `vite build` után a `dist/` 38 MB, a jelenetképek 700–900 KB-os JPEG-ek (`adventures/*/images`, összesen kb. 36 MB).
 
