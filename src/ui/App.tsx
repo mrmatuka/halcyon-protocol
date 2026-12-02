@@ -356,19 +356,32 @@ export function App({
                     {custom && `${t('Saját karakter', 'Custom character')} · `}
                     {hero.role}
                   </span>
-                  <span className="hero-card__stats hero-stats">
-                    {Object.entries(hero.stats).map(([stat, value]) => (
-                      <span key={stat} className="hero-stat">
-                        <span>
-                          {statLabels?.[stat] ?? fallbackStatLabel(stat, locale)} {value}
+                  {selected ? (
+                    <>
+                    <span className="hero-card__stats hero-stats">
+                      {Object.entries(hero.stats).map(([stat, value]) => (
+                        <span key={stat} className="hero-stat">
+                          <span>
+                            {statLabels?.[stat] ?? fallbackStatLabel(stat, locale)} {value}
+                          </span>
+                          <span className="hero-stat__bar" aria-hidden="true">
+                            <span style={{ width: `${Math.min(100, Math.round((value / 12) * 100))}%` }} />
+                          </span>
                         </span>
-                        <span className="hero-stat__bar" aria-hidden="true">
-                          <span style={{ width: `${Math.min(100, Math.round((value / 12) * 100))}%` }} />
-                        </span>
-                      </span>
-                    ))}
-                  </span>
-                  <span className="hero-card__stats">{hero.card.description}</span>
+                      ))}
+                    </span>
+                    <span className="hero-card__stats">{hero.card.description}</span>
+                    </>
+                  ) : (
+                    <span className="hero-card__top">
+                      {t('Erősségei:', 'Strengths:')}{' '}
+                      {Object.entries(hero.stats)
+                        .sort((a, b) => b[1] - a[1])
+                        .slice(0, 2)
+                        .map(([stat, value]) => `${statLabels?.[stat] ?? fallbackStatLabel(stat, locale)} ${value}`)
+                        .join(', ')}
+                    </span>
+                  )}
                 </button>
               );
             })}

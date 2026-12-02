@@ -869,3 +869,8 @@ input {
   font-weight: 800;
   box-shadow: 0 0 0 2px #ff9a3c;
 }
+
+.hero-card__top {
+  font-size: 0.85rem;
+  opacity: 0.85;
+}
