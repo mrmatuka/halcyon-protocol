@@ -128,7 +128,7 @@ A jelenet felső része: a kép teljes szélességű, a fejléc (vissza, cím, N
 
 ### U10. Próbacímke a választásokon `[D1]` – ✅ kész (a zárolt választások nélkül)
 
-> Kész: `checkTarget()` és `successProbability()` a `src/engine/checks.ts`-ben (a dobás ugyanazt a célszámot használja), a címke („Reflex-próba · 2d6 ≤ 9 · kb. 83% esély”) a `SceneView`-ban, tesztek, Súgó (HU+EN). Nincs kész: a `manifest.showLockedChoices` (zárolt választások megjelenítése), mert spoilerezhet és séma-/könyvváltoztatással jár.
+> Kész: `checkTarget()` és `successProbability()` a `src/engine/checks.ts`-ben (a dobás ugyanazt a célszámot használja), a címke („Reflex-próba · 2d6 ≤ 9 · kb. 83% esély”) a `SceneView`-ban, tesztek, Súgó (HU+EN). Kész: `manifest.showLockedChoices` (opcionális, alapból kikapcsolt; egy könyv manifestjében kapcsolható be), `getLockedChoices()` az engine-ben és `describeCondition()` a feltétel rövid, jelzőknél spoilermentes leírásához. Egyik beépített könyv manifestje sem kapcsolja be.
 
 Ha egy választás `checkedChoiceSchema` típusú, a gomb alatt egy címke jelenik meg: `<Tulajdonság>-próba · 2d6 ≤ <célszám> · kb. <p>% esély`.
 

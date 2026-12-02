@@ -31,6 +31,8 @@ export const adventureManifestSchema = z.strictObject({
     .optional(),
   characterMode: z.enum(['preset', 'custom', 'both']),
   cover: imagePath.optional(),
+  /** Show choices whose condition is not met as locked, disabled buttons. Off by default (can spoil). */
+  showLockedChoices: z.boolean().optional(),
 });
 export type AdventureManifest = z.infer<typeof adventureManifestSchema>;
 export const translationsSchema = z.record(z.string(), z.string());

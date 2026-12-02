@@ -4,7 +4,8 @@ import { MANUAL_SLOT_IDS } from '../persistence/saveRepository';
 import { forkRun, readDiscoveries, recordDiscovery } from '../platform/discoveries';
 import { RunJournal, RunRecap, SceneEvidence } from './components/RunJournal';
 import { checkTarget } from '../engine/checks';
-import { canUseCardOnChoice, getAvailableChoices } from '../engine/engine';
+import { canUseCardOnChoice, getAvailableChoices, getLockedChoices } from '../engine/engine';
+import { describeCondition } from './lockedChoices';
 import type { Content } from '../engine/validate';
 import { BookDetails } from '../platform/BookDetails';
 import { portraitUrl } from '../platform/portraits';
@@ -596,6 +597,23 @@ export function App({
                   <SceneView
                     node={currentNode}
                     choices={getAvailableChoices(content, ui.gameState)}
+                    lockedChoices={
+                      manifest?.showLockedChoices
+                        ? getLockedChoices(content, ui.gameState).flatMap((choice) =>
+                            choice.condition
+                              ? [{
+                                  id: choice.id,
+                                  text: choice.text,
+                                  reason: describeCondition(choice.condition, {
+                                    heroes: content.heroes,
+                                    items: content.items,
+                                    statLabels,
+                                    locale,
+                                  }),
+                                }]
+                              : [])
+                        : undefined
+                    }
                     onReroll={rerollIndex === undefined ? undefined : () => dispatch({ type: 'REROLL_WITH_CARD', content, index: rerollIndex })}
                     canUseCard={(choiceId) => canUseCardOnChoice(content, ui.gameState!, choiceId)}
                     cardName={currentHero.card.name}

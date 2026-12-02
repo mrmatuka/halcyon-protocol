@@ -15,6 +15,7 @@ export interface SceneViewProps {
   node: SceneNode;
   choices: Choice[];
   onReroll?: () => void;
+  lockedChoices?: { id: string; text: string; reason: string }[];
   canUseCard: (choiceId: string) => boolean;
   cardName?: string;
   /** A próba célszáma az aktuális állapotban; a próbacímke ebből számolja az esélyt. */
@@ -34,6 +35,7 @@ export function SceneView({
   statLabels,
   choices,
   onReroll,
+  lockedChoices,
   canUseCard,
   cardName,
   checkTarget,
@@ -172,6 +174,14 @@ export function SceneView({
             </div>
           );
         })}
+        {lockedChoices?.map((choice) => (
+          <div key={choice.id} className="choice-row choice-row--locked">
+            <button type="button" className="btn btn--choice btn--locked" disabled>
+              <span className="comic-choice-label">{choice.text}</span>
+            </button>
+            <p className="choice-locked-reason">{t('Zárolt', 'Locked')} · {choice.reason}</p>
+          </div>
+        ))}
       </section>
     </article>
   );
