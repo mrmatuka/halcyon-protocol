@@ -318,6 +318,12 @@ input {
   white-space: nowrap;
 }
 
+.choice-odds {
+  margin: 0.15rem 0 0;
+  font-size: 0.85rem;
+  color: var(--text-muted, var(--text));
+}
+
 .badge--check {
   border-color: var(--accent);
   color: var(--accent);

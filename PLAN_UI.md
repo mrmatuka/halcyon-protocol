@@ -124,7 +124,9 @@ A kép alatt egy sor: **Életerő** (sáv + `aktuális / max`), **Szerencse**, *
 
 A jelenet felső része: a kép teljes szélességű, a fejléc (vissza, cím, Napló) áttetsző sávként rajta van, alatta vékony haladássáv (`Felfedezett jelenetek`). A mostani nagy „Érkezés / Térkép” kártya összezsugorodik, a Térkép a Naplóba költözik.
 
-### U10. Próbacímke a választásokon `[D1]`
+### U10. Próbacímke a választásokon `[D1]` – ✅ kész (a zárolt választások nélkül)
+
+> Kész: `checkTarget()` és `successProbability()` a `src/engine/checks.ts`-ben (a dobás ugyanazt a célszámot használja), a címke („Reflex-próba · 2d6 ≤ 9 · kb. 83% esély”) a `SceneView`-ban, tesztek, Súgó (HU+EN). Nincs kész: a `manifest.showLockedChoices` (zárolt választások megjelenítése), mert spoilerezhet és séma-/könyvváltoztatással jár.
 
 Ha egy választás `checkedChoiceSchema` típusú, a gomb alatt egy címke jelenik meg: `<Tulajdonság>-próba · 2d6 ≤ <célszám> · kb. <p>% esély`.
 
