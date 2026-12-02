@@ -88,8 +88,8 @@ export const helpTopics: readonly GuideTopic[] = [
         icon: 'settings',
         title: ['Beállítások', 'Settings'],
         text: [
-          'Az alsó sáv harmadik ikonja a Beállítások fogaskerék. Az Alkalmazás csoportban koppints az Indítási nézet sorra, majd válaszd az Automatikus, Mindig Kalandpolc vagy Mindig Folytatás beállítást. Itt állíthatod át a nyelvet is. A Könyvespolc csoportban a polc elrendezését, az Olvasás csoportban a témát és a betűméretet választhatod ki. A Játék csoportban nyisd meg a Karaktereket. Ha játék közben nyitottad meg a Beállításokat, a Vissza a játékhoz az aktuális kalandhoz visz vissza.',
-          'Settings is the third icon in the bottom bar. In App, open the Startup view row, then choose Automatic, Always Adventure Shelf, or Always Continue. You can also change the language there. Use Bookshelf to pick a shelf layout and Reading to set the theme and text size. Open Characters in Game. If you opened Settings while playing, select Return to game to return to the current adventure.',
+          'Az alsó sáv harmadik ikonja a Beállítások fogaskerék. Az Alkalmazás csoportban koppints az Indítási nézet sorra, majd válaszd az Automatikus, Mindig Kalandpolc vagy Mindig Folytatás beállítást. Itt állíthatod át a nyelvet is. A Könyvespolc csoportban a polc elrendezését, az Olvasás csoportban a témát és a betűméretet választhatod ki. A Játék csoportban az Android-appban ki- vagy bekapcsolhatod a rezgést kockadobásnál, és itt nyithatod meg a Karaktereket. Ha játék közben nyitottad meg a Beállításokat, a Vissza a játékhoz az aktuális kalandhoz visz vissza.',
+          'Settings is the third icon in the bottom bar. In App, open the Startup view row, then choose Automatic, Always Adventure Shelf, or Always Continue. You can also change the language there. Use Bookshelf to pick a shelf layout and Reading to set the theme and text size. In the Android app, Game also has a switch for vibration on dice rolls, and Characters is opened there. If you opened Settings while playing, select Return to game to return to the current adventure.',
         ],
       },
       {
