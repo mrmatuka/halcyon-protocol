@@ -19,7 +19,15 @@ async function adventureProgress(entry: CatalogEntry) {
     return state.endingId === null;
   });
 
-  return { entry, unfinished: unfinished?.metadata };
+  return {
+    entry,
+    unfinished: unfinished && {
+      ...unfinished.metadata,
+      hp: unfinished.state.stats.eletero,
+      maxHp: unfinished.state.maxHp,
+      scenes: new Set(unfinished.state.route?.nodeIds ?? [unfinished.state.nodeId]).size,
+    },
+  };
 }
 
 export type AdventureProgress = Awaited<ReturnType<typeof adventureProgress>>;
