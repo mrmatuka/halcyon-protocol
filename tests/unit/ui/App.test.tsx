@@ -46,7 +46,7 @@ describe('F5.1, F5.8, F5.9 – App teljes folyamat, befejezés és hozzáférhet
     const seedInput = screen.getByLabelText(/Seed/i);
     await user.clear(seedInput);
     await user.type(seedInput, winSeed);
-    await user.click(screen.getByRole('button', { name: 'Kaland indítása' }));
+    await user.click(screen.getByRole('button', { name: /^Kaland indítása/ }));
 
     // Első jelenet
     const sceneHeading = screen.getByRole('heading', { name: 'Kezdet' });
@@ -77,7 +77,7 @@ describe('F5.1, F5.8, F5.9 – App teljes folyamat, befejezés és hozzáférhet
 
     render(<App content={content} saveRepository={repo} portableHero={sampleHeroes[0]} />);
     await user.click(screen.getByRole('button', { name: 'Új játék' }));
-    await user.click(screen.getByRole('button', { name: 'Kaland indítása' }));
+    await user.click(screen.getByRole('button', { name: /^Kaland indítása/ }));
     await user.click(screen.getByRole('button', { name: /Bemész/i }));
 
     // Mentés 1. slotba

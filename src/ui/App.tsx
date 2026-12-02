@@ -451,7 +451,7 @@ export function App({
                 });
               }}
             >
-              {t('Kaland indítása', 'Start adventure')}
+              {selectedHero ? `${t('Kaland indítása', 'Start adventure')} – ${selectedHero.name}` : t('Kaland indítása', 'Start adventure')}
             </button>
             <button
               type="button"
