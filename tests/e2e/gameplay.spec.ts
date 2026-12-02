@@ -1,4 +1,4 @@
-import { continueLegacyRun } from './legacySave';
+import { choose, continueLegacyRun } from './legacySave';
 import { test, expect } from '@playwright/test';
 import { openCharacterCreator, openKalandpolc, openShelfBook } from './openKalandpolc';
 
@@ -6,7 +6,7 @@ test.describe('F9 – Teljes End-to-End tesztek', () => {
   test('F9.1 – Régi mentés betöltése és első döntés', async ({ page }) => {
     await continueLegacyRun(page, 'vass_dora', 'e2e-start');
     await expect(page.getByRole('heading', { name: 'Leszállás az Ébenholdon' })).toBeVisible();
-    await page.getByRole('button', { name: /főbejáraton/i }).click();
+    await choose(page, /főbejáraton/i);
     await expect(page.getByRole('heading', { name: 'Főzsilip' })).toBeVisible();
     await page.getByRole('button', { name: 'Térkép', exact: true }).click();
     await expect(page.getByText(/Régi mentésből folytatod/)).toBeVisible();
@@ -17,16 +17,16 @@ test.describe('F9 – Teljes End-to-End tesztek', () => {
 
   test('F9.2 – Seedelt teljes végigjátszás: E1 (Néma menekülés)', async ({ page }) => {
     await continueLegacyRun(page, 'vass_dora', 'e2e-e1');
-    await page.getByRole('button', { name: /főbejáraton/i }).click();
-    await page.getByRole('button', { name: /lakókörlet felé/i }).click();
-    await page.getByRole('button', { name: /Parancsnoki kártyát/i }).click();
-    await page.getByRole('button', { name: /adótoronyba/i }).click();
-    await page.getByRole('button', { name: /Dekódolod/i }).click();
-    await page.getByRole('button', { name: /Szembesíted MÁRÁ-t/i }).click();
-    await page.getByRole('button', { name: /Kártya: Rövidzár/i }).click();
+    await choose(page, /főbejáraton/i);
+    await choose(page, /lakókörlet felé/i);
+    await choose(page, /Parancsnoki kártyát/i);
+    await choose(page, /adótoronyba/i);
+    await choose(page, /Dekódolod/i);
+    await choose(page, /Szembesíted MÁRÁ-t/i);
+    await choose(page, /Kártya: Rövidzár/i);
     // Csendes távozás (nem robbantja fel az állomást -> E1)
-    await page.getByRole('button', { name: /csendben elindulsz kifelé/i }).click();
-    await page.getByRole('button', { name: /záródó rámpának/i }).click();
+    await choose(page, /csendben elindulsz kifelé/i);
+    await choose(page, /záródó rámpának/i);
 
     await expect(page.getByRole('heading', { name: 'Néma menekülés' })).toBeVisible();
     await page.reload();
@@ -35,12 +35,12 @@ test.describe('F9 – Teljes End-to-End tesztek', () => {
 
   test('F9.3 – Mentés, oldal újratöltése, betöltés és folytatás', async ({ page }) => {
     await continueLegacyRun(page, 'imre_lili', 'e2e-save-reload');
-    await page.getByRole('button', { name: /főbejáraton/i }).click();
-    await page.getByRole('button', { name: /lakókörlet felé/i }).click();
+    await choose(page, /főbejáraton/i);
+    await choose(page, /lakókörlet felé/i);
     await expect(page.getByRole('heading', { name: 'Lakókörlet' })).toBeVisible();
 
     await page.getByRole('button', { name: /Mentés \/ Betöltés/i }).click();
-    await page.getByRole('button', { name: /Mentés: 1\. mentés/i }).click();
+    await choose(page, /Mentés: 1\. mentés/i);
     await expect(page.getByText(/Mentve: 1\. mentés/i)).toBeVisible();
 
     // Oldal teljes újratöltése
@@ -54,67 +54,71 @@ test.describe('F9 – Teljes End-to-End tesztek', () => {
     await expect(page.getByRole('heading', { name: 'Csendes Jel' })).toBeVisible();
 
     await page.getByRole('button', { name: 'Betöltés' }).click();
-    await page.getByRole('button', { name: /Betöltés: 1\. mentés/i }).click();
+    await choose(page, /Betöltés: 1\. mentés/i);
     await expect(page.getByRole('heading', { name: 'Lakókörlet' })).toBeVisible();
     await page.getByRole('button', { name: 'Térkép', exact: true }).click();
     await expect(page.getByRole('list', { name: /Útvonal/ }).getByRole('listitem')).toHaveCount(3);
     await page.getByRole('button', { name: 'Vissza', exact: true }).click();
 
     // Folytatás
-    await page.getByRole('button', { name: /Parancsnoki kártyát/i }).click();
+    await choose(page, /Parancsnoki kártyát/i);
     await expect(page.getByRole('heading', { name: 'Központi folyosó' })).toBeVisible();
   });
 
   test('F9.4 – Több mentési slot függetlensége', async ({ page }) => {
     await continueLegacyRun(page, 'vass_dora', 'e2e-slots');
-    await page.getByRole('button', { name: /főbejáraton/i }).click();
+    await choose(page, /főbejáraton/i);
     await expect(page.getByRole('heading', { name: 'Főzsilip' })).toBeVisible();
 
     // Slot 1: Főzsilip
     await page.getByRole('button', { name: /Mentés \/ Betöltés/i }).click();
-    await page.getByRole('button', { name: /Mentés: 1\. mentés/i }).click();
+    await choose(page, /Mentés: 1\. mentés/i);
     await page.getByRole('button', { name: 'Bezárás' }).click();
 
     // Továbblépés -> Labor, mentés Slot 2-be
-    await page.getByRole('button', { name: /laboratórium felé/i }).click();
+    await choose(page, /laboratórium felé/i);
     await expect(page.getByRole('heading', { name: 'Laboratórium' })).toBeVisible();
 
     await page.getByRole('button', { name: /Mentés \/ Betöltés/i }).click();
-    await page.getByRole('button', { name: /Mentés: 2\. mentés/i }).click();
+    await choose(page, /Mentés: 2\. mentés/i);
 
     // Visszatöltés Slot 1-ből -> Főzsilip
-    await page.getByRole('button', { name: /Betöltés: 1\. mentés/i }).click();
+    await choose(page, /Betöltés: 1\. mentés/i);
     await expect(page.getByRole('heading', { name: 'Főzsilip' })).toBeVisible();
 
     // Visszatöltés Slot 2-ből -> Laboratórium
     await page.getByRole('button', { name: /Mentés \/ Betöltés/i }).click();
-    await page.getByRole('button', { name: /Betöltés: 2\. mentés/i }).click();
+    await choose(page, /Betöltés: 2\. mentés/i);
     await expect(page.getByRole('heading', { name: 'Laboratórium' })).toBeVisible();
   });
 
   test('F9.5 – Kockadobás megjelenítése és eredmény-visszajelzés', async ({ page }) => {
     await continueLegacyRun(page, 'ko_bence', 'e2e-dice');
-    await page.getByRole('button', { name: /szervizaknába/i }).click();
+    await choose(page, /szervizaknába/i);
     await expect(page.getByRole('heading', { name: 'Szervizakna' })).toBeVisible();
 
-    await page.getByRole('button', { name: /Hőpatront/i }).click();
+    await choose(page, /Hőpatront/i);
     const banner = page.getByRole('status');
     await expect(banner).toBeVisible();
     await expect(banner).toContainText(/Kitartás-próba/i);
     await expect(banner).toContainText(/Dobás:/i);
     await expect(banner).toContainText(/(Siker|Kudarc)/i);
+    await expect(page.getByRole('dialog')).toBeVisible();
+    await page.getByRole('button', { name: 'Tovább a történetben' }).click();
+    await expect(page.getByRole('dialog')).toHaveCount(0);
   });
 
-  test('F9.5b – A kockadobás-sáv szövege olvasható kontrasztú (WCAG AA, legalább 4,5:1)', async ({
+  test('F9.5b – A kockadobás-panel szövege olvasható kontrasztú (WCAG AA, legalább 4,5:1)', async ({
     page,
   }) => {
     await continueLegacyRun(page, 'ko_bence', 'e2e-dice-contrast');
-    await page.getByRole('button', { name: /szervizaknába/i }).click();
-    await page.getByRole('button', { name: /Hőpatront/i }).click();
-    const banner = page.getByRole('status');
-    await expect(banner).toContainText(/Dobás:/i);
+    await choose(page, /szervizaknába/i);
+    await choose(page, /Hőpatront/i);
+    await expect(page.getByRole('status')).toContainText(/Dobás:/i);
+    const panel = page.getByRole('dialog');
+    await expect(panel).toBeVisible();
 
-    const ratio = await banner.evaluate((element) => {
+    const ratio = await panel.evaluate((element) => {
       const channels = (color: string) => (color.match(/[\d.]+/g) ?? []).slice(0, 3).map(Number);
       const luminance = ([r, g, b]: number[]) => {
         const linear = (value: number) => {
@@ -135,9 +139,9 @@ test.describe('F9 – Teljes End-to-End tesztek', () => {
     page,
   }) => {
     await continueLegacyRun(page, 'vass_dora', 'e2e-item-unlock');
-    await page.getByRole('button', { name: /főbejáraton/i }).click();
-    await page.getByRole('button', { name: /lakókörlet felé/i }).click();
-    await page.getByRole('button', { name: /Parancsnoki kártyát/i }).click();
+    await choose(page, /főbejáraton/i);
+    await choose(page, /lakókörlet felé/i);
+    await choose(page, /Parancsnoki kártyát/i);
 
     // A tárgylistában megjelenik a Parancsnoki kártya
     await page.getByRole('button', { name: 'Napló megnyitása' }).click();
@@ -145,10 +149,10 @@ test.describe('F9 – Teljes End-to-End tesztek', () => {
     await expect(page.getByText('Parancsnoki kártya', { exact: true })).toBeVisible();
     await page.getByRole('button', { name: 'Vissza', exact: true }).click();
 
-    await page.getByRole('button', { name: /adótoronyba/i }).click();
-    await page.getByRole('button', { name: /Dekódolod/i }).click();
-    await page.getByRole('button', { name: /Szembesíted MÁRÁ-t/i }).click();
-    await page.getByRole('button', { name: /Kártya: Rövidzár/i }).click();
+    await choose(page, /adótoronyba/i);
+    await choose(page, /Dekódolod/i);
+    await choose(page, /Szembesíted MÁRÁ-t/i);
+    await choose(page, /Kártya: Rövidzár/i);
 
     // Az N12-ben a Parancsnoki kártya miatt látható a reaktor túlterhelése választás
     await expect(page.getByRole('heading', { name: 'Az állomás szíve' })).toBeVisible();

@@ -16,6 +16,9 @@ const drawings = {
   turn: <path d="M9 18v-5a5 5 0 0 1 10 0v5M5 14l4 5 4-5" />,
   people: <><circle cx="12" cy="7" r="4" /><path d="M4 21v-3a8 8 0 0 1 16 0v3z" /></>,
   bag: <><rect x="4" y="8" width="16" height="13" rx="2" /><path d="M8 8V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v3m-12 5h16m-9 0v3h2v-3" /></>,
+  check: <path d="m4 12 5 5L20 6" />,
+  close: <path d="M6 6l12 12M18 6 6 18" />,
+  star: <path d="m12 3 2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z" />,
   steps: <><path d="M2 21h20M4 17h16M7 13h10m-8-4h6M11 5h2" /><path d="m2 21 9-16m11 16L13 5" /></>,
 } satisfies Record<string, ReactNode>;
 
