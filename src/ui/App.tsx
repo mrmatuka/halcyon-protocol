@@ -19,7 +19,7 @@ import {
 import { ComicIcon } from './components/ComicIcon';
 import { AdventureProgress } from './components/AdventureProgress';
 import { CharacterSheet } from './components/CharacterSheet';
-import { EndingView } from './components/EndingView';
+import { EndingView, type EndingSummary } from './components/EndingView';
 import { InventoryPanel } from './components/InventoryPanel';
 import { SaveLoadModal } from './components/SaveLoadModal';
 import { GameHud } from './components/GameHud';
@@ -212,6 +212,27 @@ export function App({
 
   const knownEndings = content.story.nodes.filter((node) => node.kind === 'ending' &&
     (node.id === ui.gameState?.endingId || discoveries.some((run) => run.ending === node.id)));
+
+  const endingNodes = content.story.nodes.filter((node) => node.kind === 'ending');
+  const endingSummary: EndingSummary | undefined = ui.gameState?.endingId
+    ? {
+        endings: endingNodes.map((node) => ({
+          id: node.id,
+          title: node.title,
+          found: node.id === ui.gameState?.endingId || discoveries.some((run) => run.ending === node.id),
+          current: node.id === ui.gameState?.endingId,
+        })),
+        scenes: {
+          visited: new Set(ui.gameState.route?.nodeIds ?? [ui.gameState.nodeId]).size,
+          total: content.story.nodes.filter((node) => node.kind === 'scene').length,
+        },
+        hp: { current: ui.gameState.stats.eletero, max: ui.gameState.maxHp },
+        checks: {
+          passed: (ui.gameState.timeline ?? []).filter((step) => step.outcome === 'success').length,
+          total: (ui.gameState.timeline ?? []).filter((step) => step.outcome !== 'chosen').length,
+        },
+      }
+    : undefined;
 
   const handleSave = async (slotId: SlotId) => {
     if (!ui.gameState || !currentHero || !currentNode) return;
@@ -561,6 +582,7 @@ export function App({
                   />
                 ) : (
                   <EndingView
+                    summary={endingSummary}
                     node={currentNode}
                     statLabels={statLabels}
                     lastCheck={ui.lastCheck}

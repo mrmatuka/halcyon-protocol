@@ -64,7 +64,7 @@ describe('F5.1, F5.8, F5.9 – App teljes folyamat, befejezés és hozzáférhet
     // Próba -> Befejezés (E1)
     await user.click(screen.getByRole('button', { name: /Futsz/i }));
     expect(screen.getByRole('heading', { name: 'Siker' })).toBeInTheDocument();
-    expect(screen.getByText(/Befejezés/i)).toBeInTheDocument();
+    expect(screen.getByText(/Befejezés ·/)).toBeInTheDocument();
 
     // Újrakezdés
     await user.click(screen.getByRole('button', { name: 'Új játék' }));
