@@ -1,5 +1,10 @@
 import { describe, it, expect } from 'vitest';
-import { computeModifier, performCheck } from '../../src/engine/checks';
+import {
+  checkTarget,
+  computeModifier,
+  performCheck,
+  successProbability,
+} from '../../src/engine/checks';
 import { createRng, roll2D6 } from '../../src/engine/rng';
 import type { GameState, Hero, Item } from '../../src/engine/schema';
 
@@ -295,5 +300,24 @@ describe('F3.4 – Szerencse-próba és fogyása', () => {
     });
     expect(res.checkResult.success).toBe(false);
     expect(res.state.stats.szerencse).toBe(0);
+  });
+});
+
+describe('successProbability', () => {
+  it('a 2d6 ≤ célszám eloszlását adja', () => {
+    expect(successProbability(1)).toBe(0);
+    expect(successProbability(2)).toBeCloseTo(1 / 36);
+    expect(successProbability(7)).toBeCloseTo(21 / 36);
+    expect(successProbability(12)).toBe(1);
+    expect(successProbability(20)).toBe(1);
+    expect(successProbability(-3)).toBe(0);
+  });
+});
+
+describe('checkTarget', () => {
+  it('ugyanazt a célszámot adja, mint a dobás', () => {
+    const state = makeState({ items: ['szerszam'], difficultyModifier: -1 });
+    const target = checkTarget(state, items, 'technika');
+    expect(target).toBe(10 + 2 - 1);
   });
 });

@@ -44,6 +44,20 @@ export function computeModifier(state: GameState, items: readonly Item[], stat: 
   return sum;
 }
 
+/** A próba célszáma: tulajdonság + tárgyak módosítója + nehézségi módosító. Ugyanez dönti el a dobás sikerét. */
+export function checkTarget(state: GameState, items: readonly Item[], stat: CheckStat): number {
+  return state.stats[stat] + computeModifier(state, items, stat) + (state.difficultyModifier ?? 0);
+}
+
+/** Annak esélye (0..1), hogy 2d6 ≤ célszám. */
+export function successProbability(target: number): number {
+  let ways = 0;
+  for (let a = 1; a <= 6; a++) {
+    for (let b = 1; b <= 6; b++) if (a + b <= target) ways++;
+  }
+  return ways / 36;
+}
+
 /** Megkeresi a hős kártyáján az adott próbához (stat + choiceId) használható opciót. */
 export function findApplicableCardOption(
   hero: Hero,
@@ -74,7 +88,7 @@ export function performCheck(params: PerformCheckParams): {
   const { state, hero, items, stat, choiceId, rng, useCard = false } = params;
   const baseStat = state.stats[stat];
   const modifier = computeModifier(state, items, stat) + (state.difficultyModifier ?? 0);
-  const target = baseStat + modifier;
+  const target = checkTarget(state, items, stat);
 
   let cardOption: Extract<CardOption, { type: 'autoSuccess' | 'reroll' }> | null = null;
   if (useCard) {

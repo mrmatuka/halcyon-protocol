@@ -3,6 +3,7 @@ import type { RngState } from '../engine/rng';
 import { MANUAL_SLOT_IDS } from '../persistence/saveRepository';
 import { forkRun, readDiscoveries, recordDiscovery } from '../platform/discoveries';
 import { RunJournal, RunRecap, SceneEvidence } from './components/RunJournal';
+import { checkTarget } from '../engine/checks';
 import { canUseCardOnChoice, getAvailableChoices } from '../engine/engine';
 import type { Content } from '../engine/validate';
 import { BookDetails } from '../platform/BookDetails';
@@ -493,6 +494,7 @@ export function App({
                     choices={getAvailableChoices(content, ui.gameState)}
                     canUseCard={(choiceId) => canUseCardOnChoice(content, ui.gameState!, choiceId)}
                     cardName={currentHero.card.name}
+                    checkTarget={(stat) => checkTarget(ui.gameState!, content.items, stat)}
                     statLabels={statLabels}
                     lastCheck={ui.lastCheck}
                     imageUrl={image?.url}

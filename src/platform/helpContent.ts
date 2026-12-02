@@ -218,8 +218,8 @@ export const helpTopics: readonly GuideTopic[] = [
       {
         title: ['2d6-próba', '2d6 check'],
         text: [
-          'A 2d6 jelölésnél a játék két hatoldalú kockával dob. A próba akkor sikeres, ha az összeg legfeljebb a tulajdonság értéke a tárgyak és a játékmód módosítóival együtt. Az eredményt és a célszámot a következő képernyőn látod. Szerencse-próba után a Szerencse 1-gyel csökken, ha még van belőle.',
-          'A 2d6 badge means the game rolls two six-sided dice. The check succeeds at or below your stat plus item and difficulty modifiers. The next screen shows the result and target. A Luck check spends 1 Luck while you have any remaining.',
+          'A 2d6 jelölésnél a játék két hatoldalú kockával dob. A próba akkor sikeres, ha az összeg legfeljebb a tulajdonság értéke a tárgyak és a játékmód módosítóival együtt. A próbás választás alatt a célszámot és a kb. százalékos esélyt a dobás előtt is látod. Az eredményt és a célszámot a következő képernyőn látod. Szerencse-próba után a Szerencse 1-gyel csökken, ha még van belőle.',
+          'A 2d6 badge means the game rolls two six-sided dice. The check succeeds at or below your stat plus item and difficulty modifiers. Under a choice with a check you also see the target and the approximate chance before you roll. The next screen shows the result and target. A Luck check spends 1 Luck while you have any remaining.',
         ],
       },
       {

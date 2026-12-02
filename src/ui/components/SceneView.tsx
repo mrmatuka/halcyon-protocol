@@ -1,8 +1,9 @@
 import { localizedLabel } from '../../platform/adventure';
+import { successProbability } from '../../engine/checks';
 import { useLanguage } from '../../platform/language';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import type { CheckResult } from '../../engine/checks';
-import type { Choice, StoryNode } from '../../engine/schema';
+import type { CheckStat, Choice, StoryNode } from '../../engine/schema';
 import { fallbackStatLabel } from '../labels';
 import { ComicIcon } from './ComicIcon';
 import { DiceRollBanner } from './DiceRollBanner';
@@ -15,6 +16,8 @@ export interface SceneViewProps {
   choices: Choice[];
   canUseCard: (choiceId: string) => boolean;
   cardName?: string;
+  /** A próba célszáma az aktuális állapotban; a próbacímke ebből számolja az esélyt. */
+  checkTarget?: (stat: CheckStat) => number;
   lastCheck: CheckResult | null;
   imageUrl?: string;
   imageAlt?: string;
@@ -29,6 +32,7 @@ export function SceneView({
   choices,
   canUseCard,
   cardName,
+  checkTarget,
   lastCheck,
   imageUrl,
   imageAlt,
@@ -112,6 +116,12 @@ export function SceneView({
                 )}
                 <ComicIcon name="next" />
               </button>
+              {isCheck && checkTarget && (
+                <OddsLabel
+                  stat={statLabels?.[choice.check.stat] ?? fallbackStatLabel(choice.check.stat, locale)}
+                  target={checkTarget(choice.check.stat)}
+                />
+              )}
               {cardEligible && (
                 <button
                   type="button"
@@ -126,5 +136,15 @@ export function SceneView({
         })}
       </section>
     </article>
+  );
+}
+
+function OddsLabel({ stat, target }: { stat: string; target: number }) {
+  const { t } = useLanguage();
+  const percent = Math.round(successProbability(target) * 100);
+  return (
+    <p className="choice-odds" data-testid="choice-odds">
+      {t(`${stat}-próba`, `${stat} check`)} · 2d6 ≤ {target} · {t(`kb. ${percent}% esély`, `about ${percent}% chance`)}
+    </p>
   );
 }
