@@ -1740,6 +1740,26 @@ button.book-cover {
   height: 2.35rem;
 }
 
+.comic-platform .hero-card--selected {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  column-gap: 0.9rem;
+  align-items: start;
+  text-align: left;
+}
+
+.comic-platform .hero-card--selected > * {
+  grid-column: 2;
+}
+
+.comic-platform .hero-card--selected .profile-portrait {
+  grid-column: 1;
+  grid-row: 1 / span 4;
+  width: 6.5rem;
+  height: 6.5rem;
+}
+
 .hero-actions {
   position: sticky;
   bottom: calc(var(--comic-nav-height) + env(safe-area-inset-bottom, 0px));

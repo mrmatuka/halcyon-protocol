@@ -64,7 +64,7 @@ test('downloads a published book and continues its earlier edition while the cat
       timeout: 15000,
     });
     await page.getByRole('button', { name: 'Új játék', exact: true }).click();
-    await page.getByRole('button', { name: 'Kaland indítása', exact: true }).click();
+    await page.getByRole('button', { name: /^Kaland indítása/ }).click();
     await page.getByRole('button', { name: /Felfutsz a toronyba/ }).click();
     await expect(page.locator('#scene-heading')).toHaveText('A hideg lámpa');
     await page
@@ -109,7 +109,7 @@ test('restores a bundled edition from local archives after it leaves the APK sna
     .getByRole('button', { name: 'Kaland megnyitása', exact: true })
     .click();
   await page.getByRole('button', { name: 'Új játék', exact: true }).click();
-  await page.getByRole('button', { name: 'Kaland indítása', exact: true }).click();
+  await page.getByRole('button', { name: /^Kaland indítása/ }).click();
   await page.getByRole('button', { name: /főbejáraton/ }).click();
   await expect(page.locator('#scene-heading')).toHaveText('Főzsilip');
 
@@ -204,7 +204,7 @@ test('ships only Silent Signal and downloads the other starter books from the ca
   const lantern = page.getByRole('article').filter({ hasText: 'A ködlámpás őre' });
   await lantern.getByRole('button', { name: 'Kaland megnyitása' }).click();
   await page.getByRole('button', { name: 'Új játék', exact: true }).click();
-  await page.getByRole('button', { name: 'Kaland indítása', exact: true }).click();
+  await page.getByRole('button', { name: /^Kaland indítása/ }).click();
   await expect(page.locator('#scene-heading')).toBeVisible();
 
   online = false;

@@ -50,7 +50,7 @@ test('Android vizuális referencia: a hat polcnézet és egy mentett játék', a
     .click();
   await page.getByRole('button', { name: 'Új játék', exact: true }).click();
   await capture('karaktervalasztas');
-  await page.getByRole('button', { name: 'Kaland indítása', exact: true }).click();
+  await page.getByRole('button', { name: /^Kaland indítása/ }).click();
   await page.getByRole('button', { name: /Felfutsz a toronyba/ }).click();
   await expect(page.locator('#scene-heading')).toHaveText('A hideg lámpa');
   await capture('olvaso');

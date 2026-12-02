@@ -10,7 +10,7 @@ async function openBook(page: Page, name: string) {
     .getByRole('button', { name: 'Kaland megnyitása' })
     .click();
   await page.getByRole('button', { name: 'Új játék', exact: true }).click();
-  await page.getByRole('button', { name: 'Kaland indítása', exact: true }).click();
+  await page.getByRole('button', { name: /^Kaland indítása/ }).click();
 }
 
 test('a döntés új ága megőrzi az eredeti menetet', async ({ page }) => {
