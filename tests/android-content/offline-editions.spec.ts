@@ -246,11 +246,11 @@ test('ships only Silent Signal and downloads the other starter books from the ca
   await page.getByRole('button', { name: 'Súgó', exact: true }).click();
   const help = page.getByRole('dialog', { name: 'Súgó' });
   await help.getByText('Kaland keresése és indítása', { exact: true }).click();
-  await expect(help.getByText(/borító jobb felső sarkában lévő letöltés ikon/)).toBeVisible();
+  await expect(help.getByText(/borító alján a Letölthető sáv/)).toBeVisible();
   await help.getByRole('button', { name: 'Bezárás' }).click();
   await page.getByLabel('Nyelv').selectOption('en');
   await page.getByRole('button', { name: 'Help', exact: true }).click();
   const englishHelp = page.getByRole('dialog', { name: 'Help' });
   await englishHelp.getByText('Finding and starting an adventure', { exact: true }).click();
-  await expect(englishHelp.getByText(/download icon in the top-right corner/)).toBeVisible();
+  await expect(englishHelp.getByText(/Downloadable strip at the bottom of a cover/)).toBeVisible();
 });
