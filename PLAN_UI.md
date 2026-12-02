@@ -208,7 +208,9 @@ A bal felső sarokba csak egy címke kerül: „Új” (még nem nyitott könyv)
 - „Elágazás, ahol másképp is dönthettél”: a route-ban az utolsó olyan jelenet, ahol volt még be nem járt választás.
 - Gombok: „Új játék – ugyanezzel a hőssel”, „Vissza az elágazáshoz” (a megfelelő checkpointból tölt be, ha van), „Kalandpolc”.
 
-### U17. Napló → Térkép nézetváltó
+### U17. Napló → Térkép nézetváltó – ✅ kész (`aria-pressed` gombokkal)
+
+> Kész: egysoros, egymáshoz tapadó váltó rövid címkékkel (Lista / Gráf / Helyszínek), a kiválasztott nézet narancs háttérrel; a hozzáférhető nevek (Útvonallista, Útvonalgráf, Helyszíntérkép) változatlanok, ezért a Súgó és a tesztek is. A `role="radiogroup"` nem készült el, a csoport `aria-pressed` gombokkal marad.
 
 Az „Útvonallista / Útvonalgráf / Helyszíntérkép” gombok 390 px-en két sorba törnek. Ezek helyére egysoros, egymáshoz tapadó választógombok jönnek, rövidebb címkékkel (Lista / Gráf / Térkép), `role="radiogroup"`.
 
