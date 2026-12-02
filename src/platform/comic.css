@@ -1945,3 +1945,15 @@ button.book-cover {
 .comic-reader-size button:disabled {
   opacity: 0.4;
 }
+
+.book-cover__tag {
+  position: absolute;
+  inset: 0.4rem auto auto 0.4rem;
+  padding: 0.15rem 0.5rem;
+  border: 2px solid #100a12;
+  border-radius: 0.3rem;
+  background: #ff9a3c;
+  color: #100a12;
+  font: 900 0.78rem var(--comic-font);
+  pointer-events: none;
+}
