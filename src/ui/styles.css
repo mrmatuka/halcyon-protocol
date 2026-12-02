@@ -139,6 +139,29 @@ input {
   color: var(--text-muted);
 }
 
+.hero-stats {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.hero-stat {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.hero-stat__bar {
+  height: 0.4rem;
+  border-radius: 999px;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.hero-stat__bar > span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+
 .seed-row {
   display: flex;
   flex-wrap: wrap;
