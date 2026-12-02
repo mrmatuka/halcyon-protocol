@@ -194,7 +194,7 @@ A bal felső sarokba csak egy címke kerül: „Új” (még nem nyitott könyv)
 
 ### U15. Hősválasztás `[D6]` – ⏳ részben kész
 
-> Kész: a tördelt statsor helyett tulajdonságonként érték + sáv (0–12), Súgó (HU+EN). A „Kaland indítása” gomb már korábban is rögzített helyen volt. Nincs kész: a választott hős nagy kártyája és a többi hős egysoros listája, a két legerősebb tulajdonság címkéje, a hős nevével bővített indítógomb (magyar ragozás miatt külön döntés).
+> Kész: a tördelt statsor helyett tulajdonságonként érték + sáv (0–12), Súgó (HU+EN). A „Kaland indítása” gomb már korábban is rögzített helyen volt. Kész: a választott hős teljes kártyája (sávok, képességleírás), a többi hős egy sorban a két legerősebb tulajdonsággal. Nincs kész: külön nagy portré-elrendezés, a hős nevével bővített indítógomb (magyar ragozás miatt külön döntés).
 
 - A választott hős nagy kártyán jelenik meg: portré, név, szerep, a négy tulajdonság értéke sávval (0–12), a képességkártya leírása.
 - A többi hős egy-egy sorban, a két legerősebb tulajdonság címkéjével. Koppintásra ő lesz a kiválasztott.
