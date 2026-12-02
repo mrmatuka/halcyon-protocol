@@ -438,6 +438,7 @@ export function Platform() {
                 return (
                   image && {
                     url: adventure.images[image.path],
+                    focus: image.focus,
                     alt:
                       locale === adventure.manifest.defaultLocale
                         ? image.alt

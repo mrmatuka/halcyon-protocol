@@ -24,4 +24,15 @@ describe('F7.4 – Csomópont-illusztrációk megléte és alt-szövegek', () =>
       expect(statSync(diskPath).size).toBeGreaterThan(1000);
     }
   });
+
+  it('az opcionális focus csak biztonságos object-position értéket fogad el', () => {
+    const base = { nodeId: 'n01', file: 'a.png', alt: 'Hosszabb alt szöveg' };
+    for (const focus of ['center top', '50% 20%', 'left']) {
+      expect(illustrationsSchema.parse([{ ...base, focus }])[0].focus).toBe(focus);
+    }
+    for (const focus of ['url(x)', 'center; color: red', '120%%', '']) {
+      expect(() => illustrationsSchema.parse([{ ...base, focus }])).toThrow();
+    }
+    expect(illustrationsSchema.parse([base])[0].focus).toBeUndefined();
+  });
 });

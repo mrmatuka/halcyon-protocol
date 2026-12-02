@@ -23,6 +23,7 @@ export interface SceneViewProps {
   lastCheck: CheckResult | null;
   imageUrl?: string;
   imageAlt?: string;
+  imageFocus?: string;
   passage?: string;
   extras?: ReactNode;
   /** Status row shown right under the illustration. */
@@ -42,6 +43,7 @@ export function SceneView({
   lastCheck,
   imageUrl,
   imageAlt,
+  imageFocus,
   passage,
   extras,
   hud,
@@ -90,6 +92,7 @@ export function SceneView({
             src={imageUrl}
             alt={imageAlt ?? node.title}
             loading="lazy"
+            style={imageFocus ? { objectPosition: imageFocus } : undefined}
             onError={() => setFailedUrl(imageUrl ?? null)}
           />
         ) : (

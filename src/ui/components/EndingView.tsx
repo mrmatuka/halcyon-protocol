@@ -21,6 +21,7 @@ export interface EndingViewProps {
   lastCheck: CheckResult | null;
   imageUrl?: string;
   imageAlt?: string;
+  imageFocus?: string;
   onRestart: () => void;
   onRestartSameHero?: () => void;
   onReroll?: { label: string; onReroll: () => void };
@@ -36,6 +37,7 @@ export function EndingView({
   lastCheck,
   imageUrl,
   imageAlt,
+  imageFocus,
   onRestart,
   onRestartSameHero,
   onReroll,
@@ -74,6 +76,7 @@ export function EndingView({
             src={imageUrl}
             alt={imageAlt ?? node.title}
             loading="lazy"
+            style={imageFocus ? { objectPosition: imageFocus } : undefined}
             onError={() => setFailedUrl(imageUrl ?? null)}
           />
         ) : (
