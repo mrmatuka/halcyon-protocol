@@ -748,10 +748,13 @@
   }
 }
 
-@media (min-width: 920px) {
+@media (min-width: 800px) {
   .book-grid[data-shelf-layout='album'] {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
+}
+
+@media (min-width: 920px) {
 
   .book-grid[data-shelf-layout='index'] {
     grid-template-columns: repeat(2, minmax(0, 1fr));
