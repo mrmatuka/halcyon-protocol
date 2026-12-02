@@ -1110,9 +1110,9 @@ button.book-cover {
 }
 
 .comic-platform .scene-card__illustration img {
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 16 / 9;
   width: 100%;
-  object-fit: contain;
+  object-fit: cover;
   border: 0;
   border-radius: 0;
   background: #2a1830;

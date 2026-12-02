@@ -64,7 +64,9 @@ Globális `@media (prefers-reduced-motion: reduce)` blokk a `styles.css` végén
 
 ## F2 – Teljesítmény és karbantarthatóság
 
-### U5. Jelenetkép keretaránya
+### U5. Jelenetkép keretaránya – ✅ kész (a `focus` mező nélkül)
+
+> Kész: 16:9 + `cover` a comic témában. Nincs kész: az opcionális `focus` / `object-position` mező (csak importált, nem 16:9-es képeknél kellene).
 
 **Probléma:** `src/platform/comic.css` kb. 1112–1119. sor: `.scene-card__illustration img { aspect-ratio: 4 / 3; object-fit: contain; }`. A képek 16:9-esek (1376 × 768/774, lásd `docs/art-style-guide.md`), ezért a kép felett és alatt sötét sáv marad, a keret kb. negyede kárba megy.
 
@@ -85,7 +87,9 @@ Globális `@media (prefers-reduced-motion: reduce)` blokk a `styles.css` végén
 
 **Cél:** a `dist/` és a könyvcsomagok mérete legalább 60%-kal kisebb. A `tests/unit/bookPublication.test.ts` kiegészül egy méretkorláttal.
 
-### U7. Lazy betöltés
+### U7. Lazy betöltés – ✅ kész, a cél részben teljesült
+
+> Kész: `React.lazy` a Beállítások, Súgó, Szerkesztő, Karaktertár, Mentéskezelő és Android-frissítés képernyőkre; az offline gyorsítótár (`offlineBooks.ts`) a lazy csomagokat is eltárolja; a `verify-build-base.mjs` 130 KB gzip küszöböt ellenőriz. Mért eredmény: a fő JS 161 → 114 KB gzip. A 100 KB cél nem teljesült, mert a `packages.ts` (`fflate`) induláskor is kell; ez külön, nagyobb átalakítás.
 
 **Mért állapot:** az `index-*.js` 511 KB (gzip 161 KB), egyetlen darabban. A `Platform.tsx` statikusan importálja az `AdventureEditor`, `SettingsPage`, `ProfileLibrary`, `BackupPanel`, `HelpGuide` és `AndroidUpdates` komponenst.
 
