@@ -2,7 +2,7 @@ import { useLanguage } from '../../platform/language';
 import { useEffect, useRef, useState } from 'react';
 import type { CheckResult } from '../../engine/checks';
 import type { StoryNode } from '../../engine/schema';
-import { DiceRollBanner } from './DiceRollBanner';
+import { DiceRollPanel } from './DiceRollPanel';
 
 type EndingNode = Extract<StoryNode, { kind: 'ending' }>;
 
@@ -67,7 +67,7 @@ export function EndingView({
         )}
       </figure>}
 
-      {lastCheck && <DiceRollBanner result={lastCheck} statLabels={statLabels} />}
+      {lastCheck && <DiceRollPanel result={lastCheck} statLabels={statLabels} />}
 
       <div className="scene-card__text">
         {node.text.split('\n').map((para, idx) => (

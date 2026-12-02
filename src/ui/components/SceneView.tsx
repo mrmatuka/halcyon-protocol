@@ -6,7 +6,7 @@ import type { CheckResult } from '../../engine/checks';
 import type { CheckStat, Choice, StoryNode } from '../../engine/schema';
 import { fallbackStatLabel } from '../labels';
 import { ComicIcon } from './ComicIcon';
-import { DiceRollBanner } from './DiceRollBanner';
+import { DiceRollPanel } from './DiceRollPanel';
 
 type SceneNode = Extract<StoryNode, { kind: 'scene' }>;
 
@@ -73,7 +73,7 @@ export function SceneView({
         {node.title}
       </h1>
 
-      {lastCheck && <DiceRollBanner result={lastCheck} statLabels={statLabels} />}
+      {lastCheck && <DiceRollPanel result={lastCheck} statLabels={statLabels} />}
 
       <div className="scene-card__text">
         {(passage ? `${passage}\n\n${node.text}` : node.text).split('\n').map((para, idx) => (

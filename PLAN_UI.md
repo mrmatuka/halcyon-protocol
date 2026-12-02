@@ -133,7 +133,9 @@ Ha egy választás `checkedChoiceSchema` típusú, a gomb alatt egy címke jelen
 - A célszám ugyanabból a számításból jön, mint a dobásé (`src/engine/checks.ts`). Új tiszta függvény: `successProbability(target: number): number` a 2d6 eloszlására (`checks.test.ts`: 2 → 1/36, 7 → 21/36, 12 → 1).
 - A nem teljesülő feltételű választások most rejtve maradnak (`getAvailableChoices`). Ezek megjelenítése **opcionális, könyvenként bekapcsolható** (`manifest.showLockedChoices`, alapértéke `false`), mert spoilerezhet. Bekapcsolva szaggatott keretes, nem kattintható gomb, a feltétel szöveges leírásával.
 
-### U11. Kockadobás-panel `[D2]`
+### U11. Kockadobás-panel `[D2]` – ✅ kész (a kártyás újradobás gomb nélkül)
+
+> Kész: `DiceRollPanel` (natív modális `<dialog>`, alulról felcsúszó), két kocka, összeg, célszám a módosítók felbontásával, Siker/Kudarc ikonnal, esélysáv, „Tovább a történetben”, ~600 ms gurulás (`prefers-reduced-motion` mellett nincs), az `aria-live` státusz megmaradt; a `DiceRollBanner` megszűnt. Escape és Android vissza is bezárja. Tesztek: RTL és e2e (`choose()` segéd, ami a nyitott panelt előbb bezárja), Súgó (HU+EN). Nincs kész: a „Gyors reakció – újradobás” gomb a panelen. A dobás már a kártya kiválasztásakor (`useCard`) lefut, az utólagos újradobáshoz motorváltozás kellene (az előző állapot visszaállítása), ezért külön döntés.
 
 A `DiceRollBanner` helyére alulról felcsúszó panel (`role="dialog"`, `aria-modal`, fókuszcsapda):
 

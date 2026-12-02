@@ -36,3 +36,10 @@ export async function continueLegacyRun(page: Page, heroId: string, seed: string
   await openKalandpolc(page);
   await page.getByRole('button', { name: 'Folytatás – Csendes Jel', exact: true }).click();
 }
+
+/** Clicks a choice; a dice panel left open by the previous check is dismissed first. */
+export async function choose(page: Page, name: RegExp) {
+  const next = page.getByRole('button', { name: 'Tovább a történetben' });
+  if (await next.isVisible()) await next.click();
+  await page.getByRole('button', { name }).click();
+}

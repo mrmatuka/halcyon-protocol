@@ -338,26 +338,118 @@ input {
   color: var(--text-muted);
 }
 
-.dice-banner {
-  border-radius: 8px;
-  padding: 0.75rem 1rem;
-  margin-bottom: 1rem;
-  border: 1px solid var(--border);
+.dice-panel {
+  position: fixed;
+  inset: auto 0 0 0;
+  width: 100%;
+  max-width: 34rem;
+  margin: 0 auto;
+  padding: 1rem 1.25rem calc(1rem + env(safe-area-inset-bottom, 0px));
+  border: 2px solid var(--border);
+  border-bottom: 0;
+  border-radius: 16px 16px 0 0;
   background: var(--surface-elevated);
   color: var(--text);
+  animation: dice-panel-in 0.25s ease-out;
 }
 
-.dice-banner--success {
+.dice-panel::backdrop {
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.dice-panel--success {
   border-color: var(--success);
 }
 
-.dice-banner--failure {
+.dice-panel--failure {
   border-color: var(--danger);
 }
 
-.dice-banner__details {
-  font-size: 0.92rem;
-  color: var(--text-muted);
+.dice-panel__dice {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.dice-panel__die {
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border: 3px solid currentColor;
+  border-radius: 12px;
+  font-size: 1.9rem;
+  font-weight: 700;
+  animation: dice-roll 0.6s ease-out;
+}
+
+.dice-panel__dice .comic-icon {
+  width: 3.5rem;
+  height: 3.5rem;
+}
+
+.dice-panel__header {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.dice-panel__outcome {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-weight: 700;
+}
+
+.dice-panel__outcome .comic-icon {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+.dice-panel__details {
+  margin: 0.35rem 0 0;
+  font-size: 0.95rem;
+}
+
+.dice-panel__odds {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0.75rem 0;
+  font-size: 0.9rem;
+}
+
+.dice-panel__bar {
+  height: 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.dice-panel__bar span {
+  display: block;
+  height: 100%;
+  background: var(--success);
+}
+
+.dice-panel > .btn {
+  width: 100%;
+}
+
+@keyframes dice-panel-in {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes dice-roll {
+  0% {
+    transform: rotate(-200deg) scale(0.6);
+    opacity: 0.3;
+  }
+  100% {
+    transform: none;
+    opacity: 1;
+  }
 }
 
 .panel__title {

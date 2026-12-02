@@ -1,9 +1,10 @@
 import { describe, it, expect } from 'vitest';
 import { render, screen } from '@testing-library/react';
-import { DiceRollBanner } from '../../../src/ui/components/DiceRollBanner';
+import userEvent from '@testing-library/user-event';
+import { DiceRollPanel } from '../../../src/ui/components/DiceRollPanel';
 import type { CheckResult } from '../../../src/engine/checks';
 
-describe('F5.4 – DiceRollBanner', () => {
+describe('F5.4 – DiceRollPanel', () => {
   it('megjeleníti a dobott kockákat, összeget, küszöböt és siker visszajelzést', () => {
     const result: CheckResult = {
       stat: 'reflex',
@@ -17,7 +18,7 @@ describe('F5.4 – DiceRollBanner', () => {
       rerolledFrom: null,
     };
 
-    render(<DiceRollBanner result={result} />);
+    render(<DiceRollPanel result={result} />);
     const region = screen.getByRole('status');
     expect(region).toHaveTextContent(/Reflex/i);
     expect(region).toHaveTextContent(/3 \+ 4 = 7/);
@@ -38,7 +39,7 @@ describe('F5.4 – DiceRollBanner', () => {
       rerolledFrom: { dice: [6, 5], total: 11 },
     };
 
-    render(<DiceRollBanner result={result} />);
+    render(<DiceRollPanel result={result} />);
     const region = screen.getByRole('status');
     expect(region).toHaveTextContent(/Kudarc/i);
     expect(region).toHaveTextContent(/újradobás/i);
@@ -57,7 +58,28 @@ describe('F5.4 – DiceRollBanner', () => {
       rerolledFrom: null,
     };
 
-    render(<DiceRollBanner result={result} />);
+    render(<DiceRollPanel result={result} />);
     expect(screen.getByRole('status')).toHaveTextContent(/automatikus siker/i);
+  });
+
+  it('modális dialógusként nyílik, esélysávot mutat, és a Tovább gomb bezárja', async () => {
+    const user = userEvent.setup();
+    const result: CheckResult = {
+      stat: 'reflex',
+      dice: [3, 4],
+      total: 7,
+      baseStat: 7,
+      modifier: 0,
+      target: 7,
+      success: true,
+      cardUsed: null,
+      rerolledFrom: null,
+    };
+
+    render(<DiceRollPanel result={result} />);
+    const panel = screen.getByRole('dialog');
+    expect(panel).toHaveTextContent(/kb\. 58%/);
+    await user.click(screen.getByRole('button', { name: 'Tovább a történetben' }));
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 });
