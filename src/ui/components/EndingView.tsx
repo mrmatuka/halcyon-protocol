@@ -23,6 +23,7 @@ export interface EndingViewProps {
   imageAlt?: string;
   onRestart: () => void;
   onRestartSameHero?: () => void;
+  onReroll?: { label: string; onReroll: () => void };
   onBranch?: () => void;
   branchMessage?: string;
   onMenu: () => void;
@@ -37,6 +38,7 @@ export function EndingView({
   imageAlt,
   onRestart,
   onRestartSameHero,
+  onReroll,
   onBranch,
   branchMessage,
   onMenu,
@@ -83,7 +85,7 @@ export function EndingView({
         )}
       </figure>}
 
-      {lastCheck && <DiceRollPanel result={lastCheck} statLabels={statLabels} />}
+      {lastCheck && <DiceRollPanel result={lastCheck} statLabels={statLabels} reroll={onReroll} />}
 
       <div className="scene-card__text">
         {node.text.split('\n').map((para, idx) => (

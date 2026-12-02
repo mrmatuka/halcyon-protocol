@@ -244,6 +244,24 @@ export function App({
     return undefined;
   })();
 
+  // After a failed check the hero card can still be used on it: replay that step with the card.
+  const rerollIndex = (() => {
+    const gameState = ui.gameState;
+    const timeline = gameState?.timeline ?? [];
+    if (!gameState || ui.lastCheck?.success !== false || timeline.length === 0) return undefined;
+    let index = timeline.length - 1;
+    while (index >= 0 && timeline[index].outcome === 'chosen') index--;
+    if (index < 0 || timeline.length - 1 - index > 1 || timeline[index].outcome !== 'failure') return undefined;
+    const step = timeline[index];
+    const route = gameState.route ?? { nodeIds: [step.before.nodeId], partial: true };
+    const base: GameState = {
+      ...step.before,
+      customHero: gameState.customHero,
+      route: { ...route, nodeIds: route.nodeIds.slice(0, step.routeLength) },
+    };
+    return canUseCardOnChoice(content, base, step.choiceId) ? index : undefined;
+  })();
+
   const handleSave = async (slotId: SlotId) => {
     if (!ui.gameState || !currentHero || !currentNode) return;
     try {
@@ -578,6 +596,7 @@ export function App({
                   <SceneView
                     node={currentNode}
                     choices={getAvailableChoices(content, ui.gameState)}
+                    onReroll={rerollIndex === undefined ? undefined : () => dispatch({ type: 'REROLL_WITH_CARD', content, index: rerollIndex })}
                     canUseCard={(choiceId) => canUseCardOnChoice(content, ui.gameState!, choiceId)}
                     cardName={currentHero.card.name}
                     checkTarget={(stat) => checkTarget(ui.gameState!, content.items, stat)}
@@ -614,6 +633,10 @@ export function App({
                     onRestart={() => {
                       rememberRun();
                       dispatch({ type: 'GO_HERO_SELECT' });
+                    }}
+                    onReroll={rerollIndex === undefined ? undefined : {
+                      label: `${t('Kártya:', 'Card:')} ${currentHero.card.name} – ${t('újradobás', 'reroll')}`,
+                      onReroll: () => dispatch({ type: 'REROLL_WITH_CARD', content, index: rerollIndex }),
                     }}
                     onRestartSameHero={() => {
                       if (!ui.gameState) return;

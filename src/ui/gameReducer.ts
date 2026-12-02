@@ -1,5 +1,5 @@
 import type { CheckResult } from '../engine/checks';
-import { applyChoice, createInitialState, useHealCard as applyHealCard } from '../engine/engine';
+import { applyChoice, canUseCardOnChoice, createInitialState, useHealCard as applyHealCard } from '../engine/engine';
 import { createRng, type RngState } from '../engine/rng';
 import type { GameState } from '../engine/schema';
 import type { Content } from '../engine/validate';
@@ -29,6 +29,7 @@ export type UiAction =
     }
   | { type: 'CHOOSE'; content: Content; choiceId: string; useCard?: boolean }
   | { type: 'USE_HEAL_CARD'; content: Content }
+  | { type: 'REROLL_WITH_CARD'; content: Content; index: number }
   | { type: 'LOAD_GAME'; gameState: GameState; rng: RngState }
   | { type: 'CLEAR_ERROR' };
 
@@ -113,6 +114,22 @@ export function gameReducer(state: UiState, action: UiAction): UiState {
       } catch (err) {
         return { ...state, error: err instanceof Error ? err.message : 'Hiba történt.' };
       }
+    }
+    case 'REROLL_WITH_CARD': {
+      const current = state.gameState;
+      const step = current?.timeline?.[action.index];
+      if (!current || !step || step.outcome !== 'failure') return state;
+      const route = current.route ?? { nodeIds: [step.before.nodeId], partial: true };
+      const base: GameState = {
+        ...step.before,
+        customHero: current.customHero,
+        runId: current.runId,
+        route: { ...route, nodeIds: route.nodeIds.slice(0, step.routeLength) },
+        timeline: current.timeline?.slice(0, action.index),
+      };
+      if (!canUseCardOnChoice(action.content, base, step.choiceId)) return state;
+      const loaded = gameReducer(state, { type: 'LOAD_GAME', gameState: base, rng: step.rng });
+      return gameReducer(loaded, { type: 'CHOOSE', content: action.content, choiceId: step.choiceId, useCard: true });
     }
     case 'LOAD_GAME':
       return {
