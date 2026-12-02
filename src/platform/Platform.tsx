@@ -6,7 +6,7 @@ import { readShelfLayout, shelfLayoutKey } from './shelfLayouts';
 import { OfflineBook } from './OfflineBook';
 import { App } from '../ui/App';
 import { ComicIcon } from '../ui/components/ComicIcon';
-import { readReadingSize, readReadingStyle, readStartupView } from './settingsPreferences';
+import { readReadingSize, readReadingStyle, readStartupView, readingSizeKey } from './settingsPreferences';
 import {
   adaptProfile,
   assignedProfile,
@@ -417,6 +417,11 @@ export function Platform() {
               bookActions={activeEntry && <OfflineBook entry={activeEntry} />}
               journalOpen={journalOpen}
               onJournalChange={setJournalOpen}
+              readingSize={readingSize}
+              onReadingSize={(size) => {
+                playerStorage.setItem(readingSizeKey, size);
+                setReadingSize(readReadingSize());
+              }}
               resolveIllustration={(nodeId) => {
                 const image = adventure.illustrations[nodeId];
                 if (!image && adventure.manifest.id === 'lantern-keeper' && nodeId === content.story.startNodeId) {

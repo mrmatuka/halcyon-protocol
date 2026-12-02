@@ -247,7 +247,7 @@ Az „Útvonallista / Útvonalgráf / Helyszíntérkép” gombok 390 px-en két
 
 - **U20. Haptika:** `@capacitor/haptics` – rövid rezgés a kockadobás eredményénél (siker: könnyű, kudarc: közepes). Beállításokban kikapcsolható; webes buildben nincs.
 - **U21. Billentyűk:** csatlakoztatott billentyűzetnél (tablet) 1–9 a választásokhoz, Enter a „Tovább”-hoz, Esc a panelek bezárásához. Csak a játékképernyőn aktív, és szövegmezőben nem.
-- **U22. Gyors betűméret:** a Napló menüjéből A− / A+ a meglévő `readingSize` beállításhoz, nem kell érte a Beállításokba menni.
+- ✅ **U22. Gyors betűméret:** a Napló menüjéből A− / A+ a meglévő `readingSize` beállításhoz, nem kell érte a Beállításokba menni.
 
 ---
 

@@ -42,6 +42,8 @@ export interface AppProps {
   portableHero?: Hero;
   journalOpen?: boolean;
   onJournalChange?: (open: boolean) => void;
+  readingSize?: 'default' | 'large' | 'largest';
+  onReadingSize?: (size: 'default' | 'large' | 'largest') => void;
   resolveIllustration?: (nodeId: string) => { url: string; alt: string } | undefined;
 }
 
@@ -57,6 +59,8 @@ export function App({
   portableHero,
   journalOpen,
   onJournalChange,
+  readingSize,
+  onReadingSize,
   resolveIllustration,
 }: AppProps) {
   const { locale, t } = useLanguage();
@@ -415,6 +419,28 @@ export function App({
               <ComicIcon name="back" />
             </button>
             <span>{showJournal ? t('Napló', 'Journal') : title}</span>
+            {showJournal && readingSize && onReadingSize && (
+              <span className="comic-reader-size" role="group" aria-label={t('Betűméret', 'Text size')}>
+                <button
+                  type="button"
+                  className="comic-icon-button"
+                  aria-label={t('Kisebb betű', 'Smaller text')}
+                  disabled={readingSize === 'default'}
+                  onClick={() => onReadingSize(readingSize === 'largest' ? 'large' : 'default')}
+                >
+                  A−
+                </button>
+                <button
+                  type="button"
+                  className="comic-icon-button"
+                  aria-label={t('Nagyobb betű', 'Larger text')}
+                  disabled={readingSize === 'largest'}
+                  onClick={() => onReadingSize(readingSize === 'default' ? 'large' : 'largest')}
+                >
+                  A+
+                </button>
+              </span>
+            )}
             {!showJournal && (
               <button
                 type="button"
