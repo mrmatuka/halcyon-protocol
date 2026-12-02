@@ -234,6 +234,16 @@ export function App({
       }
     : undefined;
 
+  // Last step of this run where the player had more than one choice.
+  const branchIndex = (() => {
+    const timeline = ui.gameState?.timeline ?? [];
+    for (let index = timeline.length - 1; index >= 0; index--) {
+      const node = content.story.nodes.find(({ id }) => id === timeline[index].before.nodeId);
+      if (node?.kind === 'scene' && node.choices.length > 1) return index;
+    }
+    return undefined;
+  })();
+
   const handleSave = async (slotId: SlotId) => {
     if (!ui.gameState || !currentHero || !currentNode) return;
     try {
@@ -592,6 +602,20 @@ export function App({
                       rememberRun();
                       dispatch({ type: 'GO_HERO_SELECT' });
                     }}
+                    onRestartSameHero={() => {
+                      if (!ui.gameState) return;
+                      rememberRun();
+                      dispatch({
+                        type: 'START_GAME',
+                        content,
+                        fallbackSeed: Date.now(),
+                        heroId: ui.gameState.heroId,
+                        customHero: ui.gameState.customHero,
+                        difficultyModifier: ui.gameState.difficultyModifier,
+                      });
+                    }}
+                    onBranch={branchIndex === undefined || initialRun || forking ? undefined : () => void handleFork(branchIndex)}
+                    branchMessage={forkMessage}
                     onMenu={() => {
                       rememberRun();
                       dispatch({ type: 'GO_MENU' });

@@ -22,6 +22,9 @@ export interface EndingViewProps {
   imageUrl?: string;
   imageAlt?: string;
   onRestart: () => void;
+  onRestartSameHero?: () => void;
+  onBranch?: () => void;
+  branchMessage?: string;
   onMenu: () => void;
 }
 
@@ -33,6 +36,9 @@ export function EndingView({
   imageUrl,
   imageAlt,
   onRestart,
+  onRestartSameHero,
+  onBranch,
+  branchMessage,
   onMenu,
 }: EndingViewProps) {
   const { t } = useLanguage();
@@ -120,10 +126,21 @@ export function EndingView({
         <button type="button" className="btn btn--primary" onClick={onRestart}>
           {t('Új játék', 'New game')}
         </button>
+        {onRestartSameHero && (
+          <button type="button" className="btn btn--secondary" onClick={onRestartSameHero}>
+            {t('Új játék ugyanezzel a hőssel', 'New game with the same hero')}
+          </button>
+        )}
+        {onBranch && (
+          <button type="button" className="btn btn--secondary" onClick={onBranch}>
+            {t('Vissza az elágazáshoz', 'Back to the branching point')}
+          </button>
+        )}
         <button type="button" className="btn btn--secondary" onClick={onMenu}>
           {t('Főmenü', 'Main menu')}
         </button>
       </div>
+      {branchMessage && <p role="status">{branchMessage}</p>}
     </article>
   );
 }

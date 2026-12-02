@@ -201,7 +201,7 @@ A bal felső sarokba csak egy címke kerül: „Új” (még nem nyitott könyv)
 - A „Kaland indítása <név>val/vel” gomb lent fix helyen marad, nem kell érte görgetni.
 - A mostani tördelt statsor (`Életerő 12 · Reflex 7 · …`) megszűnik.
 
-### U16. Befejezés összegzővel `[D7]` ◐ részben kész (összegző blokk: jelenetek, életerő, próbák aránya a `timeline`-ból, megtalált befejezések rács; **nincs `checkLog` és mentési verzióemelés**, mert a `timeline` már tárolja a próbák kimenetelét; nincs „Vissza az elágazáshoz” és „Új játék ugyanezzel a hőssel” gomb)
+### U16. Befejezés összegzővel `[D7]` ✅ kész (összegző blokk a `timeline`-ból, megtalált befejezések rács, „Új játék ugyanezzel a hőssel” és „Vissza az elágazáshoz” gomb; **nincs `checkLog` és mentési verzióemelés**, mert a `timeline` már tárolja a próbák kimenetelét)
 
 - Fejléc: a befejezés képe, típusa (pl. túlélés, halál), címe.
 - **Megtalált befejezések:** N / M rács, a még nem megtalált befejezések „?” jellel. Forrás: `readDiscoveries(bookId)` és a könyv `ending` csomópontjai, új tárolás nem kell.
