@@ -1,0 +1,71 @@
+import type { SlotId } from '../../persistence/saveRepository';
+import { ComicIcon } from '../../ui/components/ComicIcon';
+import { localizedLabel, type Locale } from '../adventure';
+import type { CatalogEntry } from '../catalog';
+import { BookArt } from '../BookArt';
+import { OfflineBook } from '../OfflineBook';
+import { PlatformHeading } from '../PlatformHeading';
+
+type ResumeScreenProps = {
+  locale: Locale;
+  ongoing: { entry: CatalogEntry; save: { slotId: SlotId } }[];
+  busy: boolean;
+  error: string;
+  onHelp: () => void;
+  onContinue: (entry: CatalogEntry, slot: SlotId) => void;
+  onBrowse: () => void;
+};
+
+export function ResumeScreen(p: ResumeScreenProps) {
+  const { locale, ongoing, busy, error, onHelp, onContinue, onBrowse } = p;
+  const isHu = locale === 'hu';
+  const resumeLabel = isHu ? 'Folytatás' : 'Continue';
+  return (
+    <main className="app-shell comic-resume">
+      <PlatformHeading title={resumeLabel} onHelp={onHelp} />
+      <div className="comic-resume__content">
+        {busy && <p role="status">{isHu ? 'Kaland betöltése…' : 'Loading adventure…'}</p>}
+        {error && (
+          <p role="alert" className="error-text">
+            {error}
+          </p>
+        )}
+        {ongoing.length > 0 ? (
+          <div className="comic-resume__grid" data-count={Math.min(ongoing.length, 3)}>
+            {ongoing.map(({ entry, save }) => {
+              const title = localizedLabel(entry.manifest.title, locale);
+              return (
+                <article className="comic-resume__cover" key={entry.version ?? entry.manifest.id}>
+                  <BookArt entry={entry} title={title} />
+                  <div className="comic-resume__caption">
+                    <h2>{title}</h2>
+                    <OfflineBook entry={entry} statusOnly />
+                    <button
+                      type="button"
+                      className="btn btn--primary"
+                      aria-label={isHu ? `Folytatás – ${title}` : `Continue – ${title}`}
+                      disabled={busy}
+                      onClick={() => onContinue(entry, save.slotId)}
+                    >
+                      <ComicIcon name="play" />
+                      {resumeLabel}
+                    </button>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        ) : (
+          <div className="comic-resume__empty">
+            <p>
+              {isHu ? 'Nincs folyamatban lévő kalandod.' : 'You have no adventures in progress.'}
+            </p>
+            <button type="button" className="btn btn--secondary" onClick={onBrowse}>
+              {isHu ? 'Tovább a Kalandpolcra' : 'Browse Adventure Shelf'}
+            </button>
+          </div>
+        )}
+      </div>
+    </main>
+  );
+}
