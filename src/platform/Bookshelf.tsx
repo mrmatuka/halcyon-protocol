@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type UIEvent } from 'react';
 import { BookArt } from './BookArt';
 import { ComicIcon } from '../ui/components/ComicIcon';
 import { localizedLabel } from './adventure';
+import { readDiscoveries } from './discoveries';
 import type { CatalogEntry } from './catalog';
 import { useLanguage } from './language';
 import type { ShelfLayout } from './shelfLayouts';
@@ -54,6 +55,7 @@ function AdventureCard({
     normal: t('Normál', 'Normal'),
     hard: t('Nehéz', 'Hard'),
   };
+  const isNew = Boolean(onPlay) && !showOngoing && readDiscoveries(manifest.id).length === 0;
   const title = localizedLabel(manifest.title, locale);
   const genre = localizedLabel(manifest.genre, locale);
   return (
@@ -69,6 +71,11 @@ function AdventureCard({
           onClick={onPlay}
         >
           <BookArt entry={adventure} title={title} />
+          {isNew && (
+            <span className="book-cover__tag" aria-hidden="true">
+              {t('Új', 'New')}
+            </span>
+          )}
           {showDownloadIcon && (
             <span id={downloadId} className="book-cover__status" role="img" aria-label={downloadLabel}>
               <ComicIcon name="download" />
