@@ -1,5 +1,4 @@
 import { useEffect } from 'react';
-import { androidBuild } from './environment';
 
 export interface AndroidBackState {
   adventure: boolean;
@@ -21,7 +20,7 @@ export interface AndroidBackState {
 
 /**
  * Handles the `kalandpolc:android-back` event sent by MainActivity: closes the topmost layer, otherwise
- * steps back one screen. Only active in the Android build.
+ * steps back one screen. Also driven by useBrowserBack on the web.
  */
 export function useAndroidBack(state: AndroidBackState) {
   const {
@@ -43,8 +42,6 @@ export function useAndroidBack(state: AndroidBackState) {
   } = state;
 
   useEffect(() => {
-    if (!androidBuild) return;
-
     function handleBack() {
       // A layer that is not a native <dialog> (the save dialog) handles the event itself.
       if (document.querySelector('[data-android-back-layer]')) return;

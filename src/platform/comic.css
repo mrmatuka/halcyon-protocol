@@ -1097,6 +1097,13 @@ button.book-cover {
   text-align: center;
   font-weight: 900;
   overflow-wrap: anywhere;
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  padding-top: env(safe-area-inset-top, 0px);
+  background: color-mix(in srgb, var(--comic-paper, #fff) 82%, transparent);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
 }
 
 .comic-reader-journal small {
@@ -1288,7 +1295,7 @@ button.book-cover {
 .reading-column > .adventure-progress {
   position: sticky;
   z-index: 2;
-  top: env(safe-area-inset-top, 0px);
+  top: calc(3.5rem + env(safe-area-inset-top, 0px));
 }
 
 .reading-column .scene-card__title {
