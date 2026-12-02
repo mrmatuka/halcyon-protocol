@@ -24,7 +24,8 @@ import { WelcomeDialog } from './WelcomeDialog';
 import { useAdventureProgress, type AdventureProgress } from './useAdventureProgress';
 import { builtIn, useCatalog } from './useCatalog';
 import { BookDetailsScreen } from './screens/BookDetailsScreen';
-import { ResumeScreen } from './screens/ResumeScreen';
+import { portraitUrl } from './portraits';
+import { ResumeScreen, type ResumePreview, type ResumeSave } from './screens/ResumeScreen';
 import { ShelfScreen } from './screens/ShelfScreen';
 import { StudioScreen } from './screens/StudioScreen';
 import { brandName } from './brand';
@@ -46,6 +47,30 @@ type ActiveAdventure = { adventure: Adventure; slot?: SlotId; entry?: CatalogEnt
 const localeKey = 'kalandjatek:locale';
 
 type Section = 'shelf' | 'resume' | 'characters' | 'studio';
+
+async function loadResumePreview(entry: CatalogEntry, save: ResumeSave): Promise<ResumePreview | undefined> {
+  // Only books already on the device: opening the Continue tab must never start a download.
+  if (!entry.builtIn && !(await entry.offlineAvailable?.().catch(() => false))) return undefined;
+  const book = await entry.load();
+  const nodeId = save.nodeId;
+  const image = nodeId ? book.illustrations[nodeId] : undefined;
+  const hero = book.content.heroes.find((candidate) => candidate.id === save.heroId);
+  const portrait = save.customPortrait ?? hero?.portrait;
+  const step = save.lastStep;
+  const choice = step
+    ? book.content.story.nodes.find((node) => node.id === step.before.nodeId && node.kind === 'scene')
+    : undefined;
+  const choiceText = choice && choice.kind === 'scene'
+    ? choice.choices.find((candidate) => candidate.id === step?.choiceId)?.text
+    : undefined;
+  return {
+    imageUrl: image ? book.images[image.path] : undefined,
+    imageAlt: image?.alt,
+    portraitUrl: portraitUrl(portrait),
+    lastChoice: choiceText,
+  };
+}
+
 
 export function Platform() {
   const [locale, setLocale] = useState<Locale>(() =>
@@ -464,6 +489,7 @@ export function Platform() {
               busy={busy}
               error={error}
               onHelp={showHelp}
+              loadPreview={loadResumePreview}
               onContinue={(entry, slot) => void openAdventure(entry, 'play', slot)}
               onBrowse={() => navigate('shelf')}
               suggestion={suggestion}

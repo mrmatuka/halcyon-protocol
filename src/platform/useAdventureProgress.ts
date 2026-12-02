@@ -26,6 +26,10 @@ async function adventureProgress(entry: CatalogEntry) {
       hp: unfinished.state.stats.eletero,
       maxHp: unfinished.state.maxHp,
       scenes: new Set(unfinished.state.route?.nodeIds ?? [unfinished.state.nodeId]).size,
+      nodeId: unfinished.state.nodeId,
+      heroId: unfinished.state.heroId,
+      customPortrait: unfinished.state.customHero?.portrait,
+      lastStep: unfinished.state.timeline?.at(-1),
     },
   };
 }

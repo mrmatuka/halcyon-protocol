@@ -183,7 +183,7 @@ A bal felső sarokba csak egy címke kerül: „Új” (még nem nyitott könyv)
 
 **Súgó:** a `helpContent.ts` 128. sor körüli bekezdését át kell írni („a borító jobb felső sarkában lévő letöltés ikon” → „a borító alján a Letölthető sáv”).
 
-### U14. Folytatás fül `[D5]` és jelvény `[D3]` – ⏳ részben kész
+### U14. Folytatás fül `[D5]` és jelvény `[D3]` ✅ kész (a legutóbbi kártyán jelenetkép, hős portré és „Legutóbb:” sor, ha a könyv már az eszközön van; a „Mentések” gomb a kártyán nem készült el, a Betöltés a könyv adatlapján van)
 
 > Kész: a Folytatás ikonon a félbehagyott kalandok száma (képernyőolvasónak rejtett szám + leírás), a kártyákon „jelenet · mentéstípus · relatív idő” sor; Súgó (HU+EN). Kész: a kártyán a hős neve, életereje és a bejárt jelenetek száma, a legutóbbi kaland „Legutóbbi” címkét kap. Három vagy több folyamatban lévő kalandnál a legutóbbi teljes szélességű, kétsoros kártyát kap. Nincs kész (és a polc szintjén nem is megoldható): jelenetkép, hős portré és „Legutóbb:” választás a kártyán, mert ehhez a könyv tartalmát be kellene tölteni a Folytatás fül megnyitásakor; a Mentések gomb a kártyán. Az üres állapot ajánlása (a legrövidebb, még nem kezdett beépített könyv „Kezdés” gombbal) kész.
 
