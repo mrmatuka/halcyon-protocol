@@ -2063,3 +2063,32 @@ button.book-cover {
   min-height: 0;
   padding: 0.3rem 0.6rem;
 }
+
+.comic-resume__scene {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border: 3px solid #100a12;
+  border-radius: 0.4rem;
+}
+
+.comic-resume__hero {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.comic-resume__portrait {
+  width: 1.8rem;
+  height: 1.8rem;
+  border: 2px solid #100a12;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.comic-resume__choice {
+  margin: 0;
+  font-size: 0.9rem;
+  font-style: italic;
+}

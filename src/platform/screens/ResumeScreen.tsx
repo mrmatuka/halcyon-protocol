@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import type { SlotId } from '../../persistence/saveRepository';
 import { slotLabel } from '../../ui/labels';
 import { ComicIcon } from '../../ui/components/ComicIcon';
@@ -7,12 +8,58 @@ import { BookArt } from '../BookArt';
 import { OfflineBook } from '../OfflineBook';
 import { PlatformHeading } from '../PlatformHeading';
 
+export type ResumeSave = {
+  slotId: SlotId;
+  nodeTitle: string;
+  savedAt: string;
+  heroName?: string;
+  hp?: number;
+  maxHp?: number;
+  scenes?: number;
+  nodeId?: string;
+  heroId?: string;
+  customPortrait?: string;
+  lastStep?: { choiceId: string; before: { nodeId: string } };
+};
+
+export type ResumePreview = { imageUrl?: string; imageAlt?: string; portraitUrl?: string; lastChoice?: string };
+
+function usePreview(
+  entry: CatalogEntry,
+  save: ResumeSave,
+  load: ResumeScreenProps['loadPreview'],
+  enabled: boolean,
+): ResumePreview | undefined {
+  const [preview, setPreview] = useState<ResumePreview>();
+  useEffect(() => {
+    if (!enabled || !load) return;
+    let current = true;
+    void load(entry, save).then((value) => current && setPreview(value)).catch(() => undefined);
+    return () => {
+      current = false;
+    };
+  }, [entry, save, load, enabled]);
+  return preview;
+}
+
+function ResumeCard({ entry, save, loadPreview, latest, children }: {
+  entry: CatalogEntry;
+  save: ResumeSave;
+  loadPreview: ResumeScreenProps['loadPreview'];
+  latest: boolean;
+  children: (preview: ResumePreview | undefined) => React.ReactNode;
+}) {
+  return <>{children(usePreview(entry, save, loadPreview, latest))}</>;
+}
+
 type ResumeScreenProps = {
   locale: Locale;
   ongoing: {
     entry: CatalogEntry;
-    save: { slotId: SlotId; nodeTitle: string; savedAt: string; heroName?: string; hp?: number; maxHp?: number; scenes?: number };
+    save: ResumeSave;
   }[];
+  /** Optional rich preview for the latest card (scene image, portrait, last choice). */
+  loadPreview?: (entry: CatalogEntry, save: ResumeSave) => Promise<ResumePreview | undefined>;
   busy: boolean;
   error: string;
   onHelp: () => void;
@@ -34,7 +81,7 @@ function relativeTime(iso: string, locale: string): string | undefined {
 }
 
 export function ResumeScreen(p: ResumeScreenProps) {
-  const { locale, ongoing, busy, error, onHelp, onContinue, onBrowse, suggestion, onStart } = p;
+  const { locale, ongoing, busy, error, onHelp, onContinue, onBrowse, suggestion, onStart, loadPreview } = p;
   const isHu = locale === 'hu';
   const resumeLabel = isHu ? 'Folytatás' : 'Continue';
   return (
@@ -52,19 +99,25 @@ export function ResumeScreen(p: ResumeScreenProps) {
             {ongoing.map(({ entry, save }, index) => {
               const title = localizedLabel(entry.manifest.title, locale);
               return (
+                <ResumeCard key={entry.version ?? entry.manifest.id} entry={entry} save={save} loadPreview={loadPreview} latest={index === 0}>
+                {(preview) => (
                 <article
                   className="comic-resume__cover"
                   data-latest={index === 0 ? '' : undefined}
-                  key={entry.version ?? entry.manifest.id}
                 >
                   {index === 0 && ongoing.length > 1 && (
                     <p className="comic-resume__badge">{isHu ? 'Legutóbbi' : 'Latest'}</p>
                   )}
-                  <BookArt entry={entry} title={title} />
+                  {preview?.imageUrl ? (
+                    <img className="comic-resume__scene" src={preview.imageUrl} alt={preview.imageAlt ?? ''} />
+                  ) : (
+                    <BookArt entry={entry} title={title} />
+                  )}
                   <div className="comic-resume__caption">
                     <h2>{title}</h2>
                     {save.heroName && (
                       <p className="comic-resume__hero">
+                        {preview?.portraitUrl && <img className="comic-resume__portrait" src={preview.portraitUrl} alt="" />}
                         {save.heroName}
                         {save.hp !== undefined && save.maxHp !== undefined && (
                           <>
@@ -84,6 +137,11 @@ export function ResumeScreen(p: ResumeScreenProps) {
                       {save.nodeTitle} · {slotLabel(save.slotId, locale)} ·{' '}
                       <time dateTime={save.savedAt}>{relativeTime(save.savedAt, locale)}</time>
                     </p>
+                    {preview?.lastChoice && (
+                      <p className="comic-resume__choice">
+                        {isHu ? 'Legutóbb:' : 'Last choice:'} {preview.lastChoice}
+                      </p>
+                    )}
                     <OfflineBook entry={entry} statusOnly />
                     <button
                       type="button"
@@ -97,6 +155,8 @@ export function ResumeScreen(p: ResumeScreenProps) {
                     </button>
                   </div>
                 </article>
+                )}
+                </ResumeCard>
               );
             })}
           </div>

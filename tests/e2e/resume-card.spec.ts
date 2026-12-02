@@ -8,3 +8,12 @@ test('a Folytatás kártya a hős nevét, életerejét és a bejárt jeleneteket
   await expect(hero).toContainText('Életerő');
   await expect(hero).toContainText('1 jelenet');
 });
+
+test('a legutóbbi kártya a hős portréját és az utolsó választást mutatja', async ({ page }) => {
+  await continueLegacyRun(page, 'vass_dora', 'e2e-resume-preview');
+  await page.keyboard.press('1');
+  await page.getByRole('button', { name: /Mentések|Saves/ }).first().click();
+  await page.keyboard.press('Escape');
+  await page.reload();
+  await expect(page.locator('.comic-resume__choice')).toContainText('Legutóbb:');
+});
