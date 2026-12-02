@@ -208,6 +208,8 @@ export function Platform() {
     if (!androidBuild) return;
 
     function handleBack() {
+      // A layer that is not a native <dialog> (the save dialog) handles the event itself.
+      if (document.querySelector('[data-android-back-layer]')) return;
       const dialogs = document.querySelectorAll<HTMLDialogElement>('dialog[open]');
       const dialog = dialogs[dialogs.length - 1];
       if (dialog) {

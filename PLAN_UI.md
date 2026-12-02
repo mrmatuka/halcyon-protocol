@@ -22,7 +22,7 @@ Rögzítve: 2026-12-02. Státusz: **elfogadva, megvalósításra vár.**
 
 | Fázis | Tartalom                                                                     | Kockázat | Javasolt PR-ek |
 | ----- | ---------------------------------------------------------------------------- | -------- | -------------- |
-| F1    | Hibajavítások (vissza gomb, mentéstörlés, kontraszt, mozgáscsökkentés)       | alacsony | 2–3            |
+| F1    | Hibajavítások (vissza gomb, mentéstörlés, kontraszt, mozgáscsökkentés) ✅    | alacsony | 2–3            |
 | F2    | Teljesítmény (képkeret, képtömörítés, lazy betöltés, `Platform.tsx` bontása) | közepes  | 3              |
 | F3    | Játékképernyő (HUD, próbacímke, kockapanel, mentések)                        | közepes  | 3              |
 | F4    | Polc, Folytatás, hősválasztás, befejezés, Napló                              | közepes  | 3–4            |
@@ -35,44 +35,30 @@ Sorrend: F1 → F2 → F3 → F4 → F5 → F6. Az F5 az F2.4 (`Platform.tsx` bo
 
 ## F1 – Hibajavítások
 
-### U1. Vissza gomb (Android és böngésző)
+### U1. Vissza gomb (Android és böngésző) – ✅ Android kész, böngészős réteg opcionális
 
-**Probléma:** a kód nem kezeli a böngészőelőzményeket, és az Android vissza gombot sem (`src/` alatt nincs `history`, `popstate` vagy `backButton`). Játék közben a vissza gomb kilépteti az appot, ahelyett hogy egy szinttel feljebb vinne.
+**Javítás (korrekció):** a terv korábbi változata tévesen azt állította, hogy a kód az Android vissza gombot egyáltalán nem kezeli. Valójában a `MainActivity.java` a `kalandpolc:android-back` JS-eseményt küldi, a `Platform.tsx` pedig kezeli (`dialog[open]`, `button[data-android-back]`). A valódi hiány csak a Mentések ablak volt, mert az nem natív `<dialog>`: vissza gombra a játék bezárult, az ablak nyitva maradt. Ezért `@capacitor/app` és külön history-réteg Androidra nem kell.
 
-**Megoldás:**
+**Kész (feat/ui-f1-fixes):**
 
-1. Kis navigációs réteg a `src/platform/navigation.ts`-ben: a képernyőváltások (`section`, megnyitott könyv, adatlap, Napló, Beállítások, modális ablakok) `history.pushState` bejegyzést kapnak, a `popstate` pedig visszaállítja az előző állapotot. Külső router nem kell.
-2. Androidon `@capacitor/app` → `App.addListener('backButton', …)`: ha van mit visszalépni, `history.back()`, különben a Kalandpolcon `App.minimizeApp()`, nem kilépés.
-3. Nyitott modális ablaknál (Mentések, Súgó, Napló) a vissza gomb először az ablakot zárja be.
+- ✅ `[data-android-back-layer]` jelölő a nem `<dialog>` rétegekre; a `Platform.tsx` ilyenkor nem lép vissza, a réteg maga kezeli.
+- ✅ A Mentések ablak a vissza eseményre előbb a törlés-megerősítést, aztán magát az ablakot zárja.
+- ✅ Android e2e (`tests/android-content/android-back.spec.ts`): jelenet → vissza → adatlap → vissza → polc; nyitott Mentések / megerősítés → vissza.
+- ✅ Súgó (HU+EN) frissítve.
 
-**Elfogadás:**
+**Nincs kész (opcionális):** böngészős / PWA `history.pushState` + `popstate` réteg (`src/platform/navigation.ts`). Natív Android appnál nem szükséges; csak akkor érdemes, ha lesz webes kiadás.
 
-- Jelenet → vissza → könyv adatlapja → vissza → Kalandpolc → vissza → az app a háttérbe kerül.
-- Nyitott Mentések ablak → vissza → az ablak bezárul, a játék marad.
-- Új e2e teszt (`tests/e2e/navigation.spec.ts`): `page.goBack()` a fenti sorrendben.
-- Androidon kézi teszt emulátorban.
+### U2. Mentés törlésének megerősítése – ✅ kész
 
-**Súgó:** új bekezdés az Alapok részbe: mit csinál a vissza gomb.
+A `SaveLoadModal.tsx` Törlés gombja inline megerősítést kér („Biztosan törlöd ezt a mentést?”, Mentés törlése / Mégse), a fókusz a Mégse gombra kerül, az Escape és az Android vissza előbb a megerősítést zárja. RTL-tesztek és Súgó (HU+EN) kész.
 
-### U2. Mentés törlésének megerősítése
+### U3. Kockadobás-sáv kontrasztja – ✅ kész
 
-**Probléma:** a `src/ui/components/SaveLoadModal.tsx` Törlés gombja (kb. 104–112. sor) azonnal töröl. A karaktertörlésnél van megerősítés (`ProfileLibrary.tsx`), itt nincs.
+A `.dice-banner` explicit `color: var(--text)` értéket kapott (mért kontraszt 1,69:1 volt). Új e2e teszt (`gameplay.spec.ts`, F9.5b) számolja a WCAG-kontrasztot, és legalább 4,5:1-et követel. Az ikon + szöveg a sikerhez/kudarchoz az U11 kockapanelben marad.
 
-**Megoldás:** a karaktertárral azonos minta. A Törlés után a slot helyén inline kérdés jelenik meg: „Törlöd a(z) N. mentést?”, Mégse / Törlés gombbal `[D8]`. A fókusz a Mégse gombra kerül.
+### U4. Mozgáscsökkentés – ✅ kész
 
-**Elfogadás:** RTL-teszt: első kattintásra `onDelete` nem hívódik meg, megerősítés után igen. Az Escape billentyű a megerősítést vonja vissza, az ablakot nem zárja be.
-
-### U3. Kockadobás-sáv kontrasztja
-
-**Probléma:** a comic témában a `.dice-banner` címsora (`Reflex-próba: Siker`) sötét tintaszínt örököl a `--surface-elevated` (#543354) háttéren. A kontraszt kb. 1,7:1, a WCAG AA-hoz 4,5:1 kell.
-
-**Megoldás:** gyors javításként a `comic.css`-ben a `.comic-platform .dice-banner` kapjon explicit `color: var(--text)` értéket, a siker és a kudarc pedig ikont és szöveget is (ne csak színt). Végleges megoldás az U11 kockapanel.
-
-**Elfogadás:** automatikus kontrasztellenőrzés (axe) a Playwright-tesztben a dobás utáni jelenetre.
-
-### U4. Mozgáscsökkentés
-
-A `comic.css`-ben nincs `prefers-reduced-motion` szabály. Kell egy globális blokk, ami az átmeneteket és a később érkező kockaanimációt kikapcsolja vagy statikus állapotra cseréli. Ez az U11 előfeltétele.
+Globális `@media (prefers-reduced-motion: reduce)` blokk a `styles.css` végén (animáció és átmenet gyakorlatilag kikapcsolva, görgetés azonnali). Az U11 előfeltétele teljesült.
 
 ---
 

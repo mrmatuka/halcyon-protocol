@@ -338,6 +338,7 @@ input {
   margin-bottom: 1rem;
   border: 1px solid var(--border);
   background: var(--surface-elevated);
+  color: var(--text);
 }
 
 .dice-banner--success {
@@ -555,6 +556,22 @@ input {
   gap: 0.4rem;
 }
 
+.slot-item__confirm {
+  flex: 1 1 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  border-top: 1px dashed var(--border);
+  padding-top: 0.6rem;
+}
+
+.slot-item__confirm p {
+  flex: 1 1 100%;
+  margin: 0;
+  font-weight: 600;
+}
+
 @media (max-width: 560px) {
   .app-shell {
     padding-inline: 1rem;
@@ -602,5 +619,16 @@ input {
     flex: 1 1 100%;
     flex-wrap: wrap;
     gap: 0.3rem 0.6rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

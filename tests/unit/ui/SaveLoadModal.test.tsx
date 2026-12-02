@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { SaveLoadModal } from '../../../src/ui/components/SaveLoadModal';
 import type { SaveSlotSummary } from '../../../src/persistence/saveRepository';
@@ -51,10 +51,75 @@ describe('F5.7 – SaveLoadModal', () => {
     await user.click(screen.getByRole('button', { name: /Mentés.*1\. mentés/i }));
     expect(onSave).toHaveBeenCalledWith('slot1');
 
-    await user.click(screen.getByRole('button', { name: /Törlés.*2\. mentés/i }));
-    expect(onDelete).toHaveBeenCalledWith('slot2');
+    await user.click(screen.getByRole('button', { name: /Törlés:.*2\. mentés/i }));
+    expect(onDelete).not.toHaveBeenCalled();
+    await user.click(screen.getByRole('button', { name: /Mentés törlése:.*2\. mentés/i }));
+    expect(onDelete).toHaveBeenCalledExactlyOnceWith('slot2');
 
     await user.keyboard('{Escape}');
     expect(onClose).toHaveBeenCalledTimes(1);
+  });
+
+  it('a törlés megerősítést kér, a Mégse és az Escape pedig csak a megerősítést zárja', async () => {
+    const user = userEvent.setup();
+    const onDelete = vi.fn();
+    const onClose = vi.fn();
+
+    render(
+      <SaveLoadModal
+        slots={slots}
+        canSave={true}
+        message={null}
+        onSave={vi.fn()}
+        onLoad={vi.fn()}
+        onDelete={onDelete}
+        onClose={onClose}
+      />,
+    );
+
+    await user.click(screen.getByRole('button', { name: /Törlés:.*Automentés/i }));
+    expect(screen.getByText('Biztosan törlöd ezt a mentést?')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Mégse' })).toHaveFocus();
+
+    await user.click(screen.getByRole('button', { name: 'Mégse' }));
+    expect(screen.queryByText('Biztosan törlöd ezt a mentést?')).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: /Törlés:.*Automentés/i }));
+    await user.keyboard('{Escape}');
+    expect(screen.queryByText('Biztosan törlöd ezt a mentést?')).not.toBeInTheDocument();
+    expect(onClose).not.toHaveBeenCalled();
+    expect(onDelete).not.toHaveBeenCalled();
+
+    await user.keyboard('{Escape}');
+    expect(onClose).toHaveBeenCalledTimes(1);
+  });
+
+  it('az Android vissza gomb előbb a törlés megerősítését, majd az ablakot zárja', async () => {
+    const user = userEvent.setup();
+    const onDelete = vi.fn();
+    const onClose = vi.fn();
+
+    render(
+      <SaveLoadModal
+        slots={slots}
+        canSave={true}
+        message={null}
+        onSave={vi.fn()}
+        onLoad={vi.fn()}
+        onDelete={onDelete}
+        onClose={onClose}
+      />,
+    );
+
+    await user.click(screen.getByRole('button', { name: /Törlés:.*Automentés/i }));
+    expect(screen.getByText('Biztosan törlöd ezt a mentést?')).toBeInTheDocument();
+
+    fireEvent(window, new Event('kalandpolc:android-back'));
+    expect(screen.queryByText('Biztosan törlöd ezt a mentést?')).not.toBeInTheDocument();
+    expect(onClose).not.toHaveBeenCalled();
+
+    fireEvent(window, new Event('kalandpolc:android-back'));
+    expect(onClose).toHaveBeenCalledTimes(1);
+    expect(onDelete).not.toHaveBeenCalled();
   });
 });
