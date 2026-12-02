@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
+import { gzipSync } from 'node:zlib';
 
 const [expectedBase] = process.argv.slice(2);
 assert.match(expectedBase, /^\/(?:[^/]+\/)?$/);
@@ -18,3 +19,6 @@ for (const name of ['manifest.webmanifest', 'manifest.en.webmanifest']) {
   assert.equal(new URL(manifest.scope, base).href, base.href);
 }
 await readFile('dist/offline-worker.js');
+// Size guard: lazy screens keep the entry bundle small (was 161 KB gzip before code splitting).
+const entryGzip = gzipSync(await readFile('dist/' + entry.file)).length;
+assert.ok(entryGzip < 130 * 1024, 'Entry bundle too large: ' + Math.round(entryGzip / 1024) + ' KB gzip');

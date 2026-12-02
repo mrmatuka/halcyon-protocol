@@ -1,8 +1,6 @@
 import { androidBuild } from './environment';
-import { AndroidUpdates } from './AndroidUpdates';
 import { playerStorage } from '../persistence/playerStorage';
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
-import { BackupPanel } from './BackupPanel';
+import { lazy, Suspense, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { BookArt } from './BookArt';
 import { BookDetails } from './BookDetails';
 import { Bookshelf } from './Bookshelf';
@@ -10,9 +8,7 @@ import { readShelfLayout, shelfLayoutKey } from './shelfLayouts';
 import { OfflineBook } from './OfflineBook';
 import { App } from '../ui/App';
 import { ComicIcon } from '../ui/components/ComicIcon';
-import { ProfileLibrary } from './ProfileLibrary';
 import { PlatformHeading } from './PlatformHeading';
-import { SettingsPage } from './SettingsPage';
 import { readReadingSize, readReadingStyle, readStartupView } from './settingsPreferences';
 import {
   adaptProfile,
@@ -28,8 +24,6 @@ import { readAndroidBookCatalog, releasedBooks, remoteBooks } from './remoteBook
 import { bookEngineVersion, type BookCatalog } from './bookRelease';
 import { archiveBundledBook, archivedBookEntry, remoteEditionOfBundledBook } from './bundledBooks';
 import { remoteBookStorage, type ArchivedBook } from './remoteBookStorage';
-import { AdventureEditor } from './AdventureEditor';
-import { HelpGuide } from './HelpGuide';
 import { WelcomeDialog } from './WelcomeDialog';
 import { brandName } from './brand';
 import { Language } from './language';
@@ -39,6 +33,13 @@ import authoringGuide from '../../docs/adventure-authoring.md?url';
 import comicShore from './comic-shore.webp';
 import './platform.css';
 import './comic.css';
+
+const AndroidUpdates = lazy(() => import('./AndroidUpdates').then((m) => ({ default: m.AndroidUpdates })));
+const BackupPanel = lazy(() => import('./BackupPanel').then((m) => ({ default: m.BackupPanel })));
+const ProfileLibrary = lazy(() => import('./ProfileLibrary').then((m) => ({ default: m.ProfileLibrary })));
+const SettingsPage = lazy(() => import('./SettingsPage').then((m) => ({ default: m.SettingsPage })));
+const AdventureEditor = lazy(() => import('./AdventureEditor').then((m) => ({ default: m.AdventureEditor })));
+const HelpGuide = lazy(() => import('./HelpGuide').then((m) => ({ default: m.HelpGuide })));
 
 const builtIn = builtInCatalog();
 const catalogUrl = import.meta.env.VITE_BOOK_CATALOG_URL as string | undefined;
@@ -423,31 +424,33 @@ export function Platform() {
         {section === undefined && (
           <p className="app-shell" role="status">{isHu ? 'Kalandpolc betöltése…' : 'Loading Adventure Shelf…'}</p>
         )}
-        <SettingsPage
-          visible={settingsOpen}
-          startupView={startupView}
-          onStartupView={setStartupView}
-          shelfLayout={shelfLayout}
-          onShelfLayout={setShelfLayout}
-          shelfLayoutPickerOpen={shelfLayoutPickerOpen}
-          onOpenShelfLayout={() => setShelfLayoutPickerOpen(true)}
-          onCloseShelfLayout={() => setShelfLayoutPickerOpen(false)}
-          onLocale={setLocale}
-          readingStyle={readingStyle}
-          onReadingStyle={setReadingStyle}
-          readingSize={readingSize}
-          onReadingSize={setReadingSize}
-          onCharacters={() => navigate('characters')}
-          onStudio={() => navigate('studio')}
-          onReturn={adventure || bookDetails ? closeSettings : undefined}
-          returningToBook={!!bookDetails}
-          onHelp={showHelp}
-          backup={<BackupPanel ids={adventures.map(({ manifest }) => manifest.id)} onRestore={(profiles) => {
-            setLibrary(profiles);
-            setBackupRevision((revision) => revision + 1);
-          }} />}
-          updates={<AndroidUpdates visible={settingsOpen} preserveSaves={preserveBundledSaves} />}
-        />
+        <Suspense fallback={null}>
+          <SettingsPage
+            visible={settingsOpen}
+            startupView={startupView}
+            onStartupView={setStartupView}
+            shelfLayout={shelfLayout}
+            onShelfLayout={setShelfLayout}
+            shelfLayoutPickerOpen={shelfLayoutPickerOpen}
+            onOpenShelfLayout={() => setShelfLayoutPickerOpen(true)}
+            onCloseShelfLayout={() => setShelfLayoutPickerOpen(false)}
+            onLocale={setLocale}
+            readingStyle={readingStyle}
+            onReadingStyle={setReadingStyle}
+            readingSize={readingSize}
+            onReadingSize={setReadingSize}
+            onCharacters={() => navigate('characters')}
+            onStudio={() => navigate('studio')}
+            onReturn={adventure || bookDetails ? closeSettings : undefined}
+            returningToBook={!!bookDetails}
+            onHelp={showHelp}
+            backup={<BackupPanel ids={adventures.map(({ manifest }) => manifest.id)} onRestore={(profiles) => {
+              setLibrary(profiles);
+              setBackupRevision((revision) => revision + 1);
+            }} />}
+            updates={<AndroidUpdates visible={settingsOpen} preserveSaves={preserveBundledSaves} />}
+          />
+        </Suspense>
         {welcomeOpen && (
           <WelcomeDialog
             onClose={() => setWelcomeOpen(false)}
@@ -458,7 +461,9 @@ export function Platform() {
           />
         )}
         {helpView && (
-          <HelpGuide showInstallation={helpView === 'install'} onClose={() => setHelpView(undefined)} />
+          <Suspense fallback={null}>
+            <HelpGuide showInstallation={helpView === 'install'} onClose={() => setHelpView(undefined)} />
+          </Suspense>
         )}
         {temporaryStorage && (
           <p role="status" className="app-shell player-storage-notice">
@@ -503,24 +508,28 @@ export function Platform() {
             />
           )}
           {!adventure && !androidBuild && section === 'studio' && editing && (
-            <AdventureEditor
-              key={editing === 'new' ? 'new' : editing.adventure.manifest.id}
-              adventure={editing === 'new' ? undefined : editing.adventure}
-              isBuiltIn={editing !== 'new' && editing.builtIn}
-              onSave={storeAdventure}
-              onClose={() => setEditing(undefined)}
-            />
+            <Suspense fallback={null}>
+              <AdventureEditor
+                key={editing === 'new' ? 'new' : editing.adventure.manifest.id}
+                adventure={editing === 'new' ? undefined : editing.adventure}
+                isBuiltIn={editing !== 'new' && editing.builtIn}
+                onSave={storeAdventure}
+                onClose={() => setEditing(undefined)}
+              />
+            </Suspense>
           )}
           {!adventure && section === 'characters' && (
             <div className="comic-library-journal">
-              <ProfileLibrary
-                library={library}
-                adventures={adventures}
-                onChange={(next) => {
-                  writeProfiles(next);
-                  setLibrary(next);
-                }}
-              />
+              <Suspense fallback={null}>
+                <ProfileLibrary
+                  library={library}
+                  adventures={adventures}
+                  onChange={(next) => {
+                    writeProfiles(next);
+                    setLibrary(next);
+                  }}
+                />
+              </Suspense>
             </div>
           )}
           {!adventure && section === 'resume' && (

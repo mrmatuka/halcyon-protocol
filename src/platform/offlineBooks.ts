@@ -1,6 +1,6 @@
 import type { CatalogEntry } from './catalog';
 
-type Asset = { file: string; src?: string; imports?: string[]; css?: string[]; assets?: string[] };
+type Asset = { file: string; src?: string; imports?: string[]; dynamicImports?: string[]; css?: string[]; assets?: string[] };
 const prefix = 'kalandpolc-book:';
 const cacheName = (id: string) => prefix + id;
 
@@ -41,6 +41,10 @@ export async function downloadOfflineBook(entry: CatalogEntry) {
     chunk.css?.forEach(add);
     chunk.assets?.filter((path) => !/\.(png|jpe?g|webp)$/i.test(path)).forEach(add);
     chunk.imports?.forEach(visit);
+    // Lazy app screens (Settings, Help, Editor, ...) must work offline too.
+    if (key === 'index.html') {
+      chunk.dynamicImports?.filter((child) => manifest[child]?.src?.startsWith('src/')).forEach(visit);
+    }
   }
   Object.entries(manifest).forEach(([key, asset]) => {
     const source = asset.src ?? key;
