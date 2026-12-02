@@ -1,4 +1,5 @@
 import type { SlotId } from '../../persistence/saveRepository';
+import { slotLabel } from '../../ui/labels';
 import { ComicIcon } from '../../ui/components/ComicIcon';
 import { localizedLabel, type Locale } from '../adventure';
 import type { CatalogEntry } from '../catalog';
@@ -8,13 +9,24 @@ import { PlatformHeading } from '../PlatformHeading';
 
 type ResumeScreenProps = {
   locale: Locale;
-  ongoing: { entry: CatalogEntry; save: { slotId: SlotId } }[];
+  ongoing: { entry: CatalogEntry; save: { slotId: SlotId; nodeTitle: string; savedAt: string } }[];
   busy: boolean;
   error: string;
   onHelp: () => void;
   onContinue: (entry: CatalogEntry, slot: SlotId) => void;
   onBrowse: () => void;
 };
+
+function relativeTime(iso: string, locale: string): string | undefined {
+  const then = new Date(iso).getTime();
+  if (Number.isNaN(then)) return undefined;
+  const seconds = Math.round((then - Date.now()) / 1000);
+  const formatter = new Intl.RelativeTimeFormat(locale, { numeric: 'auto' });
+  for (const [unit, size] of [['day', 86400], ['hour', 3600], ['minute', 60]] as const) {
+    if (Math.abs(seconds) >= size) return formatter.format(Math.round(seconds / size), unit);
+  }
+  return formatter.format(0, 'minute');
+}
 
 export function ResumeScreen(p: ResumeScreenProps) {
   const { locale, ongoing, busy, error, onHelp, onContinue, onBrowse } = p;
@@ -39,6 +51,10 @@ export function ResumeScreen(p: ResumeScreenProps) {
                   <BookArt entry={entry} title={title} />
                   <div className="comic-resume__caption">
                     <h2>{title}</h2>
+                    <p className="comic-resume__last">
+                      {save.nodeTitle} · {slotLabel(save.slotId, locale)} ·{' '}
+                      <time dateTime={save.savedAt}>{relativeTime(save.savedAt, locale)}</time>
+                    </p>
                     <OfflineBook entry={entry} statusOnly />
                     <button
                       type="button"

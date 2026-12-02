@@ -321,11 +321,17 @@ export function Platform() {
               key={key}
               type="button"
               aria-current={!settingsOpen && section === key ? 'page' : undefined}
+              aria-describedby={key === 'resume' && ongoing.length > 0 ? 'resume-count' : undefined}
               disabled={busy}
               onClick={() => navigate(key)}
             >
               <ComicIcon name={icon} />
               <span>{label}</span>
+              {key === 'resume' && ongoing.length > 0 && (
+                <span className="platform-nav__badge" aria-hidden="true">
+                  {ongoing.length}
+                </span>
+              )}
             </button>
           ))}
           <button
@@ -338,6 +344,13 @@ export function Platform() {
             <span>{settingsLabel}</span>
           </button>
         </nav>
+        {ongoing.length > 0 && (
+          <span id="resume-count" className="visually-hidden">
+            {isHu
+              ? `${ongoing.length} félbehagyott kaland`
+              : `${ongoing.length} adventure${ongoing.length === 1 ? '' : 's'} in progress`}
+          </span>
+        )}
         {section === undefined && (
           <p className="app-shell" role="status">{isHu ? 'Kalandpolc betöltése…' : 'Loading Adventure Shelf…'}</p>
         )}

@@ -57,6 +57,7 @@
 }
 
 .comic-platform .platform-nav button {
+  position: relative;
   display: grid;
   place-content: center;
   justify-items: center;
@@ -1739,4 +1740,33 @@ button.book-cover {
 
 .comic-platform .choice-odds {
   color: var(--comic-ink);
+}
+
+.platform-nav__badge {
+  position: absolute;
+  top: 0.2rem;
+  left: calc(50% + 0.5rem);
+  display: grid;
+  min-width: 1.2rem;
+  height: 1.2rem;
+  padding: 0 0.3rem;
+  place-items: center;
+  border-radius: 999px;
+  background: #ff9a3c;
+  color: #1c0f1e;
+  font: 800 0.75rem var(--comic-font);
+}
+
+.comic-resume__last {
+  margin: 0.1rem 0 0.4rem;
+  font-size: 0.85rem;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }

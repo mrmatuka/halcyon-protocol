@@ -183,7 +183,9 @@ A bal felső sarokba csak egy címke kerül: „Új” (még nem nyitott könyv)
 
 **Súgó:** a `helpContent.ts` 128. sor körüli bekezdését át kell írni („a borító jobb felső sarkában lévő letöltés ikon” → „a borító alján a Letölthető sáv”).
 
-### U14. Folytatás fül `[D5]` és jelvény `[D3]`
+### U14. Folytatás fül `[D5]` és jelvény `[D3]` – ⏳ részben kész
+
+> Kész: a Folytatás ikonon a félbehagyott kalandok száma (képernyőolvasónak rejtett szám + leírás), a kártyákon „jelenet · mentéstípus · relatív idő” sor; Súgó (HU+EN). Nincs kész: a nagy felső „legutóbbi” kártya (jelenetkép, hős portré és életerő, „Legutóbb:” választás, haladás, Mentések gomb), a kisebb sorok a többi kalandnak és az üres állapot ajánlása.
 
 - Az alsó menü Folytatás ikonján egy szám mutatja, hány félbehagyott kaland van (0-nál nincs jelvény).
 - A Folytatás fül felső kártyája a legutóbbi kaland: az aktuális jelenet képe és címe, a mentés relatív ideje és típusa, a hős portréja, neve és életereje, egy „Legutóbb:” sor az utolsó választás szövegével (`state.route.nodeIds` utolsó két eleméből és a választás szövegéből), haladás (jelenetek, befejezések), valamint **Folytatom** és **Mentések** gomb. Az „Offline elérhető” jelzés megmarad.
