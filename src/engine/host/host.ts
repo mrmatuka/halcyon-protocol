@@ -58,7 +58,7 @@ export function startBook(book: Book, core: CoreState, seed: number | string): H
         chapterId: book.start,
         chapters: { [book.start]: { engine: engine.id, v: engine.version, state: entered.state } },
         visited: [],
-        endingId: null,
+        endingId: engine.endingOf?.(chapter.def, entered.state) ?? null,
         route: { segments: [{ chapterId: book.start, ids: [routeId] }], partial: false },
       },
     },
@@ -156,6 +156,7 @@ export function dispatchHostAction(
     chapters[chapterId] = { engine: nextEngine.id, v: nextEngine.version, state: entered.state };
     target = `chapter:${exit.chapterId}${exit.entry ? `#${exit.entry}` : ''}`;
     route = appendRoute(route, chapterId, nextEngine.routeId(entered.state));
+    endingId = nextEngine.endingOf?.(next.def, entered.state) ?? null;
   } else {
     route = appendRoute(route, chapterId, engine.routeId(step.state));
     if (exit?.kind === 'ending') endingId = exit.endingId;

@@ -53,9 +53,7 @@ test('mobilon elérhető a mentés, a karakter kalandonként vagy alapértelmeze
   await expect(page.getByText('Dóra', { exact: true })).toBeVisible();
 });
 
-test('a karaktertár haladó szerkesztője megtartja a kiosztott pontokat', async ({
-  page,
-}) => {
+test('a karaktertár haladó szerkesztője megtartja a kiosztott pontokat', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 780 });
   await openKalandpolc(page);
   await openCharacterCreator(page);
@@ -71,7 +69,9 @@ test('a karaktertár haladó szerkesztője megtartja a kiosztott pontokat', asyn
   const resolve = page.getByRole('spinbutton', { name: /^Elszántság/ });
   await knowledge.fill('3');
   await resolve.fill('1');
-  await page.getByRole('combobox', { name: 'Egyéni adottság', exact: true }).selectOption('curious');
+  await page
+    .getByRole('combobox', { name: 'Egyéni adottság', exact: true })
+    .selectOption('curious');
   await expect(knowledge).toHaveValue('3');
   await expect(resolve).toHaveValue('1');
   await page.getByRole('combobox', { name: 'Kaszt', exact: true }).selectOption('scholar');
@@ -128,7 +128,9 @@ test('saját hős, angol nyelvváltás, nehézség és független automentések'
 
   await page.reload();
   await page.getByRole('button', { name: 'Adventure Shelf', exact: true }).click();
-  await expect(card('Silent Signal').getByRole('button', { name: 'Continue', exact: true })).toHaveCount(0);
+  await expect(
+    card('Silent Signal').getByRole('button', { name: 'Continue', exact: true }),
+  ).toHaveCount(0);
   await card('Silent Signal').getByRole('button', { name: 'Open adventure' }).click();
   await page.getByRole('main').getByRole('button', { name: 'Continue', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Main Airlock' })).toBeVisible();
@@ -293,11 +295,15 @@ test('üres kezdőállapot, elkülönülő böngészőprofilok és menthető sze
   try {
     const newcomer = await another.newPage();
     await openKalandpolc(newcomer);
-    await expect(newcomer.getByRole('navigation').getByRole('button', { name: 'Kalandpolc' })).toHaveAttribute('aria-current', 'page');
+    await expect(
+      newcomer.getByRole('navigation').getByRole('button', { name: 'Kalandpolc' }),
+    ).toHaveAttribute('aria-current', 'page');
     await newcomer.getByRole('button', { name: 'Kalandpolc', exact: true }).click();
     await expect(newcomer.getByRole('heading', { name: 'Kalandpolc' })).toBeVisible();
     await expect(newcomer.getByRole('heading', { name: 'Csendes Jel' })).toBeVisible();
-    await expect(newcomer.getByRole('article').getByRole('button', { name: 'Folytatás', exact: true })).toHaveCount(0);
+    await expect(
+      newcomer.getByRole('article').getByRole('button', { name: 'Folytatás', exact: true }),
+    ).toHaveCount(0);
     await newcomer.getByRole('button', { name: 'Beállítások', exact: true }).click();
     await newcomer.getByRole('button', { name: 'Karakterek', exact: true }).click();
     await expect(newcomer.getByRole('heading', { name: 'Csak az enyém' })).toHaveCount(0);
@@ -383,8 +389,10 @@ test('a mobil polc és olvasó elfér, a karakterlap nyitható, és az arculat n
   expect(cardLayouts[0].top).toBe(cardLayouts[1].top);
   expect(new Set(cardLayouts.map(({ width }) => width)).size).toBe(1);
   expect(new Set(cardLayouts.map(({ coverHeight }) => coverHeight)).size).toBe(1);
-  expect(cardLayouts[2].top - (cardLayouts[0].top + Math.max(cardLayouts[0].height, cardLayouts[1].height)))
-    .toBeLessThan(12);
+  expect(
+    cardLayouts[2].top -
+      (cardLayouts[0].top + Math.max(cardLayouts[0].height, cardLayouts[1].height)),
+  ).toBeLessThan(12);
   expect(cardLayouts.every(({ titleTop, coverBottom }) => titleTop > coverBottom)).toBe(true);
   await expect(books.getByText('További lehetőségek', { exact: true })).toHaveCount(0);
   await expect(books.getByRole('button', { name: 'Beleolvasás', exact: true })).toHaveCount(0);
@@ -409,12 +417,19 @@ test('a mobil polc és olvasó elfér, a karakterlap nyitható, és az arculat n
 
   const manifest = page.locator('link[rel="manifest"]');
   const huManifestPath = (await manifest.getAttribute('href'))!;
-  const enManifestPath = huManifestPath.replace(/manifest\.webmanifest$/, 'manifest.en.webmanifest');
+  const enManifestPath = huManifestPath.replace(
+    /manifest\.webmanifest$/,
+    'manifest.en.webmanifest',
+  );
   await page.getByRole('button', { name: 'Beállítások', exact: true }).click();
   await page.getByLabel('Nyelv').selectOption('en');
   await page.getByRole('button', { name: 'Adventure Shelf', exact: true }).click();
   const englishNav = page.getByRole('navigation', { name: 'Main navigation' });
-  await expect(englishNav.getByRole('button')).toHaveText(['Adventure Shelf', 'Continue', 'Settings']);
+  await expect(englishNav.getByRole('button')).toHaveText([
+    'Adventure Shelf',
+    'Continue',
+    'Settings',
+  ]);
   await expect(page).toHaveTitle('Adventure Shelf');
   await expect(page.locator('meta[name="application-name"]')).toHaveAttribute(
     'content',

@@ -15,9 +15,10 @@ it('times out a catalog request on WebViews without AbortSignal.timeout', async 
   try {
     const storage = { read: vi.fn(), write: vi.fn() };
     const request = vi.fn<typeof fetch>(
-      (_, options) => new Promise((_, reject) => {
-        options?.signal?.addEventListener('abort', () => reject(new Error('Request aborted')));
-      }),
+      (_, options) =>
+        new Promise((_, reject) => {
+          options?.signal?.addEventListener('abort', () => reject(new Error('Request aborted')));
+        }),
     );
     const books = remoteBooks('https://example.test/books/', storage, request);
     await Promise.all([

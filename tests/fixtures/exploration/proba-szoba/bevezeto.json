@@ -1,0 +1,39 @@
+{
+  "startNodeId": "bejarat",
+  "deathEndingId": "idovege",
+  "nodes": [
+    {
+      "kind": "scene",
+      "id": "bejarat",
+      "title": "Bejárat",
+      "text": "Belépsz az elhagyott házba.",
+      "choices": [
+        {
+          "id": "beljebb",
+          "text": "Beljebb lépsz",
+          "target": "bevagodik"
+        }
+      ]
+    },
+    {
+      "kind": "scene",
+      "id": "bevagodik",
+      "title": "Becsapódik az ajtó",
+      "text": "Az ajtó becsapódik mögötted.",
+      "choices": [
+        {
+          "id": "szobaba",
+          "text": "A dolgozószobába mész",
+          "target": "chapter:szoba#dolgozoszoba"
+        }
+      ]
+    },
+    {
+      "kind": "ending",
+      "id": "idovege",
+      "title": "Éjfél",
+      "text": "Lejárt az idő.",
+      "endingType": "death"
+    }
+  ]
+}

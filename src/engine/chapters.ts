@@ -32,6 +32,8 @@ const uniqueIds = (items: readonly { id: string }[]) =>
 export const chaptersFileSchema = z
   .strictObject({
     start: idSchema,
+    /** Könyvszintű halál-befejezés (karakter modullal); a story fejezetek `deathEndingId`-jától független. */
+    deathEndingId: idSchema.optional(),
     chapters: z.array(chapterSchema).min(1),
     counters: z.array(counterDeclarationSchema).optional(),
     flags: z.array(flagDeclarationSchema).optional(),
@@ -62,6 +64,7 @@ export type ChaptersFile = z.input<typeof chaptersFileSchema>;
 
 export interface NormalizedChapters {
   start: string;
+  deathEndingId?: string;
   chapters: ChapterDeclaration[];
   counters: z.output<typeof counterDeclarationSchema>[];
   flags: z.output<typeof flagDeclarationSchema>[];
@@ -86,6 +89,7 @@ export function normalizeChapters(raw: unknown): NormalizedChapters {
   const file = chaptersFileSchema.parse(raw);
   return {
     start: file.start,
+    ...(file.deathEndingId ? { deathEndingId: file.deathEndingId } : {}),
     chapters: file.chapters,
     counters: file.counters ?? [],
     flags: file.flags ?? [],

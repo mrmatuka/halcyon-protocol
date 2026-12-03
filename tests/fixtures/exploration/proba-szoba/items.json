@@ -1,0 +1,32 @@
+[
+  {
+    "id": "rezkulcs",
+    "name": "Rézkulcs",
+    "description": "Kicsi rézkulcs."
+  },
+  {
+    "id": "zseblampa",
+    "name": "Zseblámpa",
+    "description": "Üres zseblámpa."
+  },
+  {
+    "id": "elem",
+    "name": "Elem",
+    "description": "Egy elem."
+  },
+  {
+    "id": "zseblampa_mukodo",
+    "name": "Működő zseblámpa",
+    "description": "Világít."
+  },
+  {
+    "id": "level",
+    "name": "Levél",
+    "description": "Az a szám nyitja, amelyet a ház a homlokzatán visel."
+  },
+  {
+    "id": "kijarat_kulcs",
+    "name": "Kijárati kulcs",
+    "description": "Nehéz vaskulcs."
+  }
+]

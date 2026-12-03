@@ -1,0 +1,26 @@
+[
+  {
+    "id": "proba_hos",
+    "name": "Próba Hős",
+    "role": "Teszt",
+    "description": "Próbahős.",
+    "stats": {
+      "kitartas": 7,
+      "reflex": 7,
+      "technika": 7,
+      "szerencse": 7,
+      "eletero": 5
+    },
+    "card": {
+      "id": "proba_kartya",
+      "name": "Újradobás",
+      "description": "Egy Kitartás-próba újradobható.",
+      "options": [
+        {
+          "type": "reroll",
+          "stats": ["kitartas"]
+        }
+      ]
+    }
+  }
+]

@@ -1,5 +1,9 @@
 import { describe, expect, test } from 'vitest';
-import { createInitialState, getAvailableChoices, getLockedChoices } from '../../src/engine/story/engine';
+import {
+  createInitialState,
+  getAvailableChoices,
+  getLockedChoices,
+} from '../../src/engine/story/engine';
 import { describeCondition } from '../../src/ui/lockedChoices';
 import { sampleHeroes, sampleItems, sampleStory } from '../fixtures/sampleContent';
 
@@ -16,9 +20,17 @@ describe('zárolt választások', () => {
 
   test('a leírás a tárgy nevét és a tulajdonság-küszöböt mondja ki, spoiler nélkül a jelzőknél', () => {
     const ctx = { heroes: sampleHeroes, items: sampleItems, locale: 'hu' as const };
-    expect(describeCondition({ type: 'hasItem', itemId: 'kartya' }, ctx)).toBe('Kell hozzá: Parancsnoki kártya');
-    expect(describeCondition({ type: 'statAtLeast', stat: 'technika', value: 9 }, ctx)).toContain('legalább 9');
-    expect(describeCondition({ type: 'flag', flag: 'titok' }, ctx)).toBe('Egy korábbi döntés kell hozzá');
-    expect(describeCondition({ type: 'hero', heroId: 'dora' }, { ...ctx, locale: 'en' })).toBe('Only for Vass Dóra');
+    expect(describeCondition({ type: 'hasItem', itemId: 'kartya' }, ctx)).toBe(
+      'Kell hozzá: Parancsnoki kártya',
+    );
+    expect(describeCondition({ type: 'statAtLeast', stat: 'technika', value: 9 }, ctx)).toContain(
+      'legalább 9',
+    );
+    expect(describeCondition({ type: 'flag', flag: 'titok' }, ctx)).toBe(
+      'Egy korábbi döntés kell hozzá',
+    );
+    expect(describeCondition({ type: 'hero', heroId: 'dora' }, { ...ctx, locale: 'en' })).toBe(
+      'Only for Vass Dóra',
+    );
   });
 });

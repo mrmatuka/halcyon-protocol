@@ -1,6 +1,8 @@
 import { test, expect } from '@playwright/test';
 
-test('az üdvözlő csak első megnyitáskor jelenik meg, és megnyitja a PWA-súgót', async ({ page }) => {
+test('az üdvözlő csak első megnyitáskor jelenik meg, és megnyitja a PWA-súgót', async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 320, height: 630 });
   await page.goto('/');
   const welcome = page.getByRole('dialog', { name: 'Üdv a Kalandpolcon!' });
@@ -10,7 +12,9 @@ test('az üdvözlő csak első megnyitáskor jelenik meg, és megnyitja a PWA-s�
   await expect(welcome).toHaveCount(0);
 
   const help = page.getByRole('dialog', { name: 'Súgó' });
-  const installation = help.locator('details').filter({ hasText: 'Telepítés alkalmazásként (PWA)' });
+  const installation = help
+    .locator('details')
+    .filter({ hasText: 'Telepítés alkalmazásként (PWA)' });
   await expect(installation).toHaveAttribute('open', '');
   await expect(installation.getByText('Android', { exact: true })).toBeVisible();
   await expect(installation.getByText('iPhone és iPad', { exact: true })).toBeVisible();
