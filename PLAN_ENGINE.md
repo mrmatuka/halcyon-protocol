@@ -193,7 +193,7 @@ Sorrend: E0 → E1 → E2 → E3 → (E4 ∥ E6 eleje) → E5 → E6 → E7 → 
 
 ### E2 – Könyv- és állapotmodell v2
 
-- [ ] **E2.1** Manifest: `clock` (óramodul) és `characterMode: "none"`; `chapters.json` (opcionális) a fejezetekkel. Az `engines` lista **nem** kerül be a manifestbe: a motorkészletet a fejezetek `engine` mezője és a `minEngineVersion` adja ([docs/engine-architecture.md](docs/engine-architecture.md) 7. pont). A `chapters.json` nélküli könyv egyfejezetes könyvvé normalizálódik.
+- [x] **E2.1** (séma és normalizáló kész: `src/engine/chapters.ts`; a betöltő bekötése a `chapters.json` fájlolvasással az E3-ban, amikor a gazda használja) Manifest: `clock` (óramodul) és `characterMode: "none"`; `chapters.json` (opcionális) a fejezetekkel. Az `engines` lista **nem** kerül be a manifestbe: a motorkészletet a fejezetek `engine` mezője és a `minEngineVersion` adja ([docs/engine-architecture.md](docs/engine-architecture.md) 7. pont). A `chapters.json` nélküli könyv egyfejezetes könyvvé normalizálódik.
 - [ ] **E2.2** (ide került az E1.4: `characterMode: "none"`, feltételes `deathEndingId`) `GameState` v2: közös mag + `chapterId` + fejezetenkénti motorállapot + fejezetfüggő útvonal és idővonal.
 - [ ] **E2.3** `SAVE_FORMAT_VERSION = 2`, migráció v1 → v2 (minden mentési hely, autosave, backup-fájl). Tesztek valódi v1 mentésekkel mind a négy könyvből.
 - [ ] **E2.4** `discoveries`, `AdventureProgress`, a mentés-metaadat (`nodeTitle` → `describe()`) átállítása.
