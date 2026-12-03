@@ -201,8 +201,8 @@ Sorrend: E0 → E1 → E2 → E3 → (E4 ∥ E6 eleje) → E5 → E6 → E7 → 
 
 ### E3 – Motor-interfész és gazda
 
-- [ ] **E3.1** `ChapterEngine` interfész és motor-nyilvántartás.
-- [ ] **E3.2** A Story Engine átültetése az interfészre.
+- [x] **E3.1** (`src/engine/host/types.ts`, `registry.ts`) `ChapterEngine` interfész és motor-nyilvántartás.
+- [x] **E3.2** (`src/engine/story/chapterEngine.ts`: átmeneti híd a mai lapos `GameState`-hez; lépésenként azonos a mai motorral mind a 4 könyvön; a `rerollWithCard` UI-reducer logikája és a `cost`/óra a gazdával kerül át) A Story Engine átültetése az interfészre.
 - [ ] **E3.3** Könyvszintű gazda: fejezetváltás, halál, óra-határidők, befejezés. Teszt: két story fejezet közötti váltás.
 
 ### E4 – Exploration Engine
