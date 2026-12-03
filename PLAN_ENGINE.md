@@ -176,11 +176,11 @@ Sorrend: E0 → E1 → E2 → E3 → (E4 ∥ E6 eleje) → E5 → E6 → E7 → 
 
 ### E0 – Specifikáció
 
-- [ ] **E0.1** `docs/engine-architecture.md`: mag, modulok, motor-interfész, könyvszintű gazda, fejezetváltás.
-- [ ] **E0.2** `docs/exploration-spec.md`: helyszín, hotspot, objektum, interakció, kombináció, feladvány, óra; JSON-példák.
-- [ ] **E0.3** `docs/save-format-v2.md`: állapotburok, migrációs szabályok, határesetek.
-- [ ] **E0.4** A próbaszoba vázlata (helyszínek, tárgyak, megoldási út, elakadási csapdák).
-- [ ] **E0.5** Projektgazdai jóváhagyás.
+- [x] **E0.1** `docs/engine-architecture.md`: mag, modulok, motor-interfész, könyvszintű gazda, fejezetváltás.
+- [x] **E0.2** `docs/exploration-spec.md`: helyszín, hotspot, objektum, interakció, kombináció, feladvány, óra; JSON-példák.
+- [x] **E0.3** `docs/save-format-v2.md`: állapotburok, migrációs szabályok, határesetek.
+- [x] **E0.4** A próbaszoba vázlata: [docs/exploration-test-room.md](docs/exploration-test-room.md) (helyszínek, tárgyak, megoldási út, elakadási csapdák).
+- [ ] **E0.5** Projektgazdai jóváhagyás (a specifikációk és a bennük jelölt **[Nyitott]** pontok).
 
 ### E1 – Mag kiemelése (refaktor, viselkedésváltozás nélkül)
 
@@ -193,7 +193,7 @@ Sorrend: E0 → E1 → E2 → E3 → (E4 ∥ E6 eleje) → E5 → E6 → E7 → 
 
 ### E2 – Könyv- és állapotmodell v2
 
-- [ ] **E2.1** Manifest: `engines`, `chapters` (opcionális), óramodul. A `chapters.json` nélküli könyv egyfejezetes könyvvé normalizálódik.
+- [ ] **E2.1** Manifest: `clock` (óramodul) és `characterMode: "none"`; `chapters.json` (opcionális) a fejezetekkel. Az `engines` lista **nem** kerül be a manifestbe: a motorkészletet a fejezetek `engine` mezője és a `minEngineVersion` adja ([docs/engine-architecture.md](docs/engine-architecture.md) 7. pont). A `chapters.json` nélküli könyv egyfejezetes könyvvé normalizálódik.
 - [ ] **E2.2** `GameState` v2: közös mag + `chapterId` + fejezetenkénti motorállapot + fejezetfüggő útvonal és idővonal.
 - [ ] **E2.3** `SAVE_FORMAT_VERSION = 2`, migráció v1 → v2 (minden mentési hely, autosave, backup-fájl). Tesztek valódi v1 mentésekkel mind a négy könyvből.
 - [ ] **E2.4** `discoveries`, `AdventureProgress`, a mentés-metaadat (`nodeTitle` → `describe()`) átállítása.
@@ -237,7 +237,7 @@ Sorrend: E0 → E1 → E2 → E3 → (E4 ∥ E6 eleje) → E5 → E6 → E7 → 
 ### E8 – Terjesztés és védelem
 
 - [ ] **E8.1** `bookEngineVersion = 2`, a publikáló eszköz exploration fejezetnél `minEngineVersion: 2`-t ír.
-- [ ] **E8.2** ZIP-import: érthető hiba ismeretlen motornál.
+- [ ] **E8.2** ZIP-import: érthető hiba ismeretlen motornál (a `chapters.json` fejezetei `engine` mezője alapján).
 - [ ] **E8.3** Stúdió: kombinált könyv csak olvasásra, jelzéssel.
 - [ ] **E8.4** A `_` előtagú könyvek kizárása a katalógusból és az Android-csomagból, teszttel.
 - [ ] **E8.5** Az első valódi, játékosnak látható exploration könyvvel együtt: a polc típuscímkéje és a Súgó (HU + EN).
