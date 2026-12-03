@@ -8,6 +8,7 @@ import type { ChapterEngine, ChapterExit, EngineEvent, BookView, StepResult } fr
 import { idSchema, type Condition } from '../schema';
 import type { CoreState } from '../state/gameStateV2';
 import { isCorrectAnswer } from './puzzle';
+import { validateExploration } from './validate';
 import {
   explorationSchema,
   type Combination,
@@ -262,7 +263,13 @@ export const explorationEngine: ChapterEngine<ExplorationDef, ExplorationState, 
         throw new Error(`Nem támogatott exploration állapotverzió: ${savedVersion}.`);
       return stateSchema.parse(raw);
     },
-    validate: () => [], // E5.1: hivatkozás-validátor
+    validate: (def, book) =>
+      validateExploration(def, {
+        itemIds: book.items.map((i) => i.id),
+        chapterIds: book.chapterIds,
+        hasClock: book.hasClock ?? true,
+        hasCharacter: book.heroes.length > 0,
+      }).errors,
 
     enter: (def, ctx, saved) => {
       const target = ctx.entry ?? saved?.locationId ?? def.start;

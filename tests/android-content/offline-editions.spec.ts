@@ -211,9 +211,18 @@ test('ships only Silent Signal and downloads the other starter books from the ca
   await page.reload();
   await page.getByRole('button', { name: 'Folytatás – A ködlámpás őre', exact: true }).waitFor();
   const resumeCover = page.locator('.comic-resume__cover img');
-  await expect.poll(() => resumeCover.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
-  await page.getByRole('navigation').getByRole('button', { name: 'Kalandpolc', exact: true }).click();
-  await expect.poll(() => lantern.locator('.book-cover img').evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+  await expect
+    .poll(() => resumeCover.evaluate((img: HTMLImageElement) => img.naturalWidth))
+    .toBeGreaterThan(0);
+  await page
+    .getByRole('navigation')
+    .getByRole('button', { name: 'Kalandpolc', exact: true })
+    .click();
+  await expect
+    .poll(() =>
+      lantern.locator('.book-cover img').evaluate((img: HTMLImageElement) => img.naturalWidth),
+    )
+    .toBeGreaterThan(0);
   await expect(page.getByRole('article')).toHaveCount(4);
   await page
     .getByRole('article')
@@ -223,9 +232,10 @@ test('ships only Silent Signal and downloads the other starter books from the ca
   await expect(page.getByText('Offline elérhető', { exact: true })).toBeVisible();
 
   const settings = page.getByRole('button', { name: 'Beállítások', exact: true });
-  const androidBack = () => page.evaluate(() => {
-    window.dispatchEvent(new Event('kalandpolc:android-back'));
-  });
+  const androidBack = () =>
+    page.evaluate(() => {
+      window.dispatchEvent(new Event('kalandpolc:android-back'));
+    });
   await settings.click();
   const layoutRow = page.getByRole('button', { name: /Polc elrendezése/ });
   await layoutRow.click();

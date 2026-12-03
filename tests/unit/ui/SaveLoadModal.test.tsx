@@ -130,7 +130,12 @@ describe('F5.7 – SaveLoadModal', () => {
         slotId: 'autosave',
         status: 'ok',
         nodeId: 'n14',
-        metadata: { slotId: 'autosave', savedAt: recent, nodeTitle: 'Zárlat', heroName: 'Vass Dóra' },
+        metadata: {
+          slotId: 'autosave',
+          savedAt: recent,
+          nodeTitle: 'Zárlat',
+          heroName: 'Vass Dóra',
+        },
       },
       { slotId: 'slot1', status: 'empty' },
     ];
@@ -153,4 +158,3 @@ describe('F5.7 – SaveLoadModal', () => {
     expect(screen.getByText(/Mentés ide:/)).toHaveTextContent('Szervizakna');
   });
 });
-

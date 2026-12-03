@@ -1,11 +1,15 @@
 import { expect, test } from '@playwright/test';
 import { openKalandpolc } from './openKalandpolc';
 
-test('mind a hat polcelrendezés választható, szűrhető és elfér mobilon és asztali nézetben', async ({ page }) => {
+test('mind a hat polcelrendezés választható, szűrhető és elfér mobilon és asztali nézetben', async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 320, height: 700 });
   await openKalandpolc(page);
   const settings = page.getByRole('button', { name: 'Beállítások', exact: true });
-  const shelfTab = page.getByRole('navigation').getByRole('button', { name: 'Kalandpolc', exact: true });
+  const shelfTab = page
+    .getByRole('navigation')
+    .getByRole('button', { name: 'Kalandpolc', exact: true });
   const layoutRow = page.getByRole('button', { name: /Polc elrendezése/ });
   const preview = page.getByRole('region', { name: 'Előnézet', exact: true });
   const displayedPreview = preview.locator('[data-shelf-layout]');
@@ -64,7 +68,10 @@ test('mind a hat polcelrendezés választható, szűrhető és elfér mobilon é
     await shelfTab.click();
     await expect(shelf).toHaveAttribute('data-shelf-layout', value);
     await expect(books.getByRole('heading')).toHaveText([
-      'A ködlámpás őre', 'Csendes Jel', 'A Háromszor Ellopott Óra', 'Örökölt éjszaka',
+      'A ködlámpás őre',
+      'Csendes Jel',
+      'A Háromszor Ellopott Óra',
+      'Örökölt éjszaka',
     ]);
     for (const width of [1280, 320]) {
       await page.setViewportSize({ width, height: 700 });
@@ -97,20 +104,30 @@ test('mind a hat polcelrendezés választható, szűrhető és elfér mobilon é
   const next = controls.getByRole('button', { name: 'Következő borító' });
   await expect(previous).toBeDisabled();
   await next.click();
-  await expect(controls.getByRole('button', { name: 'Csendes Jel', exact: true })).toHaveAttribute('aria-current', 'true');
+  await expect(controls.getByRole('button', { name: 'Csendes Jel', exact: true })).toHaveAttribute(
+    'aria-current',
+    'true',
+  );
   await expect.poll(() => track.evaluate((element) => element.scrollLeft)).toBeGreaterThan(0);
   await previous.click();
   await expect.poll(() => track.evaluate((element) => element.scrollLeft)).toBe(0);
   await track.evaluate((element) => element.scrollTo({ left: element.scrollWidth }));
   await expect(next).toBeDisabled();
-  await expect(controls.getByRole('button', { name: 'Örökölt éjszaka', exact: true })).toHaveAttribute('aria-current', 'true');
+  await expect(
+    controls.getByRole('button', { name: 'Örökölt éjszaka', exact: true }),
+  ).toHaveAttribute('aria-current', 'true');
   await controls.getByRole('button', { name: 'Csendes Jel', exact: true }).click();
-  await books.filter({ hasText: 'Csendes Jel' }).getByRole('button', { name: 'Kaland megnyitása' }).click();
+  await books
+    .filter({ hasText: 'Csendes Jel' })
+    .getByRole('button', { name: 'Kaland megnyitása' })
+    .click();
   await expect(page.getByRole('heading', { name: 'Csendes Jel', exact: true })).toBeVisible();
 
   await settings.click();
   await page.getByLabel('Nyelv').selectOption('en');
   await page.getByRole('button', { name: /Shelf layout.*Swipeable shelf/ }).click();
   await expect(page.getByRole('radio', { name: 'Swipeable shelf', exact: true })).toBeChecked();
-  await expect(page.getByRole('region', { name: 'Preview', exact: true })).toContainText('The Lantern Keeper');
+  await expect(page.getByRole('region', { name: 'Preview', exact: true })).toContainText(
+    'The Lantern Keeper',
+  );
 });

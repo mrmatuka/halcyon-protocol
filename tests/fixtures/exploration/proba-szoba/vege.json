@@ -1,0 +1,20 @@
+{
+  "startNodeId": "szabadulas",
+  "deathEndingId": "idovege",
+  "nodes": [
+    {
+      "kind": "ending",
+      "id": "szabadulas",
+      "title": "Szabadulás",
+      "text": "Kijutsz a házból.",
+      "endingType": "victory"
+    },
+    {
+      "kind": "ending",
+      "id": "idovege",
+      "title": "Éjfél",
+      "text": "Lejárt az idő.",
+      "endingType": "death"
+    }
+  ]
+}

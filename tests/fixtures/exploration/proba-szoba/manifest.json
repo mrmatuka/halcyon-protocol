@@ -1,0 +1,8 @@
+{
+  "characterMode": "preset",
+  "clock": {
+    "start": 1380,
+    "display": "hhmm",
+    "deadlines": []
+  }
+}

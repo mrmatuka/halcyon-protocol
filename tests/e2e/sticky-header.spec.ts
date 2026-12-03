@@ -1,7 +1,9 @@
 import { expect, test } from '@playwright/test';
 import { continueLegacyRun } from './legacySave';
 
-test('görgetéskor az olvasó fejléce és a haladássáv felül marad, nem fedik egymást', async ({ page }) => {
+test('görgetéskor az olvasó fejléce és a haladássáv felül marad, nem fedik egymást', async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 390, height: 500 });
   await continueLegacyRun(page, 'vass_dora', 'e2e-sticky');
   await page.evaluate(() => window.scrollTo(0, 400));

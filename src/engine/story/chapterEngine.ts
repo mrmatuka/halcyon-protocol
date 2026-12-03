@@ -57,7 +57,11 @@ export const storyEngine: ChapterEngine<Story, StoryChapterState, StoryAction> =
     return storyStateSchema.parse(raw);
   },
   validate: (def, book): ContentError[] =>
-    validateContent({ heroes: [...book.heroes], items: [...book.items], story: def }),
+    validateContent(
+      { heroes: [...book.heroes], items: [...book.items], story: def },
+      undefined,
+      book.chapterIds,
+    ),
 
   enter: (def, ctx, saved) => {
     if (saved) return { state: saved, core: ctx.core };
@@ -65,6 +69,11 @@ export const storyEngine: ChapterEngine<Story, StoryChapterState, StoryAction> =
     if (!def.nodes.some((n) => n.id === nodeId))
       throw new Error(`Ismeretlen csomópont: „${nodeId}".`);
     return { state: { nodeId }, core: ctx.core };
+  },
+
+  endingOf: (def, state) => {
+    const node = def.nodes.find((n) => n.id === state.nodeId);
+    return node?.kind === 'ending' ? node.id : null;
   },
 
   getActions: (def, core, state, view) => {

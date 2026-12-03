@@ -8,7 +8,9 @@ test('fekvő táblagépen a jelenet mellett látszik a karakterlap', async ({ pa
   await expect(side).toBeVisible();
   await expect(side.getByRole('heading', { name: 'Karakterlap' })).toBeVisible();
   await expect(page.getByTestId('game-hud')).toBeHidden();
-  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - window.innerWidth,
+  );
   expect(overflow).toBeLessThanOrEqual(0);
 });
 

@@ -6,12 +6,17 @@ test('az alkalmazás betölt és megjeleníti a címet', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Kalandpolc' })).toBeVisible();
 });
 
-test('az automatikus indítás csak a folyamatban lévő könyveket mutatja, a legfrissebbel elöl', async ({ page }) => {
+test('az automatikus indítás csak a folyamatban lévő könyveket mutatja, a legfrissebbel elöl', async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 393, height: 530 });
   await openKalandpolc(page);
   const nav = page.getByRole('navigation', { name: 'Fő navigáció' });
   await expect(nav.getByRole('button')).toHaveText(['Kalandpolc', 'Folytatás', 'Beállítások']);
-  await expect(nav.getByRole('button', { name: 'Kalandpolc' })).toHaveAttribute('aria-current', 'page');
+  await expect(nav.getByRole('button', { name: 'Kalandpolc' })).toHaveAttribute(
+    'aria-current',
+    'page',
+  );
   const shelfHeading = page.getByRole('heading', { name: 'Kalandpolc', exact: true });
   await expect(shelfHeading).toBeVisible();
   const shelfY = (await shelfHeading.boundingBox())!.y;
@@ -21,9 +26,13 @@ test('az automatikus indítás csak a folyamatban lévő könyveket mutatja, a l
   await page.evaluate(() => window.scrollTo(0, 0));
 
   const start = async (title: string) => {
-    const book = page.getByRole('article').filter({ has: page.getByRole('heading', { name: title, exact: true }) });
+    const book = page
+      .getByRole('article')
+      .filter({ has: page.getByRole('heading', { name: title, exact: true }) });
     await book.getByRole('button', { name: 'Kaland megnyitása' }).click();
-    await expect(page.getByRole('main').getByRole('button', { name: 'Folytatás', exact: true })).toHaveCount(0);
+    await expect(
+      page.getByRole('main').getByRole('button', { name: 'Folytatás', exact: true }),
+    ).toHaveCount(0);
     await page.getByRole('button', { name: 'Új játék', exact: true }).click();
     await page.getByRole('button', { name: 'Kaland indítása' }).click();
     await expect(page.locator('#scene-heading')).toBeVisible();
@@ -58,7 +67,10 @@ test('az automatikus indítás csak a folyamatban lévő könyveket mutatja, a l
   await page.locator('summary').filter({ hasText: 'Indítási nézet' }).click();
   await page.getByRole('radio', { name: 'Mindig Kalandpolc' }).check();
   await page.reload();
-  await expect(nav.getByRole('button', { name: 'Kalandpolc' })).toHaveAttribute('aria-current', 'page');
+  await expect(nav.getByRole('button', { name: 'Kalandpolc' })).toHaveAttribute(
+    'aria-current',
+    'page',
+  );
   await expect(page.getByRole('heading', { name: 'Kalandpolc', exact: true })).toBeVisible();
 });
 

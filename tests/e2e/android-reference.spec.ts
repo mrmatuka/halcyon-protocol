@@ -32,8 +32,12 @@ test('Android vizuális referencia: a hat polcnézet és egy mentett játék', a
     'page',
   );
   for (const [layout, label] of [
-    ['album', 'Albumrács'], ['index', 'Katalógus'], ['feature', 'Kiemelt borító'],
-    ['panels', 'Képregényoldal'], ['strips', 'Képes sávok'], ['carousel', 'Lapozható polc'],
+    ['album', 'Albumrács'],
+    ['index', 'Katalógus'],
+    ['feature', 'Kiemelt borító'],
+    ['panels', 'Képregényoldal'],
+    ['strips', 'Képes sávok'],
+    ['carousel', 'Lapozható polc'],
   ]) {
     await settings.click();
     await page.getByRole('button', { name: /Polc elrendezése/ }).click();

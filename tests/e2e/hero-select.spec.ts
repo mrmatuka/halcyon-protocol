@@ -1,7 +1,9 @@
 import { expect, test } from '@playwright/test';
 import { openKalandpolc, openShelfBook } from './openKalandpolc';
 
-test('hősválasztáskor a nem kiválasztott hős egy sorban mutatja az erősségeit', async ({ page }) => {
+test('hősválasztáskor a nem kiválasztott hős egy sorban mutatja az erősségeit', async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await openKalandpolc(page);
   await openShelfBook(page, 'Csendes Jel');

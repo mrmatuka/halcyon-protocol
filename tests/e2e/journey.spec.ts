@@ -82,8 +82,13 @@ test('a játékosmentés fájlban átvihető egy tiszta böngészőprofilba', as
     await expect(imported.getByText(/lantern-keeper.*Mira.*A hideg lámpa/)).toBeVisible();
     await imported.getByRole('button', { name: 'Játékosmentés importálása' }).click();
     await expect(imported.getByText('A játékosadatok importálva.')).toBeVisible();
-    await imported.getByRole('navigation').getByRole('button', { name: 'Folytatás', exact: true }).click();
-    await imported.getByRole('button', { name: 'Folytatás – A ködlámpás őre', exact: true }).click();
+    await imported
+      .getByRole('navigation')
+      .getByRole('button', { name: 'Folytatás', exact: true })
+      .click();
+    await imported
+      .getByRole('button', { name: 'Folytatás – A ködlámpás őre', exact: true })
+      .click();
     await expect(
       imported.getByRole('heading', { name: 'A hideg lámpa', exact: true }),
     ).toBeVisible();

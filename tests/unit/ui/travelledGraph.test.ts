@@ -3,9 +3,12 @@ import { buildTravelledGraph, travelledEdgePath } from '../../../src/ui/componen
 
 describe('travelled route graph', () => {
   it('includes only visited scenes and directed transitions from the recorded route', () => {
-    expect(buildTravelledGraph(['part', 'torony', 'part', 'reve', 'part', 'torony'], new Set([
-      'part', 'torony', 'reve', 'hidden',
-    ]))).toEqual({
+    expect(
+      buildTravelledGraph(
+        ['part', 'torony', 'part', 'reve', 'part', 'torony'],
+        new Set(['part', 'torony', 'reve', 'hidden']),
+      ),
+    ).toEqual({
       nodeIds: ['reve', 'torony', 'part'],
       edges: [
         { from: 'part', to: 'torony' },
@@ -19,7 +22,8 @@ describe('travelled route graph', () => {
   it('does not bridge a missing scene or add an edge to an older single-scene save', () => {
     const known = new Set(['part', 'reve']);
     expect(buildTravelledGraph(['part', 'removed', 'reve'], known)).toEqual({
-      nodeIds: ['reve', 'part'], edges: [],
+      nodeIds: ['reve', 'part'],
+      edges: [],
     });
     expect(buildTravelledGraph(['reve'], known)).toEqual({ nodeIds: ['reve'], edges: [] });
   });

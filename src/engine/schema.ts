@@ -146,7 +146,12 @@ export const chapterTargetPattern = /^chapter:[a-z][a-z0-9_]*(?:#[a-z][a-z0-9_]*
 export const isChapterTarget = (target: string): boolean => chapterTargetPattern.test(target);
 const targetSchema = z.union([
   idSchema,
-  z.string().regex(chapterTargetPattern, 'A fejezetcél alakja: chapter:<id> vagy chapter:<id>#<belépési pont>'),
+  z
+    .string()
+    .regex(
+      chapterTargetPattern,
+      'A fejezetcél alakja: chapter:<id> vagy chapter:<id>#<belépési pont>',
+    ),
 ]);
 
 export const outcomeSchema = z.strictObject({
@@ -181,12 +186,23 @@ const bilingualText = z.strictObject({ hu: nonEmpty, en: nonEmpty.optional() });
 const sceneDetails = {
   chapter: bilingualText.optional(),
   compact: z.boolean().optional(),
-  place: z.strictObject({ id: idSchema, title: bilingualText, x: z.number().min(0).max(100), y: z.number().min(0).max(100) }).optional(),
-  evidence: z.array(z.strictObject({
-    title: bilingualText,
-    text: bilingualText,
-    kind: z.enum(['document', 'testimony']),
-  })).optional(),
+  place: z
+    .strictObject({
+      id: idSchema,
+      title: bilingualText,
+      x: z.number().min(0).max(100),
+      y: z.number().min(0).max(100),
+    })
+    .optional(),
+  evidence: z
+    .array(
+      z.strictObject({
+        title: bilingualText,
+        text: bilingualText,
+        kind: z.enum(['document', 'testimony']),
+      }),
+    )
+    .optional(),
   hints: z.array(bilingualText).min(1).optional(),
 };
 
@@ -247,13 +263,18 @@ export const gameStateSchema = checkpointSchema.extend({
     })
     .optional(),
   runId: z.string().min(1).optional(),
-  timeline: z.array(z.strictObject({
-    before: checkpointSchema.omit({ customHero: true }),
-    rng: z.number().int().min(0).max(0xffffffff),
-    routeLength: z.number().int().min(1),
-    choiceId: idSchema,
-    target: idSchema,
-    outcome: z.enum(['chosen', 'success', 'failure']),
-  })).max(250).optional(),
+  timeline: z
+    .array(
+      z.strictObject({
+        before: checkpointSchema.omit({ customHero: true }),
+        rng: z.number().int().min(0).max(0xffffffff),
+        routeLength: z.number().int().min(1),
+        choiceId: idSchema,
+        target: idSchema,
+        outcome: z.enum(['chosen', 'success', 'failure']),
+      }),
+    )
+    .max(250)
+    .optional(),
 });
 export type GameState = z.infer<typeof gameStateSchema>;

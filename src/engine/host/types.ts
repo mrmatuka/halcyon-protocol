@@ -37,7 +37,12 @@ export interface BookView {
   deathEndingId?: Id;
 }
 
-export type BookContext = BookView;
+export interface BookContext extends BookView {
+  /** A könyv fejezetei (a `chapter:` célok ellenőrzéséhez). */
+  chapterIds?: readonly Id[];
+  /** Van-e óra modul a könyvben (hiányában az óra-használat validátor-hiba). */
+  hasClock?: boolean;
+}
 
 export interface EnterContext {
   core: CoreState;
@@ -52,6 +57,8 @@ export interface ChapterEngine<Def, State, Action extends { type: string }> {
   parseState(raw: unknown, savedVersion: number): State;
   validate(def: Def, book: BookContext): ContentError[];
   enter(def: Def, ctx: EnterContext, saved?: State): { state: State; core: CoreState };
+  /** Ha a belépés/állapot már befejezés (pl. `chapter:vege#szabadulas`), a befejezés azonosítója. */
+  endingOf?(def: Def, state: State): Id | null;
   getActions(def: Def, core: CoreState, state: State, view: BookView): Action[];
   applyAction(
     def: Def,

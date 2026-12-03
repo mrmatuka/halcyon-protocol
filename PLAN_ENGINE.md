@@ -231,7 +231,7 @@ Sorrend: E0 → E1 → E2 → E3 → (E4 ∥ E6 eleje) → E5 → E6 → E7 → 
 
 ### E7 – Próbaszoba
 
-- [ ] **E7.1** `adventures/_proba-szoba/` a 7. pont szerint, a megoldó szerint megoldható és elakadásmentes.
+- [x] **E7.1** `adventures/_proba-szoba/` a 7. pont szerint, a megoldó szerint megoldható és elakadásmentes.
 - [ ] **E7.2** Playwright: teljes végigjátszás; hibás kód; mentés és betöltés a szoba közepén; visszatérés a szobába (állapot megmarad); lejárt óra; v1 mentés betöltése egy régi könyvben.
 
 ### E8 – Terjesztés és védelem
