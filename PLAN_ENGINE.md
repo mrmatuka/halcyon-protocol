@@ -187,14 +187,14 @@ Sorrend: E0 → E1 → E2 → E3 → (E4 ∥ E6 eleje) → E5 → E6 → E7 → 
 - [x] **E1.1** Biztonsági háló előbb: **arany teszt** (`tests/unit/golden.test.ts`, `tools/lib/goldenTrace.ts`, `npm run golden:record`). Mind a négy könyvre 81 rögzített végigjátszás (útvonal, dobások, tulajdonságok, tárgyak, flagek, RNG) lenyomata. A saját botja a motor nyilvános függvényeit hívja, nem a `simulator.ts`-t.
 - [x] **E1.2** `src/engine/core/` (`rng`, `conditions`, `effects`, `checks`) és `src/engine/story/` (`engine`, `validate`): a fájlok átköltöztek, az importok átíródtak. A rétegszabályokat lint kényszeríti ki (`eslint.config.js`: a motorréteg nem importálhat UI-t, platformot, tárolást, Reactet; nincs `Math.random`, `Date`, böngészői API; a mag nem importálhat fejezetmotort). **A `schema.ts` egyelőre egyben marad** (51 importer, a mag- és story-típusokat együtt tartalmazza), szétbontása az E2 állapotmodell-váltásával együtt történik.
 - [x] **E1.3** Számlálók, nyomok és a `scope` jelölő a magban (a story könyvek még nem használják). Megjegyzés: az új állapotmezők opcionálisak (a golden digest változatlan); a story-validátor átmenetileg elutasítja a használatukat (E2-ig); a `persistent` hatókör fenntartott.
-- [ ] **E1.4** (javaslat: áthelyezés E2.2-be, a v2 `CoreState` mellé) A karaktermodul opcionálissá tétele (`characterMode: "none"`, feltételes `deathEndingId`).
+- [x] **E1.4** → áthelyezve az E2.2-be (a felhasználó jóváhagyta, 2026-12-03): a karaktermodul opcionálissá tétele (`characterMode: "none"`, feltételes `deathEndingId`).
 
 **Kész, ha:** minden meglévő unit-, RTL- és e2e-teszt zöld, és az arany teszt bitre azonos.
 
 ### E2 – Könyv- és állapotmodell v2
 
 - [ ] **E2.1** Manifest: `clock` (óramodul) és `characterMode: "none"`; `chapters.json` (opcionális) a fejezetekkel. Az `engines` lista **nem** kerül be a manifestbe: a motorkészletet a fejezetek `engine` mezője és a `minEngineVersion` adja ([docs/engine-architecture.md](docs/engine-architecture.md) 7. pont). A `chapters.json` nélküli könyv egyfejezetes könyvvé normalizálódik.
-- [ ] **E2.2** `GameState` v2: közös mag + `chapterId` + fejezetenkénti motorállapot + fejezetfüggő útvonal és idővonal.
+- [ ] **E2.2** (ide került az E1.4: `characterMode: "none"`, feltételes `deathEndingId`) `GameState` v2: közös mag + `chapterId` + fejezetenkénti motorállapot + fejezetfüggő útvonal és idővonal.
 - [ ] **E2.3** `SAVE_FORMAT_VERSION = 2`, migráció v1 → v2 (minden mentési hely, autosave, backup-fájl). Tesztek valódi v1 mentésekkel mind a négy könyvből.
 - [ ] **E2.4** `discoveries`, `AdventureProgress`, a mentés-metaadat (`nodeTitle` → `describe()`) átállítása.
 - [ ] **E2.5** JSON Schema-k újragenerálása (`npm run schema`).
