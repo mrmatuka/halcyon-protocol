@@ -1,4 +1,4 @@
-import type { Choice, Condition, Effect, StoryNode } from '../../src/engine/schema';
+import { isChapterTarget, type Choice, type Condition, type Effect, type StoryNode } from '../../src/engine/schema';
 import { validateContent, type Content } from '../../src/engine/story/validate';
 
 export type GraphIssueCode =
@@ -106,6 +106,7 @@ export function validateStoryGraph(content: Content): GraphIssue[] {
   // 2. Előre irányuló elérhetőség a startNodeId-ból (BFS)
   const forwardAdj = new Map<string, string[]>();
   const reverseAdj = new Map<string, string[]>();
+  const chapterExits = new Set<string>();
   for (const node of story.nodes) {
     forwardAdj.set(node.id, []);
     reverseAdj.set(node.id, []);
@@ -129,6 +130,11 @@ export function validateStoryGraph(content: Content): GraphIssue[] {
       } else {
         satisfiableChoices++;
         for (const target of collectTargets(choice)) {
+          // A fejezetváltás kijárat: onnan a játék a másik fejezetben folytatódik.
+          if (isChapterTarget(target)) {
+            chapterExits.add(node.id);
+            continue;
+          }
           forwardAdj.get(node.id)!.push(target);
           reverseAdj.get(target)?.push(node.id);
         }
@@ -173,7 +179,7 @@ export function validateStoryGraph(content: Content): GraphIssue[] {
   const canReachEnding = new Set<string>();
   const revQueue: string[] = [];
   for (const node of story.nodes) {
-    if (node.kind === 'ending') {
+    if (node.kind === 'ending' || chapterExits.has(node.id)) {
       canReachEnding.add(node.id);
       revQueue.push(node.id);
     }

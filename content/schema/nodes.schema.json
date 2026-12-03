@@ -346,8 +346,16 @@
                           }
                         },
                         "target": {
-                          "type": "string",
-                          "pattern": "^[a-z][a-z0-9_]*$"
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_]*$"
+                            },
+                            {
+                              "type": "string",
+                              "pattern": "^chapter:[a-z][a-z0-9_]*(?:#[a-z][a-z0-9_]*)?$"
+                            }
+                          ]
                         }
                       },
                       "required": [
@@ -542,8 +550,16 @@
                               }
                             },
                             "target": {
-                              "type": "string",
-                              "pattern": "^[a-z][a-z0-9_]*$"
+                              "anyOf": [
+                                {
+                                  "type": "string",
+                                  "pattern": "^[a-z][a-z0-9_]*$"
+                                },
+                                {
+                                  "type": "string",
+                                  "pattern": "^chapter:[a-z][a-z0-9_]*(?:#[a-z][a-z0-9_]*)?$"
+                                }
+                              ]
                             }
                           },
                           "required": [
@@ -709,8 +725,16 @@
                               }
                             },
                             "target": {
-                              "type": "string",
-                              "pattern": "^[a-z][a-z0-9_]*$"
+                              "anyOf": [
+                                {
+                                  "type": "string",
+                                  "pattern": "^[a-z][a-z0-9_]*$"
+                                },
+                                {
+                                  "type": "string",
+                                  "pattern": "^chapter:[a-z][a-z0-9_]*(?:#[a-z][a-z0-9_]*)?$"
+                                }
+                              ]
                             }
                           },
                           "required": [

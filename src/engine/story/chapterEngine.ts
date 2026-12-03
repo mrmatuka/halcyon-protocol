@@ -2,10 +2,11 @@ import { z } from 'zod';
 import type { CheckResult } from '../core/checks';
 import type { RngState } from '../core/rng';
 import { idSchema, storySchema, type GameState, type Story } from '../schema';
+import { parseChapterTarget } from '../host/host';
 import type { BookView, ChapterEngine, ContentError, EngineEvent, StepResult } from '../host/types';
 import type { CoreState } from '../state/gameStateV2';
 import {
-  applyChoice,
+  applyChoiceDetailed,
   createInitialState,
   getAvailableChoices,
   useHealCard as applyHealCard,
@@ -116,10 +117,14 @@ export const storyEngine: ChapterEngine<Story, StoryChapterState, StoryAction> =
     let next: GameState;
     let nextRng = rng;
     let check: CheckResult | null = null;
+    let chapterTarget: string | undefined;
     if (action.type === 'useHealCard') {
       next = applyHealCard(content, legacy);
     } else {
-      const res = applyChoice(content, legacy, action.choiceId, rng, { useCard: action.useCard });
+      const res = applyChoiceDetailed(content, legacy, action.choiceId, rng, {
+        useCard: action.useCard,
+      });
+      chapterTarget = res.chapterTarget;
       next = res.state;
       nextRng = res.rng;
       check = res.checkResult;
@@ -133,9 +138,11 @@ export const storyEngine: ChapterEngine<Story, StoryChapterState, StoryAction> =
       state: { nodeId: next.nodeId },
       rng: nextRng,
       events,
-      ...(next.endingId !== null
-        ? { exit: { kind: 'ending' as const, endingId: next.endingId } }
-        : {}),
+      ...(chapterTarget !== undefined
+        ? { exit: { kind: 'goToChapter' as const, ...parseChapterTarget(chapterTarget)! } }
+        : next.endingId !== null
+          ? { exit: { kind: 'ending' as const, endingId: next.endingId } }
+          : {}),
     };
   },
 
