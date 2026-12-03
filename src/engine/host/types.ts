@@ -14,6 +14,8 @@ export type EngineEvent =
   | { type: 'clueGained'; clueId: Id }
   | { type: 'counterChanged'; counter: Id; from: number; to: number }
   | { type: 'unlocked'; target: string }
+  | { type: 'message'; text: { hu: string; en?: string } }
+  | { type: 'clock'; from: number; to: number }
   | { type: 'puzzleAttempt'; puzzleId: Id; correct: boolean; attemptsLeft?: number };
 
 export type ChapterExit =
