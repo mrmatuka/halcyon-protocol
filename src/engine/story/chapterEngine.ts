@@ -139,6 +139,8 @@ export const storyEngine: ChapterEngine<Story, StoryChapterState, StoryAction> =
     };
   },
 
+  routeId: (state) => state.nodeId,
+
   describe: (def, state) => {
     const node = def.nodes.find((n) => n.id === state.nodeId);
     return { title: node?.title ?? state.nodeId };

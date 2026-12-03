@@ -60,6 +60,8 @@ export interface ChapterEngine<Def, State, Action extends { type: string }> {
     view: BookView,
   ): StepResult<State>;
   describe(def: Def, state: State): { title: string; place?: string };
+  /** Az útvonalba kerülő azonosító (story: csomópont, exploration: helyszín). A gazda ezzel építi a `route`-ot. */
+  routeId(state: State): Id;
 }
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
