@@ -1,0 +1,249 @@
+# Kalandpolc – Többmotoros alap és Exploration Engine – Fejlesztési terv
+
+Rögzítve: 2026-12-03. Státusz: **tervezet, a projektgazda jóváhagyására vár.**
+
+> Előzmény: [IDEAS.md](IDEAS.md) 7. pontja (az Exploration Engine mint első irány). Ezt az irányt a projektgazda 2026-12-03-án kifejezetten megnyitotta. Az IDEAS.md többi része továbbra is parkoltatott.
+>
+> Módszertan: mint a [PLAN.md](PLAN.md)-ben: **spec → bukó teszt (RED) → minimális implementáció (GREEN) → refaktor**. Feladat csak zöld tesztekkel kész.
+
+## 0. Rögzített döntések
+
+| Téma                  | Döntés                                                                                                                                                                                                 |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Első szállítandó      | A motorréteg átalakítása **és** egy apró, fejlesztői próbaszoba, amely végigjátszhatóan bizonyítja az új motort.                                                                                       |
+| Új motor              | Teljesen új **Exploration Engine**, nem a Story Engine bővítése. Ha ehhez az egész alkalmazást át kell alakítani, vállaljuk.                                                                           |
+| Könyvszerkezet        | **Kombinált könyv:** egy könyv fejezetekből áll, és minden fejezetnek saját motorja van (pl. történet → szabadulószoba → történet). A közös állapot (tárgyak, flagek, hős) átível a fejezeteken.       |
+| Interakció            | **Vizuális:** kattintható pontok (hotspotok) a helyszín képén. Akadálymentes listás nézet mellette.                                                                                                    |
+| Feladványok           | **Szabad bevitel** (szám, szó, sorrend). A választ nem kínáljuk fel, és a csomagban sem szerepel olvasható formában.                                                                                   |
+| Közös mag (4. kérdés) | Lásd [2. pont](#2-közös-mag-4-kérdés--javaslat).                                                                                                                                                       |
+| Kompatibilitás (7.)   | Lásd [8. pont](#8-kompatibilitás-és-eszközök-7-kérdés--javaslat).                                                                                                                                      |
+| Súgó                  | Az [AGENTS.md](AGENTS.md) szerint minden játékos által látható változás ugyanabban a PR-ben frissíti a `helpContent.ts` magyar és angol szövegét. A csak fejlesztőknek látható próbaszobához nem kell. |
+
+## 1. Kiinduló állapot (a 265cefb commit alapján)
+
+**Ami megmarad és újrahasznosul:**
+
+- `src/engine/`: tiszta, determinisztikus függvények, seedelhető RNG (`rng.ts`), feltételek (`conditions.ts`), hatások (`effects.ts`), 2d6-próba és képességkártya (`checks.ts`).
+- Platformréteg: polc, profilok, ZIP-import (`packages.ts`), távoli katalógus (`remoteBooks.ts`), kiadásonkénti mentéskulcs (`saves.ts`), mentés-backup.
+- A katalógusban már van `minEngineVersion`, és a `bookEngineVersion = 1` (`bookRelease.ts`). A `newestCompatibleBook()` már most elrejti a régi app elől az újabb motort igénylő kiadást.
+
+**Ami a lapozgatós formához van kötve, ezért át kell alakítani:**
+
+| Hely                                     | Kötés                                                                          |
+| ---------------------------------------- | ------------------------------------------------------------------------------ |
+| `schema.ts` – `GameState`                | `nodeId`, `route`, `endingId`, `timeline.choiceId`, kötelező `eletero`.        |
+| `schema.ts` – `Story`, `validate.ts`     | A `Content` = hősök + tárgyak + egyetlen `story` kötelező `deathEndingId`-val. |
+| `engine.ts`                              | Egyetlen akció: `applyChoice`.                                                 |
+| `adventure.ts` – manifest                | `version: literal(1)`, nincs fejezet és nincs motortípus.                      |
+| `serialization.ts`, `saveRepository.ts`  | `SAVE_FORMAT_VERSION = 1`, a metaadatban `nodeTitle`.                          |
+| `discoveries.ts`, `AdventureProgress`    | Az útvonal csomópont-azonosítók listája.                                       |
+| `ui/App.tsx` (727 sor), `gameReducer.ts` | A játékképernyő a választásokra épül (`CHOOSE`, `REROLL_WITH_CARD`).           |
+| `tools/` – `graphValidator`, `simulator` | Csak a történetgráfot ismerik.                                                 |
+| `AdventureEditor.tsx`, `EditorPlaytest`  | Csak a történetgráfot tudják szerkeszteni.                                     |
+
+A nyomozós könyvek (`place`, `evidence`, `hints` a jelenetekben) eddig a Story Engine-en belül utánozták a felfedezést. Ezek a mezők a Story Engine-ben maradnak.
+
+## 2. Közös mag (4. kérdés) – javaslat
+
+Elv: **a mag csak azt tartalmazza, ami minden jövőbeli típusnak kell. Amit csak néhány típus használ, az ki-bekapcsolható modul lesz.**
+
+| Elem                                                              | Hova kerül                      | Indoklás                                                                                                                                                                                                                          |
+| ----------------------------------------------------------------- | ------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Determinisztikus RNG                                              | mag, kötelező                   | Minden típus (kocka, kártya, véletlen esemény) erre épül, és a tesztelhetőség feltétele.                                                                                                                                          |
+| Tárgylista                                                        | mag, kötelező                   | Mindegyik típus használja.                                                                                                                                                                                                        |
+| Flagek                                                            | mag, kötelező                   | A fejezetek közötti kommunikáció fő eszköze.                                                                                                                                                                                      |
+| **Számlálók** (új)                                                | mag, kötelező                   | Általános egész értékű változók. Ezekre épül az óra, és később a túlélő erőforrásai (étel, víz), a horror „idegállapota” és a nyomozós gyanúpontok.                                                                               |
+| **Napló/nyomok** (általánosítás)                                  | mag, kötelező                   | A mostani `evidence` kiemelve: megtalált dokumentumok, vallomások, feljegyzések. A nyomozós és a rejtélykönyv alapja.                                                                                                             |
+| Befejezések                                                       | mag, kötelező                   | Minden fejezetmotor kiválthat befejezést.                                                                                                                                                                                         |
+| Hős, tulajdonságok, életerő, Szerencse, képességkártya, 2d6-próba | **opcionális „karakter” modul** | Egy szabadulószobának vagy rejtélykönyvnek nem kell életerő. A manifestben `characterMode: "none"` kapcsolja ki. A `deathEndingId` csak életerővel kötelező.                                                                      |
+| **Óra**                                                           | **opcionális modul**            | Egy kitüntetett számláló megjelenítési formával (pl. `22:00`-tól percben) és határidőkkel („éjfélkor” → befejezés vagy esemény). Akciók és választások kerülhetnek időbe. A szabadulószoba, a túlélő és az időhurok is erre épít. |
+
+**Előre beépített horog (most nem valósítjuk meg):** a flagek és számlálók kapnak egy `scope` jelölőt (`run` alapértelmezés). Az időhurkos típusnál a `knowledge` hatókörű elemek túlélnék a világ újraindítását. A jelölőt olcsó most bevezetni, később drága lenne.
+
+A meglévő feltételek és hatások bővülnek: `counterAtLeast`, `changeCounter`, `setCounter`, `clockBefore`, `advanceClock`, `addClue`, `hasClue`, `chapterVisited`.
+
+## 3. Kombinált könyv – modell
+
+```
+Könyv
+ ├─ manifest.json          motorok listája, karakter- és óramodul
+ ├─ chapters.json          fejezetek sorrend nélkül, kezdőfejezet
+ ├─ story/<fejezet>.json   Story Engine fejezet (a mai nodes.json formátum)
+ ├─ explore/<fejezet>.json Exploration Engine fejezet
+ ├─ heroes.json, items.json, clues.json, illustrations.json, translations.json
+ └─ images/
+```
+
+- Fejezetváltás: a story választás `target` mezője mutathat fejezetre is (`"chapter:pince"`). Az exploration fejezetben egy kijárat vagy interakció hatása lehet `goToChapter`.
+- Minden fejezet **megtartja a saját állapotát**. Ha a játékos visszatér egy szobába, a nyitott fiók nyitva marad.
+- **Régi könyvek:** a `chapters.json` nélküli könyvet a betöltő egyetlen story fejezetként értelmezi (`nodes.json` → `story/main`). Belül egyféle modell létezik, a régi formátumot csak a betöltéskor alakítjuk át.
+
+## 4. Motor-interfész
+
+Minden fejezetmotor ugyanazt a tiszta, Reacttől független szerződést valósítja meg:
+
+```ts
+interface ChapterEngine<Def, State, Action> {
+  id: 'story' | 'exploration';
+  version: number;
+  parseDefinition(raw: unknown): Def; // zod
+  validate(def: Def, book: BookContext): ContentError[]; // hivatkozások
+  enter(def: Def, core: CoreState, saved?: State): State;
+  getActions(def: Def, core: CoreState, state: State): Action[];
+  applyAction(def, core, state, action, rng): StepResult; // új core, state, rng, esemény, kilépés
+  describe(def, state): { title: string; place?: string }; // mentés-metaadat, napló
+}
+```
+
+A **könyvszintű gazda** (`engine/book.ts`) kezeli a fejezetváltást, a halált, az óra határidőit és az útvonalat. A UI csak a gazdával beszél.
+
+## 5. Exploration Engine – tartalommodell
+
+```
+helyszín (location)
+ ├─ kép + opcionális állapotváltozatok (feltételhez kötött kép)
+ ├─ térkép-pozíció (x, y %), állapot: ismeretlen / felfedezett / zárt / aktuális
+ ├─ kijáratok → helyszín, feltétel (zárt), láthatósági feltétel (rejtett ajtó)
+ └─ hotspotok (téglalap vagy sokszög %-ban) → objektum, láthatósági feltétel
+objektum (object)
+ ├─ állapotok (pl. zárt / nyitott / üres), állapotonként leírás
+ └─ interakciók: megvizsgál · felvesz · kinyit · használ <tárgy> · bevitel <feladvány>
+      feltétel → hatások (mag + állapotváltás + helyszínváltás + fejezetváltás) + szöveg
+tárgykombináció: A + B → C (feltétellel, szöveggel)
+feladvány (puzzle)
+ ├─ bevitel típusa: számok / szöveg / sorrend (pl. szimbólumok)
+ ├─ válasz: normalizált (kis-nagybetű, ékezet, szóköz) és sózott SHA-256 lenyomat
+ ├─ súgólétra (mint a mai `hints`: súgás 1…n, végül megoldás)
+ └─ hibás próbálkozás hatása (opcionális: óra előre, számláló)
+```
+
+**A válasz védelméről őszintén:** a csomag a játékos eszközén van, ezért teljes védelem nincs. Egy négyjegyű kód lenyomatát gépi úton pár pillanat alatt vissza lehet fejteni. A lenyomat arra jó, hogy a válasz ne legyen olvasható a JSON-ban, a szerkesztőben vagy a súgón kívül. Ez elég a „ne adjuk a kezébe” célhoz.
+
+## 6. Exploration UI
+
+- **Helyszín nézet:** a kép teljes szélességben, rajta a hotspotok. Az érintési célterület legalább 44 × 44 CSS-pixel, akkor is, ha a rajzolt terület kisebb. Kis képernyőn csípéses nagyítás és húzás.
+- **Felfedezés-segítő:** egy gombnyomásra rövid időre felvillannak a hotspotok. Ez elkerüli a „pixelvadászatot”, és beállítható, hogy a könyv engedi-e.
+- **Akadálymentes lista:** a „Mit látok itt?” panel a hotspotokat gombokként is felsorolja. A képernyőolvasó és a billentyűzet ezt használja, és ezzel az e2e tesztek is stabilak.
+- **Interakciós menü:** a hotspotra koppintva alulról felcsúszó panel nyílik, benne a lehetséges igék. Ez illeszkedik a [PLAN_UI.md](PLAN_UI.md) kockapaneljéhez.
+- **Tárgy használata:** a tárgylistából kiválasztott tárgy „kézbe” kerül, a következő koppintás a hotspotra a `használ` interakció.
+- **Feladványpanel:** számzár, szövegmező vagy szimbólumsor. Az Android vissza gomb előbb a panelt zárja.
+- **Minitérkép:** felfedezett, zárt, ismeretlen és aktuális helyszínek.
+- **Közös héj:** a HUD, a karakterlap (ha van karaktermodul), a tárgylista, a napló, az óra, a mentés és a befejezés közös. A motor csak a középső nézetet adja (`StoryView` vagy `ExplorationView`).
+- **Képarány:** a mai képek 16:9-esek (1376 × 768). Álló telefonon ez kicsi, ezért a helyszínképekhez [javasolt kérdés](#10-nyitott-kérdések) egy álló vagy négyzetes formátum.
+
+## 7. Próbaszoba
+
+Csak fejlesztői build és tesztek érik el, a polcon és a katalógusban nem jelenik meg.
+
+- Könyv: `adventures/_proba-szoba/` (a `_` előtag kizárja a katalógusból és az Android-csomagból).
+- Szerkezet, hogy a fejezetváltást is bizonyítsa: **story bevezető (1–2 jelenet) → exploration: dolgozószoba + titkos kamra → story befejezés.**
+- Tartalom (minimális, de minden mechanikát érint):
+  - könyvespolc: egy könyv kihúzása feltár egy rejtett ajtót (láthatósági feltétel, állapotváltás);
+  - íróasztal-fiók: kulccsal nyílik (tárgy használata), benne levél (nyom a naplóba);
+  - két tárgy kombinálása (pl. elem + zseblámpa → működő zseblámpa); a sötét kamra csak ezzel járható;
+  - számzáras széf: a levél alapján kitalálható kód (szabad bevitel, súgólétra, hibás próbálkozás → óra +5 perc);
+  - beragadt ajtó: 2d6-próba (a karaktermodul és az exploration együttműködése);
+  - „éjfélig” határidő az órával, lejártakor külön befejezés.
+- Képek: helyőrző képek elegendők, a cél a mechanika igazolása.
+
+## 8. Kompatibilitás és eszközök (7. kérdés) – javaslat
+
+| Kérdés                  | Javaslat                                                                                                                                                                                                                                                           | Miért                                                                                                        |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
+| Régi mentések           | **Automatikus, veszteségmentes migráció** v1 → v2: a régi állapot egyetlen story fejezet állapota lesz. A backup-visszaállítás is migrál. Hibás vagy ismeretlen mentésnél a mai hibakezelés marad.                                                                 | A játékosoknak élő mentéseik vannak. A v1 állapot pontosan leképezhető, így a migráció olcsó és tesztelhető. |
+| Régi könyvek            | Változtatás nélkül működnek: a betöltő egyfejezetes könyvvé alakítja őket. A beépített könyvek fájljait nem kell átírni.                                                                                                                                           | Négy kész könyv van, összesen 427 csomóponttal. Az átírás kockázat, haszon nélkül.                           |
+| Tartalomcsomag          | **Tisztán adat** (JSON + képek). Új mechanika csak appfrissítéssel érkezik. Új könyv a már támogatott motorokkal appfrissítés nélkül.                                                                                                                              | Letöltött csomagból kódot futtatni biztonsági kockázat. Az IDEAS.md 6. pontjának célja így teljesül.         |
+| Régi appok              | Az exploration fejezetet tartalmazó kiadás `minEngineVersion: 2`. A `bookEngineVersion` 2-re nő. A katalógus a régi app elől már most elrejti. ZIP-importnál a manifest `engines` listája alapján érthető hibaüzenet: „Ehhez a könyvhöz frissítsd az alkalmazást”. | A szűrés nagy része már kész. Csak az importnál hiányzik.                                                    |
+| Stúdió-szerkesztő       | Az első körben **nem** támogatja az exploration fejezetet. Kombinált könyvet csak olvasásra nyit meg, jelzéssel. Hotspot-szerkesztő egy későbbi, külön fázisban.                                                                                                   | A vizuális hotspot-szerkesztő önmagában nagy munka. Előbb a modellnek kell stabilizálódnia a próbaszobán.    |
+| Szerzői munka addig     | Kézzel írt JSON + validátor + fejlesztői **hotspot-fedvény** a játékban (a területek körvonala és koordinátája látszik).                                                                                                                                           | Így a próbaszoba és az első valódi szoba elkészíthető szerkesztő nélkül.                                     |
+| Validálás és szimuláció | Motoronkénti validátor. Az explorationhöz **állapottér-kereső megoldó**: bizonyítja, hogy a szoba megoldható, és jelzi az elakadási helyzeteket (pl. elhasznált kulcs, amely nélkül nincs kiút).                                                                   | A szabadulószobák legnagyobb kockázata az elakadás. Ezt gép tudja megbízhatóan kiszűrni, ember nem.          |
+
+## 9. Fázisok
+
+| Fázis | Tartalom                                                    | Kockázat | Javasolt PR-ek |
+| ----- | ----------------------------------------------------------- | -------- | -------------- |
+| E0    | Specifikáció és jóváhagyás                                  | alacsony | 1              |
+| E1    | Mag kiemelése, viselkedésváltozás nélkül                    | közepes  | 2              |
+| E2    | Könyv- és állapotmodell v2, mentésmigráció                  | magas    | 2–3            |
+| E3    | Motor-interfész, könyvszintű gazda, Story Engine átültetése | közepes  | 2              |
+| E4    | Exploration Engine (tiszta motor)                           | közepes  | 2–3            |
+| E5    | Validátor, megoldó, szimulátor                              | közepes  | 2              |
+| E6    | UI-héj szétválasztása és Exploration nézet                  | magas    | 3–4            |
+| E7    | Próbaszoba és e2e                                           | alacsony | 1–2            |
+| E8    | Terjesztés, kompatibilitás, Stúdió-védelem                  | alacsony | 1–2            |
+
+Sorrend: E0 → E1 → E2 → E3 → (E4 ∥ E6 eleje) → E5 → E6 → E7 → E8. Az E1–E3 végén a játékos semmilyen változást nem lát.
+
+### E0 – Specifikáció
+
+- [ ] **E0.1** `docs/engine-architecture.md`: mag, modulok, motor-interfész, könyvszintű gazda, fejezetváltás.
+- [ ] **E0.2** `docs/exploration-spec.md`: helyszín, hotspot, objektum, interakció, kombináció, feladvány, óra; JSON-példák.
+- [ ] **E0.3** `docs/save-format-v2.md`: állapotburok, migrációs szabályok, határesetek.
+- [ ] **E0.4** A próbaszoba vázlata (helyszínek, tárgyak, megoldási út, elakadási csapdák).
+- [ ] **E0.5** Projektgazdai jóváhagyás.
+
+### E1 – Mag kiemelése (refaktor, viselkedésváltozás nélkül)
+
+- [ ] **E1.1** Biztonsági háló előbb: **arany teszt** a szimulátorral. Mind a négy könyvre rögzített seedekkel lefuttatott végigjátszások eredménye (útvonal, befejezés, statisztika) pillanatképként.
+- [ ] **E1.2** `src/engine/core/`: RNG, feltételek, hatások, tárgyak, flagek, próbák. `src/engine/story/`: a mai csomópont-logika.
+- [ ] **E1.3** Számlálók, nyomok és a `scope` jelölő a magban (a story könyvek még nem használják).
+- [ ] **E1.4** A karaktermodul opcionálissá tétele (`characterMode: "none"`, feltételes `deathEndingId`).
+
+**Kész, ha:** minden meglévő unit-, RTL- és e2e-teszt zöld, és az arany teszt bitre azonos.
+
+### E2 – Könyv- és állapotmodell v2
+
+- [ ] **E2.1** Manifest: `engines`, `chapters` (opcionális), óramodul. A `chapters.json` nélküli könyv egyfejezetes könyvvé normalizálódik.
+- [ ] **E2.2** `GameState` v2: közös mag + `chapterId` + fejezetenkénti motorállapot + fejezetfüggő útvonal és idővonal.
+- [ ] **E2.3** `SAVE_FORMAT_VERSION = 2`, migráció v1 → v2 (minden mentési hely, autosave, backup-fájl). Tesztek valódi v1 mentésekkel mind a négy könyvből.
+- [ ] **E2.4** `discoveries`, `AdventureProgress`, a mentés-metaadat (`nodeTitle` → `describe()`) átállítása.
+- [ ] **E2.5** JSON Schema-k újragenerálása (`npm run schema`).
+
+### E3 – Motor-interfész és gazda
+
+- [ ] **E3.1** `ChapterEngine` interfész és motor-nyilvántartás.
+- [ ] **E3.2** A Story Engine átültetése az interfészre.
+- [ ] **E3.3** Könyvszintű gazda: fejezetváltás, halál, óra-határidők, befejezés. Teszt: két story fejezet közötti váltás.
+
+### E4 – Exploration Engine
+
+- [ ] **E4.1** Helyszínek, kijáratok, rejtett és zárt kijáratok, térképállapot.
+- [ ] **E4.2** Objektumok, állapotok, interakciók (megvizsgál, felvesz, kinyit, használ).
+- [ ] **E4.3** Tárgykombináció.
+- [ ] **E4.4** Feladványok: normalizálás, lenyomat, súgólétra, hibás próbálkozás hatása.
+- [ ] **E4.5** Óraköltség az akciókon. Fejezetváltás exploration → story és vissza, állapotmegőrzéssel.
+
+### E5 – Validátor, megoldó, szimulátor
+
+- [ ] **E5.1** Hivatkozás-validátor (helyszín, objektum, tárgy, nyom, hotspot-koordináta a kép határain belül).
+- [ ] **E5.2** Állapottér-kereső megoldó: megoldhatóság, elérhetetlen elemek, elakadási állapotok.
+- [ ] **E5.3** A `validate:adventure` és a `simulate` kombinált könyvekre. A publikálás bukik, ha a megoldó elakadást talál.
+
+### E6 – UI
+
+- [ ] **E6.1** `App.tsx` és `gameReducer` szétbontása: közös játékos-héj + `StoryView`. Viselkedésváltozás nélkül, a meglévő tesztekkel.
+- [ ] **E6.2** `ExplorationView`: kép hotspotokkal, felvillantás, „Mit látok itt?” lista.
+- [ ] **E6.3** Interakciós panel, tárgy kézbe vétele, kombinálás a tárgylistában.
+- [ ] **E6.4** Feladványpanel (szám, szöveg, sorrend), Android vissza gomb.
+- [ ] **E6.5** Minitérkép és óra a HUD-ban.
+- [ ] **E6.6** Fejlesztői hotspot-fedvény.
+- [ ] **E6.7** Álló telefon, fekvő telefon és tablet ([PLAN_UI.md](PLAN_UI.md) F5 szerint).
+
+### E7 – Próbaszoba
+
+- [ ] **E7.1** `adventures/_proba-szoba/` a 7. pont szerint, a megoldó szerint megoldható és elakadásmentes.
+- [ ] **E7.2** Playwright: teljes végigjátszás; hibás kód; mentés és betöltés a szoba közepén; visszatérés a szobába (állapot megmarad); lejárt óra; v1 mentés betöltése egy régi könyvben.
+
+### E8 – Terjesztés és védelem
+
+- [ ] **E8.1** `bookEngineVersion = 2`, a publikáló eszköz exploration fejezetnél `minEngineVersion: 2`-t ír.
+- [ ] **E8.2** ZIP-import: érthető hiba ismeretlen motornál.
+- [ ] **E8.3** Stúdió: kombinált könyv csak olvasásra, jelzéssel.
+- [ ] **E8.4** A `_` előtagú könyvek kizárása a katalógusból és az Android-csomagból, teszttel.
+- [ ] **E8.5** Az első valódi, játékosnak látható exploration könyvvel együtt: a polc típuscímkéje és a Súgó (HU + EN).
+
+## 10. Nyitott kérdések
+
+1. **Helyszínképek formátuma:** a felfedezős helyszínekhez maradjon a 16:9, vagy legyen álló, illetve négyzetes kép, ami álló telefonon jobban kitölti a képernyőt?
+2. **Hotspot-felvillantás:** legyen mindig elérhető, könyvenként kapcsolható, vagy kerüljön valamibe (pl. időbe)?
+3. **Próbaszoba témája:** semleges (dolgozószoba), vagy egy meglévő könyv világához kötődjön, hogy később valódi fejezet lehessen belőle?
