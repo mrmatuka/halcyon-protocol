@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { heroesSchema, idSchema, itemsSchema, storySchema } from '../engine/schema';
 import { validateStoryGraph } from '../../tools/lib/graphValidator';
-import { validateContent, type Content } from '../engine/validate';
+import { validateContent, type Content } from '../engine/story/validate';
 
 export type Locale = 'hu' | 'en';
 const text = z.string().trim().min(1);

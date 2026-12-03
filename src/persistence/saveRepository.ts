@@ -1,4 +1,4 @@
-import type { RngState } from '../engine/rng';
+import type { RngState } from '../engine/core/rng';
 import type { GameState } from '../engine/schema';
 
 export const AUTOSAVE_SLOT_ID = 'autosave' as const;

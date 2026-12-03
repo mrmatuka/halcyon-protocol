@@ -180,12 +180,12 @@ Sorrend: E0 → E1 → E2 → E3 → (E4 ∥ E6 eleje) → E5 → E6 → E7 → 
 - [x] **E0.2** `docs/exploration-spec.md`: helyszín, hotspot, objektum, interakció, kombináció, feladvány, óra; JSON-példák.
 - [x] **E0.3** `docs/save-format-v2.md`: állapotburok, migrációs szabályok, határesetek.
 - [x] **E0.4** A próbaszoba vázlata: [docs/exploration-test-room.md](docs/exploration-test-room.md) (helyszínek, tárgyak, megoldási út, elakadási csapdák).
-- [ ] **E0.5** Projektgazdai jóváhagyás (a specifikációk és a bennük jelölt **[Nyitott]** pontok).
+- [x] **E0.5** Projektgazdai jóváhagyás (2026-12-03: a #71 mergelése és a folytatás kifejezett kérése). A specifikációkban jelölt **[Nyitott]** pontok a megadott alapértelmezéssel érvényesek, amíg a projektgazda át nem írja őket.
 
 ### E1 – Mag kiemelése (refaktor, viselkedésváltozás nélkül)
 
-- [ ] **E1.1** Biztonsági háló előbb: **arany teszt** a szimulátorral. Mind a négy könyvre rögzített seedekkel lefuttatott végigjátszások eredménye (útvonal, befejezés, statisztika) pillanatképként.
-- [ ] **E1.2** `src/engine/core/`: RNG, feltételek, hatások, tárgyak, flagek, próbák. `src/engine/story/`: a mai csomópont-logika.
+- [x] **E1.1** Biztonsági háló előbb: **arany teszt** (`tests/unit/golden.test.ts`, `tools/lib/goldenTrace.ts`, `npm run golden:record`). Mind a négy könyvre 81 rögzített végigjátszás (útvonal, dobások, tulajdonságok, tárgyak, flagek, RNG) lenyomata. A saját botja a motor nyilvános függvényeit hívja, nem a `simulator.ts`-t.
+- [x] **E1.2** `src/engine/core/` (`rng`, `conditions`, `effects`, `checks`) és `src/engine/story/` (`engine`, `validate`): a fájlok átköltöztek, az importok átíródtak. A rétegszabályokat lint kényszeríti ki (`eslint.config.js`: a motorréteg nem importálhat UI-t, platformot, tárolást, Reactet; nincs `Math.random`, `Date`, böngészői API; a mag nem importálhat fejezetmotort). **A `schema.ts` egyelőre egyben marad** (51 importer, a mag- és story-típusokat együtt tartalmazza), szétbontása az E2 állapotmodell-váltásával együtt történik.
 - [ ] **E1.3** Számlálók, nyomok és a `scope` jelölő a magban (a story könyvek még nem használják).
 - [ ] **E1.4** A karaktermodul opcionálissá tétele (`characterMode: "none"`, feltételes `deathEndingId`).
 

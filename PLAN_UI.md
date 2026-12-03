@@ -128,11 +128,11 @@ A jelenet felső része: a kép teljes szélességű, a fejléc (vissza, cím, N
 
 ### U10. Próbacímke a választásokon `[D1]` – ✅ kész (a zárolt választások nélkül)
 
-> Kész: `checkTarget()` és `successProbability()` a `src/engine/checks.ts`-ben (a dobás ugyanazt a célszámot használja), a címke („Reflex-próba · 2d6 ≤ 9 · kb. 83% esély”) a `SceneView`-ban, tesztek, Súgó (HU+EN). Kész: `manifest.showLockedChoices` (opcionális, alapból kikapcsolt; egy könyv manifestjében kapcsolható be), `getLockedChoices()` az engine-ben és `describeCondition()` a feltétel rövid, jelzőknél spoilermentes leírásához. Egyik beépített könyv manifestje sem kapcsolja be.
+> Kész: `checkTarget()` és `successProbability()` a `src/engine/core/checks.ts`-ben (a dobás ugyanazt a célszámot használja), a címke („Reflex-próba · 2d6 ≤ 9 · kb. 83% esély”) a `SceneView`-ban, tesztek, Súgó (HU+EN). Kész: `manifest.showLockedChoices` (opcionális, alapból kikapcsolt; egy könyv manifestjében kapcsolható be), `getLockedChoices()` az engine-ben és `describeCondition()` a feltétel rövid, jelzőknél spoilermentes leírásához. Egyik beépített könyv manifestje sem kapcsolja be.
 
 Ha egy választás `checkedChoiceSchema` típusú, a gomb alatt egy címke jelenik meg: `<Tulajdonság>-próba · 2d6 ≤ <célszám> · kb. <p>% esély`.
 
-- A célszám ugyanabból a számításból jön, mint a dobásé (`src/engine/checks.ts`). Új tiszta függvény: `successProbability(target: number): number` a 2d6 eloszlására (`checks.test.ts`: 2 → 1/36, 7 → 21/36, 12 → 1).
+- A célszám ugyanabból a számításból jön, mint a dobásé (`src/engine/core/checks.ts`). Új tiszta függvény: `successProbability(target: number): number` a 2d6 eloszlására (`checks.test.ts`: 2 → 1/36, 7 → 21/36, 12 → 1).
 - A nem teljesülő feltételű választások most rejtve maradnak (`getAvailableChoices`). Ezek megjelenítése **opcionális, könyvenként bekapcsolható** (`manifest.showLockedChoices`, alapértéke `false`), mert spoilerezhet. Bekapcsolva szaggatott keretes, nem kattintható gomb, a feltétel szöveges leírásával.
 
 ### U11. Kockadobás-panel `[D2]` – ✅ kész (a kártyás újradobás gomb nélkül)

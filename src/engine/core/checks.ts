@@ -1,6 +1,6 @@
 import { applyEffect } from './effects';
 import { roll2D6, type RngState } from './rng';
-import type { CardOption, CheckStat, GameState, Hero, Item } from './schema';
+import type { CardOption, CheckStat, GameState, Hero, Item } from '../schema';
 
 export interface CheckResult {
   stat: CheckStat;

@@ -7,10 +7,10 @@ import {
   createInitialState,
   getAvailableChoices,
   useHealCard as applyHealCard,
-} from '../../src/engine/engine';
-import { createRng, nextUint32 } from '../../src/engine/rng';
+} from '../../src/engine/story/engine';
+import { createRng, nextUint32 } from '../../src/engine/core/rng';
 import { heroesSchema, itemsSchema, storySchema, type GameState } from '../../src/engine/schema';
-import type { Content } from '../../src/engine/validate';
+import type { Content } from '../../src/engine/story/validate';
 
 /**
  * E1.1 – Arany teszt: a motor viselkedésének rögzítése a refaktor (E1–E3) előtt.

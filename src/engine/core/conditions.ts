@@ -1,4 +1,4 @@
-import type { Condition, GameState } from './schema';
+import type { Condition, GameState } from '../schema';
 
 /** Kiértékel egy feltételt a játékállapoton. Tiszta függvény. */
 export function evaluateCondition(condition: Condition, state: GameState): boolean {

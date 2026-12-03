@@ -1,6 +1,6 @@
 import { playerStorage, type KeyValueStorage } from './playerStorage';
 import { z } from 'zod';
-import type { RngState } from '../engine/rng';
+import type { RngState } from '../engine/core/rng';
 import type { GameState } from '../engine/schema';
 import { SAVE_FORMAT_VERSION, deserializeGame, serializeGame } from '../engine/serialization';
 import {

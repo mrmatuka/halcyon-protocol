@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { applyEffect, applyEffects } from '../../src/engine/effects';
+import { applyEffect, applyEffects } from '../../src/engine/core/effects';
 import type { GameState } from '../../src/engine/schema';
 
 const baseState = (): GameState => ({

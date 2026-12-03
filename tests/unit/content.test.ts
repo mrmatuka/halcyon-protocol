@@ -1,9 +1,9 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { heroesSchema, itemsSchema, storySchema } from '../../src/engine/schema';
-import { validateContent } from '../../src/engine/validate';
-import { applyChoice, createInitialState } from '../../src/engine/engine';
-import { createRng } from '../../src/engine/rng';
+import { validateContent } from '../../src/engine/story/validate';
+import { applyChoice, createInitialState } from '../../src/engine/story/engine';
+import { createRng } from '../../src/engine/core/rng';
 
 function loadJson(path: string): unknown {
   return JSON.parse(readFileSync(path, 'utf8'));

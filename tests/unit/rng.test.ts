@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { createRng, nextUint32, rollD6, roll2D6 } from '../../src/engine/rng';
+import { createRng, nextUint32, rollD6, roll2D6 } from '../../src/engine/core/rng';
 
 describe('F3.1 – seedelhető RNG', () => {
   it('azonos számbeli seed azonos sorozatot ad', () => {

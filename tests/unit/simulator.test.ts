@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { simulateRuns } from '../../tools/lib/simulator';
 import { heroesSchema, itemsSchema, storySchema } from '../../src/engine/schema';
-import type { Content } from '../../src/engine/validate';
+import type { Content } from '../../src/engine/story/validate';
 
 function loadRealContent(): Content {
   return {

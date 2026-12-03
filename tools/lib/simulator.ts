@@ -1,14 +1,14 @@
-import { computeModifier } from '../../src/engine/checks';
+import { computeModifier } from '../../src/engine/core/checks';
 import {
   applyChoice,
   canUseCardOnChoice,
   createInitialState,
   getAvailableChoices,
   useHealCard as applyHealCard,
-} from '../../src/engine/engine';
-import { createRng, nextUint32, type RngState } from '../../src/engine/rng';
+} from '../../src/engine/story/engine';
+import { createRng, nextUint32, type RngState } from '../../src/engine/core/rng';
 import type { Choice, GameState, Hero } from '../../src/engine/schema';
-import type { Content } from '../../src/engine/validate';
+import type { Content } from '../../src/engine/story/validate';
 
 export type BotStrategy = 'random' | 'stat-aware';
 

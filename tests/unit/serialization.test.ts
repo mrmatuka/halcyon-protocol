@@ -4,8 +4,8 @@ import {
   serializeGame,
   deserializeGame,
 } from '../../src/engine/serialization';
-import { createInitialState } from '../../src/engine/engine';
-import { createRng, roll2D6 } from '../../src/engine/rng';
+import { createInitialState } from '../../src/engine/story/engine';
+import { createRng, roll2D6 } from '../../src/engine/core/rng';
 import { sampleHeroes, sampleItems, sampleStory } from '../fixtures/sampleContent';
 
 const content = { heroes: sampleHeroes, items: sampleItems, story: sampleStory };

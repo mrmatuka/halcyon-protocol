@@ -4,8 +4,8 @@ import {
   computeModifier,
   performCheck,
   successProbability,
-} from '../../src/engine/checks';
-import { createRng, roll2D6 } from '../../src/engine/rng';
+} from '../../src/engine/core/checks';
+import { createRng, roll2D6 } from '../../src/engine/core/rng';
 import type { GameState, Hero, Item } from '../../src/engine/schema';
 
 const makeState = (overrides?: Partial<GameState>): GameState => ({

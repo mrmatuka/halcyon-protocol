@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { rngStateSchema, type RngState } from './rng';
+import { rngStateSchema, type RngState } from './core/rng';
 import { gameStateSchema, type GameState } from './schema';
 
 export const SAVE_FORMAT_VERSION = 1 as const;

@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { useLanguage } from '../../platform/language';
-import { successProbability, type CheckResult } from '../../engine/checks';
+import { successProbability, type CheckResult } from '../../engine/core/checks';
 import { fallbackStatLabel } from '../labels';
 import { ComicIcon } from './ComicIcon';
 import { rollHaptic } from '../../platform/haptics';

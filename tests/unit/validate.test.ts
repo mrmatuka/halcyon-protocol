@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { validateContent } from '../../src/engine/validate';
+import { validateContent } from '../../src/engine/story/validate';
 import { sampleHeroes, sampleItems, sampleStory } from '../fixtures/sampleContent';
 import type { Story } from '../../src/engine/schema';
 

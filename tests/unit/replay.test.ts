@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { createInitialState, applyChoice } from '../../src/engine/engine';
-import { createRng } from '../../src/engine/rng';
+import { createInitialState, applyChoice } from '../../src/engine/story/engine';
+import { createRng } from '../../src/engine/core/rng';
 import { serializeGame, deserializeGame } from '../../src/engine/serialization';
 import reference from '../fixtures/android-engine-reference.json';
 import { sampleHeroes, sampleItems, sampleStory } from '../fixtures/sampleContent';

@@ -7,8 +7,8 @@ import {
   type SaveRepository,
 } from '../../src/persistence/saveRepository';
 import { LocalStorageSaveRepository } from '../../src/persistence/localStorageSaveRepository';
-import { createInitialState, applyChoice } from '../../src/engine/engine';
-import { createRng, roll2D6 } from '../../src/engine/rng';
+import { createInitialState, applyChoice } from '../../src/engine/story/engine';
+import { createRng, roll2D6 } from '../../src/engine/core/rng';
 import { SAVE_FORMAT_VERSION } from '../../src/engine/serialization';
 import { sampleHeroes, sampleItems, sampleStory } from '../fixtures/sampleContent';
 

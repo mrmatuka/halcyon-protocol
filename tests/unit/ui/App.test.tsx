@@ -4,7 +4,7 @@ import userEvent from '@testing-library/user-event';
 import { App } from '../../../src/ui/App';
 import { LocalStorageSaveRepository } from '../../../src/persistence/localStorageSaveRepository';
 import { sampleHeroes, sampleItems, sampleStory } from '../../fixtures/sampleContent';
-import { createRng, roll2D6 } from '../../../src/engine/rng';
+import { createRng, roll2D6 } from '../../../src/engine/core/rng';
 
 const content = { heroes: sampleHeroes, items: sampleItems, story: sampleStory };
 
