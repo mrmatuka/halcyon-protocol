@@ -14,6 +14,12 @@ export function evaluateCondition(condition: Condition, state: GameState): boole
     }
     case 'statAtLeast':
       return state.stats[condition.stat] >= condition.value;
+    case 'counterAtLeast':
+      return (state.counters?.[condition.counter] ?? 0) >= condition.value;
+    case 'counterBelow':
+      return (state.counters?.[condition.counter] ?? 0) < condition.value;
+    case 'hasClue':
+      return state.clues?.includes(condition.clueId) ?? false;
     case 'all':
       return condition.conditions.every((c) => evaluateCondition(c, state));
     case 'any':

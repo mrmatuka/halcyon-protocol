@@ -52,6 +52,9 @@ function findUnsatisfiableReasons(
     }
     case 'hero':
     case 'statAtLeast':
+    case 'counterAtLeast':
+    case 'counterBelow':
+    case 'hasClue':
       return [];
     case 'all':
       return cond.conditions.flatMap((c) =>

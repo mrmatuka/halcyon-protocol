@@ -24,6 +24,11 @@ function requirements(condition: Condition): string[] {
       return [condition.heroId];
     case 'statAtLeast':
       return [condition.stat];
+    case 'counterAtLeast':
+    case 'counterBelow':
+      return [condition.counter];
+    case 'hasClue':
+      return [condition.clueId];
   }
 }
 
