@@ -216,7 +216,7 @@ Sorrend: E0 → E1 → E2 → E3 → (E4 ∥ E6 eleje) → E5 → E6 → E7 → 
 ### E5 – Validátor, megoldó, szimulátor
 
 - [x] **E5.1** (`src/engine/explore/validate.ts`: hivatkozások, elérhetőség, modul-ellenőrzés, goToChapter-sorrend; figyelmeztetés: átfedés, árnyékolt interakció; a `tools/validate-adventure` bekötése a fejezetes könyvekkel az E8-ban) Hivatkozás-validátor (helyszín, objektum, tárgy, nyom, hotspot-koordináta a kép határain belül).
-- [ ] **E5.2** Állapottér-kereső megoldó: megoldhatóság, elérhetetlen elemek, elakadási állapotok.
+- [x] **E5.2** (`src/engine/host/solver.ts`: BFS a gazda akcióin; tanúút, `stuck`, `inconclusive`; a próbát több rng-mintával mindkét ágon bejárja; az óra és a határidők a gazdával együtt kerülnek a lenyomatba; az „unreachable” jelentés és a CLI hátra) Állapottér-kereső megoldó: megoldhatóság, elérhetetlen elemek, elakadási állapotok.
 - [ ] **E5.3** A `validate:adventure` és a `simulate` kombinált könyvekre. A publikálás bukik, ha a megoldó elakadást talál.
 
 ### E6 – UI
