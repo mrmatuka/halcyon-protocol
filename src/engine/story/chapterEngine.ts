@@ -4,6 +4,7 @@ import type { RngState } from '../core/rng';
 import { idSchema, storySchema, type GameState, type Story } from '../schema';
 import { parseChapterTarget } from '../host/host';
 import type { BookView, ChapterEngine, ContentError, EngineEvent, StepResult } from '../host/types';
+import { coreToLegacy, legacyToCore } from '../core/legacyBridge';
 import type { CoreState } from '../state/gameStateV2';
 import {
   applyChoiceDetailed,
@@ -23,46 +24,9 @@ export type StoryAction =
 
 const storyStateSchema = z.strictObject({ nodeId: idSchema });
 
-/** Az átmeneti híd: a történet-motor a mai, lapos `GameState`-en dolgozik. */
-function toLegacy(core: CoreState, state: StoryChapterState): GameState {
-  if (
-    core.heroId === undefined ||
-    core.stats === undefined ||
-    core.maxHp === undefined ||
-    core.cardUsed === undefined
-  ) {
-    throw new Error('A történet-motor karakter modult igényel (heroId, stats, maxHp, cardUsed).');
-  }
-  return {
-    heroId: core.heroId,
-    ...(core.customHero ? { customHero: core.customHero } : {}),
-    ...(core.difficultyModifier !== undefined
-      ? { difficultyModifier: core.difficultyModifier }
-      : {}),
-    nodeId: state.nodeId,
-    stats: core.stats,
-    maxHp: core.maxHp,
-    items: core.items,
-    flags: core.flags,
-    ...(Object.keys(core.counters).length ? { counters: core.counters } : {}),
-    ...(core.clues.length ? { clues: core.clues } : {}),
-    cardUsed: core.cardUsed,
-    endingId: null,
-  };
-}
-
-function fromLegacy(core: CoreState, legacy: GameState): CoreState {
-  return {
-    ...core,
-    stats: legacy.stats,
-    maxHp: legacy.maxHp,
-    items: legacy.items,
-    flags: legacy.flags,
-    counters: legacy.counters ?? core.counters,
-    clues: legacy.clues ?? core.clues,
-    cardUsed: legacy.cardUsed,
-  };
-}
+const toLegacy = (core: CoreState, state: StoryChapterState): GameState =>
+  coreToLegacy(core, state.nodeId);
+const fromLegacy = legacyToCore;
 
 const contentOf = (story: Story, view: BookView) => ({
   heroes: [...view.heroes],

@@ -1,0 +1,9 @@
+import { explorationEngine } from '../explore/engine';
+import { storyEngine } from '../story/chapterEngine';
+import { hasEngine, registerEngine } from './registry';
+
+/** A beépített motorok statikus regisztrációja (idempotens). */
+export function registerBuiltinEngines(): void {
+  if (!hasEngine(storyEngine.id)) registerEngine(storyEngine);
+  if (!hasEngine(explorationEngine.id)) registerEngine(explorationEngine);
+}

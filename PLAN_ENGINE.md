@@ -207,11 +207,11 @@ Sorrend: E0 → E1 → E2 → E3 → (E4 ∥ E6 eleje) → E5 → E6 → E7 → 
 
 ### E4 – Exploration Engine
 
-- [ ] **E4.1** Helyszínek, kijáratok, rejtett és zárt kijáratok, térképállapot.
-- [ ] **E4.2** Objektumok, állapotok, interakciók (megvizsgál, felvesz, kinyit, használ).
-- [ ] **E4.3** Tárgykombináció.
-- [ ] **E4.4** Feladványok: normalizálás, lenyomat, súgólétra, hibás próbálkozás hatása.
-- [ ] **E4.5** Óraköltség az akciókon. Fejezetváltás exploration → story és vissza, állapotmegőrzéssel.
+- [x] **E4.1** (`src/engine/explore/`: séma, helyszínek, rejtett/zárt kijáratok; a `getView` (térképállapot) az E6-tal készül) Helyszínek, kijáratok, rejtett és zárt kijáratok, térképállapot.
+- [x] **E4.2** (objektumállapotok, interakciók, próbás interakció, `once`) Objektumok, állapotok, interakciók (megvizsgál, felvesz, kinyit, használ).
+- [x] **E4.3** (kommutatív kombináció, `at`/`when`) Tárgykombináció.
+- [x] **E4.4** (normalizálás, SHA-256 lenyomat, súgólétra, hibás próba hatása) Feladványok: normalizálás, lenyomat, súgólétra, hibás próbálkozás hatása.
+- [x] **E4.5** (óraköltség az akciókon (a határidők a gazdában még hátra), exploration ↔ story váltás állapotmegőrzéssel tesztelve; az exploration `useHealCard` akció még hátra) Óraköltség az akciókon. Fejezetváltás exploration → story és vissza, állapotmegőrzéssel.
 
 ### E5 – Validátor, megoldó, szimulátor
 
