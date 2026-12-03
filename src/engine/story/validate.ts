@@ -1,3 +1,4 @@
+import { isChapterTarget } from '../schema';
 import type { Condition, Effect, Hero, Item, Story, StoryNode } from '../schema';
 
 export interface ContentError {
@@ -20,6 +21,8 @@ export interface Content {
 export function validateContent(
   { heroes, items, story }: Content,
   statIds?: string[],
+  /** A könyv fejezetei; nélküle a `chapter:` célok hibák (egyfejezetes könyv). */
+  chapterIds?: readonly string[],
 ): ContentError[] {
   const errors: ContentError[] = [];
   const add = (path: string, message: string) => errors.push({ path, message });
@@ -53,6 +56,12 @@ export function validateContent(
   const choiceSet = new Set(choiceIds);
 
   const checkNode = (id: string, path: string) => {
+    if (isChapterTarget(id)) {
+      const chapter = id.slice('chapter:'.length).split('#')[0];
+      if (!chapterIds) add(path, `A(z) „${id}" fejezetcél csak fejezetes könyvben használható.`);
+      else if (!chapterIds.includes(chapter)) add(path, `A(z) „${chapter}" fejezet nem létezik.`);
+      return;
+    }
     if (!nodeSet.has(id)) add(path, `A(z) „${id}" csomópont nem létezik.`);
   };
   const checkItem = (id: string, path: string) => {

@@ -203,7 +203,7 @@ Sorrend: E0 → E1 → E2 → E3 → (E4 ∥ E6 eleje) → E5 → E6 → E7 → 
 
 - [x] **E3.1** (`src/engine/host/types.ts`, `registry.ts`) `ChapterEngine` interfész és motor-nyilvántartás.
 - [x] **E3.2** (`src/engine/story/chapterEngine.ts`: átmeneti híd a mai lapos `GameState`-hez; lépésenként azonos a mai motorral mind a 4 könyvön; a `rerollWithCard` UI-reducer logikája és a `cost`/óra a gazdával kerül át) A Story Engine átültetése az interfészre.
-- [x] **E3.3** (`src/engine/host/host.ts`: start, actions, dispatch – akció → halál → kilépés (fejezetváltás/befejezés) → útvonal/idővonal; egyfejezetes story könyv lépésenként azonos a mai motorral; hátra: óra/határidők (E4-gyel), a story `chapter:` cél-szintaxis a sémában, a `rerollWithCard` és az alkalmazás átállítása a gazdára) Könyvszintű gazda: fejezetváltás, halál, óra-határidők, befejezés. Teszt: két story fejezet közötti váltás.
+- [x] **E3.3** (`src/engine/host/host.ts`: start, actions, dispatch – akció → halál → kilépés (fejezetváltás/befejezés) → útvonal/idővonal; egyfejezetes story könyv lépésenként azonos a mai motorral; a story `chapter:` cél-szintaxis kész (séma, validátor, gráf-ellenőrző, motor, két story fejezet közötti váltás tesztelve); hátra: óra/határidők (E4-gyel), a `rerollWithCard` és az alkalmazás átállítása a gazdára) Könyvszintű gazda: fejezetváltás, halál, óra-határidők, befejezés. Teszt: két story fejezet közötti váltás.
 
 ### E4 – Exploration Engine
 

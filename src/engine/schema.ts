@@ -141,9 +141,17 @@ export const itemsSchema = z.array(itemSchema);
 
 // ---------- Choice, StoryNode, Story ----------
 
+/** Fejezetváltó cél: `chapter:<id>` vagy `chapter:<id>#<belépési pont>` (docs/engine-architecture.md 4.4). */
+export const chapterTargetPattern = /^chapter:[a-z][a-z0-9_]*(?:#[a-z][a-z0-9_]*)?$/;
+export const isChapterTarget = (target: string): boolean => chapterTargetPattern.test(target);
+const targetSchema = z.union([
+  idSchema,
+  z.string().regex(chapterTargetPattern, 'A fejezetcél alakja: chapter:<id> vagy chapter:<id>#<belépési pont>'),
+]);
+
 export const outcomeSchema = z.strictObject({
   effects: z.array(effectSchema).optional(),
-  target: idSchema,
+  target: targetSchema,
 });
 export type Outcome = z.infer<typeof outcomeSchema>;
 
@@ -152,7 +160,7 @@ export const simpleChoiceSchema = z.strictObject({
   text: nonEmpty,
   condition: conditionSchema.optional(),
   effects: z.array(effectSchema).optional(),
-  target: idSchema,
+  target: targetSchema,
 });
 export type SimpleChoice = z.infer<typeof simpleChoiceSchema>;
 

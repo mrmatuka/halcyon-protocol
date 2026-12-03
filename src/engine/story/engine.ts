@@ -2,7 +2,7 @@ import { findApplicableCardOption, performCheck, type CheckResult } from '../cor
 import { evaluateCondition } from '../core/conditions';
 import { applyEffect, applyEffects } from '../core/effects';
 import type { RngState } from '../core/rng';
-import type { Choice, GameState, Hero, StoryNode } from '../schema';
+import { isChapterTarget, type Choice, type GameState, type Hero, type StoryNode } from '../schema';
 import type { Content } from './validate';
 
 export interface ApplyChoiceOptions {
@@ -116,6 +116,23 @@ export function applyChoice(
   rng: RngState,
   options?: ApplyChoiceOptions,
 ): ApplyChoiceResult {
+  const result = applyChoiceDetailed(content, state, choiceId, rng, options);
+  if (result.chapterTarget !== undefined) {
+    throw new Error(
+      `A(z) „${result.chapterTarget}" fejezetváltó cél csak a könyvszintű gazdán keresztül használható.`,
+    );
+  }
+  return result;
+}
+
+/** Mint az `applyChoice`, de a `chapter:` célt nem hibaként kezeli, hanem `chapterTarget`-ként visszaadja. */
+export function applyChoiceDetailed(
+  content: Content,
+  state: GameState,
+  choiceId: string,
+  rng: RngState,
+  options?: ApplyChoiceOptions,
+): ApplyChoiceResult & { chapterTarget?: string } {
   if (state.endingId !== null) {
     throw new Error('A játék már befejeződött.');
   }
@@ -169,6 +186,9 @@ export function applyChoice(
       nodeId: deathId,
       endingId: deathId,
     };
+  } else if (isChapterTarget(targetNodeId)) {
+    // Fejezetváltás: a helyzet nem változik, a váltást a gazda hajtja végre.
+    return { state: nextState, rng: nextRng, checkResult, chapterTarget: targetNodeId };
   } else {
     const targetNode = getNode(content, targetNodeId);
     nextState = {
