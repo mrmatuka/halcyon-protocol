@@ -1,0 +1,735 @@
+{
+  "bookId": "lantern-keeper",
+  "contentDigest": "f7040dfc814a93881c5e9dd3080c0468566510c2c4028268687509c8a09c52ff",
+  "runs": [
+    {
+      "strategy": "random",
+      "heroId": "mira",
+      "seed": "golden:random:mira:0",
+      "steps": 57,
+      "endingId": "ket_feny",
+      "rng": 3349704131,
+      "digest": "3a8d0a692b9d4308c4b8d65b690e11c6"
+    },
+    {
+      "strategy": "random",
+      "heroId": "mira",
+      "seed": "golden:random:mira:1",
+      "steps": 61,
+      "endingId": "ket_feny",
+      "rng": 949456309,
+      "digest": "4921e0a1352e01775b0c25c464f2c9b7"
+    },
+    {
+      "strategy": "random",
+      "heroId": "mira",
+      "seed": "golden:random:mira:2",
+      "steps": 56,
+      "endingId": "menedek",
+      "rng": 3575692069,
+      "digest": "ef0c1a3b29178eace7f84b8e5c31e8e9"
+    },
+    {
+      "strategy": "random",
+      "heroId": "mira",
+      "seed": "golden:random:mira:3",
+      "steps": 54,
+      "endingId": "menedek",
+      "rng": 3692143018,
+      "digest": "71bc3f83bb012a48a27c8156559b70d5"
+    },
+    {
+      "strategy": "random",
+      "heroId": "mira",
+      "seed": "golden:random:mira:4",
+      "steps": 54,
+      "endingId": "ket_feny",
+      "rng": 2983147183,
+      "digest": "798e8b443a1f57bc6b083c61bd181ff3"
+    },
+    {
+      "strategy": "random",
+      "heroId": "mira",
+      "seed": "golden:random:mira:5",
+      "steps": 60,
+      "endingId": "ures_revet",
+      "rng": 1015992509,
+      "digest": "c96a7e6771ef94edaf1fa1864d4651c5"
+    },
+    {
+      "strategy": "random",
+      "heroId": "mira",
+      "seed": "golden:random:mira:6",
+      "steps": 57,
+      "endingId": "ket_feny",
+      "rng": 3379097648,
+      "digest": "c09f44d277045b3e221fe9b699bb1b99"
+    },
+    {
+      "strategy": "random",
+      "heroId": "mira",
+      "seed": "golden:random:mira:7",
+      "steps": 59,
+      "endingId": "ket_feny",
+      "rng": 2212834149,
+      "digest": "2720b3ff4670ccaa994f9779d9edf813"
+    },
+    {
+      "strategy": "random",
+      "heroId": "mira",
+      "seed": "golden:random:mira:8",
+      "steps": 56,
+      "endingId": "menedek",
+      "rng": 557853261,
+      "digest": "6fd12dfc60ab57045d504c0d0adf1c7f"
+    },
+    {
+      "strategy": "random",
+      "heroId": "mira",
+      "seed": "golden:random:mira:9",
+      "steps": 57,
+      "endingId": "menedek",
+      "rng": 8237083,
+      "digest": "d1d05388687ca0ae9266c9153ad88871"
+    },
+    {
+      "strategy": "random",
+      "heroId": "mira",
+      "seed": "golden:random:mira:10",
+      "steps": 56,
+      "endingId": "menedek",
+      "rng": 151249171,
+      "digest": "a1ad37cd14b74e354b2a8a39292dc0b0"
+    },
+    {
+      "strategy": "random",
+      "heroId": "mira",
+      "seed": "golden:random:mira:11",
+      "steps": 57,
+      "endingId": "menedek",
+      "rng": 1715178320,
+      "digest": "475253582d144459c238cfc4264aee0d"
+    },
+    {
+      "strategy": "random",
+      "heroId": "mira",
+      "seed": "golden:random:mira:12",
+      "steps": 59,
+      "endingId": "ket_feny",
+      "rng": 2121250359,
+      "digest": "687c2955b40110ad0602d7aa1ab2a34b"
+    },
+    {
+      "strategy": "random",
+      "heroId": "mira",
+      "seed": "golden:random:mira:13",
+      "steps": 57,
+      "endingId": "ket_feny",
+      "rng": 3359472477,
+      "digest": "089d06439b22e8be73a8a36b2c56ccbb"
+    },
+    {
+      "strategy": "random",
+      "heroId": "mira",
+      "seed": "golden:random:mira:14",
+      "steps": 54,
+      "endingId": "menedek",
+      "rng": 4152243293,
+      "digest": "8de1e37e08c340020a8885d938b91ee8"
+    },
+    {
+      "strategy": "random",
+      "heroId": "mira",
+      "seed": "golden:random:mira:15",
+      "steps": 59,
+      "endingId": "menedek",
+      "rng": 3567873151,
+      "digest": "09109a1eaf22baef02ad178d48f1d0e3"
+    },
+    {
+      "strategy": "random",
+      "heroId": "mira",
+      "seed": "golden:random:mira:16",
+      "steps": 55,
+      "endingId": "menedek",
+      "rng": 3477396614,
+      "digest": "db953afeeb12ebf2c96df4030d9067e4"
+    },
+    {
+      "strategy": "random",
+      "heroId": "mira",
+      "seed": "golden:random:mira:17",
+      "steps": 55,
+      "endingId": "menedek",
+      "rng": 2022497184,
+      "digest": "37e49f880a05e44dbea09b97e57e8724"
+    },
+    {
+      "strategy": "random",
+      "heroId": "mira",
+      "seed": "golden:random:mira:18",
+      "steps": 59,
+      "endingId": "menedek",
+      "rng": 1632803371,
+      "digest": "59921235eefdafa4dc0c217a561a9ae2"
+    },
+    {
+      "strategy": "random",
+      "heroId": "mira",
+      "seed": "golden:random:mira:19",
+      "steps": 59,
+      "endingId": "ket_feny",
+      "rng": 3938919238,
+      "digest": "0004701cd746454345edc14e4fe21b52"
+    },
+    {
+      "strategy": "random",
+      "heroId": "mira",
+      "seed": "golden:random:mira:20",
+      "steps": 52,
+      "endingId": "menedek",
+      "rng": 2684623718,
+      "digest": "6250c2f03ffd7dd7cc8d634ecba0ed8f"
+    },
+    {
+      "strategy": "random",
+      "heroId": "mira",
+      "seed": "golden:random:mira:21",
+      "steps": 61,
+      "endingId": "ures_revet",
+      "rng": 3422295469,
+      "digest": "cced6dbdbce874f55723d5cc09eb6a76"
+    },
+    {
+      "strategy": "random",
+      "heroId": "mira",
+      "seed": "golden:random:mira:22",
+      "steps": 55,
+      "endingId": "menedek",
+      "rng": 1943271160,
+      "digest": "c0cb13b4eb3e8a96a29dd1048869b113"
+    },
+    {
+      "strategy": "random",
+      "heroId": "mira",
+      "seed": "golden:random:mira:23",
+      "steps": 52,
+      "endingId": "menedek",
+      "rng": 3432699796,
+      "digest": "767fd0d0783a932a51c1638fb1773175"
+    },
+    {
+      "strategy": "random",
+      "heroId": "mira",
+      "seed": "golden:random:mira:24",
+      "steps": 56,
+      "endingId": "ket_feny",
+      "rng": 1074366172,
+      "digest": "6aa2fc3611695647d687ab638ff82609"
+    },
+    {
+      "strategy": "first",
+      "heroId": "mira",
+      "seed": "golden:first:mira",
+      "steps": 60,
+      "endingId": "menedek",
+      "rng": 4136760680,
+      "digest": "997a4810e3a5f0701a823267b8358951"
+    },
+    {
+      "strategy": "last",
+      "heroId": "mira",
+      "seed": "golden:last:mira",
+      "steps": 47,
+      "endingId": "ket_feny",
+      "rng": 3632641144,
+      "digest": "72ffd9b4fdad4bf79f24da187af07d09"
+    },
+    {
+      "strategy": "random",
+      "heroId": "aron",
+      "seed": "golden:random:aron:0",
+      "steps": 57,
+      "endingId": "ket_feny",
+      "rng": 996970225,
+      "digest": "541f7285417a8caa2225323937e6f3ef"
+    },
+    {
+      "strategy": "random",
+      "heroId": "aron",
+      "seed": "golden:random:aron:1",
+      "steps": 57,
+      "endingId": "menedek",
+      "rng": 4002990660,
+      "digest": "168f53b269a898fcfbde78ef378b9c7b"
+    },
+    {
+      "strategy": "random",
+      "heroId": "aron",
+      "seed": "golden:random:aron:2",
+      "steps": 55,
+      "endingId": "ket_feny",
+      "rng": 1669116822,
+      "digest": "1c383143be28c7677804cdee3907aad7"
+    },
+    {
+      "strategy": "random",
+      "heroId": "aron",
+      "seed": "golden:random:aron:3",
+      "steps": 55,
+      "endingId": "menedek",
+      "rng": 2545647399,
+      "digest": "3ef83390b42035ad98918fdb8867a18b"
+    },
+    {
+      "strategy": "random",
+      "heroId": "aron",
+      "seed": "golden:random:aron:4",
+      "steps": 59,
+      "endingId": "ures_revet",
+      "rng": 4248758205,
+      "digest": "370556b65ee7765b59dcc5e62b9cb0ad"
+    },
+    {
+      "strategy": "random",
+      "heroId": "aron",
+      "seed": "golden:random:aron:5",
+      "steps": 60,
+      "endingId": "ket_feny",
+      "rng": 2581726594,
+      "digest": "ab33cc65bc7a343324977910485d216c"
+    },
+    {
+      "strategy": "random",
+      "heroId": "aron",
+      "seed": "golden:random:aron:6",
+      "steps": 56,
+      "endingId": "ket_feny",
+      "rng": 2228157420,
+      "digest": "37163298169182747432ad9b22346e23"
+    },
+    {
+      "strategy": "random",
+      "heroId": "aron",
+      "seed": "golden:random:aron:7",
+      "steps": 57,
+      "endingId": "ket_feny",
+      "rng": 3308686727,
+      "digest": "9bb97c55d107288459a882b2b38f19c9"
+    },
+    {
+      "strategy": "random",
+      "heroId": "aron",
+      "seed": "golden:random:aron:8",
+      "steps": 57,
+      "endingId": "ket_feny",
+      "rng": 3447829295,
+      "digest": "400f2c159196c7fcd7e81182b278009f"
+    },
+    {
+      "strategy": "random",
+      "heroId": "aron",
+      "seed": "golden:random:aron:9",
+      "steps": 56,
+      "endingId": "menedek",
+      "rng": 2970295327,
+      "digest": "f7c09657d409da060aff8d628c97ff35"
+    },
+    {
+      "strategy": "random",
+      "heroId": "aron",
+      "seed": "golden:random:aron:10",
+      "steps": 55,
+      "endingId": "ket_feny",
+      "rng": 1268131481,
+      "digest": "eef266530e9d07cb603c572924f5b0d3"
+    },
+    {
+      "strategy": "random",
+      "heroId": "aron",
+      "seed": "golden:random:aron:11",
+      "steps": 55,
+      "endingId": "menedek",
+      "rng": 2208905937,
+      "digest": "f893d6cb425e508c60b8d5dd07ddb54a"
+    },
+    {
+      "strategy": "random",
+      "heroId": "aron",
+      "seed": "golden:random:aron:12",
+      "steps": 55,
+      "endingId": "menedek",
+      "rng": 3564131746,
+      "digest": "c3e9a7617ca2c7005ed73cb825256a0a"
+    },
+    {
+      "strategy": "random",
+      "heroId": "aron",
+      "seed": "golden:random:aron:13",
+      "steps": 56,
+      "endingId": "menedek",
+      "rng": 3485238741,
+      "digest": "9dfbb2e4f93d229a1fbd26064c9c38f0"
+    },
+    {
+      "strategy": "random",
+      "heroId": "aron",
+      "seed": "golden:random:aron:14",
+      "steps": 56,
+      "endingId": "menedek",
+      "rng": 96403008,
+      "digest": "91be08133e42cb93010e9742f43fd87d"
+    },
+    {
+      "strategy": "random",
+      "heroId": "aron",
+      "seed": "golden:random:aron:15",
+      "steps": 56,
+      "endingId": "ket_feny",
+      "rng": 2019570171,
+      "digest": "c5b4c59aa4f08d65d272b5903a6e0f67"
+    },
+    {
+      "strategy": "random",
+      "heroId": "aron",
+      "seed": "golden:random:aron:16",
+      "steps": 58,
+      "endingId": "ket_feny",
+      "rng": 2091711146,
+      "digest": "c41e92295f9cd1cc7f8e6b5366aef7fb"
+    },
+    {
+      "strategy": "random",
+      "heroId": "aron",
+      "seed": "golden:random:aron:17",
+      "steps": 56,
+      "endingId": "menedek",
+      "rng": 3202881041,
+      "digest": "cdb609c6fcc5339ba61b420a7a5cee15"
+    },
+    {
+      "strategy": "random",
+      "heroId": "aron",
+      "seed": "golden:random:aron:18",
+      "steps": 55,
+      "endingId": "menedek",
+      "rng": 1092097789,
+      "digest": "64772e1b8e3107ca1003916382346443"
+    },
+    {
+      "strategy": "random",
+      "heroId": "aron",
+      "seed": "golden:random:aron:19",
+      "steps": 56,
+      "endingId": "ket_feny",
+      "rng": 2968007674,
+      "digest": "eea77d66f7bf1520b6a033557ff3c132"
+    },
+    {
+      "strategy": "random",
+      "heroId": "aron",
+      "seed": "golden:random:aron:20",
+      "steps": 48,
+      "endingId": "ket_feny",
+      "rng": 1350640102,
+      "digest": "ca03fece588cc14e01871dd432b32c9f"
+    },
+    {
+      "strategy": "random",
+      "heroId": "aron",
+      "seed": "golden:random:aron:21",
+      "steps": 55,
+      "endingId": "ket_feny",
+      "rng": 2664784392,
+      "digest": "a889a5a6181e1bc69b6574bf41589809"
+    },
+    {
+      "strategy": "random",
+      "heroId": "aron",
+      "seed": "golden:random:aron:22",
+      "steps": 57,
+      "endingId": "ket_feny",
+      "rng": 155619196,
+      "digest": "c6d95da684a1317df8c638249468939a"
+    },
+    {
+      "strategy": "random",
+      "heroId": "aron",
+      "seed": "golden:random:aron:23",
+      "steps": 60,
+      "endingId": "menedek",
+      "rng": 3300619456,
+      "digest": "922cf1b8574825d6215bb1955fba65c2"
+    },
+    {
+      "strategy": "random",
+      "heroId": "aron",
+      "seed": "golden:random:aron:24",
+      "steps": 59,
+      "endingId": "ures_revet",
+      "rng": 1797589478,
+      "digest": "fbc985b756e1035e5ad5f406e9bd981e"
+    },
+    {
+      "strategy": "first",
+      "heroId": "aron",
+      "seed": "golden:first:aron",
+      "steps": 60,
+      "endingId": "menedek",
+      "rng": 943206857,
+      "digest": "e2bd1d52f4d8474297c5558db8965b1d"
+    },
+    {
+      "strategy": "last",
+      "heroId": "aron",
+      "seed": "golden:last:aron",
+      "steps": 47,
+      "endingId": "ket_feny",
+      "rng": 2409637294,
+      "digest": "cad49f3b20c2551ecdc97b81ca455731"
+    },
+    {
+      "strategy": "random",
+      "heroId": "dorka",
+      "seed": "golden:random:dorka:0",
+      "steps": 62,
+      "endingId": "menedek",
+      "rng": 167242907,
+      "digest": "e747ef858de5f9535a8910058130bc18"
+    },
+    {
+      "strategy": "random",
+      "heroId": "dorka",
+      "seed": "golden:random:dorka:1",
+      "steps": 54,
+      "endingId": "menedek",
+      "rng": 4245424306,
+      "digest": "5b9978bcbd3c6bfaf715d2a2ae951386"
+    },
+    {
+      "strategy": "random",
+      "heroId": "dorka",
+      "seed": "golden:random:dorka:2",
+      "steps": 54,
+      "endingId": "menedek",
+      "rng": 649381457,
+      "digest": "c96bc3d95c2e5d9659858e826895c21d"
+    },
+    {
+      "strategy": "random",
+      "heroId": "dorka",
+      "seed": "golden:random:dorka:3",
+      "steps": 52,
+      "endingId": "ket_feny",
+      "rng": 1981929490,
+      "digest": "48fb2d88e1a7e9033bc3760719336745"
+    },
+    {
+      "strategy": "random",
+      "heroId": "dorka",
+      "seed": "golden:random:dorka:4",
+      "steps": 54,
+      "endingId": "ket_feny",
+      "rng": 759184804,
+      "digest": "97e175f243eaf8f21e0c3a262b32750e"
+    },
+    {
+      "strategy": "random",
+      "heroId": "dorka",
+      "seed": "golden:random:dorka:5",
+      "steps": 48,
+      "endingId": "menedek",
+      "rng": 3944964415,
+      "digest": "d4af937f8615dbd8fd8e8233cde51666"
+    },
+    {
+      "strategy": "random",
+      "heroId": "dorka",
+      "seed": "golden:random:dorka:6",
+      "steps": 54,
+      "endingId": "menedek",
+      "rng": 3065523590,
+      "digest": "192ba2356883fd17486a2238d2f99736"
+    },
+    {
+      "strategy": "random",
+      "heroId": "dorka",
+      "seed": "golden:random:dorka:7",
+      "steps": 60,
+      "endingId": "menedek",
+      "rng": 934553223,
+      "digest": "e214787d9db09110845248944f4fcf02"
+    },
+    {
+      "strategy": "random",
+      "heroId": "dorka",
+      "seed": "golden:random:dorka:8",
+      "steps": 52,
+      "endingId": "ket_feny",
+      "rng": 827344566,
+      "digest": "ac487501007d198603e8a33f2d86f7c4"
+    },
+    {
+      "strategy": "random",
+      "heroId": "dorka",
+      "seed": "golden:random:dorka:9",
+      "steps": 58,
+      "endingId": "ket_feny",
+      "rng": 3863423880,
+      "digest": "cd2387c24902b82309195317158cbe90"
+    },
+    {
+      "strategy": "random",
+      "heroId": "dorka",
+      "seed": "golden:random:dorka:10",
+      "steps": 57,
+      "endingId": "ket_feny",
+      "rng": 2105042740,
+      "digest": "b1f0ec82384c93f8d800a89b56c933c0"
+    },
+    {
+      "strategy": "random",
+      "heroId": "dorka",
+      "seed": "golden:random:dorka:11",
+      "steps": 59,
+      "endingId": "ures_revet",
+      "rng": 1755290036,
+      "digest": "5d73dc09bb9eb18f73a0e8012b3d6de7"
+    },
+    {
+      "strategy": "random",
+      "heroId": "dorka",
+      "seed": "golden:random:dorka:12",
+      "steps": 60,
+      "endingId": "menedek",
+      "rng": 1076865714,
+      "digest": "a062ac68a140522a4ed683aa7b6a73d0"
+    },
+    {
+      "strategy": "random",
+      "heroId": "dorka",
+      "seed": "golden:random:dorka:13",
+      "steps": 58,
+      "endingId": "menedek",
+      "rng": 4246501027,
+      "digest": "d222be87f0aab1b05ee7320c681b7f1a"
+    },
+    {
+      "strategy": "random",
+      "heroId": "dorka",
+      "seed": "golden:random:dorka:14",
+      "steps": 56,
+      "endingId": "menedek",
+      "rng": 4184667794,
+      "digest": "4747c37d9e7ad74a791d8c9fba306473"
+    },
+    {
+      "strategy": "random",
+      "heroId": "dorka",
+      "seed": "golden:random:dorka:15",
+      "steps": 59,
+      "endingId": "ket_feny",
+      "rng": 1205940457,
+      "digest": "38ccf852d155e51f1d2a363eee2fd8f5"
+    },
+    {
+      "strategy": "random",
+      "heroId": "dorka",
+      "seed": "golden:random:dorka:16",
+      "steps": 55,
+      "endingId": "ures_revet",
+      "rng": 2818046804,
+      "digest": "7dbeee41d1888571865a8f94d7fc2170"
+    },
+    {
+      "strategy": "random",
+      "heroId": "dorka",
+      "seed": "golden:random:dorka:17",
+      "steps": 57,
+      "endingId": "menedek",
+      "rng": 776570247,
+      "digest": "e2b16c1dcc4f9e2e40a176cb33873f90"
+    },
+    {
+      "strategy": "random",
+      "heroId": "dorka",
+      "seed": "golden:random:dorka:18",
+      "steps": 55,
+      "endingId": "ures_revet",
+      "rng": 3716871315,
+      "digest": "5e77376e696318432227643bf5b3c14f"
+    },
+    {
+      "strategy": "random",
+      "heroId": "dorka",
+      "seed": "golden:random:dorka:19",
+      "steps": 55,
+      "endingId": "menedek",
+      "rng": 462400266,
+      "digest": "45b65940eed5d70b419cb863817837a8"
+    },
+    {
+      "strategy": "random",
+      "heroId": "dorka",
+      "seed": "golden:random:dorka:20",
+      "steps": 56,
+      "endingId": "menedek",
+      "rng": 901148080,
+      "digest": "4fdcbc932f3c38d84b807744d4130fbd"
+    },
+    {
+      "strategy": "random",
+      "heroId": "dorka",
+      "seed": "golden:random:dorka:21",
+      "steps": 55,
+      "endingId": "menedek",
+      "rng": 1117609184,
+      "digest": "9ad0806f4bfc9db6950d8a20e4528424"
+    },
+    {
+      "strategy": "random",
+      "heroId": "dorka",
+      "seed": "golden:random:dorka:22",
+      "steps": 56,
+      "endingId": "menedek",
+      "rng": 2563854862,
+      "digest": "63788c20879f1784d61196e2e161fe67"
+    },
+    {
+      "strategy": "random",
+      "heroId": "dorka",
+      "seed": "golden:random:dorka:23",
+      "steps": 58,
+      "endingId": "ures_revet",
+      "rng": 1277716666,
+      "digest": "6da2c1157df5e66fe6cbc9d41daea6db"
+    },
+    {
+      "strategy": "random",
+      "heroId": "dorka",
+      "seed": "golden:random:dorka:24",
+      "steps": 53,
+      "endingId": "ures_revet",
+      "rng": 2671114750,
+      "digest": "9f6fd739b455c49ff588a526713274d9"
+    },
+    {
+      "strategy": "first",
+      "heroId": "dorka",
+      "seed": "golden:first:dorka",
+      "steps": 60,
+      "endingId": "menedek",
+      "rng": 1769869132,
+      "digest": "fbc09480428b3a97de8336384a30656a"
+    },
+    {
+      "strategy": "last",
+      "heroId": "dorka",
+      "seed": "golden:last:dorka",
+      "steps": 47,
+      "endingId": "ures_revet",
+      "rng": 859163731,
+      "digest": "f69e64d7b98567f4e3968b427c7d105e"
+    }
+  ]
+}
