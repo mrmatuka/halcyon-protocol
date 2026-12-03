@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { heroesSchema, idSchema, itemsSchema, storySchema } from '../engine/schema';
+import { clockDeclarationSchema } from '../engine/chapters';
 import { validateStoryGraph } from '../../tools/lib/graphValidator';
 import { validateContent, type Content } from '../engine/story/validate';
 
@@ -29,7 +30,9 @@ export const adventureManifestSchema = z.strictObject({
   characterStatMap: z
     .record(idSchema, z.enum(['agility', 'knowledge', 'resolve', 'presence']))
     .optional(),
-  characterMode: z.enum(['preset', 'custom', 'both']),
+  characterMode: z.enum(['preset', 'custom', 'both', 'none']),
+  /** Opcionális óramodul (E2.1); nélküle az óra-hatások és -feltételek validátor-hibák. */
+  clock: clockDeclarationSchema.optional(),
   cover: imagePath.optional(),
   /** Show choices whose condition is not met as locked, disabled buttons. Off by default (can spoil). */
   showLockedChoices: z.boolean().optional(),
