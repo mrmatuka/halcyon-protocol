@@ -1,20 +1,31 @@
-import type { Effect, GameState } from '../schema';
+import type { Effect, Stats } from '../schema';
 import type { CounterBounds } from './declarations';
 
 function clampCounter(value: number, bounds: CounterBounds | undefined): number {
   return Math.min(bounds?.max ?? Infinity, Math.max(bounds?.min ?? 0, value));
 }
 
+/** A hatások által olvasott és írt mezők: a mai `GameState` és a v2 `CoreState` is megfelel. */
+export interface EffectState {
+  stats?: Stats;
+  maxHp?: number;
+  items: string[];
+  flags: Record<string, boolean>;
+  counters?: Record<string, number>;
+  clues?: string[];
+}
+
 /** Egy hatást alkalmaz az állapotra. Tiszta függvény: a bemenet nem változik. */
-export function applyEffect(
-  state: GameState,
+export function applyEffect<S extends EffectState>(
+  state: S,
   effect: Effect,
   counters?: Readonly<Record<string, CounterBounds>>,
-): GameState {
+): S {
   switch (effect.type) {
     case 'changeStat': {
+      if (!state.stats) throw new Error('A(z) changeStat hatáshoz karakter modul kell.');
       const next = state.stats[effect.stat] + effect.delta;
-      const upper = effect.stat === 'eletero' ? state.maxHp : Infinity;
+      const upper = effect.stat === 'eletero' ? (state.maxHp ?? Infinity) : Infinity;
       const value = Math.min(upper, Math.max(0, next));
       return { ...state, stats: { ...state.stats, [effect.stat]: value } };
     }
@@ -43,10 +54,10 @@ export function applyEffect(
 }
 
 /** Sorrendben alkalmaz több hatást. */
-export function applyEffects(
-  state: GameState,
+export function applyEffects<S extends EffectState>(
+  state: S,
   effects: readonly Effect[],
   counters?: Readonly<Record<string, CounterBounds>>,
-): GameState {
+): S {
   return effects.reduce((acc, effect) => applyEffect(acc, effect, counters), state);
 }
