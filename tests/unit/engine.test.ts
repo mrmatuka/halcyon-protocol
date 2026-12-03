@@ -5,10 +5,10 @@ import {
   applyChoice,
   useHealCard,
   canUseCardOnChoice,
-} from '../../src/engine/engine';
-import { createRng, roll2D6 } from '../../src/engine/rng';
+} from '../../src/engine/story/engine';
+import { createRng, roll2D6 } from '../../src/engine/core/rng';
 import { sampleHeroes, sampleItems, sampleStory } from '../fixtures/sampleContent';
-import type { Content } from '../../src/engine/validate';
+import type { Content } from '../../src/engine/story/validate';
 import type { Hero } from '../../src/engine/schema';
 
 const liliHero: Hero = {

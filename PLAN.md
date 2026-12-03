@@ -34,7 +34,7 @@
 | Q1  | „Csendes Jel”, felnőtt (18+) közönségnek szánt sci-fi, alapvetően komoly hangnemmel és száraz humorral. [Történetterv](docs/story-design.md)                                                                                                                                                                         |
 | Q2  | Reflex a gyors reakcióhoz, Technika a rendszerekhez, Kitartás a fizikai terheléshez. A Szerencse tesztelhető, Szerencse-próbánként 1 ponttal csökken, minimum 0-ig. [Adatmodell](docs/data-model-spec.md)                                                                                                            |
 | Q3  | Három előre elkészített hős közül lehet választani. [Hősök](adventures/csendes-jel/heroes.json)                                                                                                                                                                                                                      |
-| Q4  | Nulla életerő azonnal halál-befejezésre vezet, amely beleszámít a befejezésekbe. [Motor](src/engine/engine.ts)                                                                                                                                                                                                       |
+| Q4  | Nulla életerő azonnal halál-befejezésre vezet, amely beleszámít a befejezésekbe. [Motor](src/engine/story/engine.ts)                                                                                                                                                                                                 |
 | Q5  | Minden hősnek egy egyszer használható képességkártyája van. [Hősök](adventures/csendes-jel/heroes.json)                                                                                                                                                                                                              |
 | Q6  | A konfliktusokat 2d6-próbák döntik el. Külön harcrendszer az MVP-n kívül marad. [Történetterv](docs/story-design.md)                                                                                                                                                                                                 |
 | Q7  | npm, Vite, React, TypeScript strict és React `useReducer`. [UI-specifikáció](docs/ui-spec.md)                                                                                                                                                                                                                        |
@@ -144,13 +144,13 @@ A képgenerálás és az LLM-ek használati módját a Q9 döntés és a szerző
 
 ## Fázis 3 – Determinisztikus játékmotor
 
-> **Állapot: KÉSZ.** Döntések: egylépcsős próbához kötött kártyahasználat (`useCard: true`, a `reroll` csak sikertelen első dobásnál aktiválódik és fogy el), külön [`useHealCard`](src/engine/engine.ts) bármely jelenetben, az [`applyChoice`](src/engine/engine.ts) `{ state, rng, checkResult }` objektumot ad vissza.
+> **Állapot: KÉSZ.** Döntések: egylépcsős próbához kötött kártyahasználat (`useCard: true`, a `reroll` csak sikertelen első dobásnál aktiválódik és fogy el), külön [`useHealCard`](src/engine/story/engine.ts) bármely jelenetben, az [`applyChoice`](src/engine/story/engine.ts) `{ state, rng, checkResult }` objektumot ad vissza.
 
-- [x] **F3.1** Teszt + impl.: seedelhető RNG; azonos seed → azonos sorozat ([rng.ts](src/engine/rng.ts)).
+- [x] **F3.1** Teszt + impl.: seedelhető RNG; azonos seed → azonos sorozat ([rng.ts](src/engine/core/rng.ts)).
 - [x] **F3.2** Teszt + impl.: d6 és 2d6 dobás, eloszlási tartomány (1–6 / 2–12) tesztelve sok mintán.
-- [x] **F3.3** Teszt + impl.: próbakiértékelés **2d6 ≤ tulajdonság + módosító** + `autoSuccess`/`reroll` kártyák (határesetek: célszám < 2, ≥ 12, egyenlőség) ([checks.ts](src/engine/checks.ts)).
+- [x] **F3.3** Teszt + impl.: próbakiértékelés **2d6 ≤ tulajdonság + módosító** + `autoSuccess`/`reroll` kártyák (határesetek: célszám < 2, ≥ 12, egyenlőség) ([checks.ts](src/engine/core/checks.ts)).
 - [x] **F3.4** Teszt + impl.: Szerencse-próba és annak fogyása (−1 minden Szerencse-próba után, min. 0).
-- [x] **F3.5** Teszt + impl.: választás-elérhetőség (feltételek alapján rejtett) ([engine.ts](src/engine/engine.ts)).
+- [x] **F3.5** Teszt + impl.: választás-elérhetőség (feltételek alapján rejtett) ([engine.ts](src/engine/story/engine.ts)).
 - [x] **F3.6** Teszt + impl.: `applyChoice(content, state, choiceId, rng, options) → { state, rng, checkResult }` tiszta függvény, a bemenet nem mutálódik.
 - [x] **F3.7** Teszt + impl.: életerő 0 kezelése (`deathEndingId`-ra irányít), befejezés-detektálás.
 - [x] **F3.8** Teszt + impl.: játékállás szerializálás/deszerializálás (`version: 1` mezővel), RNG-állapot is benne ([serialization.ts](src/engine/serialization.ts)).

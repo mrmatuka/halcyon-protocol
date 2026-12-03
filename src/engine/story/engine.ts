@@ -1,8 +1,8 @@
-import { findApplicableCardOption, performCheck, type CheckResult } from './checks';
-import { evaluateCondition } from './conditions';
-import { applyEffect, applyEffects } from './effects';
-import type { RngState } from './rng';
-import type { Choice, GameState, Hero, StoryNode } from './schema';
+import { findApplicableCardOption, performCheck, type CheckResult } from '../core/checks';
+import { evaluateCondition } from '../core/conditions';
+import { applyEffect, applyEffects } from '../core/effects';
+import type { RngState } from '../core/rng';
+import type { Choice, GameState, Hero, StoryNode } from '../schema';
 import type { Content } from './validate';
 
 export interface ApplyChoiceOptions {

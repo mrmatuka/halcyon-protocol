@@ -1,5 +1,5 @@
 import type { Choice, Condition, Effect, StoryNode } from '../../src/engine/schema';
-import { validateContent, type Content } from '../../src/engine/validate';
+import { validateContent, type Content } from '../../src/engine/story/validate';
 
 export type GraphIssueCode =
   | 'CONTENT_ERROR'

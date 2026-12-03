@@ -1,12 +1,12 @@
 import { useEffect, useMemo, useReducer, useState, type ReactNode } from 'react';
-import type { RngState } from '../engine/rng';
+import type { RngState } from '../engine/core/rng';
 import { MANUAL_SLOT_IDS } from '../persistence/saveRepository';
 import { forkRun, readDiscoveries, recordDiscovery } from '../platform/discoveries';
 import { RunJournal, RunRecap, SceneEvidence } from './components/RunJournal';
-import { checkTarget } from '../engine/checks';
-import { canUseCardOnChoice, getAvailableChoices, getLockedChoices } from '../engine/engine';
+import { checkTarget } from '../engine/core/checks';
+import { canUseCardOnChoice, getAvailableChoices, getLockedChoices } from '../engine/story/engine';
 import { describeCondition } from './lockedChoices';
-import type { Content } from '../engine/validate';
+import type { Content } from '../engine/story/validate';
 import { BookDetails } from '../platform/BookDetails';
 import { portraitUrl } from '../platform/portraits';
 import type { GameState, Hero } from '../engine/schema';

@@ -1,4 +1,4 @@
-import type { Condition, Effect, Hero, Item, Story, StoryNode } from './schema';
+import type { Condition, Effect, Hero, Item, Story, StoryNode } from '../schema';
 
 export interface ContentError {
   /** Az érintett hely, pl. `story.nodes[n01_start].choices[c_bemegy].target`. */

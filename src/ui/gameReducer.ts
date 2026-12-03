@@ -1,8 +1,8 @@
-import type { CheckResult } from '../engine/checks';
-import { applyChoice, canUseCardOnChoice, createInitialState, useHealCard as applyHealCard } from '../engine/engine';
-import { createRng, type RngState } from '../engine/rng';
+import type { CheckResult } from '../engine/core/checks';
+import { applyChoice, canUseCardOnChoice, createInitialState, useHealCard as applyHealCard } from '../engine/story/engine';
+import { createRng, type RngState } from '../engine/core/rng';
 import type { GameState } from '../engine/schema';
-import type { Content } from '../engine/validate';
+import type { Content } from '../engine/story/validate';
 
 export type Screen = 'menu' | 'heroSelect' | 'playing';
 

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { evaluateCondition } from '../../src/engine/conditions';
+import { evaluateCondition } from '../../src/engine/core/conditions';
 import type { Condition, GameState } from '../../src/engine/schema';
 
 const baseState = (): GameState => ({

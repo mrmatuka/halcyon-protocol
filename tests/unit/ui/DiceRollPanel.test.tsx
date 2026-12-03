@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { DiceRollPanel } from '../../../src/ui/components/DiceRollPanel';
-import type { CheckResult } from '../../../src/engine/checks';
+import type { CheckResult } from '../../../src/engine/core/checks';
 
 describe('F5.4 – DiceRollPanel', () => {
   it('megjeleníti a dobott kockákat, összeget, küszöböt és siker visszajelzést', () => {

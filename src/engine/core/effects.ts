@@ -1,4 +1,4 @@
-import type { Effect, GameState } from './schema';
+import type { Effect, GameState } from '../schema';
 
 /** Egy hatást alkalmaz az állapotra. Tiszta függvény: a bemenet nem változik. */
 export function applyEffect(state: GameState, effect: Effect): GameState {

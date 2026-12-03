@@ -1,7 +1,7 @@
 import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { heroesSchema, itemsSchema, storySchema } from '../src/engine/schema';
-import { createInitialState, getAvailableChoices, applyChoice } from '../src/engine/engine';
-import { createRng } from '../src/engine/rng';
+import { createInitialState, getAvailableChoices, applyChoice } from '../src/engine/story/engine';
+import { createRng } from '../src/engine/core/rng';
 
 /**
  * F8.5 – LLM-es tesztjátékos-agent szerzői segédeszköz.

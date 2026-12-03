@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
-import { createInitialState } from '../../src/engine/engine';
-import { createRng } from '../../src/engine/rng';
+import { createInitialState } from '../../src/engine/story/engine';
+import { createRng } from '../../src/engine/core/rng';
 import { LocalStorageSaveRepository } from '../../src/persistence/localStorageSaveRepository';
 import {
   adventureSaves,

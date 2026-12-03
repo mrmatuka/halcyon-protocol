@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import type { Page } from '@playwright/test';
-import { createInitialState } from '../../src/engine/engine';
-import { createRng } from '../../src/engine/rng';
+import { createInitialState } from '../../src/engine/story/engine';
+import { createRng } from '../../src/engine/core/rng';
 import { heroesSchema, itemsSchema, storySchema } from '../../src/engine/schema';
 import { serializeGame } from '../../src/engine/serialization';
 import { openKalandpolc } from './openKalandpolc';

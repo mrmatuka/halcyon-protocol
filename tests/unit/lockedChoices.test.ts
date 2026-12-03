@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { createInitialState, getAvailableChoices, getLockedChoices } from '../../src/engine/engine';
+import { createInitialState, getAvailableChoices, getLockedChoices } from '../../src/engine/story/engine';
 import { describeCondition } from '../../src/ui/lockedChoices';
 import { sampleHeroes, sampleItems, sampleStory } from '../fixtures/sampleContent';
 

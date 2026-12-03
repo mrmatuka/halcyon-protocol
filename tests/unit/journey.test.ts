@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
-import { createInitialState } from '../../src/engine/engine';
-import { createRng } from '../../src/engine/rng';
+import { createInitialState } from '../../src/engine/story/engine';
+import { createRng } from '../../src/engine/core/rng';
 import { deserializeGame, serializeGame } from '../../src/engine/serialization';
 import { forkRun } from '../../src/platform/discoveries';
 import { createInitialUiState, gameReducer } from '../../src/ui/gameReducer';

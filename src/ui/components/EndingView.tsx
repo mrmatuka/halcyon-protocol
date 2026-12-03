@@ -1,6 +1,6 @@
 import { useLanguage } from '../../platform/language';
 import { useEffect, useRef, useState } from 'react';
-import type { CheckResult } from '../../engine/checks';
+import type { CheckResult } from '../../engine/core/checks';
 import type { StoryNode } from '../../engine/schema';
 import { DiceRollPanel } from './DiceRollPanel';
 

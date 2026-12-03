@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { gameStateSchema } from '../engine/schema';
-import { rngStateSchema } from '../engine/rng';
+import { rngStateSchema } from '../engine/core/rng';
 import { ALL_SLOT_IDS } from '../persistence/saveRepository';
 import { discoveriesKey, discoverySchema, readDiscoveries } from './discoveries';
 import { playerStorage } from '../persistence/playerStorage';

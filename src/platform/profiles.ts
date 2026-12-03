@@ -1,7 +1,7 @@
 import { playerStorage, type KeyValueStorage } from '../persistence/playerStorage';
 import { z } from 'zod';
 import { heroPortraitSchema, type Hero, type Stats } from '../engine/schema';
-import type { Content } from '../engine/validate';
+import type { Content } from '../engine/story/validate';
 import type { AdventureManifest, Locale } from './adventure';
 
 export const attributes = ['agility', 'knowledge', 'resolve', 'presence'] as const;

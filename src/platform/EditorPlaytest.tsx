@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { evaluateCondition } from '../engine/conditions';
-import { createInitialState } from '../engine/engine';
-import { createRng } from '../engine/rng';
+import { evaluateCondition } from '../engine/core/conditions';
+import { createInitialState } from '../engine/story/engine';
+import { createRng } from '../engine/core/rng';
 import type { Condition, StoryNode } from '../engine/schema';
 import { temporarySaveRepository } from '../persistence/MemorySaveRepository';
 import { App } from '../ui/App';

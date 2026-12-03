@@ -1,8 +1,8 @@
 import { localizedLabel } from '../../platform/adventure';
-import { successProbability } from '../../engine/checks';
+import { successProbability } from '../../engine/core/checks';
 import { useLanguage } from '../../platform/language';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import type { CheckResult } from '../../engine/checks';
+import type { CheckResult } from '../../engine/core/checks';
 import type { CheckStat, Choice, StoryNode } from '../../engine/schema';
 import { fallbackStatLabel } from '../labels';
 import { ComicIcon } from './ComicIcon';

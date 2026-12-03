@@ -1,4 +1,4 @@
-import type { Content } from '../engine/validate';
+import type { Content } from '../engine/story/validate';
 
 /**
  * Ideiglenes bemutató tartalom az F6 (teljes történetgráf JSON) elkészültéig.

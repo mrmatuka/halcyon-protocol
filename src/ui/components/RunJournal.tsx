@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { GameState, StoryNode } from '../../engine/schema';
-import type { Content } from '../../engine/validate';
+import type { Content } from '../../engine/story/validate';
 import { playerStorage } from '../../persistence/playerStorage';
 import { localizedLabel } from '../../platform/adventure';
 import { useLanguage } from '../../platform/language';

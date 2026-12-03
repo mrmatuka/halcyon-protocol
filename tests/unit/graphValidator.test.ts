@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { validateStoryGraph } from '../../tools/lib/graphValidator';
 import { heroesSchema, itemsSchema, storySchema } from '../../src/engine/schema';
 import { sampleHeroes, sampleItems, sampleStory } from '../fixtures/sampleContent';
-import type { Content } from '../../src/engine/validate';
+import type { Content } from '../../src/engine/story/validate';
 
 const clone = <T>(v: T): T => structuredClone(v);
 
