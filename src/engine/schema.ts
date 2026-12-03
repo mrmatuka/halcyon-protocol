@@ -22,11 +22,16 @@ export type Stats = z.infer<typeof statsSchema>;
 
 // ---------- Condition ----------
 
+const counterInt = z.number().int();
+
 export type Condition =
   | { type: 'hero'; heroId: string }
   | { type: 'hasItem'; itemId: string }
   | { type: 'flag'; flag: string; value?: boolean }
   | { type: 'statAtLeast'; stat: Stat; value: number }
+  | { type: 'counterAtLeast'; counter: string; value: number }
+  | { type: 'counterBelow'; counter: string; value: number }
+  | { type: 'hasClue'; clueId: string }
   | { type: 'all'; conditions: Condition[] }
   | { type: 'any'; conditions: Condition[] }
   | { type: 'not'; condition: Condition };
@@ -37,6 +42,9 @@ export const conditionSchema: z.ZodType<Condition> = z.lazy(() =>
     z.strictObject({ type: z.literal('hasItem'), itemId: idSchema }),
     z.strictObject({ type: z.literal('flag'), flag: idSchema, value: z.boolean().optional() }),
     z.strictObject({ type: z.literal('statAtLeast'), stat: statSchema, value: statValue }),
+    z.strictObject({ type: z.literal('counterAtLeast'), counter: idSchema, value: counterInt }),
+    z.strictObject({ type: z.literal('counterBelow'), counter: idSchema, value: counterInt }),
+    z.strictObject({ type: z.literal('hasClue'), clueId: idSchema }),
     z.strictObject({ type: z.literal('all'), conditions: z.array(conditionSchema).min(1) }),
     z.strictObject({ type: z.literal('any'), conditions: z.array(conditionSchema).min(1) }),
     z.strictObject({ type: z.literal('not'), condition: conditionSchema }),
@@ -57,6 +65,13 @@ export const effectSchema = z.discriminatedUnion('type', [
   z.strictObject({ type: z.literal('addItem'), itemId: idSchema }),
   z.strictObject({ type: z.literal('removeItem'), itemId: idSchema }),
   z.strictObject({ type: z.literal('setFlag'), flag: idSchema, value: z.boolean().optional() }),
+  z.strictObject({
+    type: z.literal('changeCounter'),
+    counter: idSchema,
+    delta: counterInt.refine((n) => n !== 0, 'A változás nem lehet 0'),
+  }),
+  z.strictObject({ type: z.literal('setCounter'), counter: idSchema, value: counterInt }),
+  z.strictObject({ type: z.literal('addClue'), clueId: idSchema }),
 ]);
 export type Effect = z.infer<typeof effectSchema>;
 
@@ -208,6 +223,11 @@ const checkpointSchema = z.strictObject({
     .array(idSchema)
     .refine((a) => new Set(a).size === a.length, 'A tárgyak nem ismétlődhetnek'),
   flags: z.record(idSchema, z.boolean()),
+  counters: z.record(idSchema, counterInt).optional(),
+  clues: z
+    .array(idSchema)
+    .refine((a) => new Set(a).size === a.length, 'A nyomok nem ismétlődhetnek')
+    .optional(),
   cardUsed: z.boolean(),
   endingId: idSchema.nullable(),
 });

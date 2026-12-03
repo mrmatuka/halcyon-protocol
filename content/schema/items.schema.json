@@ -34,12 +34,19 @@
               "pattern": "^[a-z][a-z0-9_]*$"
             }
           },
-          "required": ["stat", "delta"],
+          "required": [
+            "stat",
+            "delta"
+          ],
           "additionalProperties": false
         }
       }
     },
-    "required": ["id", "name", "description"],
+    "required": [
+      "id",
+      "name",
+      "description"
+    ],
     "additionalProperties": false
   }
 }

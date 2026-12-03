@@ -27,7 +27,9 @@
             "maximum": 9007199254740991
           }
         },
-        "required": ["eletero"],
+        "required": [
+          "eletero"
+        ],
         "additionalProperties": {
           "type": "integer",
           "minimum": 0,
@@ -77,7 +79,10 @@
                       }
                     }
                   },
-                  "required": ["type", "stats"],
+                  "required": [
+                    "type",
+                    "stats"
+                  ],
                   "additionalProperties": false
                 },
                 {
@@ -96,7 +101,10 @@
                       }
                     }
                   },
-                  "required": ["type", "stats"],
+                  "required": [
+                    "type",
+                    "stats"
+                  ],
                   "additionalProperties": false
                 },
                 {
@@ -112,14 +120,22 @@
                       "maximum": 9007199254740991
                     }
                   },
-                  "required": ["type", "amount"],
+                  "required": [
+                    "type",
+                    "amount"
+                  ],
                   "additionalProperties": false
                 }
               ]
             }
           }
         },
-        "required": ["id", "name", "description", "options"],
+        "required": [
+          "id",
+          "name",
+          "description",
+          "options"
+        ],
         "additionalProperties": false
       },
       "portrait": {
@@ -128,7 +144,14 @@
         "pattern": "^(?:preset:(?:scout|scholar|guardian|mediator)-[12]|data:image\\/jpeg;base64,[a-z0-9+/=]+)$"
       }
     },
-    "required": ["id", "name", "role", "description", "stats", "card"],
+    "required": [
+      "id",
+      "name",
+      "role",
+      "description",
+      "stats",
+      "card"
+    ],
     "additionalProperties": false
   }
 }

@@ -62,6 +62,10 @@ export function validateContent(
   const checkStat = (stat: string, path: string) => {
     if (stats && !stats.has(stat)) add(path, `Unknown stat: ${stat}`);
   };
+  // Átmeneti védőkorlát (E2-ig): a számlálók és nyomok még nem használhatók történet-tartalomban.
+  const unsupported = (what: string, path: string): void => {
+    add(path, `Használata (${what}) a történet-motorban még nem támogatott.`);
+  };
   const checkCondition = (c: Condition, path: string): void => {
     switch (c.type) {
       case 'hero':
@@ -76,6 +80,11 @@ export function validateContent(
         return c.conditions.forEach((sub, i) => checkCondition(sub, `${path}.conditions[${i}]`));
       case 'not':
         return checkCondition(c.condition, `${path}.condition`);
+      case 'counterAtLeast':
+      case 'counterBelow':
+        return unsupported(`a(z) „${c.counter}" számláló`, path);
+      case 'hasClue':
+        return unsupported(`a(z) „${c.clueId}" nyom`, path);
       default:
         return;
     }
@@ -83,6 +92,9 @@ export function validateContent(
   const checkEffects = (effects: Effect[] | undefined, path: string) => {
     effects?.forEach((e, i) => {
       if (e.type === 'changeStat') checkStat(e.stat, `${path}[${i}].stat`);
+      if (e.type === 'changeCounter' || e.type === 'setCounter')
+        unsupported(`a(z) „${e.counter}" számláló`, `${path}[${i}]`);
+      if (e.type === 'addClue') unsupported(`a(z) „${e.clueId}" nyom`, `${path}[${i}]`);
       if (e.type === 'addItem' || e.type === 'removeItem')
         checkItem(e.itemId, `${path}[${i}].itemId`);
     });

@@ -186,8 +186,8 @@ Sorrend: E0 → E1 → E2 → E3 → (E4 ∥ E6 eleje) → E5 → E6 → E7 → 
 
 - [x] **E1.1** Biztonsági háló előbb: **arany teszt** (`tests/unit/golden.test.ts`, `tools/lib/goldenTrace.ts`, `npm run golden:record`). Mind a négy könyvre 81 rögzített végigjátszás (útvonal, dobások, tulajdonságok, tárgyak, flagek, RNG) lenyomata. A saját botja a motor nyilvános függvényeit hívja, nem a `simulator.ts`-t.
 - [x] **E1.2** `src/engine/core/` (`rng`, `conditions`, `effects`, `checks`) és `src/engine/story/` (`engine`, `validate`): a fájlok átköltöztek, az importok átíródtak. A rétegszabályokat lint kényszeríti ki (`eslint.config.js`: a motorréteg nem importálhat UI-t, platformot, tárolást, Reactet; nincs `Math.random`, `Date`, böngészői API; a mag nem importálhat fejezetmotort). **A `schema.ts` egyelőre egyben marad** (51 importer, a mag- és story-típusokat együtt tartalmazza), szétbontása az E2 állapotmodell-váltásával együtt történik.
-- [ ] **E1.3** Számlálók, nyomok és a `scope` jelölő a magban (a story könyvek még nem használják).
-- [ ] **E1.4** A karaktermodul opcionálissá tétele (`characterMode: "none"`, feltételes `deathEndingId`).
+- [x] **E1.3** Számlálók, nyomok és a `scope` jelölő a magban (a story könyvek még nem használják). Megjegyzés: az új állapotmezők opcionálisak (a golden digest változatlan); a story-validátor átmenetileg elutasítja a használatukat (E2-ig); a `persistent` hatókör fenntartott.
+- [ ] **E1.4** (javaslat: áthelyezés E2.2-be, a v2 `CoreState` mellé) A karaktermodul opcionálissá tétele (`characterMode: "none"`, feltételes `deathEndingId`).
 
 **Kész, ha:** minden meglévő unit-, RTL- és e2e-teszt zöld, és az arany teszt bitre azonos.
 

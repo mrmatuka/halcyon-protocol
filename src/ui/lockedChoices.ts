@@ -28,6 +28,11 @@ export function describeCondition(condition: Condition, ctx: Context): string {
       const label = ctx.statLabels?.[condition.stat] ?? fallbackStatLabel(condition.stat, ctx.locale);
       return hu ? `${label} legalább ${condition.value}` : `${label} at least ${condition.value}`;
     }
+    case 'counterAtLeast':
+    case 'counterBelow':
+      return hu ? 'Egy korábbi felderítés kell hozzá' : 'Earlier progress is needed';
+    case 'hasClue':
+      return hu ? 'Egy nyom kell hozzá' : 'A clue is needed';
     case 'all':
       return condition.conditions.map((entry) => describeCondition(entry, ctx)).join(' · ');
     case 'any':
