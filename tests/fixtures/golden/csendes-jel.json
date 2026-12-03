@@ -1,0 +1,735 @@
+{
+  "bookId": "csendes-jel",
+  "contentDigest": "b2097924869e94d57a88d4244bebb36203e24c16f2b6fed56dc3b0fbe52f0838",
+  "runs": [
+    {
+      "strategy": "random",
+      "heroId": "vass_dora",
+      "seed": "golden:random:vass_dora:0",
+      "steps": 9,
+      "endingId": "e1_nema_menekules",
+      "rng": 3311018338,
+      "digest": "fc14c2626318f9b513c15569733762d0"
+    },
+    {
+      "strategy": "random",
+      "heroId": "vass_dora",
+      "seed": "golden:random:vass_dora:1",
+      "steps": 9,
+      "endingId": "e1_nema_menekules",
+      "rng": 1875739451,
+      "digest": "d44602e09f3a2bbc91751150d627239e"
+    },
+    {
+      "strategy": "random",
+      "heroId": "vass_dora",
+      "seed": "golden:random:vass_dora:2",
+      "steps": 9,
+      "endingId": "e1_nema_menekules",
+      "rng": 2552855451,
+      "digest": "342adf9922f6fdfa3ba3034b167412ba"
+    },
+    {
+      "strategy": "random",
+      "heroId": "vass_dora",
+      "seed": "golden:random:vass_dora:3",
+      "steps": 9,
+      "endingId": "d1_kihules",
+      "rng": 3177642418,
+      "digest": "b65bda9b00fa3dc33e0d10a32e628b4e"
+    },
+    {
+      "strategy": "random",
+      "heroId": "vass_dora",
+      "seed": "golden:random:vass_dora:4",
+      "steps": 9,
+      "endingId": "e2_tuz_a_jegen",
+      "rng": 2610746778,
+      "digest": "7cc8861cf323ec39627a4ca7864ca4b3"
+    },
+    {
+      "strategy": "random",
+      "heroId": "vass_dora",
+      "seed": "golden:random:vass_dora:5",
+      "steps": 7,
+      "endingId": "e3_szallitmany",
+      "rng": 2567422825,
+      "digest": "ea4675062f1269f10d77db6fcdecc46d"
+    },
+    {
+      "strategy": "random",
+      "heroId": "vass_dora",
+      "seed": "golden:random:vass_dora:6",
+      "steps": 9,
+      "endingId": "e1_nema_menekules",
+      "rng": 3146156100,
+      "digest": "7d7720c2e795f7e3ced6a85eb7c308cd"
+    },
+    {
+      "strategy": "random",
+      "heroId": "vass_dora",
+      "seed": "golden:random:vass_dora:7",
+      "steps": 9,
+      "endingId": "e2_tuz_a_jegen",
+      "rng": 3526135653,
+      "digest": "23676dfcaee8ad80feb0e74dd55e16c5"
+    },
+    {
+      "strategy": "random",
+      "heroId": "vass_dora",
+      "seed": "golden:random:vass_dora:8",
+      "steps": 9,
+      "endingId": "e2_tuz_a_jegen",
+      "rng": 1767943781,
+      "digest": "94bb3866fbe448dd9673f7d7409a762f"
+    },
+    {
+      "strategy": "random",
+      "heroId": "vass_dora",
+      "seed": "golden:random:vass_dora:9",
+      "steps": 9,
+      "endingId": "e2_tuz_a_jegen",
+      "rng": 4240693349,
+      "digest": "b312b42b19640c1bd61ae31df3855ca8"
+    },
+    {
+      "strategy": "random",
+      "heroId": "vass_dora",
+      "seed": "golden:random:vass_dora:10",
+      "steps": 9,
+      "endingId": "e1_nema_menekules",
+      "rng": 4094301253,
+      "digest": "6705a9c0a4e3ed0252dbc9991e3523f3"
+    },
+    {
+      "strategy": "random",
+      "heroId": "vass_dora",
+      "seed": "golden:random:vass_dora:11",
+      "steps": 9,
+      "endingId": "e1_nema_menekules",
+      "rng": 377118225,
+      "digest": "4732443725e8b62dd49962749565e2fa"
+    },
+    {
+      "strategy": "random",
+      "heroId": "vass_dora",
+      "seed": "golden:random:vass_dora:12",
+      "steps": 7,
+      "endingId": "e3_szallitmany",
+      "rng": 1564621632,
+      "digest": "7a6b14f6c0ba674bda5594d2b906e4ad"
+    },
+    {
+      "strategy": "random",
+      "heroId": "vass_dora",
+      "seed": "golden:random:vass_dora:13",
+      "steps": 9,
+      "endingId": "e2_tuz_a_jegen",
+      "rng": 1014950359,
+      "digest": "0fad117a9aac9bb609c013deb35243de"
+    },
+    {
+      "strategy": "random",
+      "heroId": "vass_dora",
+      "seed": "golden:random:vass_dora:14",
+      "steps": 7,
+      "endingId": "e3_szallitmany",
+      "rng": 3804812119,
+      "digest": "27ba318eeff9ddef55d99dbd6b51bf5a"
+    },
+    {
+      "strategy": "random",
+      "heroId": "vass_dora",
+      "seed": "golden:random:vass_dora:15",
+      "steps": 9,
+      "endingId": "e1_nema_menekules",
+      "rng": 2074264403,
+      "digest": "237bf42d17c12b0507ca139cd0d23d5d"
+    },
+    {
+      "strategy": "random",
+      "heroId": "vass_dora",
+      "seed": "golden:random:vass_dora:16",
+      "steps": 8,
+      "endingId": "d2_kiszelloztetve",
+      "rng": 2317948008,
+      "digest": "09cd9c48b69c8615e429805fa3a973fe"
+    },
+    {
+      "strategy": "random",
+      "heroId": "vass_dora",
+      "seed": "golden:random:vass_dora:17",
+      "steps": 7,
+      "endingId": "e3_szallitmany",
+      "rng": 3638740068,
+      "digest": "9c1e2423c78bb7099ea2add5cf6e47e1"
+    },
+    {
+      "strategy": "random",
+      "heroId": "vass_dora",
+      "seed": "golden:random:vass_dora:18",
+      "steps": 9,
+      "endingId": "e1_nema_menekules",
+      "rng": 3436938113,
+      "digest": "219cdb4829424c24f3c989d1c3cc120a"
+    },
+    {
+      "strategy": "random",
+      "heroId": "vass_dora",
+      "seed": "golden:random:vass_dora:19",
+      "steps": 9,
+      "endingId": "e1_nema_menekules",
+      "rng": 2239048265,
+      "digest": "51a2cbecf39a66a03bfd286c506eb3f3"
+    },
+    {
+      "strategy": "random",
+      "heroId": "vass_dora",
+      "seed": "golden:random:vass_dora:20",
+      "steps": 9,
+      "endingId": "e1_nema_menekules",
+      "rng": 1006132106,
+      "digest": "38ac73efa933f2f0c207578529b1a372"
+    },
+    {
+      "strategy": "random",
+      "heroId": "vass_dora",
+      "seed": "golden:random:vass_dora:21",
+      "steps": 9,
+      "endingId": "e1_nema_menekules",
+      "rng": 2663367784,
+      "digest": "1c033c59078481c7a6580accf0c35ee3"
+    },
+    {
+      "strategy": "random",
+      "heroId": "vass_dora",
+      "seed": "golden:random:vass_dora:22",
+      "steps": 9,
+      "endingId": "e1_nema_menekules",
+      "rng": 1353860078,
+      "digest": "f0f770f9905844045560c8d53841c5ae"
+    },
+    {
+      "strategy": "random",
+      "heroId": "vass_dora",
+      "seed": "golden:random:vass_dora:23",
+      "steps": 9,
+      "endingId": "e1_nema_menekules",
+      "rng": 3797277468,
+      "digest": "0e3c6f562af6f42befda76e835fb8b62"
+    },
+    {
+      "strategy": "random",
+      "heroId": "vass_dora",
+      "seed": "golden:random:vass_dora:24",
+      "steps": 9,
+      "endingId": "e1_nema_menekules",
+      "rng": 1492758235,
+      "digest": "3693c64f266ee1770fc123d3b529a6b3"
+    },
+    {
+      "strategy": "first",
+      "heroId": "vass_dora",
+      "seed": "golden:first:vass_dora",
+      "steps": 9,
+      "endingId": "e1_nema_menekules",
+      "rng": 2858882370,
+      "digest": "0785ffe62048a0e4fa7e088ca7e69909"
+    },
+    {
+      "strategy": "last",
+      "heroId": "vass_dora",
+      "seed": "golden:last:vass_dora",
+      "steps": 9,
+      "endingId": "e1_nema_menekules",
+      "rng": 3274538605,
+      "digest": "6db97529fe798a8df37a909f1d0dd3e6"
+    },
+    {
+      "strategy": "random",
+      "heroId": "ko_bence",
+      "seed": "golden:random:ko_bence:0",
+      "steps": 9,
+      "endingId": "e2_tuz_a_jegen",
+      "rng": 3108334898,
+      "digest": "2ac6a78f531c0df30a00d25069cc7dee"
+    },
+    {
+      "strategy": "random",
+      "heroId": "ko_bence",
+      "seed": "golden:random:ko_bence:1",
+      "steps": 9,
+      "endingId": "e1_nema_menekules",
+      "rng": 2908944094,
+      "digest": "46ca3a7f78f2895394e659452863b10c"
+    },
+    {
+      "strategy": "random",
+      "heroId": "ko_bence",
+      "seed": "golden:random:ko_bence:2",
+      "steps": 9,
+      "endingId": "e1_nema_menekules",
+      "rng": 4032907252,
+      "digest": "81eb9b6c30f535538afa859f0b18a0d4"
+    },
+    {
+      "strategy": "random",
+      "heroId": "ko_bence",
+      "seed": "golden:random:ko_bence:3",
+      "steps": 7,
+      "endingId": "e3_szallitmany",
+      "rng": 753851903,
+      "digest": "19eedc7f9604986f9bb9de85966f23d8"
+    },
+    {
+      "strategy": "random",
+      "heroId": "ko_bence",
+      "seed": "golden:random:ko_bence:4",
+      "steps": 9,
+      "endingId": "e1_nema_menekules",
+      "rng": 119451259,
+      "digest": "f121e7a2c0451656de3dc814f00bd6e1"
+    },
+    {
+      "strategy": "random",
+      "heroId": "ko_bence",
+      "seed": "golden:random:ko_bence:5",
+      "steps": 9,
+      "endingId": "e1_nema_menekules",
+      "rng": 1761267050,
+      "digest": "bf6c4f7039c198f5f07dd0d3b5d760a0"
+    },
+    {
+      "strategy": "random",
+      "heroId": "ko_bence",
+      "seed": "golden:random:ko_bence:6",
+      "steps": 9,
+      "endingId": "e1_nema_menekules",
+      "rng": 2599431494,
+      "digest": "436fc960e02b567b4ff0664bf3ec5260"
+    },
+    {
+      "strategy": "random",
+      "heroId": "ko_bence",
+      "seed": "golden:random:ko_bence:7",
+      "steps": 9,
+      "endingId": "e1_nema_menekules",
+      "rng": 3884931882,
+      "digest": "70bc74f4e63bd59b11f6bc83a50e8f49"
+    },
+    {
+      "strategy": "random",
+      "heroId": "ko_bence",
+      "seed": "golden:random:ko_bence:8",
+      "steps": 9,
+      "endingId": "e1_nema_menekules",
+      "rng": 1772921656,
+      "digest": "695b579fe56ab7cebe1c689aaf599bb6"
+    },
+    {
+      "strategy": "random",
+      "heroId": "ko_bence",
+      "seed": "golden:random:ko_bence:9",
+      "steps": 7,
+      "endingId": "e3_szallitmany",
+      "rng": 2288468336,
+      "digest": "3954c16cbcbf0694e31b6b421dc03e7c"
+    },
+    {
+      "strategy": "random",
+      "heroId": "ko_bence",
+      "seed": "golden:random:ko_bence:10",
+      "steps": 7,
+      "endingId": "e3_szallitmany",
+      "rng": 2174783026,
+      "digest": "312f1fc54d9a33c821ef4ecf25bb5711"
+    },
+    {
+      "strategy": "random",
+      "heroId": "ko_bence",
+      "seed": "golden:random:ko_bence:11",
+      "steps": 9,
+      "endingId": "e1_nema_menekules",
+      "rng": 4081837927,
+      "digest": "747295b982b40b02487995e148b14103"
+    },
+    {
+      "strategy": "random",
+      "heroId": "ko_bence",
+      "seed": "golden:random:ko_bence:12",
+      "steps": 9,
+      "endingId": "e1_nema_menekules",
+      "rng": 63101270,
+      "digest": "a4260d94fd26a0116c97d506d0479229"
+    },
+    {
+      "strategy": "random",
+      "heroId": "ko_bence",
+      "seed": "golden:random:ko_bence:13",
+      "steps": 9,
+      "endingId": "e1_nema_menekules",
+      "rng": 1573368654,
+      "digest": "50e8a741180f3669200adb66b9464f50"
+    },
+    {
+      "strategy": "random",
+      "heroId": "ko_bence",
+      "seed": "golden:random:ko_bence:14",
+      "steps": 9,
+      "endingId": "e1_nema_menekules",
+      "rng": 1860907301,
+      "digest": "8e96943e86a96e5ddddc6c8c2f84dc00"
+    },
+    {
+      "strategy": "random",
+      "heroId": "ko_bence",
+      "seed": "golden:random:ko_bence:15",
+      "steps": 9,
+      "endingId": "e1_nema_menekules",
+      "rng": 293239658,
+      "digest": "6269290ef4f3cf4c1525459c83522eb8"
+    },
+    {
+      "strategy": "random",
+      "heroId": "ko_bence",
+      "seed": "golden:random:ko_bence:16",
+      "steps": 9,
+      "endingId": "e1_nema_menekules",
+      "rng": 1508580845,
+      "digest": "f7daa9883a444aa4581fcb8c0597dfd0"
+    },
+    {
+      "strategy": "random",
+      "heroId": "ko_bence",
+      "seed": "golden:random:ko_bence:17",
+      "steps": 7,
+      "endingId": "e3_szallitmany",
+      "rng": 3850679741,
+      "digest": "e11356e39f339cc3ca42f760db57f452"
+    },
+    {
+      "strategy": "random",
+      "heroId": "ko_bence",
+      "seed": "golden:random:ko_bence:18",
+      "steps": 7,
+      "endingId": "e3_szallitmany",
+      "rng": 3331199202,
+      "digest": "3572fdef70bc10c89009a5329a1e4129"
+    },
+    {
+      "strategy": "random",
+      "heroId": "ko_bence",
+      "seed": "golden:random:ko_bence:19",
+      "steps": 9,
+      "endingId": "e1_nema_menekules",
+      "rng": 2263175657,
+      "digest": "aa4526ed5a8cdebcd01c505126f289e9"
+    },
+    {
+      "strategy": "random",
+      "heroId": "ko_bence",
+      "seed": "golden:random:ko_bence:20",
+      "steps": 9,
+      "endingId": "e1_nema_menekules",
+      "rng": 804169173,
+      "digest": "4ccaa6327dc4af94b0533317ecc9ee74"
+    },
+    {
+      "strategy": "random",
+      "heroId": "ko_bence",
+      "seed": "golden:random:ko_bence:21",
+      "steps": 9,
+      "endingId": "e1_nema_menekules",
+      "rng": 2452264928,
+      "digest": "13306b24e0d76d4ccc6da7a0087e272f"
+    },
+    {
+      "strategy": "random",
+      "heroId": "ko_bence",
+      "seed": "golden:random:ko_bence:22",
+      "steps": 8,
+      "endingId": "d2_kiszelloztetve",
+      "rng": 623850372,
+      "digest": "8cf025873a963b0542e6981dd4db925c"
+    },
+    {
+      "strategy": "random",
+      "heroId": "ko_bence",
+      "seed": "golden:random:ko_bence:23",
+      "steps": 9,
+      "endingId": "e1_nema_menekules",
+      "rng": 1605514758,
+      "digest": "1aed61d93788e90ad13d9a4ef776f7ff"
+    },
+    {
+      "strategy": "random",
+      "heroId": "ko_bence",
+      "seed": "golden:random:ko_bence:24",
+      "steps": 9,
+      "endingId": "e1_nema_menekules",
+      "rng": 2024150036,
+      "digest": "9d99542cc304a1b69e44c8df1445dfef"
+    },
+    {
+      "strategy": "first",
+      "heroId": "ko_bence",
+      "seed": "golden:first:ko_bence",
+      "steps": 9,
+      "endingId": "e1_nema_menekules",
+      "rng": 3557171582,
+      "digest": "769da3da5cc03f09c81ec307486e6b03"
+    },
+    {
+      "strategy": "last",
+      "heroId": "ko_bence",
+      "seed": "golden:last:ko_bence",
+      "steps": 9,
+      "endingId": "e1_nema_menekules",
+      "rng": 1866158519,
+      "digest": "887a287632ca442a212e53843951c632"
+    },
+    {
+      "strategy": "random",
+      "heroId": "imre_lili",
+      "seed": "golden:random:imre_lili:0",
+      "steps": 7,
+      "endingId": "e3_szallitmany",
+      "rng": 51162202,
+      "digest": "b7423147bc06998398e36bd4487ce018"
+    },
+    {
+      "strategy": "random",
+      "heroId": "imre_lili",
+      "seed": "golden:random:imre_lili:1",
+      "steps": 9,
+      "endingId": "e1_nema_menekules",
+      "rng": 2571978426,
+      "digest": "9676347c1d85d85ee87a4c8dbd11796c"
+    },
+    {
+      "strategy": "random",
+      "heroId": "imre_lili",
+      "seed": "golden:random:imre_lili:2",
+      "steps": 9,
+      "endingId": "e1_nema_menekules",
+      "rng": 133610365,
+      "digest": "94b5fa8aa9e3a8d7fa4f7e65c39466f1"
+    },
+    {
+      "strategy": "random",
+      "heroId": "imre_lili",
+      "seed": "golden:random:imre_lili:3",
+      "steps": 7,
+      "endingId": "e3_szallitmany",
+      "rng": 1496150936,
+      "digest": "79d507eb17783a0529da2728136e8f01"
+    },
+    {
+      "strategy": "random",
+      "heroId": "imre_lili",
+      "seed": "golden:random:imre_lili:4",
+      "steps": 9,
+      "endingId": "e1_nema_menekules",
+      "rng": 3946371193,
+      "digest": "2c692e2b2066daf0f9ccef7ee28f6c37"
+    },
+    {
+      "strategy": "random",
+      "heroId": "imre_lili",
+      "seed": "golden:random:imre_lili:5",
+      "steps": 9,
+      "endingId": "e2_tuz_a_jegen",
+      "rng": 2327891979,
+      "digest": "2cb0493d1bcc1741b53aba0c5b76f405"
+    },
+    {
+      "strategy": "random",
+      "heroId": "imre_lili",
+      "seed": "golden:random:imre_lili:6",
+      "steps": 9,
+      "endingId": "e1_nema_menekules",
+      "rng": 3688602171,
+      "digest": "13b0e116b609471ae68f00f74441e207"
+    },
+    {
+      "strategy": "random",
+      "heroId": "imre_lili",
+      "seed": "golden:random:imre_lili:7",
+      "steps": 7,
+      "endingId": "e3_szallitmany",
+      "rng": 2283368506,
+      "digest": "664231a64978a38b2fc4bafa242c245e"
+    },
+    {
+      "strategy": "random",
+      "heroId": "imre_lili",
+      "seed": "golden:random:imre_lili:8",
+      "steps": 7,
+      "endingId": "e3_szallitmany",
+      "rng": 943501610,
+      "digest": "7307e1260e877473f33969152bf1df84"
+    },
+    {
+      "strategy": "random",
+      "heroId": "imre_lili",
+      "seed": "golden:random:imre_lili:9",
+      "steps": 9,
+      "endingId": "e1_nema_menekules",
+      "rng": 926798316,
+      "digest": "489f42b646700d53d2ca13f0b26cf947"
+    },
+    {
+      "strategy": "random",
+      "heroId": "imre_lili",
+      "seed": "golden:random:imre_lili:10",
+      "steps": 7,
+      "endingId": "e3_szallitmany",
+      "rng": 3738696734,
+      "digest": "e244f67358c5570a2a037f46ae543b19"
+    },
+    {
+      "strategy": "random",
+      "heroId": "imre_lili",
+      "seed": "golden:random:imre_lili:11",
+      "steps": 9,
+      "endingId": "e1_nema_menekules",
+      "rng": 1241371583,
+      "digest": "5e363999682d0a681e40a7320cb9f17c"
+    },
+    {
+      "strategy": "random",
+      "heroId": "imre_lili",
+      "seed": "golden:random:imre_lili:12",
+      "steps": 8,
+      "endingId": "d2_kiszelloztetve",
+      "rng": 3473024368,
+      "digest": "83d885847da90198114772a5ba455f03"
+    },
+    {
+      "strategy": "random",
+      "heroId": "imre_lili",
+      "seed": "golden:random:imre_lili:13",
+      "steps": 8,
+      "endingId": "d2_kiszelloztetve",
+      "rng": 2767971664,
+      "digest": "2bc95083e871834984889c15441c85df"
+    },
+    {
+      "strategy": "random",
+      "heroId": "imre_lili",
+      "seed": "golden:random:imre_lili:14",
+      "steps": 9,
+      "endingId": "e1_nema_menekules",
+      "rng": 1734492859,
+      "digest": "011ea37e911c6becc55782a4f5f1429e"
+    },
+    {
+      "strategy": "random",
+      "heroId": "imre_lili",
+      "seed": "golden:random:imre_lili:15",
+      "steps": 9,
+      "endingId": "e1_nema_menekules",
+      "rng": 2669953780,
+      "digest": "ba8f66ea78b84190d2ab7e7ec733bc8e"
+    },
+    {
+      "strategy": "random",
+      "heroId": "imre_lili",
+      "seed": "golden:random:imre_lili:16",
+      "steps": 7,
+      "endingId": "e3_szallitmany",
+      "rng": 3183212040,
+      "digest": "87d9a7c01e3fdfa13b143dd45e44d8c7"
+    },
+    {
+      "strategy": "random",
+      "heroId": "imre_lili",
+      "seed": "golden:random:imre_lili:17",
+      "steps": 7,
+      "endingId": "e3_szallitmany",
+      "rng": 3081061798,
+      "digest": "4a45975c2b27d8c3db8b66e0b14a95f5"
+    },
+    {
+      "strategy": "random",
+      "heroId": "imre_lili",
+      "seed": "golden:random:imre_lili:18",
+      "steps": 9,
+      "endingId": "e1_nema_menekules",
+      "rng": 1788384560,
+      "digest": "38bf628510aa2fd4204b13812000c123"
+    },
+    {
+      "strategy": "random",
+      "heroId": "imre_lili",
+      "seed": "golden:random:imre_lili:19",
+      "steps": 7,
+      "endingId": "e3_szallitmany",
+      "rng": 1046591824,
+      "digest": "d4fbe1e207077d3037ec6c929af95ff2"
+    },
+    {
+      "strategy": "random",
+      "heroId": "imre_lili",
+      "seed": "golden:random:imre_lili:20",
+      "steps": 9,
+      "endingId": "e1_nema_menekules",
+      "rng": 3950812466,
+      "digest": "9b5212a988534c74d3a802b1fdc8409d"
+    },
+    {
+      "strategy": "random",
+      "heroId": "imre_lili",
+      "seed": "golden:random:imre_lili:21",
+      "steps": 9,
+      "endingId": "e1_nema_menekules",
+      "rng": 2008046538,
+      "digest": "189c8e6ac52fa8695d7e63ba933abc7c"
+    },
+    {
+      "strategy": "random",
+      "heroId": "imre_lili",
+      "seed": "golden:random:imre_lili:22",
+      "steps": 9,
+      "endingId": "e1_nema_menekules",
+      "rng": 4231844345,
+      "digest": "61ab24ea5514ab0d1aef24285b7d0504"
+    },
+    {
+      "strategy": "random",
+      "heroId": "imre_lili",
+      "seed": "golden:random:imre_lili:23",
+      "steps": 9,
+      "endingId": "e2_tuz_a_jegen",
+      "rng": 677162789,
+      "digest": "23ed6391466cdeed59607cd2b6530222"
+    },
+    {
+      "strategy": "random",
+      "heroId": "imre_lili",
+      "seed": "golden:random:imre_lili:24",
+      "steps": 9,
+      "endingId": "e1_nema_menekules",
+      "rng": 64773049,
+      "digest": "2ab46813cb86cb07acfeb01dbb3d02d7"
+    },
+    {
+      "strategy": "first",
+      "heroId": "imre_lili",
+      "seed": "golden:first:imre_lili",
+      "steps": 9,
+      "endingId": "e1_nema_menekules",
+      "rng": 4211372271,
+      "digest": "5569955733e09c7f705639280aebdae0"
+    },
+    {
+      "strategy": "last",
+      "heroId": "imre_lili",
+      "seed": "golden:last:imre_lili",
+      "steps": 9,
+      "endingId": "e1_nema_menekules",
+      "rng": 1312113658,
+      "digest": "17f3f371d1ac892457a238757788b08c"
+    }
+  ]
+}
