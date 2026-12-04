@@ -65,7 +65,7 @@ w('manifest.json', {
         'January 1937, Svábhegy. A blizzard cuts off the Vértessy villa for three days. In the morning the lady of the house is found dead in the frozen glasshouse, locked from the inside, and her rarest orchid is gone. Six people, one body, and three days before the snow melts. A hard case: you cannot do everything, and what is lost stays lost.'),
     'genre': t('Nyomozás', 'Detective'),
     'difficulty': 'hard',
-    'minutes': 360,
+    'minutes': 360, 'cover': 'images/cover.jpg',
     'defaultLocale': 'hu',
     'statLabels': {
         'reflex': t('Éberség', 'Alertness'),

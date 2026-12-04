@@ -24,12 +24,12 @@ test('mind a hat polcelrendezés választható, szűrhető és elfér mobilon é
     ['carousel', 'Lapozható polc'],
   ] as const;
   const mobileRows: Record<string, number[]> = {
-    album: [2, 2],
-    index: [1, 1, 1, 1],
-    feature: [1, 2, 1],
-    panels: [1, 2, 1],
-    strips: [1, 1, 1, 1],
-    carousel: [4],
+    album: [2, 2, 2],
+    index: [1, 1, 1, 1, 1, 1],
+    feature: [1, 2, 2, 1],
+    panels: [1, 2, 1, 1, 1],
+    strips: [1, 1, 1, 1, 1, 1],
+    carousel: [6],
   };
   const books = page.getByRole('article');
   const shelf = page.locator('.bookshelf [data-shelf-layout]');
@@ -70,8 +70,10 @@ test('mind a hat polcelrendezés választható, szűrhető és elfér mobilon é
     await expect(books.getByRole('heading')).toHaveText([
       'A ködlámpás őre',
       'Csendes Jel',
+      'Feketevíz',
       'A Háromszor Ellopott Óra',
       'Örökölt éjszaka',
+      'Az üvegház',
     ]);
     for (const width of [1280, 320]) {
       await page.setViewportSize({ width, height: 700 });
@@ -113,9 +115,10 @@ test('mind a hat polcelrendezés választható, szűrhető és elfér mobilon é
   await expect.poll(() => track.evaluate((element) => element.scrollLeft)).toBe(0);
   await track.evaluate((element) => element.scrollTo({ left: element.scrollWidth }));
   await expect(next).toBeDisabled();
-  await expect(
-    controls.getByRole('button', { name: 'Örökölt éjszaka', exact: true }),
-  ).toHaveAttribute('aria-current', 'true');
+  await expect(controls.getByRole('button', { name: 'Az üvegház', exact: true })).toHaveAttribute(
+    'aria-current',
+    'true',
+  );
   await controls.getByRole('button', { name: 'Csendes Jel', exact: true }).click();
   await books
     .filter({ hasText: 'Csendes Jel' })

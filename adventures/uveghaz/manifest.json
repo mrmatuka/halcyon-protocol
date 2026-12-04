@@ -15,6 +15,7 @@
   },
   "difficulty": "hard",
   "minutes": 360,
+  "cover": "images/cover.jpg",
   "defaultLocale": "hu",
   "statLabels": {
     "reflex": {

@@ -115,9 +115,9 @@ test('a felfedezős könyv típuscímkét kap a polcon, a csak story könyv nem'
   await openKalandpolc(page);
   await expect(page.getByTestId('book-type')).toHaveCount(5);
   await expect(page.getByTestId('book-type')).toHaveText([
-    'Időhurok',
     'Felfedezős kaland',
     'Nyomozás',
+    'Időhurok',
     'Időhurok',
     'Nyomozás',
   ]);
