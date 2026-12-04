@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { checkBook, readBookFiles, simulateBook } from '../../tools/lib/bookTools';
 
-const DIR = 'tests/fixtures/exploration/proba-szoba';
+const DIR = 'adventures/_proba-szoba';
 const answers = (id: string) => (id === 'szef_kod' ? '1927' : undefined);
 
 describe('könyv-eszközök', () => {

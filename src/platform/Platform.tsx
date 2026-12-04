@@ -14,6 +14,7 @@ import { BookArt } from './BookArt';
 import { readShelfLayout, shelfLayoutKey } from './shelfLayouts';
 import { OfflineBook } from './OfflineBook';
 import { App } from '../ui/App';
+import { CombinedGame } from '../ui/explore/CombinedGame';
 import { ComicIcon } from '../ui/components/ComicIcon';
 import { readDiscoveries } from './discoveries';
 import { useAndroidBack } from './useAndroidBack';
@@ -384,6 +385,12 @@ export function Platform() {
         setJournalOpen(false);
         setBookDetails(undefined);
         setActive({ adventure, slot, entry });
+      } else if (adventure.combined) {
+        setError(
+          isHu
+            ? 'A fejezetes könyvet a Stúdió még nem tudja szerkeszteni.'
+            : 'The Studio cannot edit multi-chapter books yet.',
+        );
       } else setEditing({ adventure, builtIn: entry.builtIn });
     } catch (err) {
       setError(
@@ -509,7 +516,16 @@ export function Platform() {
         )}
         {/* Keep the current adventure or editor mounted while Settings is selected. */}
         <div hidden={settingsOpen}>
-          {adventure && content && repo && (
+          {adventure && content && repo && adventure.combined && (
+            <CombinedGame
+              key={adventure.manifest.id}
+              adventure={adventure}
+              locale={locale}
+              storage={playerStorage}
+              onLibrary={() => navigate('shelf')}
+            />
+          )}
+          {adventure && content && repo && !adventure.combined && (
             <App
               key={adventure.manifest.id}
               content={content}

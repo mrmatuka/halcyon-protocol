@@ -1,6 +1,7 @@
 import {
   adventureManifestSchema,
   parseAdventure,
+  parseCombinedAdventure,
   type Adventure,
   type AdventureManifest,
 } from './adventure';
@@ -19,13 +20,32 @@ export interface CatalogEntry {
   offlineAvailable?: () => Promise<boolean>;
 }
 
+/** Fejezetes próbakönyvek a polcon: csak DEV buildben, és csak kérésre (`?devbooks` vagy `kalandjatek:dev-books=1`). */
+function devBooksEnabled(): boolean {
+  if (!import.meta.env.DEV) return false;
+  try {
+    return (
+      new URLSearchParams(location.search).has('devbooks') ||
+      localStorage.getItem('kalandjatek:dev-books') === '1'
+    );
+  } catch {
+    return false;
+  }
+}
+
 export function builtInCatalog(): CatalogEntry[] {
+  const showDev = devBooksEnabled();
   return Object.entries(manifests)
+    .filter(([path]) => showDev || !path.startsWith('/adventures/_'))
     .sort(([a], [b]) => a.localeCompare(b))
     .map(([path, data]) => {
       const manifest = adventureManifestSchema.parse(data);
-      const directory = `/adventures/${manifest.id}/`;
-      if (path !== directory + 'manifest.json')
+      const directory = path.slice(0, -'manifest.json'.length);
+      // A `_` előtagú könyvtár fejlesztői könyv (csak DEV build): az azonosítója az előtag nélküli név.
+      if (
+        directory !== `/adventures/${manifest.id}/` &&
+        directory !== `/adventures/_${manifest.id}/`
+      )
         throw new Error(`Adventure ID and folder differ: ${path}`);
       let loaded: Promise<Adventure> | undefined;
       return {
@@ -45,6 +65,8 @@ export function builtInCatalog(): CatalogEntry[] {
 }
 
 async function loadAdventure(directory: string, manifest: AdventureManifest): Promise<Adventure> {
+  const chaptersLoader = json[`${directory}chapters.json`];
+  if (chaptersLoader) return loadCombinedAdventure(directory, manifest, await chaptersLoader());
   const [heroes, items, nodes, illustrations, translations] = await Promise.all(
     ['heroes', 'items', 'nodes', 'illustrations', 'translations'].map((name) =>
       json[`${directory}${name}.json`]?.(),
@@ -66,4 +88,34 @@ export function importedCatalogEntry(adventure: Adventure): CatalogEntry {
     coverUrl: manifest.cover && images[manifest.cover],
     load: () => Promise.resolve(adventure),
   };
+}
+
+async function loadCombinedAdventure(
+  directory: string,
+  manifest: AdventureManifest,
+  chapters: unknown,
+): Promise<Adventure> {
+  const list = (chapters as { chapters: Array<{ file: string }> }).chapters;
+  const [heroes, items, translations, ...files] = await Promise.all([
+    json[`${directory}heroes.json`]?.(),
+    json[`${directory}items.json`]?.(),
+    json[`${directory}translations.json`]?.(),
+    ...list.map(({ file }) => json[`${directory}${file}`]?.()),
+  ]);
+  const images = Object.fromEntries(
+    Object.entries(assets)
+      .filter(([path]) => path.startsWith(directory))
+      .map(([path, url]) => [path.slice(directory.length), url]),
+  );
+  return parseCombinedAdventure(
+    {
+      manifest,
+      heroes: heroes ?? [],
+      items: items ?? [],
+      chapters,
+      chapterFiles: Object.fromEntries(list.map(({ file }, i) => [file, files[i]])),
+      translations,
+    },
+    images,
+  );
 }

@@ -17,9 +17,13 @@ describe('fejlesztői (_ előtagú) könyvek kizárása', () => {
 
   it('a katalógus glob-mintái nem találják el a _ könyvtárakat', () => {
     const source = readFileSync('src/platform/catalogSources.ts', 'utf8');
-    const calls = source.match(/import\.meta\.glob[\s\S]*?\{\s*(?:eager|import)/g) ?? [];
-    expect(calls).toHaveLength(3);
-    for (const call of calls) expect(call).toContain("'!/adventures/_*/**'");
+    const release =
+      source.match(
+        /const \w+Release = import\.meta\.glob[\s\S]*?\n\);?\n|const \w+Release = import\.meta\.glob[\s\S]*?\}\);\n/g,
+      ) ?? [];
+    expect(release).toHaveLength(3);
+    for (const call of release) expect(call).toContain("'!/adventures/_*/**'");
+    expect(source).toContain('import.meta.env.DEV');
     const found = globSync(['*/manifest.json', '*/*.json', '*/images/*', '!_*/**'], { cwd: root });
     expect(found.sort()).toEqual(['igazi/images/a.jpg', 'igazi/manifest.json', 'igazi/nodes.json']);
   });

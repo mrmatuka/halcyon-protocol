@@ -40,8 +40,8 @@ describe('ZIP-import: fejezetes könyvek (E8.2)', () => {
 describe('kiadás: fejezetes könyv védelme', () => {
   it('a publikáló eszköz megtagadja a chapters.json-os könyvet, amíg az app nem játssza le', async () => {
     const { buildBookRelease } = await import('../../tools/lib/bookPublication');
-    await expect(
-      buildBookRelease('tests/fixtures/exploration/proba-szoba', 'proba-szoba'),
-    ).rejects.toThrow(/Multi-chapter/);
+    await expect(buildBookRelease('adventures/_proba-szoba', 'proba-szoba')).rejects.toThrow(
+      /Multi-chapter/,
+    );
   });
 });

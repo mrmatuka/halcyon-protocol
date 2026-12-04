@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "proba-szoba",
+  "title": {
+    "hu": "Próbaszoba",
+    "en": "Test room"
+  },
+  "description": {
+    "hu": "Fejlesztői próbakönyv: elhagyott dolgozószoba titkos kamrával.",
+    "en": "Developer test book: an abandoned study with a secret chamber."
+  },
+  "genre": {
+    "hu": "Szabadulószoba",
+    "en": "Escape room"
+  },
+  "difficulty": "easy",
+  "minutes": 5,
+  "defaultLocale": "hu",
+  "statLabels": {
+    "reflex": {
+      "hu": "Reflex",
+      "en": "Reflex"
+    },
+    "technika": {
+      "hu": "Technika",
+      "en": "Technology"
+    },
+    "kitartas": {
+      "hu": "Kitartás",
+      "en": "Endurance"
+    },
+    "szerencse": {
+      "hu": "Szerencse",
+      "en": "Luck"
+    }
+  },
+  "theme": {
+    "background": "#1b1b1f",
+    "surface": "#26262c",
+    "accent": "#e0b04a",
+    "text": "#f2f2f2",
+    "font": "system"
+  },
+  "characterMode": "preset",
+  "clock": {
+    "start": 1380,
+    "display": "hhmm",
+    "deadlines": [
+      {
+        "id": "ejfel",
+        "at": 1440,
+        "effects": [],
+        "exit": {
+          "type": "ending",
+          "endingId": "idovege"
+        },
+        "once": true
+      }
+    ]
+  }
+}
