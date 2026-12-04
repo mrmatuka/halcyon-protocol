@@ -5,6 +5,7 @@ import { initialBookCore, loadBook } from '../../engine/host/loadBook';
 import type { Adventure } from '../../platform/adventure';
 import { localizedLabel } from '../../platform/adventure';
 import type { KeyValueStorage } from '../../persistence/playerStorage';
+import { CombinedProgress } from './CombinedProgress';
 import { ExplorationPlayer } from './ExplorationPlayer';
 import {
   COMBINED_SLOTS,
@@ -91,6 +92,7 @@ export function CombinedGame({ adventure, locale, storage, onLibrary }: Props) {
           </>
         )}
       </div>
+      {host && <CombinedProgress book={loaded.book} host={host} locale={locale} />}
       {host ? (
         <ExplorationPlayer
           book={loaded.book}

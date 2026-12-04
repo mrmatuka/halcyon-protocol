@@ -95,6 +95,7 @@ test('a fejezetes könyvnek főmenüje, két kézi mentési helye és folytatás
   page,
 }) => {
   await openRoom(page);
+  await expect(page.getByText(/Haladás · 2 \/ 3 fejezet/)).toBeVisible();
   await act(page, 'Fogas', 'Felvesz');
   await page.getByRole('button', { name: 'Mentés 1' }).click();
   await act(page, 'Fali óra', 'Felvesz');
