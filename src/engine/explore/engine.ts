@@ -43,7 +43,8 @@ export type ExplorationAction =
   | { type: 'interact'; objectId: string; verb: Verb; itemId?: string; useCard?: boolean }
   | { type: 'combine'; a: string; b: string }
   | { type: 'input'; objectId: string; puzzleId: string; value?: string | string[] }
-  | { type: 'hint'; puzzleId: string };
+  | { type: 'hint'; puzzleId: string }
+  | { type: 'useHealCard' };
 
 const sortedUnique = (a: readonly string[]) => [...new Set(a)].sort();
 
@@ -249,6 +250,14 @@ function runEffects(
   }
 }
 
+/** A hős gyógyító kártyájának értéke, ha a kártya még nem használt (karakter modul nélkül vagy kártya nélkül `null`). */
+function healAmount(core: CoreState, view: BookView): number | null {
+  if (core.cardUsed !== false || core.heroId === undefined) return null;
+  const hero = core.customHero ?? view.heroes.find((h) => h.id === core.heroId);
+  const opt = hero?.card.options.find((o) => o.type === 'heal');
+  return opt && opt.type === 'heal' ? opt.amount : null;
+}
+
 const message = (w: Working, text: Localized) => w.events.push({ type: 'message', text });
 
 // ---------- Nézetmodell (a UI-nak; tiszta) ----------
@@ -392,7 +401,7 @@ export const explorationEngine: ChapterEngine<ExplorationDef, ExplorationState, 
       return { state: visit(base, target), core: ctx.core };
     },
 
-    getActions: (def, core, st) => {
+    getActions: (def, core, st, view) => {
       const actions: ExplorationAction[] = [];
       const loc = locationOf(def, st.locationId);
       for (const exit of loc.exits) {
@@ -438,6 +447,7 @@ export const explorationEngine: ChapterEngine<ExplorationDef, ExplorationState, 
         if (puzzle && (st.puzzles[puzzleId]?.hints ?? 0) < (puzzle.hints?.length ?? 0))
           actions.push({ type: 'hint', puzzleId });
       }
+      if (healAmount(core, view) !== null) actions.push({ type: 'useHealCard' });
       return actions;
     },
 
@@ -560,6 +570,16 @@ export const explorationEngine: ChapterEngine<ExplorationDef, ExplorationState, 
             runEffects(def, w, outcome.effects);
             if (outcome.setState) w.st = setObject(def, w.st, action.objectId, outcome.setState);
           }
+          break;
+        }
+        case 'useHealCard': {
+          const amount = healAmount(core0, view);
+          if (amount === null) throw new Error('A gyógyító kártya most nem használható.');
+          w.core = {
+            ...applyEffect(w.core, { type: 'changeStat', stat: 'eletero', delta: amount }),
+            cardUsed: true,
+          };
+          w.events.push(...coreDiffEvents(core0, w.core));
           break;
         }
         case 'hint': {

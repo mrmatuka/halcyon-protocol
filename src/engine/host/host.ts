@@ -235,3 +235,55 @@ export function dispatchHostAction(
     },
   };
 }
+
+function truncateRoute(route: BookState['route'], length: number): BookState['route'] {
+  if (!route) return route;
+  const segments: NonNullable<BookState['route']>['segments'] = [];
+  let left = length;
+  for (const seg of route.segments) {
+    if (left <= 0) break;
+    const ids = seg.ids.slice(0, left);
+    left -= ids.length;
+    segments.push({ ...seg, ids });
+  }
+  return { segments, partial: route.partial };
+}
+
+/**
+ * A képességkártya újradobása egy korábbi, sikertelen story-próbán: visszaáll a próba előtti állapotra
+ * (a mentett rng-gel), és ugyanazt a választást a kártyával újra végrehajtja. `null`, ha nem lehetséges
+ * (nincs ilyen lépés, nem kudarc, a kártya nem használható). Tiszta, determinisztikus.
+ */
+export function rerollWithCard(
+  book: Book,
+  host: HostState,
+  index: number,
+): { host: HostState; events: EngineEvent[] } | null {
+  const { game } = host;
+  const step = game.timeline?.[index];
+  if (!step || step.outcome !== 'failure') return null;
+  const snap = step.before;
+  const base: HostState = {
+    rng: step.rng,
+    game: {
+      ...game,
+      core: { ...snap.core, ...(game.core.customHero ? { customHero: game.core.customHero } : {}) },
+      book: {
+        chapterId: snap.chapterId,
+        chapters: snap.chapters,
+        visited: snap.visited,
+        endingId: null,
+        ...(game.book.route ? { route: truncateRoute(game.book.route, step.routeLength) } : {}),
+      },
+      timeline: (game.timeline ?? []).slice(0, index),
+    },
+  };
+  try {
+    return dispatchHostAction(book, base, {
+      chapterId: snap.chapterId,
+      action: { type: 'choose', choiceId: step.choiceId, useCard: true },
+    });
+  } catch {
+    return null;
+  }
+}
