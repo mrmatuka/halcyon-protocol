@@ -1,7 +1,12 @@
 import { z } from 'zod';
 import { adventureManifestSchema } from './adventure';
 
-export const bookEngineVersion = 1;
+/** Az app által lejátszható legnagyobb könyvmotor-verzió. 2: fejezetes (`chapters.json`) könyvek. */
+export const bookEngineVersion = 2;
+/** A csak story (`nodes.json`-os) könyvek minimális motorverziója: változatlanul 1, így a régi appok is látják. */
+export const storyBookEngineVersion = 1;
+/** A fejezetes könyvek minimális motorverziója. */
+export const combinedBookEngineVersion = 2;
 export const bookPackageLimit = 32 * 1024 * 1024;
 export const bookIdSchema = adventureManifestSchema.shape.id;
 export const bookDigestSchema = z.string().regex(/^[a-f0-9]{64}$/);

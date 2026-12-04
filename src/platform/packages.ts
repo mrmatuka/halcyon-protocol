@@ -1,6 +1,12 @@
 import { strFromU8, strToU8, unzipSync, zipSync } from 'fflate';
 import { chaptersFileSchema, KNOWN_ENGINES } from '../engine/chapters';
-import { adventureFiles, imagePath, parseAdventure, type Adventure } from './adventure';
+import {
+  adventureFiles,
+  imagePath,
+  parseAdventure,
+  parseCombinedAdventure,
+  type Adventure,
+} from './adventure';
 
 const jsonPaths = {
   manifest: 'manifest.json',
@@ -12,8 +18,9 @@ const jsonPaths = {
 } as const;
 const chaptersPath = 'chapters.json';
 
-/** Az app ezeket a motorokat tudja lejátszani (a fejezetes könyvek lejátszása a gazda bekötésével bővül). */
-const playableEngines: readonly string[] = ['story'];
+/** Az app ezeket a motorokat tudja lejátszani (a fejezetes könyveket a gazda játssza le). */
+const playableEngines: readonly string[] = ['story', 'exploration'];
+const chapterFilePath = /^[A-Za-z0-9_-]+\.json$/;
 
 /** E8.2: érthető hiba, ha a csomag olyan motort kér, amelyet ez az app nem ismer vagy még nem játszik le. */
 export function assertPlayableChapters(raw: unknown): void {
@@ -42,6 +49,7 @@ export async function importAdventure(file: Blob): Promise<Adventure> {
     filter({ name, originalSize }) {
       if (
         name !== chaptersPath &&
+        !chapterFilePath.test(name) &&
         !Object.values(jsonPaths).some((path) => path === name) &&
         !imagePath.safeParse(name).success
       )
@@ -66,6 +74,26 @@ export async function importAdventure(file: Blob): Promise<Adventure> {
         }),
     ),
   );
+  if (entries[chaptersPath]) {
+    const chapters = read(chaptersPath) as { chapters: Array<{ file: string }> };
+    return parseCombinedAdventure(
+      {
+        manifest: read(jsonPaths.manifest),
+        heroes: read(jsonPaths.heroes) ?? [],
+        items: read(jsonPaths.items) ?? [],
+        chapters,
+        chapterFiles: Object.fromEntries(
+          chapters.chapters.map(({ file }) => {
+            if (!chapterFilePath.test(file) || !entries[file])
+              throw new Error(`A fejezetfájl hiányzik: ${file}`);
+            return [file, read(file)];
+          }),
+        ),
+        translations: read(jsonPaths.translations),
+      },
+      images,
+    );
+  }
   return parseAdventure(
     {
       manifest: read(jsonPaths.manifest),

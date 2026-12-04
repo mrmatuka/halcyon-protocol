@@ -3,13 +3,14 @@ import { mkdir, readFile, readdir, rename, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { zipSync, type Zippable } from 'fflate';
 import { z } from 'zod';
-import { imagePath, parseAdventure } from '../../src/platform/adventure';
+import { imagePath, parseAdventure, parseCombinedAdventure } from '../../src/platform/adventure';
 import {
   bookCatalogSchema,
   bookCoverPath,
   bookDigestSchema,
   bookIdSchema,
-  bookEngineVersion,
+  combinedBookEngineVersion,
+  storyBookEngineVersion,
   bookPackageLimit,
   bookPackagePath,
   bookReleaseSchema,
@@ -43,26 +44,14 @@ async function readOptional(path: string) {
   }
 }
 
+const parseJsonFile = (bytes: Buffer) => JSON.parse(bytes.toString('utf8').replace(/^\uFEFF/, ''));
+
 export async function buildBookRelease(
   directory: string,
   id: string,
-  minEngineVersion = bookEngineVersion,
+  minEngineVersion = storyBookEngineVersion,
 ) {
-  if (await readOptional(join(directory, 'chapters.json')))
-    throw new Error(
-      'Multi-chapter books (chapters.json) cannot be published yet: the app cannot play them (PLAN_ENGINE E8.1).',
-    );
   const files = new Map<string, Buffer>();
-  const json = Object.fromEntries(
-    await Promise.all(
-      jsonNames.map(async (name) => {
-        const path = name + '.json';
-        const bytes = await readOptional(join(directory, path));
-        if (bytes) files.set(path, bytes);
-        return [name, bytes && JSON.parse(bytes.toString('utf8').replace(/^\uFEFF/, ''))];
-      }),
-    ),
-  );
   const images = await readdir(join(directory, 'images'), { withFileTypes: true }).catch(
     (error: NodeJS.ErrnoException) => {
       if (error.code === 'ENOENT') return [];
@@ -74,11 +63,58 @@ export async function buildBookRelease(
       .filter((entry) => entry.isFile() && imagePath.safeParse('images/' + entry.name).success)
       .map(({ name }) => ['images/' + name, join(directory, 'images', name)]),
   );
-  const { manifest, heroes, items, nodes, illustrations, translations } = json;
-  const book = parseAdventure(
-    { manifest, heroes, items, nodes, illustrations, translations },
-    imagePaths,
-  );
+  const chaptersBytes = await readOptional(join(directory, 'chapters.json'));
+  let book: { manifest: { id: string; cover?: string }; images: Record<string, string> };
+  if (chaptersBytes) {
+    // Fejezetes (több motoros) könyv: csak ezek a fájlok kerülnek a csomagba (az `answers.json` soha).
+    const chapters = parseJsonFile(chaptersBytes) as { chapters: Array<{ file: string }> };
+    files.set('chapters.json', chaptersBytes);
+    const names = [...jsonNames.filter((n) => n !== 'nodes' && n !== 'illustrations')];
+    const raw: Record<string, unknown> = {};
+    for (const name of names) {
+      const bytes = await readOptional(join(directory, name + '.json'));
+      if (bytes) {
+        files.set(name + '.json', bytes);
+        raw[name] = parseJsonFile(bytes);
+      }
+    }
+    const chapterFiles: Record<string, unknown> = {};
+    for (const { file } of chapters.chapters) {
+      if (!/^[A-Za-z0-9_-]+\.json$/.test(file))
+        throw new Error('Invalid chapter file name: ' + file);
+      const bytes = await readFile(join(directory, file));
+      files.set(file, bytes);
+      chapterFiles[file] = parseJsonFile(bytes);
+    }
+    book = await parseCombinedAdventure(
+      {
+        manifest: raw.manifest,
+        heroes: raw.heroes ?? [],
+        items: raw.items ?? [],
+        chapters,
+        chapterFiles,
+        translations: raw.translations,
+      },
+      imagePaths,
+    );
+    minEngineVersion = Math.max(minEngineVersion, combinedBookEngineVersion);
+  } else {
+    const json = Object.fromEntries(
+      await Promise.all(
+        jsonNames.map(async (name) => {
+          const path = name + '.json';
+          const bytes = await readOptional(join(directory, path));
+          if (bytes) files.set(path, bytes);
+          return [name, bytes && parseJsonFile(bytes)];
+        }),
+      ),
+    );
+    const { manifest, heroes, items, nodes, illustrations, translations } = json;
+    book = parseAdventure(
+      { manifest, heroes, items, nodes, illustrations, translations },
+      imagePaths,
+    );
+  }
   if (book.manifest.id !== id) throw new Error('Book folder and manifest ID differ.');
   for (const [path, file] of Object.entries(book.images)) {
     const bytes = await readFile(file);

@@ -236,7 +236,7 @@ Sorrend: E0 → E1 → E2 → E3 → (E4 ∥ E6 eleje) → E5 → E6 → E7 → 
 
 ### E8 – Terjesztés és védelem
 
-- [ ] **E8.1** (**szándékosan várakozik** az app v2-re állításáig (E2.2 2/2): a `bookEngineVersion` emelése azt állítaná, hogy az app lejátssza az exploration fejezetet; addig a publikáló eszköz megtagadja a `chapters.json`-os könyvet) `bookEngineVersion = 2`, a publikáló eszköz exploration fejezetnél `minEngineVersion: 2`-t ír.
+- [x] **E8.1** `bookEngineVersion = 2` (az app lejátssza a fejezetes könyveket); a csak story könyvek `minEngineVersion`-je változatlanul 1 (`storyBookEngineVersion`), a `chapters.json`-os könyvé 2 (`combinedBookEngineVersion`). A publikáló eszköz kiadja a fejezetes könyvet (az `answers.json` soha nem kerül a csomagba), a ZIP-import visszaolvassa (`importAdventure` → `parseCombinedAdventure`), az `exploration` motor játszhatónak számít.
 - [x] **E8.2** (`assertPlayableChapters`: ismeretlen vagy még nem játszható motornál „frissítsd az alkalmazást”) ZIP-import: érthető hiba ismeretlen motornál (a `chapters.json` fejezetei `engine` mezője alapján).
 - [x] **E8.3** (a Stúdió a fejezetes könyv megnyitásakor érthető jelzést ad, és nem nyitja meg szerkesztésre) Stúdió: kombinált könyv csak olvasásra, jelzéssel. (Korábban részben: az import most érthető hibával elutasítja a fejezetes csomagot, így a Stúdió nem tudja elrontani; az olvasásra megnyitás hátra.)
 - [x] **E8.4** (katalógus-glob kizárás, bizonyítva build-del; teszt) A `_` előtagú könyvek kizárása a katalógusból és az Android-csomagból, teszttel.
