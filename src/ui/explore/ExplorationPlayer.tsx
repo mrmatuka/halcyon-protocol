@@ -1,7 +1,20 @@
 import { useState } from 'react';
+import { checkTarget, type CheckResult } from '../../engine/core/checks';
+import { coreToLegacy } from '../../engine/core/legacyBridge';
+import { canUseCardOnChoice, getLockedChoices } from '../../engine/story/engine';
+import { Language } from '../../platform/language';
+import { describeCondition } from '../lockedChoices';
+import { GameHud } from '../components/GameHud';
+import { SceneView } from '../components/SceneView';
 import { explorationView, type ExplorationState } from '../../engine/explore/engine';
 import type { ExplorationDef, Localized, Shape, Verb } from '../../engine/explore/schema';
-import { dispatchHostAction, hostActions, type Book, type HostState } from '../../engine/host/host';
+import {
+  dispatchHostAction,
+  hostActions,
+  rerollWithCard,
+  type Book,
+  type HostState,
+} from '../../engine/host/host';
 import type { EngineEvent } from '../../engine/host/types';
 import type { Story } from '../../engine/schema';
 import './explore.css';
@@ -15,6 +28,12 @@ export interface ExplorationPlayerProps {
   locale?: Locale;
   /** Képútvonal → URL. Hiányában a képhelyőrző (szürke háttér) látszik. */
   resolveImage?: (path: string) => string | undefined;
+  /** Story-jelenet illusztrációja a csomópont azonosítója alapján. */
+  resolveIllustration?: (
+    nodeId: string,
+  ) => { url: string; alt: string; focus?: string } | undefined;
+  statLabels?: Record<string, string>;
+  showLockedChoices?: boolean;
   /** Fejlesztői hotspot-fedvény: a területek körvonala és neve mindig látszik. */
   overlay?: boolean;
 }
@@ -80,6 +99,9 @@ export function ExplorationPlayer({
   onHost,
   locale = 'hu',
   resolveImage,
+  resolveIllustration,
+  statLabels,
+  showLockedChoices,
   overlay,
 }: ExplorationPlayerProps) {
   const { game } = host;
@@ -89,10 +111,13 @@ export function ExplorationPlayer({
   const [picked, setPicked] = useState<string | null>(null);
   const [answer, setAnswer] = useState('');
   const [log, setLog] = useState<string[]>([]);
+  const [lastCheck, setLastCheck] = useState<CheckResult | null>(null);
   const itemName = (id: string) => book.view.items.find((i) => i.id === id)?.name ?? id;
 
   const say = (events: EngineEvent[]) => {
     const lines: string[] = [];
+    const checks = events.flatMap((e) => (e.type === 'check' ? [e.result] : []));
+    setLastCheck(checks.length ? checks[checks.length - 1] : null);
     for (const e of events) {
       if (e.type === 'message') lines.push(pick(e.text, locale));
       else if (e.type === 'check')
@@ -177,27 +202,107 @@ export function ExplorationPlayer({
     const story = chapter.def as Story;
     const state = game.book.chapters[chapterId].state as { nodeId: string };
     const node = story.nodes.find((n) => n.id === state.nodeId);
-    const choices = hostActions(book, host);
+    const content = { heroes: [...book.view.heroes], items: [...book.view.items], story };
+    const legacy = game.core.heroId !== undefined ? coreToLegacy(game.core, state.nodeId) : null;
+    const hero = legacy
+      ? (legacy.customHero ?? book.view.heroes.find((h) => h.id === legacy.heroId))
+      : undefined;
+    const choices = hostActions(book, host).flatMap(({ action }) =>
+      node?.kind === 'scene' ? node.choices.filter((c) => c.id === action.choiceId) : [],
+    );
+    const timeline = game.timeline ?? [];
+    const step = timeline[timeline.length - 1];
+    let rerollIndex: number | undefined;
+    if (legacy && lastCheck?.success === false && step?.outcome === 'failure') {
+      const before = step.before.chapters[step.before.chapterId]?.state as
+        { nodeId?: string } | undefined;
+      if (before?.nodeId) {
+        const base = coreToLegacy(
+          {
+            ...step.before.core,
+            ...(game.core.customHero ? { customHero: game.core.customHero } : {}),
+          },
+          before.nodeId,
+        );
+        if (canUseCardOnChoice(content, base, step.choiceId)) rerollIndex = timeline.length - 1;
+      }
+    }
+    const image = node ? resolveIllustration?.(node.id) : undefined;
+    const choose = (choiceId: string, useCard: boolean) =>
+      act({ type: 'choose', choiceId, ...(useCard ? { useCard: true } : {}) });
+
     return (
-      <div className="explore-player">
-        <h2>{node?.title}</h2>
-        <p>{node?.kind === 'scene' || node?.kind === 'ending' ? node.text : ''}</p>
-        <ul>
-          {choices.map(({ action }) => {
-            const id = String(action.choiceId);
-            const choice =
-              node?.kind === 'scene' ? node.choices.find((c) => c.id === id) : undefined;
-            return (
-              <li key={id}>
-                <button type="button" onClick={() => act(action)}>
-                  {choice?.text ?? id}
-                </button>
-              </li>
-            );
-          })}
-        </ul>
-        {logView}
-      </div>
+      <Language.Provider value={locale}>
+        <div className="explore-player">
+          {node?.kind === 'scene' && legacy && hero ? (
+            <SceneView
+              node={node}
+              choices={choices}
+              lockedChoices={
+                showLockedChoices
+                  ? getLockedChoices(content, legacy).flatMap((choice) =>
+                      choice.condition
+                        ? [
+                            {
+                              id: choice.id,
+                              text: choice.text,
+                              reason: describeCondition(choice.condition, {
+                                heroes: content.heroes,
+                                items: content.items,
+                                statLabels,
+                                locale,
+                              }),
+                            },
+                          ]
+                        : [],
+                    )
+                  : undefined
+              }
+              onReroll={
+                rerollIndex === undefined
+                  ? undefined
+                  : () => {
+                      const r = rerollWithCard(book, host, rerollIndex);
+                      if (r) {
+                        say(r.events);
+                        onHost(r.host);
+                      }
+                    }
+              }
+              canUseCard={(choiceId) => canUseCardOnChoice(content, legacy, choiceId)}
+              cardName={hero.card.name}
+              checkTarget={(stat) => checkTarget(legacy, content.items, stat)}
+              statLabels={statLabels}
+              lastCheck={lastCheck}
+              imageUrl={image?.url}
+              imageAlt={image?.alt}
+              imageFocus={image?.focus}
+              hud={<GameHud hero={hero} state={legacy} statLabels={statLabels} onOpen={() => {}} />}
+              onChoose={choose}
+            />
+          ) : (
+            <>
+              <h2>{node?.title}</h2>
+              <p>{node?.kind === 'scene' || node?.kind === 'ending' ? node.text : ''}</p>
+              <ul>
+                {choices.map((choice) => (
+                  <li key={choice.id}>
+                    <button type="button" onClick={() => choose(choice.id, false)}>
+                      {choice.text}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+          {legacy && hero?.card.options.some((o) => o.type === 'heal') && !legacy.cardUsed && (
+            <button type="button" onClick={() => act({ type: 'useHealCard' })}>
+              {hero.card.name}
+            </button>
+          )}
+          {logView}
+        </div>
+      </Language.Provider>
     );
   }
 
