@@ -1,6 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { bookEngineVersion, bookIdSchema } from '../src/platform/bookRelease';
+import { bookIdSchema, storyBookEngineVersion } from '../src/platform/bookRelease';
 import { publishBook, publishBookSnapshot } from './lib/bookPublication';
 
 const [id, output, engine] = process.argv.slice(2);
@@ -23,7 +23,7 @@ if (id === '--snapshot') {
     join('adventures', id),
     output,
     id,
-    engine === undefined ? bookEngineVersion : Number(engine),
+    engine === undefined ? storyBookEngineVersion : Number(engine),
   );
   console.log(id, contentVersion);
 }
