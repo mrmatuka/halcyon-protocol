@@ -131,6 +131,8 @@ export type TimelineStep = z.infer<typeof timelineStepSchema>;
 export const gameStateV2Schema = z.strictObject({
   core: coreStateSchema,
   book: bookStateSchema,
+  /** Időhurok: a hurok kezdőmagja (ide áll vissza a világ). Csak `loop` modullal. */
+  loop: z.strictObject({ origin: snapshotCoreSchema }).optional(),
   runId: z.string().min(1).optional(),
   timeline: z.array(timelineStepSchema).max(250).optional(),
 });

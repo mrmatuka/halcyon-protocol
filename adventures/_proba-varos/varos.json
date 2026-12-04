@@ -1,0 +1,277 @@
+{
+  "start": "allomas",
+  "map": true,
+  "locations": [
+    {
+      "id": "allomas",
+      "title": {
+        "hu": "Állomás"
+      },
+      "image": "images/allomas.jpg",
+      "map": {
+        "x": 15,
+        "y": 70
+      },
+      "exits": [
+        {
+          "id": "terre",
+          "label": {
+            "hu": "A főtérre"
+          },
+          "to": "ter",
+          "area": {
+            "type": "rect",
+            "x": 70,
+            "y": 30,
+            "w": 25,
+            "h": 40
+          },
+          "cost": {
+            "minutes": 20
+          }
+        }
+      ],
+      "hotspots": []
+    },
+    {
+      "id": "ter",
+      "title": {
+        "hu": "Főtér"
+      },
+      "image": "images/ter.jpg",
+      "map": {
+        "x": 50,
+        "y": 50
+      },
+      "exits": [
+        {
+          "id": "allomasra",
+          "label": {
+            "hu": "Az állomásra"
+          },
+          "to": "allomas",
+          "area": {
+            "type": "rect",
+            "x": 0,
+            "y": 30,
+            "w": 20,
+            "h": 40
+          },
+          "cost": {
+            "minutes": 20
+          }
+        },
+        {
+          "id": "gatra",
+          "label": {
+            "hu": "Fel a gátra"
+          },
+          "to": "gat",
+          "area": {
+            "type": "rect",
+            "x": 75,
+            "y": 0,
+            "w": 25,
+            "h": 30
+          },
+          "cost": {
+            "minutes": 45
+          }
+        }
+      ],
+      "hotspots": []
+    },
+    {
+      "id": "gat",
+      "title": {
+        "hu": "A gát"
+      },
+      "image": "images/gat.jpg",
+      "map": {
+        "x": 80,
+        "y": 15
+      },
+      "exits": [
+        {
+          "id": "le",
+          "label": {
+            "hu": "Le a térre"
+          },
+          "to": "ter",
+          "area": {
+            "type": "rect",
+            "x": 0,
+            "y": 70,
+            "w": 25,
+            "h": 30
+          },
+          "cost": {
+            "minutes": 45
+          }
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "h_zsilip",
+          "object": "zsilip",
+          "area": {
+            "type": "rect",
+            "x": 30,
+            "y": 30,
+            "w": 40,
+            "h": 40
+          }
+        }
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "id": "zsilip",
+      "name": {
+        "hu": "Zsilipkerék"
+      },
+      "initial": "zarva",
+      "states": [
+        {
+          "id": "zarva",
+          "text": {
+            "hu": "A zsilipkerék lakatolt; számzár fogja."
+          }
+        },
+        {
+          "id": "nyitva",
+          "text": {
+            "hu": "A zsilip nyitva, zúg a víz."
+          }
+        }
+      ],
+      "interactions": [
+        {
+          "id": "kod",
+          "verb": "input",
+          "puzzle": "zsilip_kod",
+          "state": "zarva"
+        }
+      ]
+    }
+  ],
+  "combinations": [],
+  "puzzles": [
+    {
+      "id": "zsilip_kod",
+      "kind": "digits",
+      "length": 3,
+      "prompt": {
+        "hu": "Háromjegyű kód."
+      },
+      "salt": "9f3c2a1b0e8d7c6b5a4f3e2d1c0b9a8f",
+      "hashes": [
+        "ae6a49733594634d0b286f4fd10866febee40c735e4a3f5b5fa30922896f057f"
+      ],
+      "onSolve": {
+        "text": {
+          "hu": "A zsilip kinyílik; a víz leereszt."
+        },
+        "setState": "nyitva",
+        "effects": [
+          {
+            "type": "goToChapter",
+            "chapterId": "vege",
+            "entry": "megmentve"
+          }
+        ]
+      },
+      "onFail": {
+        "text": {
+          "hu": "Nem nyílik."
+        }
+      }
+    }
+  ],
+  "npcs": [
+    {
+      "id": "gator",
+      "name": {
+        "hu": "Kovács, a gátőr"
+      },
+      "role": {
+        "hu": "Gátőr"
+      },
+      "schedule": [
+        {
+          "from": 360,
+          "to": 840,
+          "at": "ter",
+          "activity": {
+            "hu": "A kocsmapultnál iszik."
+          }
+        },
+        {
+          "from": 840,
+          "to": 1439,
+          "at": "gat",
+          "activity": {
+            "hu": "A gátőrházban alszik."
+          }
+        }
+      ],
+      "topics": [
+        {
+          "id": "kod",
+          "label": {
+            "hu": "A zsilip"
+          },
+          "statements": [
+            {
+              "id": "g_kod",
+              "text": {
+                "hu": "A kód? Négy-kettő-hét. Úgyis mindegy, holnapra elfelejtem."
+              },
+              "effects": [
+                {
+                  "type": "setFlag",
+                  "flag": "tudja_kodot"
+                },
+                {
+                  "type": "addClue",
+                  "clueId": "n_kod"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hurok",
+          "label": {
+            "hu": "Ismerősnek tűnik ez a nap?"
+          },
+          "visible": {
+            "type": "counterAtLeast",
+            "counter": "hurok",
+            "value": 1
+          },
+          "statements": [
+            {
+              "id": "g_hurok",
+              "text": {
+                "hu": "Ismerős? Fiam, minden nap ugyanilyen ebben a városban."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "id": "n_kod",
+      "title": {
+        "hu": "A zsilip kódja"
+      },
+      "text": {
+        "hu": "Kovács szerint: 427."
+      }
+    }
+  ]
+}

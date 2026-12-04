@@ -1,0 +1,28 @@
+[
+  {
+    "id": "tavirasz",
+    "name": "Rozs Dániel",
+    "role": "Távírász",
+    "description": "A reggeli vonattal érkezett.",
+    "stats": {
+      "kitartas": 6,
+      "reflex": 6,
+      "technika": 7,
+      "szerencse": 6,
+      "eletero": 5
+    },
+    "card": {
+      "id": "k",
+      "name": "Újrapróba",
+      "description": "Egy Technika-próba újradobható.",
+      "options": [
+        {
+          "type": "reroll",
+          "stats": [
+            "technika"
+          ]
+        }
+      ]
+    }
+  }
+]

@@ -127,7 +127,9 @@ function AdventureCard({
           <p className="book-card__type" data-testid="book-type">
             {adventure.bookType === 'deduction'
               ? t('Nyomozás', 'Detective case')
-              : t('Felfedezős kaland', 'Exploration adventure')}
+              : adventure.bookType === 'timeloop'
+                ? t('Időhurok', 'Time loop')
+                : t('Felfedezős kaland', 'Exploration adventure')}
           </p>
         )}
         <p>

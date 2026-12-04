@@ -19,7 +19,7 @@ const jsonPaths = {
 const chaptersPath = 'chapters.json';
 
 /** Az app ezeket a motorokat tudja lejátszani (a fejezetes könyveket a gazda játssza le). */
-const playableEngines: readonly string[] = ['story', 'exploration', 'deduction'];
+const playableEngines: readonly string[] = ['story', 'exploration', 'deduction', 'town'];
 const chapterFilePath = /^[A-Za-z0-9_-]+\.json$/;
 
 /** E8.2: érthető hiba, ha a csomag olyan motort kér, amelyet ez az app nem ismer vagy még nem játszik le. */

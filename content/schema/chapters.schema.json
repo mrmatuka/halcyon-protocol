@@ -125,6 +125,58 @@
         ],
         "additionalProperties": false
       }
+    },
+    "loop": {
+      "type": "object",
+      "properties": {
+        "resetAt": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "restart": {
+          "type": "object",
+          "properties": {
+            "chapterId": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*$"
+            },
+            "entry": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*$"
+            }
+          },
+          "required": [
+            "chapterId"
+          ],
+          "additionalProperties": false
+        },
+        "counter": {
+          "default": "hurok",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "keepClues": {
+          "default": true,
+          "type": "boolean"
+        },
+        "onDeath": {
+          "default": "reset",
+          "type": "string",
+          "enum": [
+            "reset",
+            "ending"
+          ]
+        }
+      },
+      "required": [
+        "resetAt",
+        "restart",
+        "counter",
+        "keepClues",
+        "onDeath"
+      ],
+      "additionalProperties": false
     }
   },
   "required": [

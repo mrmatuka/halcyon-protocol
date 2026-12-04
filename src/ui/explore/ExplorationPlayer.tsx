@@ -12,6 +12,9 @@ import type { DeductionState } from '../../engine/deduction/engine';
 import type { DeductionDef } from '../../engine/deduction/schema';
 import { explorationView, type ExplorationState } from '../../engine/explore/engine';
 import { DeductionNotebook } from '../deduction/DeductionNotebook';
+import { townView, type TownState } from '../../engine/town/engine';
+import type { TownDef } from '../../engine/town/schema';
+import { TownPanels } from '../town/TownPanels';
 import type { ExplorationDef, Localized, Shape, Verb } from '../../engine/explore/schema';
 import {
   dispatchHostAction,
@@ -133,7 +136,14 @@ export function ExplorationPlayer({
         lines.push(pick(e.result.success ? T.checkOk : T.checkFail, locale));
       else if (e.type === 'itemGained') lines.push(`+ ${itemName(e.itemId)}`);
       else if (e.type === 'itemLost') lines.push(`− ${itemName(e.itemId)}`);
-      else if (e.type === 'deadline') lines.push(pick(T.deadline, locale));
+      else if (e.type === 'deadline') {
+        if (!events.some((x) => x.type === 'message')) lines.push(pick(T.deadline, locale));
+      } else if (e.type === 'loopReset')
+        lines.push(
+          locale === 'en'
+            ? `It is morning again. The day starts over (loop ${e.count + 1}).`
+            : `Újra reggel van. A nap elölről kezdődik (${e.count + 1}. hurok).`,
+        );
     }
     if (lines.length) setLog((old) => [...lines, ...old].slice(0, 20));
   };
@@ -346,9 +356,18 @@ export function ExplorationPlayer({
     );
   }
 
+  const isTown = chapter.engine === 'town';
+  const townState = isTown ? (game.book.chapters[chapterId].state as TownState) : undefined;
+  const town = townState
+    ? townView(chapter.def as TownDef, game.core, townState, book.view)
+    : undefined;
   const def = chapter.def as ExplorationDef;
-  const state = game.book.chapters[chapterId].state as ExplorationState;
-  const view = explorationView(def, game.core, state, book.view);
+  const state = townState?.explore ?? (game.book.chapters[chapterId].state as ExplorationState);
+  const view = town ? town.explore : explorationView(def, game.core, state, book.view);
+  const mapNodes = town
+    ? town.places.map((p) => ({ ...p, status: p.current ? 'current' : 'known' }))
+    : view.map;
+  const loopCount = book.loop ? (game.core.counters[book.loop.counter] ?? 0) + 1 : undefined;
   const object = view.objects.find((o) => o.id === selected);
   const puzzle = object?.puzzleId ? def.puzzles.find((p) => p.id === object.puzzleId) : undefined;
   const image = resolveImage?.(view.location.image);
@@ -360,6 +379,11 @@ export function ExplorationPlayer({
         {clockText && (
           <span aria-label={pick(T.clock, locale)} data-testid="clock">
             {clockText}
+          </span>
+        )}
+        {loopCount !== undefined && (
+          <span data-testid="loop" className="explore-loop">
+            {locale === 'en' ? `Loop ${loopCount}` : `${loopCount}. hurok`}
           </span>
         )}
       </header>
@@ -540,12 +564,13 @@ export function ExplorationPlayer({
         </section>
       )}
 
+      {town && <TownPanels view={town} locale={locale} act={act} />}
       {inventory}
-      {view.map.length > 1 && (
+      {mapNodes.length > 1 && (
         <section aria-label={pick(T.map, locale)} className="explore-map">
           <h3>{pick(T.map, locale)}</h3>
           <div className="explore-minimap" aria-hidden="true" data-testid="minimap">
-            {view.map.map((m) => (
+            {mapNodes.map((m) => (
               <span
                 key={m.id}
                 className="explore-minimap__node"
@@ -558,7 +583,7 @@ export function ExplorationPlayer({
             ))}
           </div>
           <ul>
-            {view.map.map((m) => (
+            {mapNodes.map((m) => (
               <li key={m.id} data-status={m.status}>
                 {pick(m.title, locale)}
               </li>

@@ -17,6 +17,7 @@ export type EngineEvent =
   | { type: 'message'; text: { hu: string; en?: string } }
   | { type: 'clock'; from: number; to: number }
   | { type: 'deadline'; id: Id }
+  | { type: 'loopReset'; count: number }
   | { type: 'puzzleAttempt'; puzzleId: Id; correct: boolean; attemptsLeft?: number };
 
 export type ChapterExit =
@@ -70,6 +71,10 @@ export interface ChapterEngine<Def, State, Action extends { type: string }> {
     view: BookView,
   ): StepResult<State>;
   describe(def: Def, state: State): { title: string; place?: string };
+  /**
+   * Időhurok: a fejezet újraindulás utáni állapota (pl. a hurkokon átívelő jegyzetek). `undefined`: friss belépés.
+   */
+  onLoopReset?(def: Def, state: State): State | undefined;
   /** Az útvonalba kerülő azonosító (story: csomópont, exploration: helyszín). A gazda ezzel építi a `route`-ot. */
   routeId(state: State): Id;
 }

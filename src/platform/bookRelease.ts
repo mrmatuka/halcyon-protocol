@@ -1,14 +1,16 @@
 import { z } from 'zod';
 import { adventureManifestSchema } from './adventure';
 
-/** Az app által lejátszható legnagyobb könyvmotor-verzió. 2: fejezetes (`chapters.json`) könyvek; 3: nyomozás. */
-export const bookEngineVersion = 3;
+/** Az app által lejátszható legnagyobb könyvmotor-verzió. 2: fejezetes (`chapters.json`) könyvek; 3: nyomozás; 4: időhurok. */
+export const bookEngineVersion = 4;
 /** A csak story (`nodes.json`-os) könyvek minimális motorverziója: változatlanul 1, így a régi appok is látják. */
 export const storyBookEngineVersion = 1;
 /** A fejezetes könyvek minimális motorverziója. */
 export const combinedBookEngineVersion = 2;
 /** A nyomozás (`deduction`) motor minimális motorverziója. */
 export const deductionBookEngineVersion = 3;
+/** Az időhurok (`town` + `loop`) motor minimális motorverziója. */
+export const townBookEngineVersion = 4;
 /**
  * Fejezetmotor → a lejátszásához szükséges legkisebb app-motorverzió. Minden új motor saját verziót kap, így a
  * katalógus (amely szigorú séma miatt nem bővíthető) a `minEngineVersion`-ből a könyv típusát is ismeri.
@@ -17,12 +19,14 @@ export const engineVersionFor: Readonly<Record<string, number>> = {
   story: 1,
   exploration: combinedBookEngineVersion,
   deduction: deductionBookEngineVersion,
+  town: townBookEngineVersion,
 };
 
 /** A könyv típusa a polc címkéjéhez. */
-export type BookType = 'story' | 'exploration' | 'deduction';
+export type BookType = 'story' | 'exploration' | 'deduction' | 'timeloop';
 
 export function bookTypeForEngineVersion(minEngineVersion: number): BookType {
+  if (minEngineVersion >= townBookEngineVersion) return 'timeloop';
   if (minEngineVersion >= deductionBookEngineVersion) return 'deduction';
   if (minEngineVersion >= combinedBookEngineVersion) return 'exploration';
   return 'story';

@@ -85,7 +85,7 @@ const objectOf = (def: ExplorationDef, id: string) => {
 const objectState = (def: ExplorationDef, st: ExplorationState, id: string): string =>
   st.objectStates[id] ?? objectOf(def, id).initial;
 
-function holds(
+export function holds(
   def: ExplorationDef,
   core: CoreState,
   st: ExplorationState,
@@ -248,6 +248,18 @@ function runEffects(
       }
     }
   }
+}
+
+/** Hatáslista futtatása egy exploration (vagy arra épülő) fejezet állapotán. Tiszta. */
+export function runExploreEffects(
+  def: ExplorationDef,
+  core: CoreState,
+  st: ExplorationState,
+  effects: readonly ExploreEffect[] | undefined,
+): { core: CoreState; st: ExplorationState; events: EngineEvent[]; exit?: ChapterExit } {
+  const w: Working = { core, st, events: [] };
+  runEffects(def, w, effects);
+  return { core: w.core, st: w.st, events: w.events, ...(w.exit ? { exit: w.exit } : {}) };
 }
 
 /** A hős gyógyító kártyájának értéke, ha a kártya még nem használt (karakter modul nélkül vagy kártya nélkül `null`). */

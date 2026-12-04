@@ -1,0 +1,20 @@
+{
+  "startNodeId": "megmentve",
+  "deathEndingId": "elarasztva",
+  "nodes": [
+    {
+      "kind": "ending",
+      "id": "megmentve",
+      "title": "Hajnal",
+      "text": "A gát kitart. Reggel nyolckor a nap már nem kezdődik újra.",
+      "endingType": "victory"
+    },
+    {
+      "kind": "ending",
+      "id": "elarasztva",
+      "title": "Elárasztva",
+      "text": "A víz mindent elvisz.",
+      "endingType": "death"
+    }
+  ]
+}

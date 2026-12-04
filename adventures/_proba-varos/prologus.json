@@ -1,0 +1,26 @@
+{
+  "startNodeId": "erkezes",
+  "deathEndingId": "elarasztva",
+  "nodes": [
+    {
+      "kind": "scene",
+      "id": "erkezes",
+      "title": "Reggel hat",
+      "text": "Leszállsz a vonatról. A gát a völgy fölött magasodik.",
+      "choices": [
+        {
+          "id": "ki",
+          "text": "Kilépsz az állomásra",
+          "target": "chapter:varos#allomas"
+        }
+      ]
+    },
+    {
+      "kind": "ending",
+      "id": "elarasztva",
+      "title": "Elárasztva",
+      "text": "A víz mindent elvisz.",
+      "endingType": "death"
+    }
+  ]
+}

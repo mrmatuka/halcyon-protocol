@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "id": "proba-varos",
+  "title": {
+    "hu": "Próbaváros",
+    "en": "Test town"
+  },
+  "description": {
+    "hu": "Fejlesztői próbakönyv: egy nap, amely újra és újra kezdődik.",
+    "en": "Developer test book: a day that keeps starting over."
+  },
+  "genre": {
+    "hu": "Időhurok",
+    "en": "Time loop"
+  },
+  "difficulty": "easy",
+  "minutes": 10,
+  "defaultLocale": "hu",
+  "statLabels": {
+    "reflex": {
+      "hu": "Reflex"
+    },
+    "technika": {
+      "hu": "Technika"
+    },
+    "kitartas": {
+      "hu": "Kitartás"
+    },
+    "szerencse": {
+      "hu": "Szerencse"
+    }
+  },
+  "theme": {
+    "background": "#16181d",
+    "surface": "#20232a",
+    "accent": "#7fb3d5",
+    "text": "#eef1f5",
+    "font": "system"
+  },
+  "characterMode": "preset",
+  "clock": {
+    "start": 360,
+    "display": "hhmm",
+    "deadlines": [
+      {
+        "id": "harang",
+        "at": 720,
+        "effects": [],
+        "text": {
+          "hu": "Delet harangoznak."
+        },
+        "once": true
+      },
+      {
+        "id": "gatszakadas",
+        "at": 1380,
+        "effects": [],
+        "text": {
+          "hu": "Valahol messze reccsen a gát."
+        },
+        "once": true
+      }
+    ]
+  }
+}

@@ -123,6 +123,32 @@ export const helpTopics: readonly GuideTopic[] = [
     ],
   },
   {
+    title: ['Időhurok', 'Time loops'],
+    steps: [
+      {
+        title: ['Mi ez?', 'What is it?'],
+        text: [
+          'Az „Időhurok” címkés könyvekben ugyanaz a nap ismétlődik. Ha lejár az idő, vagy meghalsz, a világ visszaáll a nap elejére: a tárgyaid és minden, amit megváltoztattál, eltűnik. Csak az marad meg, amit megtudtál. A fejlécben a hurok sorszáma látszik.',
+          'In books tagged “Time loop” the same day repeats. When time runs out, or you die, the world resets to the start of the day: your items and everything you changed are gone. Only what you learned stays. The header shows which loop you are in.',
+        ],
+      },
+      {
+        title: ['Emberek és menetrend', 'People and schedules'],
+        text: [
+          'Mindenki a maga napirendjét éli: adott időben adott helyen van. Az „Itt van” részben látod, ki van veled egy helyen, és miről kérdezheted; az „új” téma még mond valamit. Akivel találkozol, annak a helye és ideje a Menetrend naplóba kerül, és a hurkokon át megmarad. A Várakozás gombokkal telik az idő, ha valakit meg akarsz várni.',
+          'Everyone follows their own routine: they are at a given place at a given time. The “Here” section shows who is with you and what you can ask about; a “new” topic still has something to say. Whoever you meet is noted in the Schedule journal with place and time, and it stays across loops. Use the Wait buttons to let time pass when you want to wait for someone.',
+        ],
+      },
+      {
+        title: ['Amit tudok', 'What I know'],
+        text: [
+          'Az „Amit tudok” napló a hurkokon átívelő tudásodat gyűjti: kódokat, neveket, titkokat. A tudás új beszélgetéseket nyit: aki ismeri a jelszót, annak másképp felelnek. A Beszélgetések napló minden valaha hallott mondatot megőriz. A cél általában egy pontosan időzített terv egyetlen hurokban. A játék minden lépés után magától ment.',
+          'The “What I know” journal keeps your knowledge across loops: codes, names, secrets. Knowledge opens new conversations: people answer differently when you know the password. The Conversations journal keeps every line you have ever heard. The goal is usually one precisely timed plan within a single loop. The game saves after every step.',
+        ],
+      },
+    ],
+  },
+  {
     title: ['Nyomozás', 'Detective cases'],
     steps: [
       {

@@ -11,6 +11,7 @@ describe('JSON Schema generálás', () => {
       'heroes.schema.json',
       'items.schema.json',
       'nodes.schema.json',
+      'town.schema.json',
     ]);
   });
 

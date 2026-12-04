@@ -182,3 +182,58 @@
     display: none;
   }
 }
+
+/* Időhurok (town) */
+.explore-loop {
+  font-weight: 700;
+  padding: 0.1rem 0.5rem;
+  border: 2px solid currentColor;
+  border-radius: 999px;
+}
+.town-people article {
+  border-top: 1px dashed rgba(128, 128, 128, 0.5);
+  padding-top: 0.4rem;
+}
+.town-people ul,
+.town-journal ul {
+  list-style: none;
+  padding-left: 0;
+  display: grid;
+  gap: 0.3rem;
+}
+.town-people button,
+.town-wait button {
+  min-height: 44px;
+  font: inherit;
+  text-align: left;
+}
+.town-people button:disabled {
+  opacity: 0.5;
+}
+.town-wait {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: center;
+}
+.town-wait h3 {
+  flex-basis: 100%;
+  margin: 0;
+}
+.town-journal summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  font-weight: 700;
+  cursor: pointer;
+}
+.town-journal table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.9em;
+}
+.town-journal td {
+  padding: 0.2rem 0.4rem;
+  border-bottom: 1px solid rgba(128, 128, 128, 0.3);
+  vertical-align: top;
+}

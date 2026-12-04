@@ -48,31 +48,36 @@ function normalizeCore(core: CoreState) {
   return rest;
 }
 
+/** A feladvány-próbálkozások száma helyett csak „volt-e” (az exploration és a rá épülő town állapotban is). */
+function normalizeChapterState(state: unknown): unknown {
+  if (!state || typeof state !== 'object') return state;
+  const st = state as Record<string, unknown>;
+  if ('explore' in st && st.explore) return { ...st, explore: normalizeChapterState(st.explore) };
+  if (!('puzzles' in st)) return st;
+  const puzzles = Object.fromEntries(
+    Object.entries(
+      st.puzzles as Record<string, { attempts: number; hints: number; solved: boolean }>,
+    )
+      .sort(([a], [b]) => (a < b ? -1 : 1))
+      .map(([pid, p]) => [pid, { a: p.attempts > 0 ? 1 : 0, h: p.hints > 0 ? 1 : 0, s: p.solved }]),
+  );
+  return { ...st, puzzles };
+}
+
 function keyOf(def: Book, host: HostState): string {
   const { book, core } = host.game;
   const chapters = Object.fromEntries(
     Object.entries(book.chapters)
       .sort(([a], [b]) => (a < b ? -1 : 1))
-      .map(([id, env]) => {
-        const state = env.state as Record<string, unknown>;
-        if (state && typeof state === 'object' && 'puzzles' in state) {
-          const puzzles = Object.fromEntries(
-            Object.entries(
-              state.puzzles as Record<string, { attempts: number; hints: number; solved: boolean }>,
-            )
-              .sort(([a], [b]) => (a < b ? -1 : 1))
-              .map(([pid, p]) => [
-                pid,
-                { a: p.attempts > 0 ? 1 : 0, h: p.hints > 0 ? 1 : 0, s: p.solved },
-              ]),
-          );
-          return [id, { ...env, state: { ...state, puzzles } }];
-        }
-        return [id, env];
-      }),
+      .map(([id, env]) => [id, { ...env, state: normalizeChapterState(env.state) }]),
   );
+  // Időhurok: a hurokszámláló korlátlanul nőne; a lenyomatban 3-nál elvágjuk (véges állapottér).
+  const loopCounter = def.loop?.counter;
+  const normalized = normalizeCore(core);
+  if (loopCounter && (normalized.counters[loopCounter] ?? 0) > 3)
+    normalized.counters = { ...normalized.counters, [loopCounter]: 3 };
   return JSON.stringify([
-    normalizeCore(core),
+    normalized,
     // Az óra nyers értéke helyett a már átlépett határidők száma (véges állapottér).
     (def.clock?.deadlines ?? []).filter((d) => (core.clock ?? 0) >= d.at).length,
     book.chapterId,
