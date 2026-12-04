@@ -108,3 +108,10 @@ test('a fejezetes könyvnek főmenüje, két kézi mentési helye és folytatás
   await expect(items.getByRole('button', { name: 'Zseblámpa', exact: true })).toBeVisible();
   await expect(items.getByRole('button', { name: 'Elem', exact: true })).toHaveCount(0);
 });
+
+test('a felfedezős könyv típuscímkét kap a polcon, a csak story könyv nem', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('kalandjatek:dev-books', '1'));
+  await openKalandpolc(page);
+  await expect(page.getByTestId('book-type')).toHaveCount(1);
+  await expect(page.getByTestId('book-type')).toHaveText('Felfedezős kaland');
+});

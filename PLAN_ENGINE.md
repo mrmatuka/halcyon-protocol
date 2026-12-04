@@ -240,7 +240,7 @@ Sorrend: E0 → E1 → E2 → E3 → (E4 ∥ E6 eleje) → E5 → E6 → E7 → 
 - [x] **E8.2** (`assertPlayableChapters`: ismeretlen vagy még nem játszható motornál „frissítsd az alkalmazást”) ZIP-import: érthető hiba ismeretlen motornál (a `chapters.json` fejezetei `engine` mezője alapján).
 - [x] **E8.3** (a Stúdió a fejezetes könyv megnyitásakor érthető jelzést ad, és nem nyitja meg szerkesztésre) Stúdió: kombinált könyv csak olvasásra, jelzéssel. (Korábban részben: az import most érthető hibával elutasítja a fejezetes csomagot, így a Stúdió nem tudja elrontani; az olvasásra megnyitás hátra.)
 - [x] **E8.4** (katalógus-glob kizárás, bizonyítva build-del; teszt) A `_` előtagú könyvek kizárása a katalógusból és az Android-csomagból, teszttel.
-- [ ] **E8.5** Az első valódi, játékosnak látható exploration könyvvel együtt: a polc típuscímkéje és a Súgó (HU + EN).
+- [x] **E8.5** A polc „Felfedezős kaland” típuscímkét mutat a fejezetes könyveken (`CatalogEntry.combined`), és a Súgóban új „Felfedezős kalandok” téma van (HU + EN: játék, idő, mentés).
 
 ## 10. Nyitott kérdések
 

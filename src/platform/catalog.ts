@@ -13,6 +13,8 @@ export interface CatalogEntry {
   coverUrl?: string;
   load: () => Promise<Adventure>;
   builtIn: boolean;
+  /** Fejezetes (`chapters.json`-os, felfedezős lehetőségű) könyv: a polc típuscímkéjéhez. */
+  combined?: boolean;
   version?: string;
   localCover?: () => Promise<string | undefined>;
   downloadBytes?: number;
@@ -51,6 +53,7 @@ export function builtInCatalog(): CatalogEntry[] {
       return {
         manifest,
         builtIn: true,
+        combined: Boolean(json[`${directory}chapters.json`]),
         version: bundledVersions[manifest.id],
         coverUrl: manifest.cover && assets[directory + manifest.cover],
         load: () => {
@@ -85,6 +88,7 @@ export function importedCatalogEntry(adventure: Adventure): CatalogEntry {
   return {
     manifest,
     builtIn: false,
+    combined: Boolean(adventure.combined),
     coverUrl: manifest.cover && images[manifest.cover],
     load: () => Promise.resolve(adventure),
   };

@@ -9,7 +9,7 @@ import type { ShelfLayout } from './shelfLayouts';
 
 type ShelfBook = Pick<
   CatalogEntry,
-  'coverUrl' | 'localCover' | 'builtIn' | 'offlineAvailable' | 'downloadBytes'
+  'coverUrl' | 'localCover' | 'builtIn' | 'offlineAvailable' | 'downloadBytes' | 'combined'
 > & {
   manifest: Pick<CatalogEntry['manifest'], 'id' | 'title' | 'genre' | 'difficulty' | 'minutes'>;
 };
@@ -123,6 +123,11 @@ function AdventureCard({
         <p className="book-card__genre" title={genre}>
           {genre}
         </p>
+        {adventure.combined && (
+          <p className="book-card__type" data-testid="book-type">
+            {t('Felfedezős kaland', 'Exploration adventure')}
+          </p>
+        )}
         <p>
           {difficulty[manifest.difficulty]} · {manifest.minutes} {t('perc', 'min')}
         </p>
