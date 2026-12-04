@@ -3,6 +3,7 @@ import { heroesSchema, idSchema, itemsSchema, storySchema } from '../engine/sche
 import { clockDeclarationSchema } from '../engine/chapters';
 import { validateStoryGraph } from '../../tools/lib/graphValidator';
 import { validateContent, type Content } from '../engine/story/validate';
+import type { BookFiles } from '../engine/host/loadBook';
 
 export type Locale = 'hu' | 'en';
 const text = z.string().trim().min(1);
@@ -69,6 +70,58 @@ export interface Adventure {
   translations: Record<string, string>;
   illustrations: Record<string, { path: string; alt: string; focus?: string }>;
   images: Record<string, string>;
+  /** Fejezetes (több motoros) könyv: a gazda ezt játssza le; a `content.story` az első story fejezet (a polc és a meta számára). */
+  combined?: BookFiles;
+}
+
+export interface CombinedAdventureFiles {
+  manifest: unknown;
+  heroes: unknown;
+  items: unknown;
+  chapters: unknown;
+  /** A `chapters.json` `file` mezői szerinti fejezetfájlok. */
+  chapterFiles: Record<string, unknown>;
+  translations?: unknown;
+}
+
+/** Fejezetes könyv betöltése: manifest + fejezetek validálása a motorokkal (E2.2 adapter). */
+export async function parseCombinedAdventure(
+  files: CombinedAdventureFiles,
+  images: Record<string, string> = {},
+): Promise<Adventure> {
+  const manifest = adventureManifestSchema.parse(files.manifest);
+  // A motorok csak fejezetes könyvnél töltődnek be (a belépő csomagot nem terheli).
+  const [{ registerBuiltinEngines }, { loadBook }] = await Promise.all([
+    import('../engine/host/engines'),
+    import('../engine/host/loadBook'),
+  ]);
+  registerBuiltinEngines();
+  const bookFiles: BookFiles = {
+    manifest: { clock: manifest.clock, characterMode: manifest.characterMode },
+    heroes: files.heroes,
+    items: files.items,
+    chapters: files.chapters,
+    files: files.chapterFiles,
+  };
+  const loaded = loadBook(bookFiles);
+  if (loaded.errors.length)
+    throw new Error(loaded.errors.map(({ path, message }) => `${path}: ${message}`).join('\n'));
+  const storyChapter = Object.values(loaded.book.chapters).find(({ engine }) => engine === 'story');
+  if (!storyChapter) throw new Error('A fejezetes könyvben legalább egy story fejezet kell.');
+  if (manifest.cover && !Object.hasOwn(images, manifest.cover))
+    throw new Error('Cover image missing.');
+  return {
+    manifest,
+    content: {
+      heroes: [...loaded.book.view.heroes],
+      items: [...loaded.book.view.items],
+      story: storySchema.parse(storyChapter.def),
+    },
+    translations: translationsSchema.parse(files.translations ?? {}),
+    illustrations: {},
+    images,
+    combined: bookFiles,
+  };
 }
 
 export function parseAdventure(

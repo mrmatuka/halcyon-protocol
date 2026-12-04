@@ -64,6 +64,9 @@ const SettingsPage = lazy(() =>
 const AdventureEditor = lazy(() =>
   import('./AdventureEditor').then((m) => ({ default: m.AdventureEditor })),
 );
+const CombinedGame = lazy(() =>
+  import('../ui/explore/CombinedGame').then((m) => ({ default: m.CombinedGame })),
+);
 const HelpGuide = lazy(() => import('./HelpGuide').then((m) => ({ default: m.HelpGuide })));
 
 type ActiveAdventure = { adventure: Adventure; slot?: SlotId; entry?: CatalogEntry };
@@ -384,6 +387,12 @@ export function Platform() {
         setJournalOpen(false);
         setBookDetails(undefined);
         setActive({ adventure, slot, entry });
+      } else if (adventure.combined) {
+        setError(
+          isHu
+            ? 'A fejezetes könyvet a Stúdió még nem tudja szerkeszteni.'
+            : 'The Studio cannot edit multi-chapter books yet.',
+        );
       } else setEditing({ adventure, builtIn: entry.builtIn });
     } catch (err) {
       setError(
@@ -509,7 +518,18 @@ export function Platform() {
         )}
         {/* Keep the current adventure or editor mounted while Settings is selected. */}
         <div hidden={settingsOpen}>
-          {adventure && content && repo && (
+          {adventure && content && repo && adventure.combined && (
+            <Suspense fallback={null}>
+              <CombinedGame
+                key={adventure.manifest.id}
+                adventure={adventure}
+                locale={locale}
+                storage={playerStorage}
+                onLibrary={() => navigate('shelf')}
+              />
+            </Suspense>
+          )}
+          {adventure && content && repo && !adventure.combined && (
             <App
               key={adventure.manifest.id}
               content={content}

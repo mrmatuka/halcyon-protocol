@@ -159,8 +159,14 @@ export function ExplorationPlayer({
   );
 
   if (game.book.endingId !== null) {
+    const endingNode = Object.values(book.chapters)
+      .filter((c) => c.engine === 'story')
+      .flatMap((c) => (c.def as Story).nodes)
+      .find((n) => n.id === game.book.endingId && n.kind === 'ending');
     return (
       <div className="explore-player" data-ending={game.book.endingId}>
+        {endingNode && <h2>{endingNode.title}</h2>}
+        {endingNode && <p>{endingNode.text}</p>}
         <p role="status">{pick(T.ended, locale)}</p>
         <p data-testid="ending-id">{game.book.endingId}</p>
       </div>

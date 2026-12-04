@@ -8,7 +8,7 @@ import { solveBook } from '../../src/engine/host/solver';
 import { initialStoryCore } from '../../src/engine/story/chapterEngine';
 import { storySchema } from '../../src/engine/schema';
 
-const DIR = join(__dirname, '../fixtures/exploration/proba-szoba');
+const DIR = join(__dirname, '../../adventures/_proba-szoba');
 const read = (n: string): unknown => JSON.parse(readFileSync(join(DIR, n), 'utf8'));
 const files = (): BookFiles => ({
   manifest: read('manifest.json') as BookFiles['manifest'],

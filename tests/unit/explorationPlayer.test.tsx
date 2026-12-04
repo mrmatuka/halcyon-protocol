@@ -12,7 +12,7 @@ import { ExplorationPlayer } from '../../src/ui/explore/ExplorationPlayer';
 function setup() {
   resetEnginesForTest();
   registerBuiltinEngines();
-  const loaded = loadBook(readBookFiles('tests/fixtures/exploration/proba-szoba'));
+  const loaded = loadBook(readBookFiles('adventures/_proba-szoba'));
   const first = startBook(loaded.book, initialBookCore(loaded), 7);
   let latest: HostState = first;
   function Harness() {
