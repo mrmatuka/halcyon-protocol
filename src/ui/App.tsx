@@ -8,7 +8,6 @@ import { canUseCardOnChoice, getAvailableChoices, getLockedChoices } from '../en
 import { describeCondition } from './lockedChoices';
 import type { Content } from '../engine/story/validate';
 import { BookDetails } from '../platform/BookDetails';
-import { portraitUrl } from '../platform/portraits';
 import type { GameState, Hero } from '../engine/schema';
 import { LocalStorageSaveRepository } from '../persistence/localStorageSaveRepository';
 import {
@@ -25,8 +24,9 @@ import { InventoryPanel } from './components/InventoryPanel';
 import { SaveLoadModal } from './components/SaveLoadModal';
 import { GameHud } from './components/GameHud';
 import { SceneView } from './components/SceneView';
+import { HeroSelectScreen } from './screens/HeroSelectScreen';
 import { createInitialUiState, gameReducer } from './gameReducer';
-import { fallbackStatLabel, slotLabel } from './labels';
+import { slotLabel } from './labels';
 import { localizedLabel, type AdventureManifest } from '../platform/adventure';
 import { brandName } from '../platform/brand';
 import { useLanguage } from '../platform/language';
@@ -394,126 +394,30 @@ export function App({
       )}
 
       {ui.screen === 'heroSelect' && (
-        <main className="hero-screen">
-          <h1>{t('Kaland előkészítése', 'Prepare adventure')}</h1>
-          <div
-            className="hero-grid"
-            role="group"
-            aria-label={t('Karakterválasztás', 'Choose a hero')}
-          >
-            {heroOptions.map(({ hero, custom }) => {
-              const selected = custom === customSelected && selectedHero?.id === hero.id;
-              return (
-                <button
-                  type="button"
-                  key={custom ? 'custom' : `preset:${hero.id}`}
-                  aria-pressed={selected}
-                  className={selected ? 'hero-card hero-card--selected' : 'hero-card'}
-                  onClick={() => setPresetId(custom ? undefined : hero.id)}
-                >
-                  {hero.portrait && (
-                    <img className="profile-portrait" src={portraitUrl(hero.portrait)} alt="" />
-                  )}
-                  <strong>{hero.name}</strong>
-                  <span className="hero-card__role">
-                    {custom && `${t('Saját karakter', 'Custom character')} · `}
-                    {hero.role}
-                  </span>
-                  {selected ? (
-                    <>
-                      <span className="hero-card__stats hero-stats">
-                        {Object.entries(hero.stats).map(([stat, value]) => (
-                          <span key={stat} className="hero-stat">
-                            <span>
-                              {statLabels?.[stat] ?? fallbackStatLabel(stat, locale)} {value}
-                            </span>
-                            <span className="hero-stat__bar" aria-hidden="true">
-                              <span
-                                style={{
-                                  width: `${Math.min(100, Math.round((value / 12) * 100))}%`,
-                                }}
-                              />
-                            </span>
-                          </span>
-                        ))}
-                      </span>
-                      <span className="hero-card__stats">{hero.card.description}</span>
-                    </>
-                  ) : (
-                    <span className="hero-card__top">
-                      {t('Erősségei:', 'Strengths:')}{' '}
-                      {Object.entries(hero.stats)
-                        .sort((a, b) => b[1] - a[1])
-                        .slice(0, 2)
-                        .map(
-                          ([stat, value]) =>
-                            `${statLabels?.[stat] ?? fallbackStatLabel(stat, locale)} ${value}`,
-                        )
-                        .join(', ')}
-                    </span>
-                  )}
-                </button>
-              );
-            })}
-          </div>
-          {manifest && (
-            <label className="seed-row">
-              {t('Játékmód', 'Difficulty mode')}
-              <select
-                value={gameDifficulty}
-                onChange={(event) => setGameDifficulty(Number(event.target.value))}
-              >
-                <option value={2}>{t('Könnyű (+2 a próbákhoz)', 'Easy (+2 to checks)')}</option>
-                <option value={0}>{t('Normál', 'Normal')}</option>
-                <option value={-2}>{t('Nehéz (−2 a próbákhoz)', 'Hard (−2 to checks)')}</option>
-              </select>
-            </label>
-          )}
-          <details className="hero-advanced">
-            <summary>{t('Haladó beállítások', 'Advanced settings')}</summary>
-            <div className="seed-row">
-              <label htmlFor="seed-input">{t('Seed (opcionális):', 'Seed (optional):')}</label>
-              <input
-                id="seed-input"
-                type="text"
-                value={ui.seedInput}
-                placeholder={t('Üresen véletlen', 'Leave empty for a random seed')}
-                onChange={(e) => dispatch({ type: 'SET_SEED_INPUT', seed: e.target.value })}
-              />
-            </div>
-          </details>
-
-          <div className="topbar__actions hero-actions">
-            <button
-              type="button"
-              className="btn btn--primary"
-              disabled={!selectedHero}
-              onClick={() => {
-                if (!selectedHero) return;
-                dispatch({
-                  type: 'START_GAME',
-                  content,
-                  fallbackSeed: Date.now(),
-                  heroId: selectedHero.id,
-                  customHero: customSelected ? portableHero : undefined,
-                  difficultyModifier: gameDifficulty,
-                });
-              }}
-            >
-              {selectedHero
-                ? `${t('Kaland indítása', 'Start adventure')} – ${selectedHero.name}`
-                : t('Kaland indítása', 'Start adventure')}
-            </button>
-            <button
-              type="button"
-              className="btn btn--secondary"
-              data-android-back
-              onClick={() => dispatch({ type: 'GO_MENU' })}
-            >
-              {t('Vissza', 'Back')}
-            </button>
-          </div>
-        </main>
+        <HeroSelectScreen
+          heroOptions={heroOptions}
+          selectedHero={selectedHero}
+          customSelected={customSelected}
+          statLabels={statLabels}
+          showDifficulty={Boolean(manifest)}
+          difficulty={gameDifficulty}
+          seedInput={ui.seedInput}
+          onSelect={setPresetId}
+          onDifficulty={setGameDifficulty}
+          onSeedInput={(seed) => dispatch({ type: 'SET_SEED_INPUT', seed })}
+          onStart={() => {
+            if (!selectedHero) return;
+            dispatch({
+              type: 'START_GAME',
+              content,
+              fallbackSeed: Date.now(),
+              heroId: selectedHero.id,
+              customHero: customSelected ? portableHero : undefined,
+              difficultyModifier: gameDifficulty,
+            });
+          }}
+          onBack={() => dispatch({ type: 'GO_MENU' })}
+        />
       )}
 
       {ui.screen === 'playing' && ui.gameState && currentHero && currentNode && (
