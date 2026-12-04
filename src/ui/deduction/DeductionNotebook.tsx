@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { deductionView, type DeductionState } from '../../engine/deduction/engine';
 import type { DeductionDef, Localized } from '../../engine/deduction/schema';
 import type { CoreState } from '../../engine/state/gameStateV2';
@@ -29,7 +29,6 @@ const T = {
     en: 'Select two pieces of evidence to compare them.',
   },
   compare: { hu: 'Összevet', en: 'Compare' },
-  choose: { hu: '– válassz –', en: '– choose –' },
   accuse: { hu: 'Vádemelés', en: 'Make the accusation' },
   accuseNeeds: {
     hu: 'A vádemeléshez minden kérdésre válaszolj.',
@@ -56,6 +55,58 @@ const T = {
 };
 
 const pick = (t: Localized, locale: Locale) => (locale === 'en' && t.en ? t.en : t.hu);
+
+const monogram = (name: string) =>
+  name
+    .split(/[\s,]+/)
+    .filter((w) => w && w[0] === w[0].toUpperCase() && /\p{L}/u.test(w[0]))
+    .slice(0, 2)
+    .map((w) => w[0])
+    .join('');
+
+/** Kitűzött kártya enyhe, de stabil (azonosítóból számolt) elforgatással. */
+const tilt = (id: string) => {
+  let h = 0;
+  for (const c of id) h = (h * 31 + c.charCodeAt(0)) | 0;
+  return `${((Math.abs(h) % 7) - 3) * 0.8}deg`;
+};
+
+/** Piros fonal a parafatáblán két kijelölt kártya között. */
+function RedString({ board, ids }: { board: React.RefObject<HTMLElement | null>; ids: string[] }) {
+  const [line, setLine] = useState<number[] | null>(null);
+  useLayoutEffect(() => {
+    const measure = () => {
+      const root = board.current;
+      if (!root || ids.length !== 2) return setLine(null);
+      const box = root.getBoundingClientRect();
+      const pts = ids.map((id) => {
+        const el = root.querySelector(`[data-card="${id}"]`);
+        if (!el) return null;
+        const r = el.getBoundingClientRect();
+        return [r.left + r.width / 2 - box.left, r.top + 10 - box.top];
+      });
+      if (pts.some((x) => !x)) return setLine(null);
+      setLine([...pts[0]!, ...pts[1]!]);
+    };
+    measure();
+    window.addEventListener('resize', measure);
+    return () => window.removeEventListener('resize', measure);
+  }, [board, ids]);
+  if (!line) return null;
+  const [x1, y1, x2, y2] = line;
+  const sag = Math.min(60, Math.hypot(x2 - x1, y2 - y1) / 4);
+  return (
+    <svg className="corkboard__string" aria-hidden="true">
+      <path
+        d={`M${x1} ${y1} Q${(x1 + x2) / 2} ${(y1 + y2) / 2 + sag} ${x2} ${y2}`}
+        fill="none"
+        stroke="#c1121f"
+        strokeWidth="3"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
 
 export interface DeductionNotebookProps {
   def: DeductionDef;
@@ -88,6 +139,7 @@ export function DeductionNotebook({
   const [selected, setSelected] = useState<string[]>([]);
   const [confirmAccuse, setConfirmAccuse] = useState(false);
   const [confirmHint, setConfirmHint] = useState(false);
+  const boardRef = useRef<HTMLDivElement>(null);
   const p = (t: Localized) => pick(t, locale);
   const day = [...(def.days ?? [])]
     .filter((d) => core.clock !== undefined && d.start <= core.clock)
@@ -160,23 +212,32 @@ export function DeductionNotebook({
 
       {tab === 'persons' && person && (
         <section className="deduction__panel deduction__persons" aria-label={p(T.persons)}>
-          <ul className="deduction__people">
-            {view.persons.map((x) => (
-              <li key={x.id}>
-                <button
-                  type="button"
-                  aria-pressed={x.id === person.id}
-                  data-absent={!x.available || undefined}
-                  onClick={() => {
-                    setPersonId(x.id);
-                    setConfronting(null);
-                  }}
-                >
-                  {p(x.name)}
-                  {x.topics.some((t) => t.fresh) && x.available ? ' •' : ''}
-                </button>
-              </li>
-            ))}
+          <ul className="deduction__people corkboard__strip">
+            {view.persons.map((x) => {
+              const img = x.portrait ? resolveImage?.(x.portrait) : undefined;
+              return (
+                <li key={x.id} style={{ '--tilt': tilt(x.id) } as React.CSSProperties}>
+                  <button
+                    type="button"
+                    className="polaroid"
+                    aria-pressed={x.id === person.id}
+                    data-absent={!x.available || undefined}
+                    onClick={() => {
+                      setPersonId(x.id);
+                      setConfronting(null);
+                    }}
+                  >
+                    <span className="polaroid__photo" aria-hidden="true">
+                      {img ? <img src={img} alt="" /> : monogram(p(x.name))}
+                    </span>
+                    <span className="polaroid__name">
+                      {p(x.name)}
+                      {x.topics.some((t) => t.fresh) && x.available ? ' •' : ''}
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
           </ul>
           <article className="deduction__person" aria-label={p(person.name)}>
             <h3>{p(person.name)}</h3>
@@ -192,7 +253,7 @@ export function DeductionNotebook({
             ) : (
               <>
                 <h4>{p(T.topics)}</h4>
-                <ul className="deduction__topics">
+                <ul className="deduction__topics note-chips">
                   {person.topics.map((t) => (
                     <li key={t.id}>
                       <button
@@ -212,7 +273,7 @@ export function DeductionNotebook({
             {person.heard.length === 0 ? (
               <p className="deduction__muted">{p(T.nothingSaid)}</p>
             ) : (
-              <ul className="deduction__statements">
+              <ul className="deduction__statements speech">
                 {person.heard.map((s) => (
                   <li key={s.id} data-statement={s.id}>
                     <q>{p(s.text)}</q>
@@ -302,30 +363,36 @@ export function DeductionNotebook({
                   </button>
                 </p>
               )}
-              <ul className="deduction__cards">
-                {view.evidence.map((e) => (
-                  <li key={e.id}>
-                    <button
-                      type="button"
-                      className="deduction__card"
-                      aria-pressed={selected.includes(e.id)}
-                      onClick={() =>
-                        setSelected((old) =>
-                          old.includes(e.id)
-                            ? old.filter((x) => x !== e.id)
-                            : [...old, e.id].slice(-2),
-                        )
-                      }
-                    >
-                      <span className="deduction__muted">
-                        {p(T.category[e.category] ?? T.category.object)}
-                      </span>
-                      <strong>{p(e.title)}</strong>
-                      <span>{p(e.text)}</span>
-                    </button>
-                  </li>
-                ))}
-              </ul>
+              <div className="corkboard" ref={boardRef}>
+                <ul className="deduction__cards">
+                  {view.evidence.map((e) => (
+                    <li key={e.id} style={{ '--tilt': tilt(e.id) } as React.CSSProperties}>
+                      <button
+                        type="button"
+                        className="deduction__card pinned"
+                        data-card={e.id}
+                        data-category={e.category}
+                        aria-pressed={selected.includes(e.id)}
+                        onClick={() =>
+                          setSelected((old) =>
+                            old.includes(e.id)
+                              ? old.filter((x) => x !== e.id)
+                              : [...old, e.id].slice(-2),
+                          )
+                        }
+                      >
+                        <span className="pinned__pin" aria-hidden="true" />
+                        <span className="deduction__muted">
+                          {p(T.category[e.category] ?? T.category.object)}
+                        </span>
+                        <strong>{p(e.title)}</strong>
+                        <span>{p(e.text)}</span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+                <RedString board={boardRef} ids={selected} />
+              </div>
             </>
           )}
         </section>
@@ -333,25 +400,31 @@ export function DeductionNotebook({
 
       {tab === 'board' && (
         <section className="deduction__panel" aria-label={p(T.board)}>
-          <ol className="deduction__board">
+          <ol className="deduction__board index-cards">
             {view.board.map((q) => (
-              <li key={q.id}>
-                <label>
-                  <span>{p(q.prompt)}</span>
-                  <select
-                    value={q.answer ?? ''}
-                    onChange={(e) =>
-                      act({ type: 'setAnswer', question: q.id, option: e.target.value || null })
-                    }
-                  >
-                    <option value="">{p(T.choose)}</option>
-                    {q.options.map((o) => (
-                      <option key={o.id} value={o.id}>
-                        {p(o.label)}
-                      </option>
-                    ))}
-                  </select>
-                </label>
+              <li key={q.id} className="index-card">
+                <p className="index-card__prompt" id={`q-${q.id}`}>
+                  {p(q.prompt)}
+                </p>
+                <div role="radiogroup" aria-labelledby={`q-${q.id}`} className="note-chips">
+                  {q.options.map((o) => (
+                    <button
+                      key={o.id}
+                      type="button"
+                      role="radio"
+                      aria-checked={q.answer === o.id}
+                      onClick={() =>
+                        act({
+                          type: 'setAnswer',
+                          question: q.id,
+                          option: q.answer === o.id ? null : o.id,
+                        })
+                      }
+                    >
+                      {p(o.label)}
+                    </button>
+                  ))}
+                </div>
               </li>
             ))}
           </ol>

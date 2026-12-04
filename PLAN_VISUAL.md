@@ -33,7 +33,7 @@ Döntések (projektgazda, 2026-12-04):
 
 ### V3 – Nyomozós tábla
 
-- [ ] **V3.1** Vizuális ügytábla: parafatábla felszúrt bizonyíték- és személykártyákkal; szembesítés = állítás + kártya, összevetés = két kártya összekötése.
+- [x] **V3.1** Vizuális ügytábla: parafatábla felszúrt bizonyíték- és személykártyákkal; szembesítés = állítás + kártya, összevetés = két kártya összekötése.
 
 ### V4 – A két könyv átdolgozása
 
