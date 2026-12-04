@@ -223,6 +223,143 @@
         "byteLength": 5573402,
         "coverVersion": "6bee48bb39f91b844739f2dd645c5e29d0b2ec1717e5b65a301083109aad26a9"
       }
+    ],
+    "uveghaz": [
+      {
+        "manifest": {
+          "version": 1,
+          "id": "uveghaz",
+          "title": {
+            "hu": "Az üvegház",
+            "en": "The Glasshouse"
+          },
+          "description": {
+            "hu": "1937 januárja, Svábhegy. A hóvihar három napra elzárja a Vértessy-villát. Reggel a háziasszonyt holtan találják a belülről zárt, kihűlt üvegházban, és eltűnik a legritkább orchideája. Hat ember, egy halott, és három nap, mielőtt a hó elolvad. Nehéz nyomozás: nem fér bele minden, és ami elveszett, nem jön vissza.",
+            "en": "January 1937, Svábhegy. A blizzard cuts off the Vértessy villa for three days. In the morning the lady of the house is found dead in the frozen glasshouse, locked from the inside, and her rarest orchid is gone. Six people, one body, and three days before the snow melts. A hard case: you cannot do everything, and what is lost stays lost."
+          },
+          "genre": {
+            "hu": "Nyomozás",
+            "en": "Detective"
+          },
+          "difficulty": "hard",
+          "minutes": 360,
+          "defaultLocale": "hu",
+          "statLabels": {
+            "reflex": {
+              "hu": "Éberség",
+              "en": "Alertness"
+            },
+            "technika": {
+              "hu": "Szakértelem",
+              "en": "Expertise"
+            },
+            "kitartas": {
+              "hu": "Kitartás",
+              "en": "Endurance"
+            },
+            "szerencse": {
+              "hu": "Szerencse",
+              "en": "Luck"
+            }
+          },
+          "theme": {
+            "background": "#14191a",
+            "surface": "#1f2627",
+            "accent": "#8fb996",
+            "text": "#eef2ee",
+            "font": "system"
+          },
+          "characterMode": "preset",
+          "clock": {
+            "start": 480,
+            "display": "hhmm",
+            "deadlines": [
+              {
+                "id": "akta",
+                "at": 481,
+                "effects": [
+                  {
+                    "type": "addClue",
+                    "clueId": "e_akta"
+                  }
+                ],
+                "once": true
+              },
+              {
+                "id": "ho_olvad",
+                "at": 720,
+                "effects": [
+                  {
+                    "type": "setFlag",
+                    "flag": "ho_elolvadt"
+                  }
+                ],
+                "once": true
+              },
+              {
+                "id": "nap1_vege",
+                "at": 1320,
+                "effects": [],
+                "exit": {
+                  "type": "goToChapter",
+                  "chapterId": "ejszaka",
+                  "entry": "elso_ejszaka"
+                },
+                "once": true
+              },
+              {
+                "id": "hanna_eget",
+                "at": 2700,
+                "effects": [
+                  {
+                    "type": "setFlag",
+                    "flag": "level_elegett"
+                  }
+                ],
+                "once": true
+              },
+              {
+                "id": "nap2_vege",
+                "at": 2760,
+                "effects": [],
+                "exit": {
+                  "type": "goToChapter",
+                  "chapterId": "ejszaka",
+                  "entry": "masodik_ejszaka"
+                },
+                "once": true
+              },
+              {
+                "id": "borbely_indul",
+                "at": 3720,
+                "effects": [
+                  {
+                    "type": "setFlag",
+                    "flag": "borbely_elment"
+                  }
+                ],
+                "once": true
+              },
+              {
+                "id": "nap3_vege",
+                "at": 4200,
+                "effects": [],
+                "exit": {
+                  "type": "goToChapter",
+                  "chapterId": "ejszaka",
+                  "entry": "utolso_ejszaka"
+                },
+                "once": true
+              }
+            ]
+          },
+          "cover": "images/cover.jpg"
+        },
+        "contentVersion": "0234d5ec3001cc4e323190a6e4a37ae1fe53819b06e4543599b25c6fa992764d",
+        "minEngineVersion": 3,
+        "byteLength": 555215,
+        "coverVersion": "8ef9d028b7956b7276b2d2fb97998b4d1948f02b076063a3bd38d01f054eced9"
+      }
     ]
   }
 }
