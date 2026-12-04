@@ -427,3 +427,29 @@ def portraits(persons, out_dir):
         name = f"arc_{p['id']}.svg"
         svg(os.path.join(out_dir, 'images', name), 400, 400, bust(BUSTS[p['id']]))
         p['portrait'] = f'images/{name}'
+
+
+def cover(out_dir):
+    """Borító felirat nélkül (a cím a kártyán van): éjszakai üvegház a hóban, bent egyetlen lila orchidea."""
+    import math
+    W2, H2 = 800, 1200
+    body = '<rect width="800" height="1200" fill="#0c1614"/>'
+    body += '<radialGradient id="cg" cx="0.5" cy="0.52" r="0.5"><stop offset="0" stop-color="#e8d9a0" stop-opacity="0.55"/><stop offset="1" stop-color="#e8d9a0" stop-opacity="0"/></radialGradient>'
+    body += ''.join(f'<circle cx="{(k * 137) % 800}" cy="{(k * 89) % 1200}" r="{1.5 + k % 3}" fill="#fff" opacity="{0.35 + (k % 5) * 0.1}"/>' for k in range(160))
+    # Az üvegház: íves tető, rácsos üveg.
+    body += '<path d="M120 900 V560 Q400 300 680 560 V900 Z" fill="#132a26" stroke="#5f7f74" stroke-width="10"/>'
+    body += '<ellipse cx="400" cy="640" rx="300" ry="280" fill="url(#cg)"/>'
+    for x in range(160, 680, 80):
+        body += f'<line x1="{x}" y1="{560 - 160 * math.sin(math.pi * (x - 120) / 560)}" x2="{x}" y2="900" stroke="#5f7f74" stroke-width="6"/>'
+    for y in (640, 740, 840):
+        body += f'<line x1="120" y1="{y}" x2="680" y2="{y}" stroke="#5f7f74" stroke-width="5"/>'
+    # Az orchidea.
+    body += '<path d="M400 900 Q390 780 405 700" stroke="#3f6b4a" stroke-width="8" fill="none"/>'
+    for a in range(5):
+        ang = a * 72 - 90
+        cx, cy = 405 + 46 * math.cos(math.radians(ang)), 680 + 46 * math.sin(math.radians(ang))
+        body += f'<ellipse cx="{cx:.0f}" cy="{cy:.0f}" rx="44" ry="24" fill="#a45cc4" stroke="#5e2a6e" stroke-width="4" transform="rotate({ang} {cx:.0f} {cy:.0f})"/>'
+    body += '<circle cx="405" cy="680" r="20" fill="#f2d36b"/>'
+    body += '<path d="M0 900 Q400 860 800 900 V1200 H0 Z" fill="url(#snow)"/>'
+    body += '<path d="M260 1200 L330 920 M470 1200 L430 930" stroke="#9fb0c0" stroke-width="10" opacity="0.6"/>'
+    svg(os.path.join(out_dir, 'images', 'cover.svg'), W2, H2, body)

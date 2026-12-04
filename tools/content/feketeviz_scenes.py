@@ -310,3 +310,24 @@ def apply(locations, objects, npcs, out_dir):
         name = f"alak_{n['id']}.svg"
         svg(os.path.join(img, name), 200, 480, standing(NPC_STYLES[n['id']]))
         n['portrait'] = f'images/{name}'
+
+
+def cover(out_dir):
+    """Borító felirat nélkül: a gát éjjel, fölötte a toronyóra – mutatói éjfél előtt egy perccel."""
+    import math
+    body = '<rect width="800" height="1200" fill="url(#nightsky)"/>'
+    body += ''.join(f'<circle cx="{(k * 151) % 800}" cy="{(k * 67) % 600}" r="{1.5 + k % 2}" fill="#fff" opacity="0.7"/>' for k in range(90))
+    body += '<path d="M0 640 L180 470 L330 580 L520 420 L800 560 V760 H0 Z" fill="#1d252b"/>'
+    # Toronyóra.
+    body += '<rect x="330" y="250" width="140" height="420" fill="#2a2620" stroke="#0e0c0a" stroke-width="6"/><polygon points="315,250 400,150 485,250" fill="#1a1612"/>'
+    body += '<circle cx="400" cy="340" r="120" fill="url(#glow)"/><circle cx="400" cy="340" r="58" fill="#efe1b8" stroke="url(#brass)" stroke-width="10"/>'
+    for k in range(12):
+        a = math.radians(k * 30 - 90)
+        body += f'<line x1="{400 + 46 * math.cos(a):.0f}" y1="{340 + 46 * math.sin(a):.0f}" x2="{400 + 52 * math.cos(a):.0f}" y2="{340 + 52 * math.sin(a):.0f}" stroke="#222" stroke-width="4"/>'
+    body += '<line x1="400" y1="340" x2="398" y2="296" stroke="#111" stroke-width="5"/><line x1="400" y1="340" x2="396" y2="306" stroke="#111" stroke-width="8"/>'
+    # Víztározó és a gát fala.
+    body += '<rect y="740" width="800" height="120" fill="#1c3a48"/><path d="M0 760 Q200 744 400 760 T800 756" stroke="#5a8aa0" stroke-width="4" fill="none"/>'
+    body += '<polygon points="0,850 800,850 800,1200 0,1200" fill="#7d7a72"/><rect y="850" width="800" height="26" fill="#5e5b55"/>'
+    body += '<path d="M380 880 L360 960 L395 1030 L370 1120" stroke="#1d1d1d" stroke-width="5" fill="none"/>'
+    body += ''.join(f'<rect x="{k * 100 + 30}" y="820" width="12" height="36" fill="#222"/>' for k in range(8))
+    svg(os.path.join(out_dir, 'images', 'cover.svg'), 800, 1200, body)

@@ -188,7 +188,7 @@
   opacity: 0.8;
 }
 /* Olvasható gombok minden arculaton. */
-.explore-player button:not(.explore-hotspot):not(.scene-exit):not(.scene-figure) {
+:where(.explore-player) button:where(:not(.explore-hotspot):not(.scene-exit):not(.scene-figure)) {
   color: var(--text, #f3ede5);
   background: var(--surface-elevated, #2a2a2a);
   border: 1px solid var(--border, #555);
@@ -196,7 +196,8 @@
   font: inherit;
   cursor: pointer;
 }
-.explore-player button:not(.explore-hotspot):not(.scene-exit):not(.scene-figure):disabled {
+:where(.explore-player)
+  button:where(:not(.explore-hotspot):not(.scene-exit):not(.scene-figure)):disabled {
   opacity: 0.5;
   cursor: default;
 }

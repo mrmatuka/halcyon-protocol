@@ -356,7 +356,7 @@ w('manifest.json', {
     'description': t(
         'Egy elhagyatott kastély előcsarnokában ébredsz, este tízkor. A bejárati ajtó zárva, a falióra üt. Éjfélig ki kell jutnod – mielőtt a tizenharmadik szoba bezárul mögötted. Szabadulószoba: kattints a képen a tárgyakra, vedd kézbe, amit találsz, és használd ott, ahol kell.',
         'You wake in the hall of an abandoned manor at ten at night. The front door is locked, the clock strikes. You must get out by midnight – before the thirteenth room closes behind you. An escape room: tap things in the picture, take what you find, and use it where it fits.'),
-    'genre': t('Szabadulószoba', 'Escape room'),
+    'genre': t('Szabadulószoba, gótikus rejtély', 'Escape room, gothic mystery'),
     'difficulty': 'normal', 'minutes': 45, 'defaultLocale': 'hu', 'cover': 'images/cover.svg',
     'statLabels': {'reflex': t('Reflex'), 'technika': t('Ügyesség'), 'kitartas': t('Kitartás'), 'szerencse': t('Szerencse')},
     'theme': {'background': '#1a1210', 'surface': '#26190f', 'accent': '#d9a441', 'text': '#f5ead8', 'font': 'system'},
@@ -578,9 +578,7 @@ svg_file('cover.svg', 800, 1200,
          '<circle cx="400" cy="560" r="120" fill="#efe5cf" stroke="url(#brass)" stroke-width="12"/>'
          '<text x="400" y="600" font-family="Georgia" font-size="110" text-anchor="middle" fill="#3a2508">XIII</text>'
          + candle(150, 900) + candle(650, 900) +
-         '<text x="400" y="200" font-family="Georgia" font-size="64" text-anchor="middle" fill="#f5ead8">A tizenharmadik</text>'
-         '<text x="400" y="280" font-family="Georgia" font-size="64" text-anchor="middle" fill="#f5ead8">szoba</text>'
-         '<text x="400" y="1170" font-family="Georgia" font-size="28" text-anchor="middle" fill="#d9a441">Szabadulószoba · éjfélig</text>')
+         '')
 
 walk = [
     {'type': 'choose', 'choiceId': 'felall'},

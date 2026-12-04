@@ -10,12 +10,12 @@
     "en": "9 October 1911. Dániel Rozs, a railway telegraphist, arrives in Blackwater, a mining town below a dam. One minute before midnight the dam bursts. At the roar of the water Dániel… wakes on the morning train again. The same day, over and over. Only what you learn stays. Very hard: ten people with ten routines, six secrets, and a plan that has to work to the minute in the final loop."
   },
   "genre": {
-    "hu": "Időhurok",
-    "en": "Time loop"
+    "hu": "Misztikus thriller, 1911",
+    "en": "Mystery thriller, 1911"
   },
   "difficulty": "hard",
   "minutes": 600,
-  "cover": "images/cover.jpg",
+  "cover": "images/cover.svg",
   "defaultLocale": "hu",
   "statLabels": {
     "reflex": {

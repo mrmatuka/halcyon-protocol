@@ -17,4 +17,4 @@ python3 tools/content/feketeviz.py adventures/feketeviz
 python3 tools/content/proba_varos.py adventures/_proba-varos
 ```
 
-A két könyv borítója és helyszínképei generált, tipografikus helyőrzők (`python3 tools/content/art.py adventures`), amíg nincs festett illusztráció.
+A könyvek borítóját, jelenetképeit, tárgyképeit és szereplőalakjait a generátorok kóddal rajzolják SVG-be (`svgart.py`, `uveghaz_scenes.py`, `feketeviz_scenes.py`, `tizenharmadik.py`). A szereplőknek nincsenek arcvonásaik, a képek később festett illusztrációra cserélhetők: a fájlnév és a kattintható terület marad.

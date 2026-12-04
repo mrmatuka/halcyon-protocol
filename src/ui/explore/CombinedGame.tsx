@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { registerBuiltinEngines } from '../../engine/host/engines';
 import { startBook, type HostState } from '../../engine/host/host';
 import { initialBookCore, loadBook } from '../../engine/host/loadBook';
@@ -8,6 +8,7 @@ import type { KeyValueStorage } from '../../persistence/playerStorage';
 import type { Hero } from '../../engine/schema';
 import { CombinedProgress } from './CombinedProgress';
 import { ExplorationPlayer } from './ExplorationPlayer';
+import './game.css';
 import {
   COMBINED_SLOTS,
   combinedSaveKey,
@@ -15,6 +16,18 @@ import {
   readCombinedSave,
   writeCombinedSave,
 } from './combinedSaves';
+
+/** A könyv saját színvilága (manifest.theme) a játékképernyőn: minden könyvnek saját arculata van. */
+function themeStyle(theme: Adventure['manifest']['theme'] | undefined): CSSProperties | undefined {
+  if (!theme) return undefined;
+  return {
+    '--game-bg': theme.background,
+    '--surface-elevated': theme.surface,
+    '--accent': theme.accent,
+    '--text': theme.text,
+    '--border': `color-mix(in srgb, ${theme.accent} 35%, transparent)`,
+  } as CSSProperties;
+}
 
 const newSeed = (): number => crypto.getRandomValues(new Uint32Array(1))[0];
 
@@ -66,15 +79,23 @@ export function CombinedGame({ adventure, locale, storage, onLibrary, portableHe
   }, []);
 
   return (
-    <main className="app-shell">
+    <main className="app-shell combined-game" style={themeStyle(adventure.manifest.theme)}>
       <div className="combined-toolbar">
-        <button type="button" className="btn btn--secondary" onClick={onLibrary}>
-          {hu ? 'Vissza a polcra' : 'Back to the shelf'}
+        <button
+          type="button"
+          className="combined-toolbar__icon"
+          aria-label={hu ? 'Vissza a polcra' : 'Back to the shelf'}
+          title={hu ? 'Vissza a polcra' : 'Back to the shelf'}
+          onClick={onLibrary}
+        >
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+            <path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" strokeWidth="2.2" />
+          </svg>
         </button>
         <h1>{localizedLabel(adventure.manifest.title, locale)}</h1>
         {host && (
           <details className="combined-menu" ref={menuRef}>
-            <summary className="btn btn--secondary">{hu ? 'Menü' : 'Menu'}</summary>
+            <summary className="combined-toolbar__menu">{hu ? 'Menü' : 'Menu'}</summary>
             <div
               className="combined-menu__panel"
               onClick={(event) => {

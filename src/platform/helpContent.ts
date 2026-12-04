@@ -194,8 +194,8 @@ export const helpTopics: readonly GuideTopic[] = [
       {
         title: ['Hogyan játszom?', 'How do I play?'],
         text: [
-          'Koppints a képen egy tárgyra: mellette buborék nyílik a lehetséges műveletekkel (Megvizsgál, Felvesz, Kinyit, Megmozdít). A képen a ➜ jelű címkékkel lépsz át egy másik helyszínre; a szaggatott keretes kijárat zárva van. A „Mi kattintható?” gomb másfél másodpercre megmutatja az összes kattintható tárgyat. Ha nem találsz valamit, a kép alatti „Mit látok itt? (lista nézet)” lenyitható listában minden tárgy és kijárat felsorolva szerepel.',
-          'Tap an object in the picture: a bubble opens next to it with the possible actions (Examine, Take, Open, Push). Tap a label marked ➜ in the picture to go to another place; a dashed exit is locked. The “What can I tap?” button shows every tappable object for a second and a half. If you cannot find something, the collapsible “What do I see here? (list view)” under the picture lists every object and exit.',
+          'Koppints a képen egy tárgyra: mellette buborék nyílik a lehetséges műveletekkel (Megvizsgál, Felvesz, Kinyit, Megmozdít). A képen a ➜ jelű címkékkel lépsz át egy másik helyszínre; a szaggatott keretes kijárat zárva van. A jelenet címsorában a nagyító gomb (Mi kattintható?) másfél másodpercre megmutatja az összes kattintható tárgyat. Ha nem találsz valamit, a kép alatti „Mit látok itt? (lista nézet)” lenyitható listában minden tárgy és kijárat felsorolva szerepel.',
+          'Tap an object in the picture: a bubble opens next to it with the possible actions (Examine, Take, Open, Push). Tap a label marked ➜ in the picture to go to another place; a dashed exit is locked. The magnifier button in the scene’s title bar (What can I tap?) shows every tappable object for a second and a half. If you cannot find something, the collapsible “What do I see here? (list view)” under the picture lists every object and exit.',
         ],
       },
       {

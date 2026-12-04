@@ -63,9 +63,9 @@ w('manifest.json', {
     'description': t(
         '1937 januárja, Svábhegy. A hóvihar három napra elzárja a Vértessy-villát. Reggel a háziasszonyt holtan találják a belülről zárt, kihűlt üvegházban, és eltűnik a legritkább orchideája. Hat ember, egy halott, és három nap, mielőtt a hó elolvad. Nehéz nyomozás: nem fér bele minden, és ami elveszett, nem jön vissza.',
         'January 1937, Svábhegy. A blizzard cuts off the Vértessy villa for three days. In the morning the lady of the house is found dead in the frozen glasshouse, locked from the inside, and her rarest orchid is gone. Six people, one body, and three days before the snow melts. A hard case: you cannot do everything, and what is lost stays lost.'),
-    'genre': t('Nyomozás', 'Detective'),
+    'genre': t('Krimi, 1937', 'Crime, 1937'),
     'difficulty': 'hard',
-    'minutes': 360, 'cover': 'images/cover.jpg',
+    'minutes': 360, 'cover': 'images/cover.svg',
     'defaultLocale': 'hu',
     'statLabels': {
         'reflex': t('Éberség', 'Alertness'),
@@ -374,6 +374,7 @@ objects = [
 # V4.1: kóddal rajzolt jelenetek és tárgyképek (tools/content/uveghaz_scenes.py).
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import uveghaz_scenes  # noqa: E402
+uveghaz_scenes.cover(OUT)
 uveghaz_scenes.apply(locations, objects, OUT)
 
 w('villa.json', {
