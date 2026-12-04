@@ -2,10 +2,8 @@ import { useEffect, useMemo, useReducer, useState, type ReactNode } from 'react'
 import type { RngState } from '../engine/core/rng';
 import { MANUAL_SLOT_IDS } from '../persistence/saveRepository';
 import { forkRun, readDiscoveries, recordDiscovery } from '../platform/discoveries';
-import { RunJournal, RunRecap, SceneEvidence } from './components/RunJournal';
-import { checkTarget } from '../engine/core/checks';
-import { canUseCardOnChoice, getAvailableChoices, getLockedChoices } from '../engine/story/engine';
-import { describeCondition } from './lockedChoices';
+import { RunJournal } from './components/RunJournal';
+import { canUseCardOnChoice } from '../engine/story/engine';
 import type { Content } from '../engine/story/validate';
 import { BookDetails } from '../platform/BookDetails';
 import type { GameState, Hero } from '../engine/schema';
@@ -19,12 +17,11 @@ import {
 import { ComicIcon } from './components/ComicIcon';
 import { AdventureProgress } from './components/AdventureProgress';
 import { CharacterSheet } from './components/CharacterSheet';
-import { EndingView, type EndingSummary } from './components/EndingView';
+import { type EndingSummary } from './components/EndingView';
 import { InventoryPanel } from './components/InventoryPanel';
 import { SaveLoadModal } from './components/SaveLoadModal';
-import { GameHud } from './components/GameHud';
-import { SceneView } from './components/SceneView';
 import { HeroSelectScreen } from './screens/HeroSelectScreen';
+import { StoryReadingColumn } from './screens/StoryReadingColumn';
 import { createInitialUiState, gameReducer } from './gameReducer';
 import { slotLabel } from './labels';
 import { localizedLabel, type AdventureManifest } from '../platform/adventure';
@@ -571,139 +568,59 @@ export function App({
               )}
             </main>
           ) : (
-            <main
-              className={
-                sidePanel && currentNode.kind === 'scene'
-                  ? 'reading-column reading-column--with-side'
-                  : 'reading-column'
-              }
-            >
-              {sidePanel && currentNode.kind === 'scene' && (
-                <aside
-                  className="side-panel"
-                  data-testid="side-panel"
-                  aria-label={t('Karakter és felszerelés', 'Character and gear')}
-                >
-                  <CharacterSheet
-                    hero={currentHero}
-                    statLabels={statLabels}
-                    state={ui.gameState}
-                    onUseHealCard={() => dispatch({ type: 'USE_HEAL_CARD', content })}
-                  />
-                  <InventoryPanel itemIds={ui.gameState.items} allItems={content.items} />
-                </aside>
-              )}
-              {recapOpen && <RunRecap state={ui.gameState} content={content} open />}
-              <AdventureProgress
-                state={ui.gameState}
-                nodes={content.story.nodes}
-                onOpenMap={() => {
-                  setJournalTab('map');
-                  setJournalOpen(true);
-                }}
-              />
-              {currentNode.kind === 'scene' ? (
-                <SceneView
-                  node={currentNode}
-                  choices={getAvailableChoices(content, ui.gameState)}
-                  lockedChoices={
-                    manifest?.showLockedChoices
-                      ? getLockedChoices(content, ui.gameState).flatMap((choice) =>
-                          choice.condition
-                            ? [
-                                {
-                                  id: choice.id,
-                                  text: choice.text,
-                                  reason: describeCondition(choice.condition, {
-                                    heroes: content.heroes,
-                                    items: content.items,
-                                    statLabels,
-                                    locale,
-                                  }),
-                                },
-                              ]
-                            : [],
-                        )
-                      : undefined
-                  }
-                  onReroll={
-                    rerollIndex === undefined
-                      ? undefined
-                      : () => dispatch({ type: 'REROLL_WITH_CARD', content, index: rerollIndex })
-                  }
-                  canUseCard={(choiceId) => canUseCardOnChoice(content, ui.gameState!, choiceId)}
-                  cardName={currentHero.card.name}
-                  checkTarget={(stat) => checkTarget(ui.gameState!, content.items, stat)}
-                  statLabels={statLabels}
-                  lastCheck={ui.lastCheck}
-                  imageUrl={image?.url}
-                  imageAlt={image?.alt}
-                  imageFocus={image?.focus}
-                  passage={passage}
-                  extras={<SceneEvidence node={currentNode} image={image} />}
-                  hud={
-                    <GameHud
-                      hero={currentHero}
-                      state={ui.gameState}
-                      statLabels={statLabels}
-                      onOpen={() => {
-                        setJournalTab('people');
-                        setJournalOpen(true);
-                      }}
-                    />
-                  }
-                  onChoose={(choiceId, useCard) => {
-                    setRecapOpen(false);
-                    dispatch({ type: 'CHOOSE', content, choiceId, useCard });
-                  }}
-                />
-              ) : (
-                <EndingView
-                  summary={endingSummary}
-                  node={currentNode}
-                  statLabels={statLabels}
-                  lastCheck={ui.lastCheck}
-                  imageUrl={image?.url}
-                  imageAlt={image?.alt}
-                  imageFocus={image?.focus}
-                  onRestart={() => {
-                    rememberRun();
-                    dispatch({ type: 'GO_HERO_SELECT' });
-                  }}
-                  onReroll={
-                    rerollIndex === undefined
-                      ? undefined
-                      : {
-                          label: `${t('Kártya:', 'Card:')} ${currentHero.card.name} – ${t('újradobás', 'reroll')}`,
-                          onReroll: () =>
-                            dispatch({ type: 'REROLL_WITH_CARD', content, index: rerollIndex }),
-                        }
-                  }
-                  onRestartSameHero={() => {
-                    if (!ui.gameState) return;
-                    rememberRun();
-                    dispatch({
-                      type: 'START_GAME',
-                      content,
-                      fallbackSeed: Date.now(),
-                      heroId: ui.gameState.heroId,
-                      customHero: ui.gameState.customHero,
-                      difficultyModifier: ui.gameState.difficultyModifier,
-                    });
-                  }}
-                  onBranch={
-                    branchIndex === undefined || initialRun || forking
-                      ? undefined
-                      : () => void handleFork(branchIndex)
-                  }
-                  branchMessage={forkMessage}
-                  onMenu={() => {
-                    rememberRun();
-                    dispatch({ type: 'GO_MENU' });
-                  }}
-                />
-              )}
-            </main>
+            <StoryReadingColumn
+              content={content}
+              gameState={ui.gameState}
+              currentNode={currentNode}
+              currentHero={currentHero}
+              statLabels={statLabels}
+              showLockedChoices={manifest?.showLockedChoices}
+              sidePanel={sidePanel}
+              recapOpen={recapOpen}
+              image={image}
+              passage={passage}
+              endingSummary={endingSummary}
+              lastCheck={ui.lastCheck}
+              rerollIndex={rerollIndex}
+              branchIndex={branchIndex}
+              canBranch={!initialRun && !forking}
+              forkMessage={forkMessage}
+              onUseHealCard={() => dispatch({ type: 'USE_HEAL_CARD', content })}
+              onOpenMap={() => {
+                setJournalTab('map');
+                setJournalOpen(true);
+              }}
+              onOpenJournal={() => {
+                setJournalTab('people');
+                setJournalOpen(true);
+              }}
+              onChoose={(choiceId, useCard) => {
+                setRecapOpen(false);
+                dispatch({ type: 'CHOOSE', content, choiceId, useCard });
+              }}
+              onReroll={(index) => dispatch({ type: 'REROLL_WITH_CARD', content, index })}
+              onRestart={() => {
+                rememberRun();
+                dispatch({ type: 'GO_HERO_SELECT' });
+              }}
+              onRestartSameHero={() => {
+                if (!ui.gameState) return;
+                rememberRun();
+                dispatch({
+                  type: 'START_GAME',
+                  content,
+                  fallbackSeed: Date.now(),
+                  heroId: ui.gameState.heroId,
+                  customHero: ui.gameState.customHero,
+                  difficultyModifier: ui.gameState.difficultyModifier,
+                });
+              }}
+              onBranch={(index) => void handleFork(index)}
+              onMenu={() => {
+                rememberRun();
+                dispatch({ type: 'GO_MENU' });
+              }}
+            />
           )}
         </>
       )}
