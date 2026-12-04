@@ -2,6 +2,8 @@
 
 > **SPOILER: a teljes megoldást tartalmazza.** Aki játszani akar vele, ne olvassa tovább.
 
+> **A végleges tartalom forrása a generátor (`tools/content/uveghaz.py`).** A végleges könyvben: Gáspár az első nap 15:00-ig és a második nap 14–17 között nem beszélhető (nyugtató, alvás); Lenke az első nap 16:00-tól; Bence előtt Hanna szembesítés nélkül is megnyílik, Vera két plusz megfigyelést tesz (hullafoltok, rostok); az első éjjel Feketét követve a gyűszűvirág nyomainak eltüntetése bizonyíték lesz. A legjobb verdikthez mind a 8 kérdés kell; a megoldókulcs: `adventures/uveghaz/answers.json`.
+
 ## Alaphelyzet
 
 1937. január 14–16., Budapest, Svábhegy. Hóvihar zárja el a fogaskerekűt és az utat; a Vértessy-villából három napig senki nem jut le a városba, telefon nincs (a vonal leszakadt).

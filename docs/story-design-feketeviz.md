@@ -2,6 +2,8 @@
 
 > **SPOILER: a teljes megoldást tartalmazza.** Aki játszani akar vele, ne olvassa tovább.
 
+> **A végleges tartalom forrása a generátor (`tools/content/feketeviz.py`).** A végleges könyvben 7 befejezés van: a fentiek mellett a „Csendes reggel” (a gát áll, Arató elengedi az órát, de a kiürítés vagy Szendrey leleplezése elmaradt). A távirat csak délig adható fel, a válasz 21:00-kor érkezik; Kovács 21:30 után részeg, ha nem öntöd ki a pálinkáját; Szendrey Hollósi semlegesítése nélkül négy órára bezárat. A teljes végigjátszás: `adventures/feketeviz/walkthrough.json`.
+
 ## Alaphelyzet
 
 1911. október 9. Feketevíz kitalált felvidéki bányászváros egy völgyben, fölötte a nemrég épült Szent Borbála-gát. A játékos **Rozs Dániel** (27), vasúti távírász, a reggeli 6:10-es vonattal érkezik új állomáshelyére.
