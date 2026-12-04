@@ -161,22 +161,22 @@ export const helpTopics: readonly GuideTopic[] = [
       {
         title: ['Személyek: kérdezés és szembesítés', 'People: questions and confrontation'],
         text: [
-          'A Személyek fülön válassz valakit, majd egy témát a „Kérdezd erről” listából; az „új” jelölésű témának van még mondanivalója. Az elhangzott állításoknál a Szembesít gombbal egy bizonyítékot tarthatsz elé. Ha a bizonyíték megcáfolja az állítást, új vallomás hangzik el; ha nem, időt veszítesz és csökken a bizalma. Akinek elfogy a bizalma, egy ideig nem beszél veled.',
-          'On the People tab pick someone, then a topic from “Ask about”; topics marked “new” still have something to say. Under a statement, Confront lets you present a piece of evidence. If it disproves the statement, a new confession follows; if not, you lose time and their trust drops. Someone with no trust left will not talk to you for a while.',
+          'A Személyek fülön a parafatáblára tűzött fényképek közül koppints valakire, majd egy témára a „Kérdezd erről” cetlik közül; az „új” jelölésű témának van még mondanivalója. Az elhangzott állítások szóbuborékban jelennek meg; alattuk a Szembesít gombbal egy bizonyítékot tarthatsz elé. Ha a bizonyíték megcáfolja az állítást, új vallomás hangzik el; ha nem, időt veszítesz és csökken a bizalma. A megcáfolt állítás áthúzva, „megcáfolva” bélyegzővel marad. Akinek elfogy a bizalma, egy ideig nem beszél veled.',
+          'On the People tab tap someone’s photo pinned to the cork board, then a topic note under “Ask about”; topics marked “new” still have something to say. Statements appear as speech bubbles; under one, Confront lets you present a piece of evidence. If it disproves the statement, a new confession follows; if not, you lose time and their trust drops. A disproved statement stays crossed out with a “disproved” stamp. Someone with no trust left will not talk to you for a while.',
         ],
       },
       {
         title: ['Bizonyítékok: összevetés', 'Evidence: comparing'],
         text: [
-          'A Bizonyítékok fülön jelölj ki két kártyát, majd nyomd meg az Összevet gombot. Ha a kettő együtt jelent valamit, új következtetést kapsz, amely maga is bizonyíték. A haszontalan összevetés csak időbe kerül.',
-          'On the Evidence tab select two cards and press Compare. If the two mean something together you gain a new deduction, which is evidence in itself. A pointless comparison only costs time.',
+          'A Bizonyítékok fülön a parafatáblára tűzött kártyák közül koppints kettőre: piros fonal köti össze őket, majd nyomd meg az Összevet gombot. A kártya színe a fajtáját jelzi (irat, vallomás, tárgy, következtetés). Ha a kettő együtt jelent valamit, új következtetést kapsz, amely maga is bizonyíték. A haszontalan összevetés csak időbe kerül.',
+          'On the Evidence tab tap two of the cards pinned to the cork board: a red string links them, then press Compare. The card colour shows its kind (document, testimony, object, deduction). If the two mean something together you gain a new deduction, which is evidence in itself. A pointless comparison only costs time.',
         ],
       },
       {
         title: ['Ügytábla és vádemelés', 'Case board and accusation'],
         text: [
-          'Az Ügytábla minden kérdésére válassz választ (bármikor módosíthatod). Ha mind megvan, a Vádemelés gombbal és a megerősítéssel lezárod az ügyet; ezután nincs visszaút. A befejezés attól függ, hány kérdésre adtál jó választ, és kit vádoltál. A Segítség gomb tippet ad, de időbe kerül, és a végén számít. A játék minden lépés után magától ment.',
-          'Answer every question on the Case board (you can change them any time). When all are set, Make the accusation and confirm to close the case; there is no going back. The ending depends on how many answers are right and whom you accused. Help gives a tip but costs time and counts at the end. The game saves after every step.',
+          'Az Ügytábla kartotékkártyáin minden kérdésnél koppints egy válasz-cetlire (bármikor módosíthatod; újra koppintva törlöd). Ha mind megvan, a Vádemelés gombbal és a megerősítéssel lezárod az ügyet; ezután nincs visszaút. A befejezés attól függ, hány kérdésre adtál jó választ, és kit vádoltál. A Segítség gomb tippet ad, de időbe kerül, és a végén számít. A játék minden lépés után magától ment.',
+          'On the Case board index cards, tap an answer note for every question (you can change it any time; tap again to clear it). When all are set, Make the accusation and confirm to close the case; there is no going back. The ending depends on how many answers are right and whom you accused. Help gives a tip but costs time and counts at the end. The game saves after every step.',
         ],
       },
     ],

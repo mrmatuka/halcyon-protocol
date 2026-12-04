@@ -47,6 +47,8 @@ test('a próbaügy a jegyzetfüzettel végigjátszható: kérdés, szembesítés
   await tab(page, 'Bizonyítékok').click();
   await page.getByRole('button', { name: /Szálkás kézírás/ }).click();
   await page.getByRole('button', { name: /A kertész vallomása/ }).click();
+  // A két kijelölt kártyát piros fonal köti össze a parafatáblán.
+  await expect(page.locator('.corkboard__string path')).toBeVisible();
   await page.getByRole('button', { name: 'Összevet' }).click();
   await expect(page.getByRole('button', { name: /A férj írása/ })).toBeVisible();
 
@@ -68,8 +70,14 @@ test('a próbaügy a jegyzetfüzettel végigjátszható: kérdés, szembesítés
   await openShelfBook(page, 'Próbaügy');
   await expect(page.getByRole('heading', { name: 'Próbaügy', level: 2 })).toBeVisible();
   await tab(page, 'Ügytábla').click();
-  await page.getByLabel('Ki vitte a holttestet az üvegházba?').selectOption('ferj');
-  await page.getByLabel('Hol halt meg valójában?').selectOption('haloszoba');
+  const answer = (question: string, option: string) =>
+    page
+      .getByRole('radiogroup', { name: question })
+      .getByRole('radio', { name: option, exact: true })
+      .click();
+  await answer('Ki vitte a holttestet az üvegházba?', 'A férj');
+  await expect(page.getByRole('radio', { name: 'A férj', exact: true })).toBeChecked();
+  await answer('Hol halt meg valójában?', 'A hálószobában');
   await page.getByRole('button', { name: 'Vádemelés' }).click();
   await page.getByRole('button', { name: 'Igen, vádat emelek' }).click();
   await expect(page.getByRole('heading', { name: 'Az igazság' })).toBeVisible();
