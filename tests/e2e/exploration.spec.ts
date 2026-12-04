@@ -116,3 +116,25 @@ test('a felfedezős könyv típuscímkét kap a polcon, a csak story könyv nem'
   await expect(page.getByTestId('book-type')).toHaveCount(1);
   await expect(page.getByTestId('book-type')).toHaveText('Felfedezős kaland');
 });
+
+test('fekvő telefonon a kép és a kijáratok görgetés nélkül látszanak (két oszlop)', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 844, height: 390 });
+  await openRoom(page);
+  const stage = await page.locator('.explore-stage').boundingBox();
+  const side = await list(page).boundingBox();
+  expect(stage).not.toBeNull();
+  expect(side).not.toBeNull();
+  expect(stage!.y + stage!.height).toBeLessThanOrEqual(390);
+  expect(side!.x).toBeGreaterThan(stage!.x + stage!.width - 1);
+  expect(side!.y).toBeLessThan(390);
+});
+
+test('fekvő tableten a kép és a lista egymás mellett van', async ({ page }) => {
+  await page.setViewportSize({ width: 1194, height: 834 });
+  await openRoom(page);
+  const stage = await page.locator('.explore-stage').boundingBox();
+  const side = await list(page).boundingBox();
+  expect(side!.x).toBeGreaterThan(stage!.x + stage!.width - 1);
+});
