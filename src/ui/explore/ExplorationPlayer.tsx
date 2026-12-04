@@ -55,6 +55,9 @@ const T = {
   combine: { hu: 'Összekapcsol', en: 'Combine' },
   hint: { hu: 'Súgó', en: 'Hint' },
   submit: { hu: 'Megad', en: 'Submit' },
+  undo: { hu: 'Töröl', en: 'Undo' },
+  reset: { hu: 'Újra', en: 'Reset' },
+  chosen: { hu: 'Kiválasztott sorrend', en: 'Chosen order' },
   close: { hu: 'Bezár', en: 'Close' },
   log: { hu: 'Napló', en: 'Log' },
   ended: { hu: 'A történet véget ért.', en: 'The story has ended.' },
@@ -110,6 +113,7 @@ export function ExplorationPlayer({
   const [selected, setSelected] = useState<string | null>(null);
   const [picked, setPicked] = useState<string | null>(null);
   const [answer, setAnswer] = useState('');
+  const [sequence, setSequence] = useState<string[]>([]);
   const [log, setLog] = useState<string[]>([]);
   const [lastCheck, setLastCheck] = useState<CheckResult | null>(null);
   const itemName = (id: string) => book.view.items.find((i) => i.id === id)?.name ?? id;
@@ -408,7 +412,63 @@ export function ExplorationPlayer({
               </li>
             ))}
           </ul>
-          {puzzle && (
+          {puzzle && puzzle.kind === 'sequence' && (
+            <div className="explore-sequence" role="group" aria-label={pick(puzzle.prompt, locale)}>
+              <p>{pick(puzzle.prompt, locale)}</p>
+              <ul className="explore-sequence__symbols">
+                {(puzzle.symbols ?? []).map((symbol) => (
+                  <li key={symbol.id}>
+                    <button
+                      type="button"
+                      disabled={sequence.length >= (puzzle.length ?? 0)}
+                      onClick={() => setSequence((old) => [...old, symbol.id])}
+                    >
+                      {pick(symbol.label, locale)}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+              <p
+                aria-label={pick(T.chosen, locale)}
+                aria-live="polite"
+                data-testid="sequence-chosen"
+              >
+                {sequence
+                  .map((id) =>
+                    pick(puzzle.symbols?.find((x) => x.id === id)?.label ?? { hu: id }, locale),
+                  )
+                  .join(' → ') || '…'}
+              </p>
+              <button
+                type="button"
+                disabled={sequence.length === 0}
+                onClick={() => setSequence((old) => old.slice(0, -1))}
+              >
+                {pick(T.undo, locale)}
+              </button>
+              <button
+                type="button"
+                disabled={sequence.length === 0}
+                onClick={() => setSequence([])}
+              >
+                {pick(T.reset, locale)}
+              </button>
+              <button
+                type="button"
+                disabled={sequence.length !== puzzle.length}
+                onClick={() => {
+                  act({ type: 'input', objectId: object.id, puzzleId: puzzle.id, value: sequence });
+                  setSequence([]);
+                }}
+              >
+                {pick(T.submit, locale)}
+              </button>
+              <button type="button" onClick={() => act({ type: 'hint', puzzleId: puzzle.id })}>
+                {pick(T.hint, locale)}
+              </button>
+            </div>
+          )}
+          {puzzle && puzzle.kind !== 'sequence' && (
             <form
               onSubmit={(event) => {
                 event.preventDefault();
@@ -431,7 +491,14 @@ export function ExplorationPlayer({
               </button>
             </form>
           )}
-          <button type="button" onClick={() => setSelected(null)}>
+          <button
+            type="button"
+            data-android-back
+            onClick={() => {
+              setSelected(null);
+              setSequence([]);
+            }}
+          >
             {pick(T.close, locale)}
           </button>
         </section>
