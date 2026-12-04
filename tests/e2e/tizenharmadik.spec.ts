@@ -78,7 +78,10 @@ test('A tizenharmadik szoba: végigjátszható csak a képre kattintva', async (
   await go(page, 'Le a pincébe');
   await tap(page, 'Vasalt láda');
   for (const s of ['Hold', 'Csillag', 'Nap', 'Korona'])
-    await page.getByRole('button', { name: new RegExp(s) }).click();
+    await page
+      .getByRole('region', { name: 'Vasalt láda' })
+      .getByRole('button', { name: new RegExp(s) })
+      .click();
   await page.getByRole('button', { name: 'Megad' }).click();
   await expect(page.getByTestId('caption')).toContainText('kapukulcs');
   await shot(page, '07-pince');

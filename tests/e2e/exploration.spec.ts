@@ -1,5 +1,12 @@
 import { expect, test, type Page } from '@playwright/test';
-import { dial, openKalandpolc, openMenu, openShelfBook, tapInList } from './openKalandpolc';
+import {
+  dial,
+  openKalandpolc,
+  openMenu,
+  openSheet,
+  openShelfBook,
+  tapInList,
+} from './openKalandpolc';
 
 const panel = (page: Page, name: string) => page.getByRole('region', { name });
 
@@ -50,6 +57,7 @@ test('a próbaszoba a polcról indítva végigjátszható, v2 mentéssel folytat
   await act(page, 'Könyvespolc', 'Megmozdít');
   await tapInList(page, 'Titkos ajtó');
   await expect(page.getByRole('heading', { name: 'Kamra' })).toBeVisible();
+  await openSheet(page, 'Térkép');
   await expect(page.getByTestId('minimap').locator('[data-status="current"]')).toHaveCount(1);
 
   await tapInList(page, 'Széf');

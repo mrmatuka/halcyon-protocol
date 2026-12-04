@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { dial, openKalandpolc, openShelfBook, tapInList } from './openKalandpolc';
+import { dial, openKalandpolc, openSheet, openShelfBook, tapInList } from './openKalandpolc';
 
 async function openTown(page: Page) {
   await page.addInitScript(() => localStorage.setItem('kalandjatek:dev-books', '1'));
@@ -19,13 +19,15 @@ test('időhurok: tudás a hurkokon át, menetrend-napló, megoldás a második h
   await expect(page.getByTestId('clock')).toHaveText('06:00');
   await page.getByRole('button', { name: 'A főtérre' }).click();
 
-  const here = page.getByRole('region', { name: 'Itt van' });
+  // Az itt lévők a dokk „Itt van” lapján.
+  const here = await openSheet(page, 'Itt van');
   await here.getByRole('button', { name: /A zsilip \(új/ }).click();
   await expect(here.getByText('Négy-kettő-hét', { exact: false })).toBeVisible();
+  await openSheet(page, 'Napló');
   await expect(page.getByRole('list', { name: 'Amit tudok' })).toContainText('A zsilip kódja');
 
   // Kivárja a napot: 23:59-kor újrakezdődik.
-  const wait = page.getByRole('region', { name: 'Várakozás' }).getByRole('button', {
+  const wait = (await openSheet(page, 'Várakozás')).getByRole('button', {
     name: 'Vársz 60 perc',
   });
   for (let i = 0; i < 18; i++) {
@@ -37,6 +39,7 @@ test('időhurok: tudás a hurkokon át, menetrend-napló, megoldás a második h
   await expect(page.getByRole('heading', { name: 'Állomás' })).toBeVisible();
   await expect(page.getByText(/Újra reggel van/)).toBeVisible();
   // A tudás és a menetrend megmaradt.
+  await openSheet(page, 'Napló');
   await expect(page.getByRole('list', { name: 'Amit tudok' })).toContainText('A zsilip kódja');
   await page.getByText('Menetrend', { exact: true }).click();
   await expect(page.getByRole('table', { name: 'Menetrend' })).toContainText('Kovács, a gátőr');
@@ -61,7 +64,7 @@ for (const size of [
     await page.setViewportSize(size);
     await openTown(page);
     await page.getByRole('button', { name: 'A főtérre' }).click();
-    await expect(page.getByRole('region', { name: 'Itt van' })).toBeVisible();
+    await expect(await openSheet(page, 'Itt van')).toBeVisible();
     const width = await page.evaluate(() => document.documentElement.scrollWidth);
     expect(width).toBeLessThanOrEqual(size.width);
   });
@@ -78,13 +81,12 @@ test('Feketevíz: a vonatról indul, a toronyóra titka a „Amit tudok” napl�
   await page.getByRole('button', { name: 'Leszállsz a vonatról' }).click();
   await expect(page.getByRole('heading', { name: 'Állomás és távírda' })).toBeVisible();
   await expect(page.getByTestId('clock')).toHaveText('06:10');
-  await expect(page.getByRole('region', { name: 'Itt van' })).toContainText('Szabó Anna');
-  // A jelen lévő szereplő alakként áll a képen; rákoppintva a beszélgetése kiemelődik.
+  await expect(await openSheet(page, 'Itt van')).toContainText('Szabó Anna');
+  // A jelen lévő szereplő alakként áll a képen; rákoppintva a beszélgetése alulról felcsúszik.
   await page.getByRole('button', { name: 'Szabó Anna – beszélj vele' }).click();
-  await expect(page.getByRole('article', { name: 'Szabó Anna' })).toHaveAttribute(
-    'data-focus',
-    'true',
-  );
+  await expect(
+    page.getByRole('region', { name: 'Szabó Anna' }).getByRole('button', { name: /A távírda/ }),
+  ).toBeVisible();
   await page.getByRole('button', { name: 'Főtér' }).click();
   await page.getByRole('button', { name: 'Toronyóra és órásműhely' }).click();
   await tapInList(page, 'A toronyóra szerkezete');
@@ -92,6 +94,7 @@ test('Feketevíz: a vonatról indul, a toronyóra titka a „Amit tudok” napl�
     .getByRole('region', { name: 'A toronyóra szerkezete' })
     .getByRole('button', { name: 'Megvizsgál' })
     .click();
+  await openSheet(page, 'Napló');
   await expect(page.getByRole('list', { name: 'Amit tudok' })).toContainText(
     'Az óra hozza vissza a napot',
   );

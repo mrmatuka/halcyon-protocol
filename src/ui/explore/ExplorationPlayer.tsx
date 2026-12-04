@@ -16,6 +16,8 @@ import { townView, type TownState } from '../../engine/town/engine';
 import type { TownDef } from '../../engine/town/schema';
 import { TownPanels } from '../town/TownPanels';
 import { placeFigures } from './placeFigures';
+import { SceneMap } from './SceneMap';
+import { ToolButton } from './SceneTools';
 import type { ExplorationDef, Localized, Shape, Verb } from '../../engine/explore/schema';
 import {
   dispatchHostAction,
@@ -88,9 +90,24 @@ const T = {
   digitDown: { hu: 'számjegy le', en: 'digit down' },
   tryCode: { hu: 'Kipróbálom', en: 'Try it' },
   talkTo: { hu: 'beszélj vele', en: 'talk to them' },
+  tools: { hu: 'Eszközök', en: 'Tools' },
+  here: { hu: 'Itt van', en: 'Here' },
+  wait: { hu: 'Várakozás', en: 'Wait' },
+  journal: { hu: 'Napló', en: 'Journal' },
+  listShort: { hu: 'Lista', en: 'List' },
+  noLog: { hu: 'Még nem történt semmi.', en: 'Nothing has happened yet.' },
 };
 
 const pick = (t: Localized, locale: Locale) => (locale === 'en' && t.en ? t.en : t.hu);
+
+type Sheet = 'map' | 'people' | 'wait' | 'journal' | 'list';
+const SHEET_TITLE: Record<Sheet, Localized> = {
+  map: { hu: 'Térkép', en: 'Map' },
+  people: { hu: 'Itt van', en: 'Here' },
+  wait: { hu: 'Várakozás', en: 'Wait' },
+  journal: { hu: 'Napló', en: 'Journal' },
+  list: { hu: 'Mit látok itt?', en: 'What do I see here?' },
+};
 
 function boxOf(area: Shape): {
   left: number;
@@ -139,8 +156,11 @@ export function ExplorationPlayer({
   const [digits, setDigits] = useState<number[]>([]);
   const [flash, setFlash] = useState(false);
   const [talkTo, setTalkTo] = useState<string | null>(null);
+  const [sheet, setSheet] = useState<Sheet | null>(null);
   const [ratio, setRatio] = useState('16 / 9');
   const [log, setLog] = useState<string[]>([]);
+  /** Az utolsó művelet hány sort hozott: ezek látszanak a kép alatti feliratban. */
+  const [batch, setBatch] = useState(1);
   const [lastCheck, setLastCheck] = useState<CheckResult | null>(null);
   const itemName = (id: string) => book.view.items.find((i) => i.id === id)?.name ?? id;
 
@@ -163,7 +183,10 @@ export function ExplorationPlayer({
             : `Újra reggel van. A nap elölről kezdődik (${e.count + 1}. hurok).`,
         );
     }
-    if (lines.length) setLog((old) => [...lines, ...old].slice(0, 20));
+    if (lines.length) {
+      setLog((old) => [...lines, ...old].slice(0, 20));
+      setBatch(lines.length);
+    }
   };
 
   const act = (action: Record<string, unknown>) => {
@@ -392,12 +415,67 @@ export function ExplorationPlayer({
           `${pick(T.noUse, locale)} (${itemName(picked)} → ${pick(target.name, locale)})`,
           ...old,
         ]);
+        setBatch(1);
       }
       return;
     }
     setSequence([]);
     setDigits([]);
+    setSheet(null);
+    setTalkTo(null);
     setSelected(selected === objectId ? null : objectId);
+  };
+
+  const closeSheets = () => {
+    setSelected(null);
+    setTalkTo(null);
+    setSheet(null);
+    setSequence([]);
+    setDigits([]);
+  };
+  const toggle = (next: Sheet) => {
+    const open = sheet === next && !selected && !talkTo;
+    closeSheets();
+    if (!open) setSheet(next);
+  };
+  const closeButton = (
+    <button
+      type="button"
+      className="scene-sheet__close"
+      aria-label={pick(T.close, locale)}
+      title={pick(T.close, locale)}
+      data-android-back
+      onClick={closeSheets}
+    >
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+        <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="2.2" />
+      </svg>
+    </button>
+  );
+
+  /** Utazás a térképről: a kijárat-lánc lépésenként; ha egy lépés nem visz tovább, megáll. */
+  const travel = (exits: string[]) => {
+    const where = (h: HostState) => {
+      const st = h.game.book.chapters[chapterId]?.state as
+        (ExplorationState & { explore?: ExplorationState }) | undefined;
+      return st?.explore?.locationId ?? st?.locationId;
+    };
+    let h = host;
+    const events: Parameters<typeof say>[0] = [];
+    for (const exitId of exits) {
+      const before = where(h);
+      try {
+        const r = dispatchHostAction(book, h, { chapterId, action: { type: 'move', exitId } });
+        events.push(...r.events);
+        h = r.host;
+      } catch {
+        break;
+      }
+      if (h.game.book.chapterId !== chapterId || h.game.book.endingId !== null) break;
+      if (where(h) === before) break;
+    }
+    say(events);
+    onHost(h);
   };
 
   const sceneInventory = (
@@ -568,7 +646,11 @@ export function ExplorationPlayer({
                 width: `${box.width}%`,
                 height: `${box.height}%`,
               }}
-              onClick={() => setTalkTo(id)}
+              onClick={() => {
+                setSelected(null);
+                setSheet(null);
+                setTalkTo(talkTo === id ? null : id);
+              }}
             >
               <img src={resolveImage!(person.portrait!)} alt="" draggable={false} />
             </button>
@@ -577,252 +659,327 @@ export function ExplorationPlayer({
       </div>
 
       {lastLine && (
-        <p className="scene-caption" aria-live="polite" data-testid="caption">
-          {lastLine}
-        </p>
+        <div className="scene-caption" aria-live="polite" data-testid="caption">
+          {log.slice(0, Math.min(batch, 3)).map((line, i) => (
+            <p key={`${i}-${line}`}>{line}</p>
+          ))}
+        </div>
       )}
 
-      {object && (
-        <section aria-label={pick(object.name, locale)} className="explore-panel scene-bubble">
-          <button
-            type="button"
-            className="scene-bubble__close"
-            aria-label={pick(T.close, locale)}
-            title={pick(T.close, locale)}
-            data-android-back
-            onClick={() => {
-              setSelected(null);
-              setSequence([]);
-              setDigits([]);
-            }}
+      <div className="scene-dock">
+        {object ? (
+          <section
+            aria-label={pick(object.name, locale)}
+            className="explore-panel scene-bubble scene-sheet"
           >
-            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-              <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="2.2" />
-            </svg>
-          </button>
-          <h3>{pick(object.name, locale)}</h3>
-          <p className="scene-bubble__state">{pick(object.text, locale)}</p>
-          <ul className="scene-bubble__verbs">
-            {object.verbs.map((verb) => (
-              <li key={verb}>
-                <button
-                  type="button"
-                  onClick={() => act({ type: 'interact', objectId: object.id, verb })}
+            <header className="scene-sheet__head">
+              <h3>{pick(object.name, locale)}</h3>
+              {closeButton}
+            </header>
+            <p className="scene-bubble__state">{pick(object.text, locale)}</p>
+            <ul className="scene-bubble__verbs">
+              {object.verbs.map((verb) => (
+                <li key={verb}>
+                  <button
+                    type="button"
+                    onClick={() => act({ type: 'interact', objectId: object.id, verb })}
+                  >
+                    {VERB_LABEL[verb][locale]}
+                  </button>
+                </li>
+              ))}
+              {object.useItems.map((itemId) => (
+                <li key={itemId}>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      act({ type: 'interact', objectId: object.id, verb: 'use', itemId })
+                    }
+                  >
+                    {VERB_LABEL.use[locale]}: {itemName(itemId)}
+                  </button>
+                </li>
+              ))}
+            </ul>
+            {puzzle && puzzle.kind === 'sequence' && (
+              <div
+                className="explore-sequence"
+                role="group"
+                aria-label={pick(puzzle.prompt, locale)}
+              >
+                <p>{pick(puzzle.prompt, locale)}</p>
+                <ul className="explore-sequence__symbols">
+                  {(puzzle.symbols ?? []).map((symbol) => (
+                    <li key={symbol.id}>
+                      <button
+                        type="button"
+                        disabled={sequence.length >= (puzzle.length ?? 0)}
+                        onClick={() => setSequence((old) => [...old, symbol.id])}
+                      >
+                        {pick(symbol.label, locale)}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+                <p
+                  aria-label={pick(T.chosen, locale)}
+                  aria-live="polite"
+                  data-testid="sequence-chosen"
                 >
-                  {VERB_LABEL[verb][locale]}
-                </button>
-              </li>
-            ))}
-            {object.useItems.map((itemId) => (
-              <li key={itemId}>
+                  {sequence
+                    .map((id) =>
+                      pick(puzzle.symbols?.find((x) => x.id === id)?.label ?? { hu: id }, locale),
+                    )
+                    .join(' → ') || '…'}
+                </p>
                 <button
                   type="button"
+                  disabled={sequence.length === 0}
+                  onClick={() => setSequence((old) => old.slice(0, -1))}
+                >
+                  {pick(T.undo, locale)}
+                </button>
+                <button
+                  type="button"
+                  disabled={sequence.length === 0}
+                  onClick={() => setSequence([])}
+                >
+                  {pick(T.reset, locale)}
+                </button>
+                <button
+                  type="button"
+                  disabled={sequence.length !== puzzle.length}
+                  onClick={() => {
+                    act({
+                      type: 'input',
+                      objectId: object.id,
+                      puzzleId: puzzle.id,
+                      value: sequence,
+                    });
+                    setSequence([]);
+                  }}
+                >
+                  {pick(T.submit, locale)}
+                </button>
+                <button type="button" onClick={() => act({ type: 'hint', puzzleId: puzzle.id })}>
+                  {pick(T.hint, locale)}
+                </button>
+              </div>
+            )}
+            {puzzle && puzzle.kind === 'digits' && (
+              <div className="scene-dials" role="group" aria-label={pick(puzzle.prompt, locale)}>
+                <p>{pick(puzzle.prompt, locale)}</p>
+                <div className="scene-dials__row">
+                  {Array.from({ length: digitCount }, (_, i) => (
+                    <div key={i} className="scene-dial">
+                      <button
+                        type="button"
+                        aria-label={`${i + 1}. ${pick(T.digitUp, locale)}`}
+                        onClick={() => setDigit(i, digitValue(i) + 1)}
+                      >
+                        ▲
+                      </button>
+                      <input
+                        aria-label={`${i + 1}. ${pick(T.digit, locale)}`}
+                        inputMode="numeric"
+                        value={String(digitValue(i))}
+                        onChange={(event) => {
+                          const v = Number(event.target.value.replace(/\D/g, '').slice(-1) || '0');
+                          setDigit(i, v);
+                        }}
+                        onFocus={(event) => event.target.select()}
+                      />
+                      <button
+                        type="button"
+                        aria-label={`${i + 1}. ${pick(T.digitDown, locale)}`}
+                        onClick={() => setDigit(i, digitValue(i) - 1)}
+                      >
+                        ▼
+                      </button>
+                    </div>
+                  ))}
+                </div>
+                <button
+                  type="button"
+                  className="scene-dials__try"
                   onClick={() =>
-                    act({ type: 'interact', objectId: object.id, verb: 'use', itemId })
+                    act({
+                      type: 'input',
+                      objectId: object.id,
+                      puzzleId: puzzle.id,
+                      value: Array.from({ length: digitCount }, (_, i) => digitValue(i)).join(''),
+                    })
                   }
                 >
-                  {VERB_LABEL.use[locale]}: {itemName(itemId)}
+                  {pick(T.tryCode, locale)}
                 </button>
-              </li>
-            ))}
-          </ul>
-          {puzzle && puzzle.kind === 'sequence' && (
-            <div className="explore-sequence" role="group" aria-label={pick(puzzle.prompt, locale)}>
-              <p>{pick(puzzle.prompt, locale)}</p>
-              <ul className="explore-sequence__symbols">
-                {(puzzle.symbols ?? []).map((symbol) => (
-                  <li key={symbol.id}>
-                    <button
-                      type="button"
-                      disabled={sequence.length >= (puzzle.length ?? 0)}
-                      onClick={() => setSequence((old) => [...old, symbol.id])}
-                    >
-                      {pick(symbol.label, locale)}
-                    </button>
-                  </li>
-                ))}
-              </ul>
-              <p
-                aria-label={pick(T.chosen, locale)}
-                aria-live="polite"
-                data-testid="sequence-chosen"
-              >
-                {sequence
-                  .map((id) =>
-                    pick(puzzle.symbols?.find((x) => x.id === id)?.label ?? { hu: id }, locale),
-                  )
-                  .join(' → ') || '…'}
-              </p>
-              <button
-                type="button"
-                disabled={sequence.length === 0}
-                onClick={() => setSequence((old) => old.slice(0, -1))}
-              >
-                {pick(T.undo, locale)}
-              </button>
-              <button
-                type="button"
-                disabled={sequence.length === 0}
-                onClick={() => setSequence([])}
-              >
-                {pick(T.reset, locale)}
-              </button>
-              <button
-                type="button"
-                disabled={sequence.length !== puzzle.length}
-                onClick={() => {
-                  act({ type: 'input', objectId: object.id, puzzleId: puzzle.id, value: sequence });
-                  setSequence([]);
+                <button type="button" onClick={() => act({ type: 'hint', puzzleId: puzzle.id })}>
+                  {pick(T.hint, locale)}
+                </button>
+              </div>
+            )}
+            {puzzle && puzzle.kind === 'text' && (
+              <form
+                onSubmit={(event) => {
+                  event.preventDefault();
+                  act({ type: 'input', objectId: object.id, puzzleId: puzzle.id, value: answer });
+                  setAnswer('');
                 }}
               >
-                {pick(T.submit, locale)}
-              </button>
-              <button type="button" onClick={() => act({ type: 'hint', puzzleId: puzzle.id })}>
-                {pick(T.hint, locale)}
-              </button>
-            </div>
-          )}
-          {puzzle && puzzle.kind === 'digits' && (
-            <div className="scene-dials" role="group" aria-label={pick(puzzle.prompt, locale)}>
-              <p>{pick(puzzle.prompt, locale)}</p>
-              <div className="scene-dials__row">
-                {Array.from({ length: digitCount }, (_, i) => (
-                  <div key={i} className="scene-dial">
-                    <button
-                      type="button"
-                      aria-label={`${i + 1}. ${pick(T.digitUp, locale)}`}
-                      onClick={() => setDigit(i, digitValue(i) + 1)}
-                    >
-                      ▲
-                    </button>
-                    <input
-                      aria-label={`${i + 1}. ${pick(T.digit, locale)}`}
-                      inputMode="numeric"
-                      value={String(digitValue(i))}
-                      onChange={(event) => {
-                        const v = Number(event.target.value.replace(/\D/g, '').slice(-1) || '0');
-                        setDigit(i, v);
-                      }}
-                      onFocus={(event) => event.target.select()}
-                    />
-                    <button
-                      type="button"
-                      aria-label={`${i + 1}. ${pick(T.digitDown, locale)}`}
-                      onClick={() => setDigit(i, digitValue(i) - 1)}
-                    >
-                      ▼
-                    </button>
-                  </div>
-                ))}
+                <label>
+                  {pick(puzzle.prompt, locale)}
+                  <input value={answer} onChange={(event) => setAnswer(event.target.value)} />
+                </label>
+                <button type="submit">{pick(T.submit, locale)}</button>
+                <button type="button" onClick={() => act({ type: 'hint', puzzleId: puzzle.id })}>
+                  {pick(T.hint, locale)}
+                </button>
+              </form>
+            )}
+          </section>
+        ) : town && talkTo && town.people.some((x) => x.id === talkTo) ? (
+          <section
+            className="scene-sheet scene-sheet--person"
+            aria-label={pick(town.people.find((x) => x.id === talkTo)!.name, locale)}
+          >
+            <header className="scene-sheet__head">
+              <h3 className="visually-hidden">
+                {pick(town.people.find((x) => x.id === talkTo)!.name, locale)}
+              </h3>
+              <span style={{ flex: 1 }} />
+              {closeButton}
+            </header>
+            <TownPanels
+              view={town}
+              locale={locale}
+              act={act}
+              focus={talkTo}
+              resolveImage={resolveImage}
+              only="person"
+            />
+          </section>
+        ) : sheet ? (
+          <section className="scene-sheet" aria-label={pick(SHEET_TITLE[sheet], locale)}>
+            <header className="scene-sheet__head">
+              <h3>{pick(SHEET_TITLE[sheet], locale)}</h3>
+              {closeButton}
+            </header>
+            {sheet === 'people' && town && (
+              <TownPanels
+                view={town}
+                locale={locale}
+                act={(a) => {
+                  act(a);
+                }}
+                resolveImage={resolveImage}
+                only="people"
+              />
+            )}
+            {sheet === 'wait' && town && (
+              <TownPanels view={town} locale={locale} act={act} only="wait" />
+            )}
+            {sheet === 'journal' && (
+              <>
+                {town && <TownPanels view={town} locale={locale} act={act} only="journal" />}
+                {log.length > 0 ? (
+                  <section aria-label={pick(T.log, locale)} className="explore-log">
+                    {log.slice(0, 12).map((line, i) => (
+                      <p key={`${i}-${line}`}>{line}</p>
+                    ))}
+                  </section>
+                ) : (
+                  !town && <p className="scene-inventory__empty">{pick(T.noLog, locale)}</p>
+                )}
+              </>
+            )}
+            {sheet === 'list' && (
+              <div className="explore-list">
+                <ul>
+                  {view.objects.map((o) => (
+                    <li key={o.id}>
+                      <button type="button" onClick={() => tapObject(o.id)}>
+                        {pick(o.name, locale)}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+                <h4>{pick(T.exits, locale)}</h4>
+                <ul>
+                  {view.exits.map((e) => (
+                    <li key={e.id}>
+                      <button
+                        type="button"
+                        aria-disabled={e.locked}
+                        data-locked={e.locked}
+                        onClick={() => {
+                          setSheet(null);
+                          act({ type: 'move', exitId: e.id });
+                        }}
+                      >
+                        {pick(e.label, locale)}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
               </div>
-              <button
-                type="button"
-                className="scene-dials__try"
-                onClick={() =>
-                  act({
-                    type: 'input',
-                    objectId: object.id,
-                    puzzleId: puzzle.id,
-                    value: Array.from({ length: digitCount }, (_, i) => digitValue(i)).join(''),
-                  })
-                }
-              >
-                {pick(T.tryCode, locale)}
-              </button>
-              <button type="button" onClick={() => act({ type: 'hint', puzzleId: puzzle.id })}>
-                {pick(T.hint, locale)}
-              </button>
-            </div>
+            )}
+            {sheet === 'map' && (
+              <SceneMap
+                def={def}
+                nodes={mapNodes}
+                locale={locale}
+                current={view.location.id}
+                onTravel={(target) => {
+                  setSheet(null);
+                  travel(target);
+                }}
+              />
+            )}
+          </section>
+        ) : null}
+
+        {sceneInventory}
+
+        <nav className="scene-tools" aria-label={pick(T.tools, locale)}>
+          {mapNodes.length > 1 && (
+            <ToolButton
+              icon="map"
+              label={pick(T.map, locale)}
+              onClick={() => toggle('map')}
+              pressed={sheet === 'map'}
+            />
           )}
-          {puzzle && puzzle.kind === 'text' && (
-            <form
-              onSubmit={(event) => {
-                event.preventDefault();
-                act({ type: 'input', objectId: object.id, puzzleId: puzzle.id, value: answer });
-                setAnswer('');
-              }}
-            >
-              <label>
-                {pick(puzzle.prompt, locale)}
-                <input value={answer} onChange={(event) => setAnswer(event.target.value)} />
-              </label>
-              <button type="submit">{pick(T.submit, locale)}</button>
-              <button type="button" onClick={() => act({ type: 'hint', puzzleId: puzzle.id })}>
-                {pick(T.hint, locale)}
-              </button>
-            </form>
+          {town && (
+            <ToolButton
+              icon="people"
+              label={`${pick(T.here, locale)} (${town.people.length})`}
+              onClick={() => toggle('people')}
+              pressed={sheet === 'people'}
+              badge={town.people.some((x) => x.topics.some((t) => t.fresh))}
+            />
           )}
-        </section>
-      )}
-
-      {sceneInventory}
-      {town && (
-        <TownPanels
-          view={town}
-          locale={locale}
-          act={act}
-          focus={talkTo}
-          resolveImage={resolveImage}
-        />
-      )}
-
-      <details className="explore-list-details">
-        <summary>{pick(T.listSummary, locale)}</summary>
-        <section aria-label={pick(T.list, locale)} className="explore-list">
-          <h3>{pick(T.list, locale)}</h3>
-          <ul>
-            {view.objects.map((o) => (
-              <li key={o.id}>
-                <button type="button" onClick={() => tapObject(o.id)}>
-                  {pick(o.name, locale)}
-                </button>
-              </li>
-            ))}
-          </ul>
-          <h3>{pick(T.exits, locale)}</h3>
-          <ul>
-            {view.exits.map((e) => (
-              <li key={e.id}>
-                <button
-                  type="button"
-                  aria-disabled={e.locked}
-                  data-locked={e.locked}
-                  onClick={() => act({ type: 'move', exitId: e.id })}
-                >
-                  {pick(e.label, locale)}
-                </button>
-              </li>
-            ))}
-          </ul>
-        </section>
-      </details>
-
-      {mapNodes.length > 1 && (
-        <section aria-label={pick(T.map, locale)} className="explore-map">
-          <h3>{pick(T.map, locale)}</h3>
-          <div className="explore-minimap" aria-hidden="true" data-testid="minimap">
-            {mapNodes.map((m) => (
-              <span
-                key={m.id}
-                className="explore-minimap__node"
-                data-status={m.status}
-                style={{ left: `${m.x}%`, top: `${m.y}%` }}
-              >
-                <span className="explore-minimap__dot" />
-                <span className="explore-minimap__label">{pick(m.title, locale)}</span>
-              </span>
-            ))}
-          </div>
-          <ul className="visually-hidden">
-            {mapNodes.map((m) => (
-              <li key={m.id} data-status={m.status}>
-                {pick(m.title, locale)}
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-      {logView}
+          {town && (
+            <ToolButton
+              icon="wait"
+              label={pick(T.wait, locale)}
+              onClick={() => toggle('wait')}
+              pressed={sheet === 'wait'}
+            />
+          )}
+          <ToolButton
+            icon="journal"
+            label={pick(T.journal, locale)}
+            onClick={() => toggle('journal')}
+            pressed={sheet === 'journal'}
+          />
+          <ToolButton
+            icon="list"
+            label={pick(T.listShort, locale)}
+            onClick={() => toggle('list')}
+            pressed={sheet === 'list'}
+          />
+        </nav>
+      </div>
     </div>
   );
 }
