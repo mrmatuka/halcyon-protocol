@@ -1,0 +1,77 @@
+{
+  "start": "bevezeto",
+  "deathEndingId": "lezaratlan",
+  "chapters": [
+    {
+      "id": "bevezeto",
+      "engine": "story",
+      "file": "bevezeto.json",
+      "title": {
+        "hu": "Érkezés",
+        "en": "Arrival"
+      }
+    },
+    {
+      "id": "villa",
+      "engine": "exploration",
+      "file": "villa.json",
+      "title": {
+        "hu": "A villa",
+        "en": "The villa"
+      }
+    },
+    {
+      "id": "nyomozas",
+      "engine": "deduction",
+      "file": "nyomozas.json",
+      "title": {
+        "hu": "Nyomozás",
+        "en": "Investigation"
+      }
+    },
+    {
+      "id": "ejszaka",
+      "engine": "story",
+      "file": "ejszaka.json",
+      "title": {
+        "hu": "Éjszakák",
+        "en": "Nights"
+      }
+    },
+    {
+      "id": "epilogus",
+      "engine": "story",
+      "file": "epilogus.json",
+      "title": {
+        "hu": "Epilógus",
+        "en": "Epilogue"
+      }
+    }
+  ],
+  "flags": [
+    {
+      "id": "ho_elolvadt"
+    },
+    {
+      "id": "level_elegett"
+    },
+    {
+      "id": "borbely_elment"
+    },
+    {
+      "id": "borbely_feltartva"
+    },
+    {
+      "id": "fekete_takarit"
+    },
+    {
+      "id": "kovetted_feketet"
+    },
+    {
+      "id": "borond_nyitva"
+    },
+    {
+      "id": "kulcs_engedely"
+    }
+  ]
+}

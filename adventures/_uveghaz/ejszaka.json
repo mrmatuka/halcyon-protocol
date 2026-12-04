@@ -1,0 +1,112 @@
+{
+  "startNodeId": "elso_ejszaka",
+  "deathEndingId": "lezaratlan",
+  "nodes": [
+    {
+      "kind": "scene",
+      "id": "elso_ejszaka",
+      "title": "Az első éjszaka",
+      "text": "Tíz óra. A ház elcsendesedik. Ébren fekszel, és végiggondolod a napot. Éjfél után léptek a folyosón: valaki a vendégszárny felől halkan lemegy a lépcsőn, az üvegház felé. Papír zizeg.",
+      "choices": [
+        {
+          "id": "kovet",
+          "text": "Utánamész, mezítláb",
+          "target": "kovetes",
+          "effects": [
+            {
+              "type": "setFlag",
+              "flag": "fekete_takarit"
+            },
+            {
+              "type": "setFlag",
+              "flag": "kovetted_feketet"
+            }
+          ]
+        },
+        {
+          "id": "marad",
+          "text": "Maradsz: fáradt vagy, és holnap is nap lesz",
+          "target": "reggel2",
+          "effects": [
+            {
+              "type": "setFlag",
+              "flag": "fekete_takarit"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "scene",
+      "id": "kovetes",
+      "title": "Árnyék az üvegházban",
+      "text": "Az üvegház ajtaja résnyire nyitva. A holdfényben Fekete doktor guggol a gyűszűvirág-ágyás mellett, és kézzel egyengeti a földet; a levágott szárakat egy papírzacskóba gyűri. Aztán kimegy a kazánházon át a kertbe. Visszaosonsz, mielőtt észrevenne.",
+      "choices": [
+        {
+          "id": "tovabb",
+          "text": "Visszafekszel, és reggelig nem alszol",
+          "target": "reggel2"
+        }
+      ]
+    },
+    {
+      "kind": "scene",
+      "id": "reggel2",
+      "title": "Január 15., reggel",
+      "text": "Tovább havazik. A hómarók híre sincs. A reggelinél senki nem néz senkire.",
+      "choices": [
+        {
+          "id": "nap2",
+          "text": "Folytatod a nyomozást",
+          "target": "chapter:nyomozas#nap2"
+        }
+      ]
+    },
+    {
+      "kind": "scene",
+      "id": "masodik_ejszaka",
+      "title": "A második éjszaka",
+      "text": "Kilenckor füstszag jön a konyhából. Hanna a kandalló előtt térdel, a tűzbe bámul. Azt mondja, megtette, amit megígért. Késő éjjel Lenke kopog nálad, egy pohár borral. Leül az ágyad szélére, és sokáig hallgat. Aztán azt mondja: „Ha megtudja, ki tette, nekem mondja meg először.” Elmegy, mielőtt felelhetnél.",
+      "choices": [
+        {
+          "id": "harmadik_reggel",
+          "text": "Elalszol",
+          "target": "reggel3"
+        }
+      ]
+    },
+    {
+      "kind": "scene",
+      "id": "reggel3",
+      "title": "Január 16., reggel",
+      "text": "Megállt a hó. Délben a hómarók zaja hallatszik a völgyből: holnap hajnalban itt lesznek a csendőrök. Ma kell döntened.",
+      "choices": [
+        {
+          "id": "nap3",
+          "text": "Az utolsó nap",
+          "target": "chapter:nyomozas#nap3"
+        }
+      ]
+    },
+    {
+      "kind": "scene",
+      "id": "utolso_ejszaka",
+      "title": "Az utolsó éjszaka",
+      "text": "Tíz óra. Nincs több kérdés. Hajnalban megérkeznek a csendőrök, és az őrmester tőled kérdezi majd meg, mi történt. Kiteríted a jegyzeteidet a könyvtár asztalán.",
+      "choices": [
+        {
+          "id": "tabla",
+          "text": "Az ügytáblához",
+          "target": "chapter:nyomozas#vademeles"
+        }
+      ]
+    },
+    {
+      "kind": "ending",
+      "id": "lezaratlan",
+      "title": "Lezáratlan akta",
+      "text": "Az ügy lezáratlan maradt. A hó elolvadt, a csendőrök megérkeztek, és senki nem kérdezte meg tőled, mit láttál.",
+      "endingType": "death"
+    }
+  ]
+}

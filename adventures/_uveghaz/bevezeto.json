@@ -1,0 +1,65 @@
+{
+  "startNodeId": "erkezes",
+  "deathEndingId": "lezaratlan",
+  "nodes": [
+    {
+      "kind": "scene",
+      "id": "erkezes",
+      "title": "A fogaskerekű utolsó járata",
+      "text": "Január 13., este hét. A Svábhegyre kapaszkodó fogaskerekű az utolsó járat, amely aznap fölér: mögötted a sínek eltűnnek a hóban. A Pannonia Biztosító küldött ide, hogy felmérd Vértessy Ilona orchideagyűjteményét – a ritka Dendrobium vertessyanum biztosítását a gyűjtőnő maga kérte megemelni, ahogy az életbiztosítását is. A villa ablakai sárgán világítanak a viharban.",
+      "choices": [
+        {
+          "id": "be",
+          "text": "Becsengetsz",
+          "target": "vacsora"
+        }
+      ]
+    },
+    {
+      "kind": "scene",
+      "id": "vacsora",
+      "title": "Vacsora hat vendéggel",
+      "text": "Az asztalfőn Vértessy Gáspár, a bankár: udvarias, fáradt, sokszor néz az órájára. Mellette Ilona – vékony, éles szemű asszony, aki a vacsora alatt kétszer is a szívére teszi a kezét. Dr. Fekete Ármin, a család régi orvosa, figyelmeztetően bólint: „A cseppjeit ne felejtse, Ilona.” Lenke, a „unokahúg”, festékfoltos ujjakkal piszkálja a levest, és nem szól senkihez. Borbély Elek, a gyűjtő, egész este az üvegházról kérdez. Hanna, a fiatal szobalány hordja fel a tálakat; Marosi, a kertész, egyszer bejön szólni, hogy a kazán rendben van, és bort szagol a levegő, amikor elmegy.",
+      "choices": [
+        {
+          "id": "figyel",
+          "text": "Figyeled, ki kire néz",
+          "target": "feszultseg"
+        }
+      ]
+    },
+    {
+      "kind": "scene",
+      "id": "feszultseg",
+      "title": "Apró repedések",
+      "text": "Desszertnél Ilona letesz egy borítékot Hanna tálcájára, és halkan mond neki valamit. Fekete doktor elsápad, aztán nevet egy kicsit túl hangosan. Gáspár éjfélre pezsgőt ígér – „új év, új kezdet, ha megkésve is”. Borbély megkérdezi, megnézheti-e reggel a Dendrobiumot; Ilona azt feleli, a virág nem eladó, „sem pénzért, sem barátságért”. Lenke feláll, és szó nélkül kimegy. Fél tizenegykor mindenki visszavonul. A vihar egész éjjel üti az ablakot.",
+      "choices": [
+        {
+          "id": "alszik",
+          "text": "Lefekszel",
+          "target": "reggel"
+        }
+      ]
+    },
+    {
+      "kind": "scene",
+      "id": "reggel",
+      "title": "Január 14., reggel nyolc",
+      "text": "Sikoltás. Hanna áll a folyosón, kezében egy tálca, a csésze a padlón. Az üvegházban Ilona fekszik a gyűjtemény közepén, hálóköntösben, mozdulatlanul. Az üveg belül zúzmarás; a kazán halott. Az ajtó belülről zárva, a kulcs a zárban, ráfagyva – Marosinak kell lefeszítenie. A Dendrobium helyén üres cserép. Gáspár a falnak dől. Fekete doktor letérdel, és kijelenti: szívroham, és a hideg. A telefonvonal halott, az utat elzárta a hó. Három nap, mondja Marosi, mire a hómarók feljutnak. Addig te vagy itt az egyetlen, aki nem tartozik a házhoz.",
+      "choices": [
+        {
+          "id": "nekilat",
+          "text": "Nekilátsz: az üvegházzal kezded",
+          "target": "chapter:villa#uveghaz"
+        }
+      ]
+    },
+    {
+      "kind": "ending",
+      "id": "lezaratlan",
+      "title": "Lezáratlan akta",
+      "text": "Az ügy lezáratlan maradt. A hó elolvadt, a csendőrök megérkeztek, és senki nem kérdezte meg tőled, mit láttál.",
+      "endingType": "death"
+    }
+  ]
+}

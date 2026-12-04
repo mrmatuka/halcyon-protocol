@@ -1,0 +1,2578 @@
+{
+  "title": {
+    "hu": "Az üvegház",
+    "en": "The Glasshouse"
+  },
+  "intro": {
+    "hu": "Három nap, hat ember, egy halott."
+  },
+  "days": [
+    {
+      "id": "nap1",
+      "title": {
+        "hu": "Január 14., csütörtök",
+        "en": "Thursday, 14 January"
+      },
+      "start": 480
+    },
+    {
+      "id": "nap2",
+      "title": {
+        "hu": "Január 15., péntek",
+        "en": "Friday, 15 January"
+      },
+      "start": 1920
+    },
+    {
+      "id": "nap3",
+      "title": {
+        "hu": "Január 16., szombat",
+        "en": "Saturday, 16 January"
+      },
+      "start": 3360
+    },
+    {
+      "id": "vademeles",
+      "title": {
+        "hu": "Január 17., hajnal",
+        "en": "Sunday, 17 January, dawn"
+      },
+      "start": 4680
+    }
+  ],
+  "costs": {
+    "ask": 35,
+    "confront": 25,
+    "wrongConfront": 40,
+    "synthesize": 25,
+    "wrongSynthesis": 25,
+    "hint": 60,
+    "sulk": 240
+  },
+  "fairness": "strict",
+  "persons": [
+    {
+      "id": "gaspar",
+      "name": {
+        "hu": "Vértessy Gáspár"
+      },
+      "role": {
+        "hu": "A férj, bankár"
+      },
+      "topics": [
+        {
+          "id": "ejszaka",
+          "label": {
+            "hu": "Hol volt éjjel?"
+          },
+          "statements": [
+            {
+              "id": "g_aludt",
+              "text": {
+                "hu": "Fél tizenegykor lefeküdtem, és reggelig aludtam. Altatót vettem be – a bank miatt napok óta nem alszom."
+              },
+              "lie": true
+            },
+            {
+              "id": "g_beismer_kazan",
+              "text": {
+                "hu": "…Jó. Egykor felébredtem. Átmentem hozzá. Hideg volt már. Azt hittem, a szíve – Ármin mindig mondta, hogy egyszer így lesz. Levittem az üvegházba. Leállítottam a kazánt. Bezártam az ajtót, a kulcsot csipesszel fordítottam el kívülről. Nem öltem meg. Csak… kellett még néhány óra."
+              },
+              "visible": {
+                "type": "any",
+                "conditions": [
+                  {
+                    "type": "contradictionFound",
+                    "contradiction": "c_gaspar_naplo"
+                  },
+                  {
+                    "type": "contradictionFound",
+                    "contradiction": "c_gaspar_papucs"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "ilona",
+          "label": {
+            "hu": "Ilona egészsége"
+          },
+          "statements": [
+            {
+              "id": "g_sziv",
+              "text": {
+                "hu": "Évek óta szívbeteg. Ármin kezelte, cseppeket kapott. Tegnap este is fájt a szíve, láttad."
+              }
+            }
+          ]
+        },
+        {
+          "id": "bank",
+          "label": {
+            "hu": "A bank és a pénz"
+          },
+          "statements": [
+            {
+              "id": "g_bank_rendben",
+              "text": {
+                "hu": "A bankkal minden rendben. Átmeneti nehézség, semmi több."
+              },
+              "lie": true
+            },
+            {
+              "id": "g_bank_beismer",
+              "text": {
+                "hu": "Csőd szélén állunk. Január huszadikáig fedezet kell. Ilona tudta. Ő maga javasolta a kötvényt – azt mondta, ha vele történne valami, legalább engem ne vigyen el az adósság."
+              },
+              "visible": {
+                "type": "contradictionFound",
+                "contradiction": "c_gaspar_csod"
+              }
+            }
+          ]
+        },
+        {
+          "id": "kotveny",
+          "label": {
+            "hu": "Az új életbiztosítás"
+          },
+          "statements": [
+            {
+              "id": "g_kotveny_nem",
+              "text": {
+                "hu": "Biztosítás? Azt Ilona intézte. Nem tudom, mikor lép hatályba."
+              },
+              "lie": true
+            },
+            {
+              "id": "g_kotveny_ok",
+              "text": {
+                "hu": "Éjféltől élt. Ha éjfél előtt halt meg, a régi, fele akkora összeg jár, és az nem menti meg a házat. Ezért kellett a hideg. Hogy senki ne tudja megmondani, mikor."
+              },
+              "visible": {
+                "type": "contradictionFound",
+                "contradiction": "c_gaspar_kotveny"
+              }
+            }
+          ],
+          "visible": {
+            "type": "any",
+            "conditions": [
+              {
+                "type": "hasClue",
+                "clueId": "e_kotveny"
+              },
+              {
+                "type": "hasClue",
+                "clueId": "e_akta"
+              }
+            ]
+          }
+        },
+        {
+          "id": "borbely",
+          "label": {
+            "hu": "Borbély Elek"
+          },
+          "statements": [
+            {
+              "id": "g_borbely",
+              "text": {
+                "hu": "Borbély évek óta akarja a Dendrobiumot. Tegnap negyvenezer pengőt ajánlott. Ilona kinevette."
+              }
+            }
+          ]
+        }
+      ],
+      "portrait": "images/arc_gaspar.jpg",
+      "present": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "clockBefore",
+            "time": 4200
+          },
+          {
+            "type": "not",
+            "condition": {
+              "type": "any",
+              "conditions": [
+                {
+                  "type": "clockBefore",
+                  "time": 900
+                },
+                {
+                  "type": "all",
+                  "conditions": [
+                    {
+                      "type": "not",
+                      "condition": {
+                        "type": "clockBefore",
+                        "time": 2280
+                      }
+                    },
+                    {
+                      "type": "clockBefore",
+                      "time": 2460
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "absentText": {
+        "hu": "Gáspár a szobájában fekszik – Fekete doktor nyugtatót adott neki. Első nap délután háromtól, második nap öt után beszélhetsz vele; második nap kettőtől ötig alszik."
+      },
+      "trust": 2
+    },
+    {
+      "id": "fekete",
+      "name": {
+        "hu": "dr. Fekete Ármin"
+      },
+      "role": {
+        "hu": "Háziorvos, régi barát"
+      },
+      "topics": [
+        {
+          "id": "halal",
+          "label": {
+            "hu": "A halál oka"
+          },
+          "statements": [
+            {
+              "id": "f_szivroham",
+              "text": {
+                "hu": "Szívroham, kétségtelenül. Ilona szíve gyenge volt, és a hideg megadta a kegyelemdöfést. Megírom a halotti bizonyítványt, amint lejutunk."
+              }
+            }
+          ]
+        },
+        {
+          "id": "este",
+          "label": {
+            "hu": "Hol volt este?"
+          },
+          "statements": [
+            {
+              "id": "f_aludt",
+              "text": {
+                "hu": "Tíz órakor már a szobámban voltam, és aludtam. A vihartól ugyan nehezen."
+              },
+              "lie": true
+            },
+            {
+              "id": "f_ido_beismer",
+              "text": {
+                "hu": "Rendben, igen, benéztem hozzá háromnegyed tizenegykor. Panaszkodott a szívére. Megnéztem a pulzusát, és megmondtam, hogy vegye be a cseppjeit. Ennyi. Nem akartam, hogy rossz fényt vessen rám."
+              },
+              "visible": {
+                "type": "contradictionFound",
+                "contradiction": "c_fekete_ido"
+              }
+            }
+          ]
+        },
+        {
+          "id": "cseppek",
+          "label": {
+            "hu": "Ilona szívcseppjei"
+          },
+          "statements": [
+            {
+              "id": "f_cseppek",
+              "text": {
+                "hu": "Digitalis-készítmény, patikai. Tizenöt csepp esténként. Decemberben írtam fel új üveget."
+              }
+            },
+            {
+              "id": "f_cseppek_rossz",
+              "text": {
+                "hu": "…A novemberi üveg? Talán ő töltötte újra. Ilona értett a növényekhez, mindig kísérletezett. Talán ő maga keverte túl erősre."
+              },
+              "visible": {
+                "type": "contradictionFound",
+                "contradiction": "c_fekete_uveg"
+              }
+            }
+          ]
+        },
+        {
+          "id": "kez",
+          "label": {
+            "hu": "A bekötött ujja"
+          },
+          "statements": [
+            {
+              "id": "f_kez",
+              "text": {
+                "hu": "Ez? Megvágtam magam borotválkozás közben. Semmiség."
+              },
+              "lie": true
+            },
+            {
+              "id": "f_kez_beismer",
+              "text": {
+                "hu": "…Az üvegházban vágtam meg. Az ollóval. Gyűszűvirágot szedtem – Ilonának, a gyógyszeréhez. Ő kérte."
+              },
+              "visible": {
+                "type": "contradictionFound",
+                "contradiction": "c_fekete_kez"
+              }
+            }
+          ],
+          "visible": {
+            "type": "heard",
+            "statement": "f_szivroham"
+          }
+        },
+        {
+          "id": "kornel",
+          "label": {
+            "hu": "Halmi Kornél"
+          },
+          "statements": [
+            {
+              "id": "f_kornel",
+              "text": {
+                "hu": "Kornél? Ilona első férje. Régen volt. Szívbénulás, ha jól emlékszem. Szomorú történet, nem szívesen beszélek róla."
+              },
+              "lie": true
+            },
+            {
+              "id": "f_kornel_beismer",
+              "text": {
+                "hu": "Tizennyolc éve hibáztam. Túl sok morfint adtam Kornélnak, és megijedtem. Szívbénulást írtam. Ilona sosem tudta – egészen a múlt hétig. Levelet írt: vagy feljelentem magam, vagy ő teszi meg. Harminc év praxis. A nevem. Én… én csak a cseppjeit erősítettem meg. Tudtam, mit csinálok."
+              },
+              "visible": {
+                "type": "any",
+                "conditions": [
+                  {
+                    "type": "contradictionFound",
+                    "contradiction": "c_fekete_level"
+                  },
+                  {
+                    "type": "contradictionFound",
+                    "contradiction": "c_fekete_festmeny"
+                  },
+                  {
+                    "type": "contradictionFound",
+                    "contradiction": "c_fekete_boncolas"
+                  }
+                ]
+              }
+            }
+          ],
+          "visible": {
+            "type": "any",
+            "conditions": [
+              {
+                "type": "hasClue",
+                "clueId": "e_kornel"
+              },
+              {
+                "type": "hasClue",
+                "clueId": "e_boncolas"
+              },
+              {
+                "type": "hasClue",
+                "clueId": "e_festmeny"
+              },
+              {
+                "type": "hasClue",
+                "clueId": "e_level"
+              },
+              {
+                "type": "hasClue",
+                "clueId": "e_hamu"
+              }
+            ]
+          }
+        }
+      ],
+      "portrait": "images/arc_fekete.jpg",
+      "present": {
+        "type": "clockBefore",
+        "time": 4200
+      },
+      "absentText": {
+        "hu": "Most nem tud veled beszélni."
+      },
+      "trust": 3
+    },
+    {
+      "id": "lenke",
+      "name": {
+        "hu": "Vértessy Lenke"
+      },
+      "role": {
+        "hu": "A „unokahúg”, festő"
+      },
+      "topics": [
+        {
+          "id": "este",
+          "label": {
+            "hu": "Hol volt este?"
+          },
+          "statements": [
+            {
+              "id": "l_muterem",
+              "text": {
+                "hu": "A műteremben festettem. Hannával. Kávéztunk, beszélgettünk éjfélig. Kérdezze meg őt."
+              }
+            }
+          ]
+        },
+        {
+          "id": "ilona",
+          "label": {
+            "hu": "Milyen volt Ilonával?"
+          },
+          "statements": [
+            {
+              "id": "l_ilona",
+              "text": {
+                "hu": "Nagynéném volt. Szigorú. Nem szeretett – vagy nem tudta megmutatni. Mindegy már."
+              },
+              "lie": true
+            },
+            {
+              "id": "l_anya",
+              "text": {
+                "hu": "Az anyám volt. Tizenkilenc éves koromban tudtam meg, egy véletlen levélből. Ő sosem mondta ki. Kornél halála után adott örökbe, mert nem bírt volna egy gyereket. Most már sosem fogja kimondani."
+              },
+              "visible": {
+                "type": "contradictionFound",
+                "contradiction": "c_lenke_orokbe"
+              }
+            }
+          ]
+        },
+        {
+          "id": "festmeny",
+          "label": {
+            "hu": "A portré"
+          },
+          "statements": [
+            {
+              "id": "l_festmeny",
+              "text": {
+                "hu": "Ilona ült nekem, az utolsó héten minden délután. Furcsa volt, ideges, sokat írt valamit. A vászon hátára is firkált, de nem néztem meg – az ő dolga."
+              }
+            }
+          ]
+        },
+        {
+          "id": "fekete",
+          "label": {
+            "hu": "dr. Fekete"
+          },
+          "statements": [
+            {
+              "id": "l_fekete",
+              "text": {
+                "hu": "Ármin bácsi? Gyerekkorom óta ismerem. Az utolsó héten Ilona kerülte. Egyszer hallottam, hogy azt mondja neki: „Tudom, mit tettél.”"
+              }
+            }
+          ],
+          "visible": {
+            "type": "heard",
+            "statement": "l_festmeny"
+          }
+        }
+      ],
+      "portrait": "images/arc_lenke.jpg",
+      "present": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "clockBefore",
+            "time": 4200
+          },
+          {
+            "type": "not",
+            "condition": {
+              "type": "clockBefore",
+              "time": 960
+            }
+          }
+        ]
+      },
+      "absentText": {
+        "hu": "Lenke bezárkózott a szobájába. Az első nap délután négy előtt senkit nem enged be."
+      },
+      "trust": 2
+    },
+    {
+      "id": "marosi",
+      "name": {
+        "hu": "Marosi János"
+      },
+      "role": {
+        "hu": "Kertész"
+      },
+      "topics": [
+        {
+          "id": "kazan",
+          "label": {
+            "hu": "A kazán"
+          },
+          "statements": [
+            {
+              "id": "m_kazan",
+              "text": {
+                "hu": "Este tízkor feltöltöttem, ahogy mindig. Szénnel, rendesen, reggelig elég. Beírtam a naplóba."
+              },
+              "effects": [
+                {
+                  "type": "addClue",
+                  "clueId": "e_marosi_vallomas"
+                }
+              ]
+            },
+            {
+              "id": "m_szelep",
+              "text": {
+                "hu": "A szelep? Az nem romlik el, kérem. Azt elzárni kell, kézzel, erővel."
+              },
+              "visible": {
+                "type": "hasClue",
+                "clueId": "e_szelep"
+              }
+            }
+          ]
+        },
+        {
+          "id": "ejszaka",
+          "label": {
+            "hu": "Mit csinált éjjel?"
+          },
+          "statements": [
+            {
+              "id": "m_aludt",
+              "text": {
+                "hu": "Aludtam a kertészlakban. Nem hallottam semmit."
+              },
+              "lie": true
+            },
+            {
+              "id": "m_bevallja",
+              "text": {
+                "hu": "…Ittam. Egy kicsit. Egy óra körül kimentem a budira, és láttam: a gazda húzott valamit a hóban, a kazánház felé. Egy hosszú, világos valamit. Azt hittem, részeg vagyok. Reggel tudtam meg, mi volt."
+              },
+              "visible": {
+                "type": "contradictionFound",
+                "contradiction": "c_marosi_ital"
+              }
+            }
+          ]
+        },
+        {
+          "id": "hatso_ajto",
+          "label": {
+            "hu": "A hátsó ajtó"
+          },
+          "statements": [
+            {
+              "id": "m_ajto",
+              "text": {
+                "hu": "Minden este bereteszelem. Tegnap is. Ha nyitva volt, valaki kinyitotta belülről."
+              }
+            }
+          ],
+          "visible": {
+            "type": "hasClue",
+            "clueId": "e_hatso_ajto"
+          }
+        },
+        {
+          "id": "gyuszu",
+          "label": {
+            "hu": "A gyűszűvirágok"
+          },
+          "statements": [
+            {
+              "id": "m_gyuszu",
+              "text": {
+                "hu": "Az asszony gyógynövénynek tartotta. A doktor úr mindig mondta, hogy veszélyes. Tegnap délután a doktor úr maga kért tőlem ollót az üvegházhoz."
+              },
+              "visible": {
+                "type": "any",
+                "conditions": [
+                  {
+                    "type": "hasClue",
+                    "clueId": "e_gyuszu_vagas"
+                  },
+                  {
+                    "type": "hasClue",
+                    "clueId": "e_herbarium"
+                  },
+                  {
+                    "type": "flag",
+                    "flag": "fekete_takarit"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "portrait": "images/arc_marosi.jpg",
+      "present": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "clockBefore",
+            "time": 4200
+          },
+          {
+            "type": "not",
+            "condition": {
+              "type": "any",
+              "conditions": [
+                {
+                  "type": "all",
+                  "conditions": [
+                    {
+                      "type": "not",
+                      "condition": {
+                        "type": "clockBefore",
+                        "time": 1080
+                      }
+                    },
+                    {
+                      "type": "clockBefore",
+                      "time": 1920
+                    }
+                  ]
+                },
+                {
+                  "type": "all",
+                  "conditions": [
+                    {
+                      "type": "not",
+                      "condition": {
+                        "type": "clockBefore",
+                        "time": 2520
+                      }
+                    },
+                    {
+                      "type": "clockBefore",
+                      "time": 3360
+                    }
+                  ]
+                },
+                {
+                  "type": "not",
+                  "condition": {
+                    "type": "clockBefore",
+                    "time": 3960
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "absentText": {
+        "hu": "Marosi este hat után a kertészlakban iszik. Reggel nyolckor beszélhetsz vele."
+      },
+      "trust": 3
+    },
+    {
+      "id": "hanna",
+      "name": {
+        "hu": "Pap Hanna"
+      },
+      "role": {
+        "hu": "Szobalány"
+      },
+      "topics": [
+        {
+          "id": "tea",
+          "label": {
+            "hu": "Az esti tea"
+          },
+          "statements": [
+            {
+              "id": "h_tea",
+              "text": {
+                "hu": "Fél tizenegykor vittem fel az asszonyom teáját és a cseppjeit. Akkor még élt. Azt mondta, keserű a cseppje, és fintorgott."
+              },
+              "effects": [
+                {
+                  "type": "addClue",
+                  "clueId": "e_hanna_tea"
+                }
+              ]
+            },
+            {
+              "id": "h_fekete_latta",
+              "text": {
+                "hu": "Háromnegyed tizenegykor, amikor lejöttem a műteremből egy csészéért, láttam a doktor urat kijönni az asszonyom szobájából. Az ajtót nagyon halkan húzta be."
+              },
+              "visible": {
+                "type": "any",
+                "conditions": [
+                  {
+                    "type": "heard",
+                    "statement": "h_alibi"
+                  },
+                  {
+                    "type": "hero",
+                    "heroId": "bence"
+                  }
+                ]
+              },
+              "effects": [
+                {
+                  "type": "addClue",
+                  "clueId": "e_hanna_fekete"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "lenke",
+          "label": {
+            "hu": "Lenke kisasszony"
+          },
+          "statements": [
+            {
+              "id": "h_alibi",
+              "text": {
+                "hu": "Tíztől éjfélig a műteremben voltam vele. Kávéztunk. Szegény kisasszony sírt – az asszonyomról beszélt. Egyszer lejöttem egy tiszta csészéért, de csak egy percre."
+              },
+              "effects": [
+                {
+                  "type": "addClue",
+                  "clueId": "e_hanna_alibi"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "level",
+          "label": {
+            "hu": "A boríték a tálcán"
+          },
+          "statements": [
+            {
+              "id": "h_level_nem",
+              "text": {
+                "hu": "Boríték? Nem emlékszem semmilyen borítékra, kérem."
+              },
+              "lie": true
+            },
+            {
+              "id": "h_level",
+              "text": {
+                "hu": "…Az asszonyom adta. Azt mondta, ha vele bármi történik, égessem el, ne kerüljön senki kezébe. Itt van nálam. Nem olvastam el. Ha akarja, odaadom – de ma este meg kell tennem, amit ígértem."
+              },
+              "visible": {
+                "type": "all",
+                "conditions": [
+                  {
+                    "type": "any",
+                    "conditions": [
+                      {
+                        "type": "contradictionFound",
+                        "contradiction": "c_hanna_level"
+                      },
+                      {
+                        "type": "contradictionFound",
+                        "contradiction": "c_hanna_level2"
+                      },
+                      {
+                        "type": "hero",
+                        "heroId": "bence"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "not",
+                    "condition": {
+                      "type": "flag",
+                      "flag": "level_elegett"
+                    }
+                  }
+                ]
+              },
+              "effects": [
+                {
+                  "type": "addClue",
+                  "clueId": "e_level"
+                }
+              ]
+            },
+            {
+              "id": "h_level_elegett",
+              "text": {
+                "hu": "…Volt egy levél. Az asszonyom adta, hogy ha bármi történik vele, égessem el. Tegnap este elégettem, ahogy ígértem. A hamu még a kandallóban van. Bocsásson meg."
+              },
+              "visible": {
+                "type": "all",
+                "conditions": [
+                  {
+                    "type": "any",
+                    "conditions": [
+                      {
+                        "type": "contradictionFound",
+                        "contradiction": "c_hanna_level"
+                      },
+                      {
+                        "type": "contradictionFound",
+                        "contradiction": "c_hanna_level2"
+                      },
+                      {
+                        "type": "hero",
+                        "heroId": "bence"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "flag",
+                    "flag": "level_elegett"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "h_kulcsok",
+              "text": {
+                "hu": "Ha kell, a pótkulcsokat is viheti a konyhából. Mindent, csak derüljön ki, mi történt."
+              },
+              "visible": {
+                "type": "any",
+                "conditions": [
+                  {
+                    "type": "contradictionFound",
+                    "contradiction": "c_hanna_level"
+                  },
+                  {
+                    "type": "contradictionFound",
+                    "contradiction": "c_hanna_level2"
+                  },
+                  {
+                    "type": "hero",
+                    "heroId": "bence"
+                  }
+                ]
+              },
+              "effects": [
+                {
+                  "type": "setFlag",
+                  "flag": "kulcs_engedely"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hajnal",
+          "label": {
+            "hu": "Látott valakit hajnalban?"
+          },
+          "statements": [
+            {
+              "id": "h_hajnal",
+              "text": {
+                "hu": "Ötkor keltem tüzet rakni. A vendégszárny felől valaki ment a kazánház felé, kabátban, hóna alatt egy dobozzal. Borbély úr kabátja volt, a prémes gallérú."
+              },
+              "effects": [
+                {
+                  "type": "addClue",
+                  "clueId": "e_hanna_borbely"
+                }
+              ]
+            }
+          ],
+          "visible": {
+            "type": "any",
+            "conditions": [
+              {
+                "type": "heard",
+                "statement": "h_tea"
+              },
+              {
+                "type": "heard",
+                "statement": "h_alibi"
+              }
+            ]
+          }
+        }
+      ],
+      "portrait": "images/arc_hanna.jpg",
+      "present": {
+        "type": "clockBefore",
+        "time": 4200
+      },
+      "absentText": {
+        "hu": "Most nem tud veled beszélni."
+      },
+      "trust": 4
+    },
+    {
+      "id": "borbely",
+      "name": {
+        "hu": "Borbély Elek"
+      },
+      "role": {
+        "hu": "Gyűjtő, vendég"
+      },
+      "topics": [
+        {
+          "id": "orchidea",
+          "label": {
+            "hu": "Az orchidea"
+          },
+          "statements": [
+            {
+              "id": "b_orchidea",
+              "text": {
+                "hu": "Tragédia. A világ legritkább Dendrobiuma, és most elfagyott vagy ellopták. Én tegnap ajánlatot tettem rá, ez igaz, de Ilona nemet mondott. Elfogadtam."
+              }
+            },
+            {
+              "id": "b_ejjel",
+              "text": {
+                "hu": "Éjjel? Ki sem mozdultam a szobámból. Reggelig aludtam."
+              },
+              "lie": true
+            },
+            {
+              "id": "b_beismer",
+              "text": {
+                "hu": "Rendben. Hajnalban lementem. A kazánház ajtaja nyitva volt, az üvegház hideg, és Ilona… ott feküdt. Halott volt, nem én öltem meg. A virág megfagyott volna. Elvittem. Megmentettem. A bőröndben van, nézze meg, ha akarja."
+              },
+              "visible": {
+                "type": "any",
+                "conditions": [
+                  {
+                    "type": "contradictionFound",
+                    "contradiction": "c_borbely_cipo"
+                  },
+                  {
+                    "type": "contradictionFound",
+                    "contradiction": "c_borbely_hanna"
+                  }
+                ]
+              },
+              "effects": [
+                {
+                  "type": "setFlag",
+                  "flag": "borbely_feltartva"
+                },
+                {
+                  "type": "setFlag",
+                  "flag": "borond_nyitva"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ilona",
+          "label": {
+            "hu": "Ilona és Ön"
+          },
+          "statements": [
+            {
+              "id": "b_ilona",
+              "text": {
+                "hu": "Riválisok voltunk, de tiszteltük egymást. Ő mindig nyert. Ha valaki ártott neki, az nem én voltam – nekem élve kellett, hogy eladja."
+              }
+            }
+          ]
+        },
+        {
+          "id": "fekete",
+          "label": {
+            "hu": "Fekete doktor"
+          },
+          "statements": [
+            {
+              "id": "b_fekete",
+              "text": {
+                "hu": "A doktor? Hajnalban, amikor lementem, a gyűszűvirágok közt egy olló feküdt a földön. Akkor nem gondoltam semmire."
+              },
+              "visible": {
+                "type": "heard",
+                "statement": "b_beismer"
+              },
+              "effects": [
+                {
+                  "type": "addClue",
+                  "clueId": "e_borbely_ollo"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "portrait": "images/arc_borbely.jpg",
+      "present": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "clockBefore",
+            "time": 4200
+          },
+          {
+            "type": "any",
+            "conditions": [
+              {
+                "type": "flag",
+                "flag": "borbely_feltartva"
+              },
+              {
+                "type": "not",
+                "condition": {
+                  "type": "flag",
+                  "flag": "borbely_elment"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "absentText": {
+        "hu": "Borbély elindult gyalog a hóban a falu felé, a bőröndjével. Elment."
+      },
+      "trust": 3
+    }
+  ],
+  "evidence": [
+    {
+      "id": "e_akta",
+      "title": {
+        "hu": "A Pannonia aktája"
+      },
+      "text": {
+        "hu": "A te aktád: Vértessy Ilona életbiztosítását és az orchidea biztosítását január 14-től emelték. Kérelmező: Ilona."
+      },
+      "category": "document"
+    },
+    {
+      "id": "e_kontos_por",
+      "title": {
+        "hu": "Virágpor a köntösön"
+      },
+      "text": {
+        "hu": "Sárga mimózapor a halott köntösén. Az üvegházban nincs mimóza."
+      },
+      "category": "observation"
+    },
+    {
+      "id": "e_huzasnyom",
+      "title": {
+        "hu": "Gyűrött köntös"
+      },
+      "text": {
+        "hu": "A köntös felfelé gyűrődött: a vállánál fogva húzták."
+      },
+      "category": "observation"
+    },
+    {
+      "id": "e_hullafolt",
+      "title": {
+        "hu": "Hullafoltok"
+      },
+      "text": {
+        "hu": "A hullafoltok a hátán, a test oldalt fekszik: órákig máshol feküdt."
+      },
+      "category": "observation"
+    },
+    {
+      "id": "e_zar_karcolas",
+      "title": {
+        "hu": "Karcolások a záron"
+      },
+      "text": {
+        "hu": "A kulcsot kívülről, csipesszel is el lehetett fordítani."
+      },
+      "category": "object"
+    },
+    {
+      "id": "e_ures_polc",
+      "title": {
+        "hu": "Tőzegcsík az üres polcnál"
+      },
+      "text": {
+        "hu": "A virágot a kazánház felé vitték ki."
+      },
+      "category": "observation"
+    },
+    {
+      "id": "e_gyuszu_vagas",
+      "title": {
+        "hu": "Vágott gyűszűvirág"
+      },
+      "text": {
+        "hu": "Ollóval vágott, friss digitalis-levelek hiányoznak."
+      },
+      "category": "observation"
+    },
+    {
+      "id": "e_homero",
+      "title": {
+        "hu": "Mínusz négy fok"
+      },
+      "text": {
+        "hu": "Az üvegház éjjel fagypont alá hűlt: a halál ideje a testből nem állapítható meg."
+      },
+      "category": "object"
+    },
+    {
+      "id": "e_szelep",
+      "title": {
+        "hu": "Elzárt szelep"
+      },
+      "text": {
+        "hu": "A kazánt kézzel állították le; szén volt bőven."
+      },
+      "category": "object"
+    },
+    {
+      "id": "e_kazannaplo",
+      "title": {
+        "hu": "Kazánnapló"
+      },
+      "text": {
+        "hu": "„este 10 – feltöltve” (Marosi). „1:10 – leállítva, szelephiba” (szálkás, dőlt írás)."
+      },
+      "category": "document"
+    },
+    {
+      "id": "e_hatso_ajto",
+      "title": {
+        "hu": "Nyitott hátsó ajtó"
+      },
+      "text": {
+        "hu": "A kazánház kerti ajtaja nem volt bereteszelve; tőzeg a küszöbön."
+      },
+      "category": "observation"
+    },
+    {
+      "id": "e_vonszolas_nyom",
+      "title": {
+        "hu": "Vonszolás nyoma a hóban"
+      },
+      "text": {
+        "hu": "Két csík a ház hátsó lépcsőjétől a kazánházig, mellette lapos papucsnyomok."
+      },
+      "category": "observation"
+    },
+    {
+      "id": "e_cipo_nyom",
+      "title": {
+        "hu": "Hajnali cipőnyomok"
+      },
+      "text": {
+        "hu": "Cipőnyomok a kazánháztól a vendégszárny ablaka alá."
+      },
+      "category": "observation"
+    },
+    {
+      "id": "e_zacsko",
+      "title": {
+        "hu": "Zöld foltos zacskó"
+      },
+      "text": {
+        "hu": "Papírzacskó gyűszűvirág-levéllel; pecsét: „Dr. F. Á. – rendelő”."
+      },
+      "category": "object"
+    },
+    {
+      "id": "e_mimoza",
+      "title": {
+        "hu": "Mimóza a hálószobában"
+      },
+      "text": {
+        "hu": "A házban csak a hálószobában van mimóza; a szirmok a szőnyegen."
+      },
+      "category": "observation"
+    },
+    {
+      "id": "e_cseppek",
+      "title": {
+        "hu": "A szívcseppes üveg"
+      },
+      "text": {
+        "hu": "Fekete novemberi címkéje; zöldes, keserű, földszagú folyadék."
+      },
+      "category": "object"
+    },
+    {
+      "id": "e_rostok",
+      "title": {
+        "hu": "Zöld rostok a kanálon"
+      },
+      "text": {
+        "hu": "Házilag áztatott növényi kivonat, nem patikai szer."
+      },
+      "category": "observation"
+    },
+    {
+      "id": "e_agy",
+      "title": {
+        "hu": "Az ágy"
+      },
+      "text": {
+        "hu": "Ilona az ágyában lett rosszul (hányás a párnán); mezítláb vitték el."
+      },
+      "category": "observation"
+    },
+    {
+      "id": "e_szonyeg",
+      "title": {
+        "hu": "A szőnyeg rojtjai"
+      },
+      "text": {
+        "hu": "Valakit az ágytól az ajtóig húztak."
+      },
+      "category": "observation"
+    },
+    {
+      "id": "e_csod",
+      "title": {
+        "hu": "A bank felszólítása"
+      },
+      "text": {
+        "hu": "Január 20-ig fedezet kell, különben csőd."
+      },
+      "category": "document"
+    },
+    {
+      "id": "e_gaspar_iras",
+      "title": {
+        "hu": "Gáspár kézírása"
+      },
+      "text": {
+        "hu": "Szálkás, dőlt betűk."
+      },
+      "category": "document"
+    },
+    {
+      "id": "e_papucs",
+      "title": {
+        "hu": "Gáspár nedves papucsa"
+      },
+      "text": {
+        "hu": "Hókása és tőzeg a talpán: éjjel kint járt benne."
+      },
+      "category": "object"
+    },
+    {
+      "id": "e_kornel",
+      "title": {
+        "hu": "Az esküvői fénykép"
+      },
+      "text": {
+        "hu": "„Halmi Kornél és Ilona, 1916. Kornél † 1919. XI. 12.”"
+      },
+      "category": "document"
+    },
+    {
+      "id": "e_kotveny",
+      "title": {
+        "hu": "Az új kötvény"
+      },
+      "text": {
+        "hu": "Kétszeres összeg, hatályos 1937. január 14., 0:00-tól. Kedvezményezett: Gáspár."
+      },
+      "category": "document"
+    },
+    {
+      "id": "e_boncolas",
+      "title": {
+        "hu": "A boncolás és a bizonyítvány"
+      },
+      "text": {
+        "hu": "Halmi Kornél, 1919: boncolás szerint morfinmérgezés; Fekete bizonyítványa szerint szívbénulás."
+      },
+      "category": "document"
+    },
+    {
+      "id": "e_herbarium",
+      "title": {
+        "hu": "A herbárium lapja"
+      },
+      "text": {
+        "hu": "Digitalis: 1 levél gyógyít, 5–6 öl. Keserű, zöld forrázat."
+      },
+      "category": "document"
+    },
+    {
+      "id": "e_festmeny",
+      "title": {
+        "hu": "A portré hátoldala"
+      },
+      "text": {
+        "hu": "Ilona, jan. 10.: „Ármin hazudott Kornélról… vagy maga megy el a hatósághoz, vagy én viszem.”"
+      },
+      "category": "document"
+    },
+    {
+      "id": "e_kave",
+      "title": {
+        "hu": "Két kávéscsésze"
+      },
+      "text": {
+        "hu": "Hanna rúzsa az egyiken; éjjel itták."
+      },
+      "category": "object"
+    },
+    {
+      "id": "e_orokbe",
+      "title": {
+        "hu": "Lenke anyakönyvi kivonata"
+      },
+      "text": {
+        "hu": "Lenke anyja: Halmi Ilona."
+      },
+      "category": "document"
+    },
+    {
+      "id": "e_tozeg_cipo",
+      "title": {
+        "hu": "Tőzeg Borbély cipőjén"
+      },
+      "text": {
+        "hu": "Ugyanaz a tőzeg, mint az üres polcnál."
+      },
+      "category": "object"
+    },
+    {
+      "id": "e_orchidea",
+      "title": {
+        "hu": "Az orchidea a bőröndben"
+      },
+      "text": {
+        "hu": "A Dendrobium vertessyanum Borbély bőröndjének kettős fenekében – él."
+      },
+      "category": "object"
+    },
+    {
+      "id": "e_mozsar",
+      "title": {
+        "hu": "Mozsár Fekete táskájában"
+      },
+      "text": {
+        "hu": "Zöld nedv száradt be a mozsárba."
+      },
+      "category": "object"
+    },
+    {
+      "id": "e_recept",
+      "title": {
+        "hu": "A receptkönyv"
+      },
+      "text": {
+        "hu": "Dec. 20.: új üveg szívcsepp. Az éjjeliszekrényen a novemberi üveg áll."
+      },
+      "category": "document"
+    },
+    {
+      "id": "e_talca",
+      "title": {
+        "hu": "Hanna cédulája"
+      },
+      "text": {
+        "hu": "„Asszonyom teája 22.30 – fel, cseppek is.”"
+      },
+      "category": "document"
+    },
+    {
+      "id": "e_hamu",
+      "title": {
+        "hu": "Elégett levél maradéka"
+      },
+      "text": {
+        "hu": "„…a boncolást… Kornél… vagy feljelentem…”"
+      },
+      "category": "document"
+    },
+    {
+      "id": "e_level",
+      "title": {
+        "hu": "Ilona levele Feketének"
+      },
+      "text": {
+        "hu": "„Ármin, láttam Kornél boncolását. Holnap estig adok időt: vagy feljelented magad, vagy én viszem a hatósághoz.” – Jan. 13."
+      },
+      "category": "document"
+    },
+    {
+      "id": "e_marosi_vallomas",
+      "title": {
+        "hu": "Marosi: tízkor feltöltötte"
+      },
+      "text": {
+        "hu": "A kertész este tízkor feltöltötte a kazánt, és beírta."
+      },
+      "category": "testimony"
+    },
+    {
+      "id": "e_hanna_tea",
+      "title": {
+        "hu": "Hanna: 22:30-kor élt"
+      },
+      "text": {
+        "hu": "Ilona 22:30-kor még élt; keserűnek mondta a cseppjét."
+      },
+      "category": "testimony"
+    },
+    {
+      "id": "e_hanna_fekete",
+      "title": {
+        "hu": "Hanna: Fekete 22:45-kor"
+      },
+      "text": {
+        "hu": "Fekete háromnegyed tizenegykor jött ki Ilona szobájából."
+      },
+      "category": "testimony"
+    },
+    {
+      "id": "e_hanna_alibi",
+      "title": {
+        "hu": "Lenke alibije"
+      },
+      "text": {
+        "hu": "Hanna tíztől éjfélig Lenkével volt a műteremben."
+      },
+      "category": "testimony"
+    },
+    {
+      "id": "e_hanna_borbely",
+      "title": {
+        "hu": "Hanna: Borbély hajnalban"
+      },
+      "text": {
+        "hu": "Ötkor Borbély kabátban, dobozzal ment a kazánház felé."
+      },
+      "category": "testimony"
+    },
+    {
+      "id": "e_borbely_ollo",
+      "title": {
+        "hu": "Olló a gyűszűvirágok közt"
+      },
+      "text": {
+        "hu": "Borbély hajnalban ollót látott a gyűszűvirág-ágyásban."
+      },
+      "category": "testimony"
+    },
+    {
+      "id": "e_fekete_ejjel",
+      "title": {
+        "hu": "Fekete éjjel az üvegházban"
+      },
+      "text": {
+        "hu": "Az első éjjel Fekete az üvegházban eltüntette a gyűszűvirágon a vágásokat."
+      },
+      "category": "observation"
+    },
+    {
+      "id": "k_gaspar_naplo",
+      "title": {
+        "hu": "A napló hamis sora Gáspáré"
+      },
+      "text": {
+        "hu": "A „szelephiba” bejegyzést Gáspár írta – és a szelep nem hibás."
+      },
+      "category": "observation"
+    },
+    {
+      "id": "k_nem_uveghaz",
+      "title": {
+        "hu": "Nem az üvegházban halt meg"
+      },
+      "text": {
+        "hu": "A mimózapor és a hullafoltok szerint a hálószobában halt meg, és utána vitték át."
+      },
+      "category": "observation"
+    },
+    {
+      "id": "k_digitalis",
+      "title": {
+        "hu": "Digitalis-kivonat a cseppekben"
+      },
+      "text": {
+        "hu": "A cseppekben házilag áztatott gyűszűvirág-kivonat volt – halálos adag."
+      },
+      "category": "observation"
+    },
+    {
+      "id": "k_fekete_keszitette",
+      "title": {
+        "hu": "Fekete készítette a kivonatot"
+      },
+      "text": {
+        "hu": "A vágott gyűszűvirág és Fekete mozsara: a kivonatot ő áztatta."
+      },
+      "category": "observation"
+    },
+    {
+      "id": "k_idoablak",
+      "title": {
+        "hu": "Az időablak"
+      },
+      "text": {
+        "hu": "22:30-kor élt; 22:45-kor Fekete nála volt; egykor Gáspár halva találta."
+      },
+      "category": "observation"
+    },
+    {
+      "id": "k_kotveny_ok",
+      "title": {
+        "hu": "Miért kellett a hideg"
+      },
+      "text": {
+        "hu": "A kétszeres kötvény éjféltől élt, a csőd fenyegetett: a halálnak „éjfél után” kellett történnie."
+      },
+      "category": "observation"
+    },
+    {
+      "id": "k_borbely_ut",
+      "title": {
+        "hu": "Borbély vitte a virágot"
+      },
+      "text": {
+        "hu": "A polc tőzege Borbély cipőjén, és hajnali nyomai a kazánháztól."
+      },
+      "category": "observation"
+    }
+  ],
+  "syntheses": [
+    {
+      "id": "s_naplo_iras",
+      "a": "e_kazannaplo",
+      "b": "e_gaspar_iras",
+      "gives": "k_gaspar_naplo",
+      "text": {
+        "hu": "A „szelephiba” betűi – a szálkás, dőlt írás – Gáspár levélvázlatáéval azonosak. A kazánt Gáspár állította le, és hazudott róla a naplóban."
+      }
+    },
+    {
+      "id": "s_por_mimoza",
+      "a": "e_kontos_por",
+      "b": "e_mimoza",
+      "gives": "k_nem_uveghaz",
+      "text": {
+        "hu": "A köntösön lévő mimózapor csak a hálószobából származhat. Ilona ott halt meg, és utána vitték le."
+      }
+    },
+    {
+      "id": "s_hullafolt_agy",
+      "a": "e_hullafolt",
+      "b": "e_agy",
+      "gives": "k_nem_uveghaz",
+      "text": {
+        "hu": "A hullafoltok és az ágy: Ilona órákig a hátán feküdt a hálószobában, mielőtt oldalt fektetve az üvegházba került."
+      }
+    },
+    {
+      "id": "s_cseppek_herbarium",
+      "a": "e_cseppek",
+      "b": "e_herbarium",
+      "gives": "k_digitalis",
+      "text": {
+        "hu": "Zöld, keserű, földszagú – pontosan, ahogy Ilona a herbáriumban a gyűszűvirág forrázatát leírta. A cseppekben nem patikai szer volt, hanem házi kivonat."
+      }
+    },
+    {
+      "id": "s_rostok_talca",
+      "a": "e_rostok",
+      "b": "e_talca",
+      "gives": "k_digitalis",
+      "text": {
+        "hu": "Ugyanaz a zöld maradék a kanálon és a tálca kanalán: Ilona este ebből a kivonatból kapott."
+      }
+    },
+    {
+      "id": "s_gyuszu_mozsar",
+      "a": "e_gyuszu_vagas",
+      "b": "e_mozsar",
+      "gives": "k_fekete_keszitette",
+      "text": {
+        "hu": "Ollóval vágott gyűszűvirág, és egy mozsár, amelyben zöld nedv száradt be. Fekete itt, a házban áztatta a kivonatot."
+      }
+    },
+    {
+      "id": "s_zacsko_fekete",
+      "a": "e_zacsko",
+      "b": "e_fekete_ejjel",
+      "gives": "k_fekete_keszitette",
+      "text": {
+        "hu": "Amit éjjel eltüntetett, azt a kukába dobta – a saját rendelője zacskójában. Fekete tüntette el a gyűszűvirág nyomait, mert ő szedte."
+      }
+    },
+    {
+      "id": "s_ido",
+      "a": "e_hanna_tea",
+      "b": "e_hanna_fekete",
+      "gives": "k_idoablak",
+      "text": {
+        "hu": "Fél tizenegykor élt és keserűnek mondta a cseppet; negyedórával később Fekete jött ki a szobájából. A méreg este fél tizenegy és tizenegy között jutott belé."
+      }
+    },
+    {
+      "id": "s_kotveny_csod",
+      "a": "e_kotveny",
+      "b": "e_csod",
+      "gives": "k_kotveny_ok",
+      "text": {
+        "hu": "A régi kötvény fele akkora, és nem menti meg a bankot; az új éjféltől él. Gáspárnak az kellett, hogy Ilona „éjfél után” haljon meg – ezért a hideg, ezért az üvegház."
+      }
+    },
+    {
+      "id": "s_akta_csod",
+      "a": "e_akta",
+      "b": "e_csod",
+      "gives": "k_kotveny_ok",
+      "text": {
+        "hu": "A biztosítás 14-étől emelt összege és a 20-ai csőd: Gáspárnak minden azon múlt, hogy a halál éjfél utánra essen."
+      }
+    },
+    {
+      "id": "s_tozeg",
+      "a": "e_tozeg_cipo",
+      "b": "e_ures_polc",
+      "gives": "k_borbely_ut",
+      "text": {
+        "hu": "A cipőn ugyanaz a sötét tőzeg, mint az üres polc körül, és a csík a kazánház felé vezet. Borbély ott járt, ahol a virág eltűnt."
+      }
+    },
+    {
+      "id": "s_nyomok",
+      "a": "e_cipo_nyom",
+      "b": "e_hatso_ajto",
+      "gives": "k_borbely_ut",
+      "text": {
+        "hu": "A hajnali cipőnyomok a nyitva hagyott kazánházi ajtótól a vendégszárny ablakáig vezetnek. A virágot ezen az úton vitték."
+      }
+    }
+  ],
+  "contradictions": [
+    {
+      "id": "c_gaspar_naplo",
+      "statement": "g_aludt",
+      "evidence": "k_gaspar_naplo",
+      "text": {
+        "hu": "— Aludt? Akkor ki írta be egy óra tízkor a kazánnaplóba, hogy „szelephiba”? Mert az ön keze írása, és a szelep nem hibás."
+      },
+      "reveals": [
+        "g_beismer_kazan"
+      ]
+    },
+    {
+      "id": "c_gaspar_papucs",
+      "statement": "g_aludt",
+      "evidence": "e_papucs",
+      "text": {
+        "hu": "— A papucsa a radiátoron szárad. Hókása és tőzeg van a talpán. Aki aludt, nem sétál éjjel a kertben."
+      },
+      "reveals": [
+        "g_beismer_kazan"
+      ]
+    },
+    {
+      "id": "c_gaspar_marosi",
+      "statement": "g_aludt",
+      "evidence": "e_vonszolas_nyom",
+      "text": {
+        "hu": "— A hóban vonszolás nyoma vezet a hátsó lépcsőtől a kazánházig, és mellette lapos papucsnyomok. Ön volt az."
+      },
+      "reveals": [
+        "g_beismer_kazan"
+      ]
+    },
+    {
+      "id": "c_gaspar_csod",
+      "statement": "g_bank_rendben",
+      "evidence": "e_csod",
+      "text": {
+        "hu": "— Január huszadikáig fedezet kell, vagy csőd. Ezt nevezi átmeneti nehézségnek?"
+      },
+      "reveals": [
+        "g_bank_beismer"
+      ]
+    },
+    {
+      "id": "c_gaspar_kotveny",
+      "statement": "g_kotveny_nem",
+      "evidence": "k_kotveny_ok",
+      "text": {
+        "hu": "— Pontosan tudta, hogy az új kötvény éjféltől él. Azért zárta a hidegbe, hogy senki ne tudja megmondani, mikor halt meg."
+      },
+      "reveals": [
+        "g_kotveny_ok"
+      ]
+    },
+    {
+      "id": "c_fekete_ido",
+      "statement": "f_aludt",
+      "evidence": "e_hanna_fekete",
+      "text": {
+        "hu": "— Hanna látta önt háromnegyed tizenegykor kijönni Ilona szobájából. Ekkor aludt?"
+      },
+      "reveals": [
+        "f_ido_beismer"
+      ]
+    },
+    {
+      "id": "c_fekete_ido2",
+      "statement": "f_aludt",
+      "evidence": "k_idoablak",
+      "text": {
+        "hu": "— Fél tizenegykor élt, és ön negyedórával később ott volt nála. Ne mondja, hogy aludt."
+      },
+      "reveals": [
+        "f_ido_beismer"
+      ]
+    },
+    {
+      "id": "c_fekete_uveg",
+      "statement": "f_cseppek",
+      "evidence": "e_recept",
+      "text": {
+        "hu": "— Decemberben új üveget írt fel. Akkor miért a novemberi üveg állt az éjjeliszekrényen, zöldes lével?"
+      },
+      "reveals": [
+        "f_cseppek_rossz"
+      ]
+    },
+    {
+      "id": "c_fekete_uveg2",
+      "statement": "f_cseppek",
+      "evidence": "k_digitalis",
+      "text": {
+        "hu": "— A cseppekben nem patikai szer volt. Házi gyűszűvirág-kivonat, halálos adagban."
+      },
+      "reveals": [
+        "f_cseppek_rossz"
+      ]
+    },
+    {
+      "id": "c_fekete_kez",
+      "statement": "f_kez",
+      "evidence": "e_gyuszu_vagas",
+      "text": {
+        "hu": "— A gyűszűvirágokat ollóval vágták, tegnap. Ön pedig borotválkozás közben vágta meg az ujját?"
+      },
+      "reveals": [
+        "f_kez_beismer"
+      ]
+    },
+    {
+      "id": "c_fekete_kez2",
+      "statement": "f_kez",
+      "evidence": "e_borbely_ollo",
+      "text": {
+        "hu": "— Borbély hajnalban egy ollót látott a gyűszűvirágok közt. Ugyanazt, amit Marosi adott önnek délután."
+      },
+      "reveals": [
+        "f_kez_beismer"
+      ]
+    },
+    {
+      "id": "c_fekete_level",
+      "statement": "f_kornel",
+      "evidence": "e_level",
+      "text": {
+        "hu": "— „Ármin, láttam Kornél boncolását.” Ilona írta önnek, két nappal ezelőtt."
+      },
+      "reveals": [
+        "f_kornel_beismer"
+      ]
+    },
+    {
+      "id": "c_fekete_festmeny",
+      "statement": "f_kornel",
+      "evidence": "e_festmeny",
+      "text": {
+        "hu": "— A portré hátára Ilona azt írta: „Ármin hazudott Kornélról.” Mit hazudott?"
+      },
+      "reveals": [
+        "f_kornel_beismer"
+      ]
+    },
+    {
+      "id": "c_fekete_boncolas",
+      "statement": "f_kornel",
+      "evidence": "e_boncolas",
+      "text": {
+        "hu": "— Kornél boncolása morfinmérgezést mondott. Az ön bizonyítványa szívbénulást."
+      },
+      "reveals": [
+        "f_kornel_beismer"
+      ]
+    },
+    {
+      "id": "c_lenke_orokbe",
+      "statement": "l_ilona",
+      "evidence": "e_orokbe",
+      "text": {
+        "hu": "— „Anyja: Halmi Ilona.” Nem a nagynénje volt."
+      },
+      "reveals": [
+        "l_anya"
+      ]
+    },
+    {
+      "id": "c_marosi_ital",
+      "statement": "m_aludt",
+      "evidence": "e_vonszolas_nyom",
+      "text": {
+        "hu": "— Valaki egy óra körül vonszolt valamit a hóban, az ön ablaka alatt. Tényleg semmit nem hallott?"
+      },
+      "reveals": [
+        "m_bevallja"
+      ]
+    },
+    {
+      "id": "c_marosi_ital2",
+      "statement": "m_aludt",
+      "evidence": "e_kazannaplo",
+      "text": {
+        "hu": "— Tízkor feltöltötte, egy óra tízkor pedig valaki „leállította”. Ha aludt, honnan tudja, hogy nem ön volt?"
+      },
+      "reveals": [
+        "m_bevallja"
+      ]
+    },
+    {
+      "id": "c_hanna_level",
+      "statement": "h_level_nem",
+      "evidence": "e_festmeny",
+      "text": {
+        "hu": "— Ilona azt írta, levelet ír Feketének. Tegnap este egy borítékot tett a tálcájára. Hol van az a levél, Hanna?"
+      },
+      "reveals": [
+        "h_level",
+        "h_level_elegett",
+        "h_kulcsok"
+      ]
+    },
+    {
+      "id": "c_hanna_level2",
+      "statement": "h_level_nem",
+      "evidence": "e_boncolas",
+      "text": {
+        "hu": "— Ilona megtalálta Kornél boncolását. Tegnap este egy borítékot adott önnek. Kinek szólt?"
+      },
+      "reveals": [
+        "h_level",
+        "h_level_elegett",
+        "h_kulcsok"
+      ]
+    },
+    {
+      "id": "c_borbely_cipo",
+      "statement": "b_ejjel",
+      "evidence": "k_borbely_ut",
+      "text": {
+        "hu": "— Az üres polc tőzege az ön cipőjén van, és a nyomai a kazánháztól az ablakáig vezetnek."
+      },
+      "reveals": [
+        "b_beismer"
+      ]
+    },
+    {
+      "id": "c_borbely_hanna",
+      "statement": "b_ejjel",
+      "evidence": "e_hanna_borbely",
+      "text": {
+        "hu": "— Hanna hajnali ötkor látta önt, prémes gallérú kabátban, egy dobozzal a kazánház felé menni."
+      },
+      "reveals": [
+        "b_beismer"
+      ]
+    }
+  ],
+  "locations": [
+    {
+      "id": "villa",
+      "label": {
+        "hu": "A villa átkutatása",
+        "en": "Search the villa"
+      },
+      "chapter": "villa",
+      "cost": {
+        "minutes": 10
+      },
+      "visible": {
+        "type": "clockBefore",
+        "time": 4200
+      }
+    }
+  ],
+  "board": {
+    "salt": "c71e4a9d2b8f06e35a1c7d9b4e2f8a60",
+    "questions": [
+      {
+        "id": "tettes",
+        "prompt": {
+          "hu": "Ki ölte meg Vértessy Ilonát?"
+        },
+        "options": [
+          {
+            "id": "gaspar",
+            "label": {
+              "hu": "Vértessy Gáspár"
+            }
+          },
+          {
+            "id": "fekete",
+            "label": {
+              "hu": "dr. Fekete Ármin"
+            }
+          },
+          {
+            "id": "lenke",
+            "label": {
+              "hu": "Vértessy Lenke"
+            }
+          },
+          {
+            "id": "marosi",
+            "label": {
+              "hu": "Marosi János"
+            }
+          },
+          {
+            "id": "hanna",
+            "label": {
+              "hu": "Pap Hanna"
+            }
+          },
+          {
+            "id": "borbely",
+            "label": {
+              "hu": "Borbély Elek"
+            }
+          },
+          {
+            "id": "senki",
+            "label": {
+              "hu": "Senki – természetes halál"
+            }
+          }
+        ],
+        "solution": [
+          "9066d2d1765d21ab91b3ee259a6cd7c016939d1d3e01fbb1aac490fbc0186950"
+        ],
+        "support": [
+          [
+            "c_fekete_ido",
+            "k_fekete_keszitette"
+          ],
+          [
+            "c_fekete_uveg2",
+            "c_fekete_kez2"
+          ]
+        ]
+      },
+      {
+        "id": "modszer",
+        "prompt": {
+          "hu": "Hogyan halt meg?"
+        },
+        "options": [
+          {
+            "id": "sziv",
+            "label": {
+              "hu": "Szívroham"
+            }
+          },
+          {
+            "id": "fagy",
+            "label": {
+              "hu": "Megfagyott az üvegházban"
+            }
+          },
+          {
+            "id": "digitalis",
+            "label": {
+              "hu": "Gyűszűvirág-kivonat (digitalis) a szívcseppjeiben"
+            }
+          },
+          {
+            "id": "arzen",
+            "label": {
+              "hu": "Arzén (rágcsálóirtó) a teájában"
+            }
+          },
+          {
+            "id": "fojtas",
+            "label": {
+              "hu": "Megfojtották"
+            }
+          }
+        ],
+        "solution": [
+          "a8ef50cf757786c8ac1fa6e4bd7578b9f24e80e96172e7a32738af4865e8a812"
+        ],
+        "support": [
+          [
+            "s_cseppek_herbarium"
+          ],
+          [
+            "c_fekete_uveg",
+            "e_hanna_tea"
+          ]
+        ]
+      },
+      {
+        "id": "hely",
+        "prompt": {
+          "hu": "Hol halt meg?"
+        },
+        "options": [
+          {
+            "id": "uveghaz",
+            "label": {
+              "hu": "Az üvegházban"
+            }
+          },
+          {
+            "id": "haloszoba",
+            "label": {
+              "hu": "A hálószobájában"
+            }
+          },
+          {
+            "id": "konyvtar",
+            "label": {
+              "hu": "A könyvtárban"
+            }
+          },
+          {
+            "id": "kazanhaz",
+            "label": {
+              "hu": "A kazánházban"
+            }
+          }
+        ],
+        "solution": [
+          "1fe9d72ddc0f16ed3daa67d9a58e60e91bae704beb5b0183cdabe325a358d68d"
+        ],
+        "support": [
+          [
+            "s_por_mimoza"
+          ],
+          [
+            "e_agy",
+            "e_szonyeg"
+          ]
+        ]
+      },
+      {
+        "id": "ido",
+        "prompt": {
+          "hu": "Mikor kapta a halálos adagot?"
+        },
+        "options": [
+          {
+            "id": "este",
+            "label": {
+              "hu": "Este 22 és 23 óra között"
+            }
+          },
+          {
+            "id": "ejfel",
+            "label": {
+              "hu": "23 és 1 óra között"
+            }
+          },
+          {
+            "id": "hajnal",
+            "label": {
+              "hu": "Hajnalban, 1 és 5 között"
+            }
+          },
+          {
+            "id": "reggel",
+            "label": {
+              "hu": "Reggel, 5 után"
+            }
+          }
+        ],
+        "solution": [
+          "cc9af0c565c772df6442f4543ea5df938e7cbb739b0ffe5ecf4c4cb0a3321f90"
+        ],
+        "support": [
+          [
+            "s_ido"
+          ],
+          [
+            "e_talca",
+            "f_ido_beismer"
+          ]
+        ]
+      },
+      {
+        "id": "indok",
+        "prompt": {
+          "hu": "Miért ölték meg?"
+        },
+        "options": [
+          {
+            "id": "orokseg",
+            "label": {
+              "hu": "Az örökségért"
+            }
+          },
+          {
+            "id": "biztositas",
+            "label": {
+              "hu": "A biztosítási összegért"
+            }
+          },
+          {
+            "id": "orchidea",
+            "label": {
+              "hu": "Az orchideáért"
+            }
+          },
+          {
+            "id": "kornel",
+            "label": {
+              "hu": "Hogy ne derüljön ki egy régi bűn – Halmi Kornél halála"
+            }
+          },
+          {
+            "id": "elbocsatas",
+            "label": {
+              "hu": "Bosszúból, elbocsátás miatt"
+            }
+          }
+        ],
+        "solution": [
+          "9051f0b8e44e443d876352160893287077cb0814d774e035ba4ea738c87eb6e3"
+        ],
+        "support": [
+          [
+            "c_fekete_level"
+          ],
+          [
+            "c_fekete_festmeny",
+            "e_kornel"
+          ],
+          [
+            "c_fekete_boncolas",
+            "e_hamu"
+          ]
+        ]
+      },
+      {
+        "id": "rendezo",
+        "prompt": {
+          "hu": "Ki vitte a holttestet az üvegházba és zárta be?"
+        },
+        "options": [
+          {
+            "id": "gaspar",
+            "label": {
+              "hu": "Vértessy Gáspár"
+            }
+          },
+          {
+            "id": "fekete",
+            "label": {
+              "hu": "dr. Fekete Ármin"
+            }
+          },
+          {
+            "id": "lenke",
+            "label": {
+              "hu": "Vértessy Lenke"
+            }
+          },
+          {
+            "id": "marosi",
+            "label": {
+              "hu": "Marosi János"
+            }
+          },
+          {
+            "id": "hanna",
+            "label": {
+              "hu": "Pap Hanna"
+            }
+          },
+          {
+            "id": "borbely",
+            "label": {
+              "hu": "Borbély Elek"
+            }
+          },
+          {
+            "id": "senki",
+            "label": {
+              "hu": "Senki – ott halt meg"
+            }
+          }
+        ],
+        "solution": [
+          "df48e0ed95b70c42e5a68ff74ce3c49a78385f84005cc687aef15dbc573970d5"
+        ],
+        "support": [
+          [
+            "c_gaspar_naplo"
+          ],
+          [
+            "c_gaspar_papucs",
+            "e_zar_karcolas"
+          ],
+          [
+            "c_gaspar_marosi"
+          ]
+        ]
+      },
+      {
+        "id": "rendezes_oka",
+        "prompt": {
+          "hu": "Miért rendezték meg az üvegházat?"
+        },
+        "options": [
+          {
+            "id": "elterel",
+            "label": {
+              "hu": "Hogy elterelje a gyanút a gyilkosról"
+            }
+          },
+          {
+            "id": "kotveny",
+            "label": {
+              "hu": "Hogy a halál „éjfél utánra” essen – az új kötvény miatt"
+            }
+          },
+          {
+            "id": "orokseg",
+            "label": {
+              "hu": "Hogy az örökösödés megváltozzon"
+            }
+          },
+          {
+            "id": "lopas",
+            "label": {
+              "hu": "Hogy eltakarja a lopást"
+            }
+          }
+        ],
+        "solution": [
+          "bd8e3ee9bffb7d8ac05fa9a2d2193da516395085dc0d15353f114028172b26f6"
+        ],
+        "support": [
+          [
+            "c_gaspar_kotveny"
+          ],
+          [
+            "s_akta_csod",
+            "g_bank_beismer"
+          ]
+        ]
+      },
+      {
+        "id": "orchidea",
+        "prompt": {
+          "hu": "Hová lett a Dendrobium vertessyanum?"
+        },
+        "options": [
+          {
+            "id": "borbely",
+            "label": {
+              "hu": "Borbély ellopta – hajnalban, a holttest felfedezése előtt"
+            }
+          },
+          {
+            "id": "marosi",
+            "label": {
+              "hu": "Marosi eladta"
+            }
+          },
+          {
+            "id": "elfagyott",
+            "label": {
+              "hu": "Elfagyott, és kidobták"
+            }
+          },
+          {
+            "id": "ilona",
+            "label": {
+              "hu": "Ilona maga adta el korábban"
+            }
+          },
+          {
+            "id": "lenke",
+            "label": {
+              "hu": "Lenke elrejtette"
+            }
+          }
+        ],
+        "solution": [
+          "e18beb5d9452d25c3eeedaa144454383931c49ef5d1ab2903aa788a8abbac451"
+        ],
+        "support": [
+          [
+            "c_borbely_cipo",
+            "e_orchidea"
+          ],
+          [
+            "c_borbely_hanna"
+          ]
+        ]
+      }
+    ]
+  },
+  "verdicts": [
+    {
+      "id": "igazsag",
+      "text": {
+        "hu": "Leteszed a jegyzetfüzetet. Minden darab a helyén van."
+      },
+      "exit": {
+        "type": "goToChapter",
+        "chapterId": "epilogus",
+        "entry": "igazsag"
+      },
+      "minCorrect": 8
+    },
+    {
+      "id": "felig",
+      "text": {
+        "hu": "A gyilkost megnevezted. De nem minden szál ért össze."
+      },
+      "exit": {
+        "type": "goToChapter",
+        "chapterId": "epilogus",
+        "entry": "felig"
+      },
+      "correct": [
+        "tettes"
+      ],
+      "minCorrect": 6
+    },
+    {
+      "id": "gyanu",
+      "text": {
+        "hu": "A gyilkost megnevezted – de a bizonyításod lyukas."
+      },
+      "exit": {
+        "type": "goToChapter",
+        "chapterId": "epilogus",
+        "entry": "gyanu"
+      },
+      "correct": [
+        "tettes"
+      ]
+    },
+    {
+      "id": "kenyelmes",
+      "text": {
+        "hu": "Gáspár felé fordulsz. Minden ellene szól – túlságosan is."
+      },
+      "exit": {
+        "type": "goToChapter",
+        "chapterId": "epilogus",
+        "entry": "kenyelmes"
+      },
+      "answers": [
+        {
+          "question": "tettes",
+          "option": "gaspar"
+        }
+      ]
+    },
+    {
+      "id": "termeszetes",
+      "text": {
+        "hu": "Lezárod: természetes halál. Fekete doktor megkönnyebbülten bólint."
+      },
+      "exit": {
+        "type": "goToChapter",
+        "chapterId": "epilogus",
+        "entry": "termeszetes"
+      },
+      "answers": [
+        {
+          "question": "tettes",
+          "option": "senki"
+        }
+      ]
+    },
+    {
+      "id": "vakvagany",
+      "text": {
+        "hu": "Kimondod a nevet. A szobában csend lesz."
+      },
+      "exit": {
+        "type": "goToChapter",
+        "chapterId": "epilogus",
+        "entry": "vakvagany"
+      }
+    }
+  ],
+  "hints": [
+    {
+      "id": "sg1",
+      "when": {
+        "type": "not",
+        "condition": {
+          "type": "hasClue",
+          "clueId": "e_kazannaplo"
+        }
+      },
+      "text": {
+        "hu": "A kazán nem magától állt le. Nézd meg a kazánházat: a naplót és a szelepet."
+      }
+    },
+    {
+      "id": "sg2",
+      "when": {
+        "type": "not",
+        "condition": {
+          "type": "hasClue",
+          "clueId": "k_nem_uveghaz"
+        }
+      },
+      "text": {
+        "hu": "Hol halt meg valójában? Vesd össze azt, ami a köntösén van, azzal, ami a házban csak egy helyen található."
+      }
+    },
+    {
+      "id": "sg3",
+      "when": {
+        "type": "not",
+        "condition": {
+          "type": "any",
+          "conditions": [
+            {
+              "type": "contradictionFound",
+              "contradiction": "c_gaspar_naplo"
+            },
+            {
+              "type": "contradictionFound",
+              "contradiction": "c_gaspar_papucs"
+            },
+            {
+              "type": "contradictionFound",
+              "contradiction": "c_gaspar_marosi"
+            }
+          ]
+        }
+      },
+      "text": {
+        "hu": "Gáspár azt mondja, aludt. Kinek az írása a napló utolsó sora? Keress tőle írásmintát."
+      }
+    },
+    {
+      "id": "sg4",
+      "when": {
+        "type": "not",
+        "condition": {
+          "type": "hasClue",
+          "clueId": "k_digitalis"
+        }
+      },
+      "text": {
+        "hu": "A szívcsepp zöld és keserű. Ilona herbáriuma leírja, milyen a gyűszűvirág forrázata."
+      }
+    },
+    {
+      "id": "sg5",
+      "when": {
+        "type": "not",
+        "condition": {
+          "type": "any",
+          "conditions": [
+            {
+              "type": "contradictionFound",
+              "contradiction": "c_fekete_ido"
+            },
+            {
+              "type": "contradictionFound",
+              "contradiction": "c_fekete_ido2"
+            }
+          ]
+        }
+      },
+      "text": {
+        "hu": "Ki látta Ilonát utoljára élve, és ki ment be hozzá utána? Hanna sokat lát – kérdezd az estéről és Lenkéről."
+      }
+    },
+    {
+      "id": "sg6",
+      "when": {
+        "type": "not",
+        "condition": {
+          "type": "any",
+          "conditions": [
+            {
+              "type": "hasClue",
+              "clueId": "e_level"
+            },
+            {
+              "type": "hasClue",
+              "clueId": "e_festmeny"
+            },
+            {
+              "type": "hasClue",
+              "clueId": "e_boncolas"
+            },
+            {
+              "type": "hasClue",
+              "clueId": "e_hamu"
+            }
+          ]
+        }
+      },
+      "text": {
+        "hu": "Ki volt Halmi Kornél? A dolgozószoba fényképe dátumot rejt – a könyvtár szekrénye dátumra nyílik."
+      }
+    },
+    {
+      "id": "sg7",
+      "when": {
+        "type": "not",
+        "condition": {
+          "type": "any",
+          "conditions": [
+            {
+              "type": "contradictionFound",
+              "contradiction": "c_borbely_cipo"
+            },
+            {
+              "type": "contradictionFound",
+              "contradiction": "c_borbely_hanna"
+            }
+          ]
+        }
+      },
+      "text": {
+        "hu": "A virág a kazánház felé tűnt el. Nézd meg, kinek a cipőjén van tőzeg – és mielőtt elmegy."
+      }
+    },
+    {
+      "id": "sg8",
+      "when": {
+        "type": "not",
+        "condition": {
+          "type": "contradictionFound",
+          "contradiction": "c_gaspar_kotveny"
+        }
+      },
+      "text": {
+        "hu": "Miért kellett Gáspárnak a hideg? Nézd meg, mikor lép hatályba a kötvény, és mi vár rá január 20-án."
+      }
+    }
+  ]
+}

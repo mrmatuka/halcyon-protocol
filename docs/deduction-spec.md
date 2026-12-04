@@ -26,15 +26,15 @@ Feltételek: a mag feltételei + `heard`, `asked`, `contradictionFound`, `synthe
 
 ## 3. Akciók
 
-| Akció                               | Szabály                                                                                                                                                                                      |
-| ----------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `ask(person, topic)`                | Csak jelenlévő, nem hallgató személy; a téma látható. Időbe kerül; minden új, látható állítás elhangzik (egy állítás hatása újabbat nyithat). A téma addig listázódik, amíg van új állítása. |
-| `confront(statement, evidence)`     | Elhangzott állítás + birtokolt bizonyíték. Helyes pár: szembesítés szövege, `reveals`, hatások. Hibás pár: +20 perc és bizalom −1; 0-nál a személy 120 percig hallgat (utána bizalom 1).     |
-| `synthesize(a, b)`                  | Két birtokolt bizonyíték. Ha van ilyen összevetés: új bizonyíték; különben csak időveszteség.                                                                                                |
-| `setAnswer(question, option\|null)` | Ingyenes, bármikor módosítható.                                                                                                                                                              |
-| `accuse()`                          | Minden kérdésre van válasz. Pontozás → verdikt → kilépés. Utána a fejezet lezárt.                                                                                                            |
-| `goTo(location)`                    | Fejezetváltás (a deduction állapota megmarad, visszatéréskor folytatódik).                                                                                                                   |
-| `hint()`                            | A következő alkalmazható súgó.                                                                                                                                                               |
+| Akció                               | Szabály                                                                                                                                                                                                                        |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `ask(person, topic)`                | Csak jelenlévő, nem hallgató személy; a téma látható. Időbe kerül; minden új, látható állítás elhangzik (egy állítás hatása újabbat nyithat). A téma addig listázódik, amíg van új állítása.                                   |
+| `confront(statement, evidence)`     | Elhangzott állítás + birtokolt bizonyíték. Helyes pár: szembesítés szövege, hatások, majd a `reveals` közül a most látható állítások. Hibás pár: +20 perc és bizalom −1; 0-nál a személy 120 percig hallgat (utána bizalom 1). |
+| `synthesize(a, b)`                  | Két birtokolt bizonyíték. Ha van ilyen összevetés: új bizonyíték; különben csak időveszteség.                                                                                                                                  |
+| `setAnswer(question, option\|null)` | Ingyenes, bármikor módosítható.                                                                                                                                                                                                |
+| `accuse()`                          | Minden kérdésre van válasz. Pontozás → verdikt → kilépés. Utána a fejezet lezárt.                                                                                                                                              |
+| `goTo(location)`                    | Fejezetváltás (a deduction állapota megmarad, visszatéréskor folytatódik).                                                                                                                                                     |
+| `hint()`                            | A következő alkalmazható súgó.                                                                                                                                                                                                 |
 
 A `getActions` a megoldónak szól: csak a **termékeny** szembesítéseket és összevetéseket listázza; a UI bármely párt elküldheti (a hibás próbálkozás része a játéknak). A `setAnswer` nincs listázva.
 

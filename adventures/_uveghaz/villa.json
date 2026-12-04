@@ -1,0 +1,2367 @@
+{
+  "start": "uveghaz",
+  "map": true,
+  "locations": [
+    {
+      "id": "uveghaz",
+      "title": {
+        "hu": "Az üvegház",
+        "en": "The glasshouse"
+      },
+      "image": "images/uveghaz.jpg",
+      "map": {
+        "x": 50,
+        "y": 20
+      },
+      "exits": [
+        {
+          "id": "u_kazan",
+          "label": {
+            "hu": "A kazánházba"
+          },
+          "to": "kazanhaz",
+          "area": {
+            "type": "rect",
+            "x": 80,
+            "y": 55,
+            "w": 18,
+            "h": 30
+          },
+          "cost": {
+            "minutes": 10
+          }
+        },
+        {
+          "id": "u_haz",
+          "label": {
+            "hu": "Vissza a házba (folyosó)"
+          },
+          "to": "folyoso",
+          "area": {
+            "type": "rect",
+            "x": 2,
+            "y": 55,
+            "w": 18,
+            "h": 30
+          },
+          "cost": {
+            "minutes": 10
+          }
+        },
+        {
+          "id": "hallba",
+          "label": {
+            "hu": "A hallba – kihallgatások",
+            "en": "To the hall – interviews"
+          },
+          "to": "uveghaz",
+          "area": {
+            "type": "rect",
+            "x": 0,
+            "y": 88,
+            "w": 22,
+            "h": 12
+          },
+          "effects": [
+            {
+              "type": "goToChapter",
+              "chapterId": "nyomozas"
+            }
+          ]
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "h_holttest",
+          "object": "holttest",
+          "area": {
+            "type": "rect",
+            "x": 35,
+            "y": 55,
+            "w": 30,
+            "h": 25
+          }
+        },
+        {
+          "id": "h_ajtozar",
+          "object": "ajtozar",
+          "area": {
+            "type": "rect",
+            "x": 5,
+            "y": 20,
+            "w": 12,
+            "h": 30
+          }
+        },
+        {
+          "id": "h_ures_polc",
+          "object": "ures_polc",
+          "area": {
+            "type": "rect",
+            "x": 60,
+            "y": 15,
+            "w": 20,
+            "h": 25
+          }
+        },
+        {
+          "id": "h_gyuszuviragok",
+          "object": "gyuszuviragok",
+          "area": {
+            "type": "rect",
+            "x": 20,
+            "y": 15,
+            "w": 18,
+            "h": 25
+          }
+        },
+        {
+          "id": "h_homero",
+          "object": "homero",
+          "area": {
+            "type": "rect",
+            "x": 85,
+            "y": 10,
+            "w": 10,
+            "h": 15
+          }
+        }
+      ]
+    },
+    {
+      "id": "kazanhaz",
+      "title": {
+        "hu": "A kazánház",
+        "en": "The boiler room"
+      },
+      "image": "images/kazanhaz.jpg",
+      "map": {
+        "x": 80,
+        "y": 30
+      },
+      "exits": [
+        {
+          "id": "k_uveg",
+          "label": {
+            "hu": "Az üvegházba"
+          },
+          "to": "uveghaz",
+          "area": {
+            "type": "rect",
+            "x": 2,
+            "y": 40,
+            "w": 18,
+            "h": 40
+          },
+          "cost": {
+            "minutes": 10
+          }
+        },
+        {
+          "id": "k_kert",
+          "label": {
+            "hu": "Ki a kertbe (hátsó ajtó)"
+          },
+          "to": "kert",
+          "area": {
+            "type": "rect",
+            "x": 80,
+            "y": 40,
+            "w": 18,
+            "h": 40
+          },
+          "cost": {
+            "minutes": 20
+          }
+        },
+        {
+          "id": "hallba",
+          "label": {
+            "hu": "A hallba – kihallgatások",
+            "en": "To the hall – interviews"
+          },
+          "to": "uveghaz",
+          "area": {
+            "type": "rect",
+            "x": 0,
+            "y": 88,
+            "w": 22,
+            "h": 12
+          },
+          "effects": [
+            {
+              "type": "goToChapter",
+              "chapterId": "nyomozas"
+            }
+          ]
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "h_kazan",
+          "object": "kazan",
+          "area": {
+            "type": "rect",
+            "x": 35,
+            "y": 20,
+            "w": 30,
+            "h": 50
+          }
+        },
+        {
+          "id": "h_kazannaplo",
+          "object": "kazannaplo",
+          "area": {
+            "type": "rect",
+            "x": 70,
+            "y": 15,
+            "w": 10,
+            "h": 15
+          }
+        },
+        {
+          "id": "h_hatso_ajto",
+          "object": "hatso_ajto",
+          "area": {
+            "type": "rect",
+            "x": 82,
+            "y": 5,
+            "w": 15,
+            "h": 30
+          }
+        }
+      ]
+    },
+    {
+      "id": "kert",
+      "title": {
+        "hu": "A hátsó kert",
+        "en": "The back garden"
+      },
+      "image": "images/kert.jpg",
+      "map": {
+        "x": 85,
+        "y": 60
+      },
+      "exits": [
+        {
+          "id": "kert_k",
+          "label": {
+            "hu": "Vissza a kazánházba"
+          },
+          "to": "kazanhaz",
+          "area": {
+            "type": "rect",
+            "x": 2,
+            "y": 40,
+            "w": 18,
+            "h": 40
+          },
+          "cost": {
+            "minutes": 20
+          }
+        },
+        {
+          "id": "hallba",
+          "label": {
+            "hu": "A hallba – kihallgatások",
+            "en": "To the hall – interviews"
+          },
+          "to": "uveghaz",
+          "area": {
+            "type": "rect",
+            "x": 0,
+            "y": 88,
+            "w": 22,
+            "h": 12
+          },
+          "effects": [
+            {
+              "type": "goToChapter",
+              "chapterId": "nyomozas"
+            }
+          ]
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "h_ho_nyomok",
+          "object": "ho_nyomok",
+          "area": {
+            "type": "rect",
+            "x": 25,
+            "y": 55,
+            "w": 50,
+            "h": 30
+          }
+        },
+        {
+          "id": "h_szemetes",
+          "object": "szemetes",
+          "area": {
+            "type": "rect",
+            "x": 80,
+            "y": 60,
+            "w": 15,
+            "h": 25
+          }
+        }
+      ]
+    },
+    {
+      "id": "folyoso",
+      "title": {
+        "hu": "Az emeleti folyosó",
+        "en": "The upstairs corridor"
+      },
+      "image": "images/folyoso.jpg",
+      "map": {
+        "x": 40,
+        "y": 50
+      },
+      "exits": [
+        {
+          "id": "f_uveg",
+          "label": {
+            "hu": "Le az üvegházba"
+          },
+          "to": "uveghaz",
+          "area": {
+            "type": "rect",
+            "x": 45,
+            "y": 80,
+            "w": 15,
+            "h": 18
+          },
+          "cost": {
+            "minutes": 10
+          }
+        },
+        {
+          "id": "f_halo",
+          "label": {
+            "hu": "Ilona hálószobája"
+          },
+          "to": "haloszoba",
+          "area": {
+            "type": "rect",
+            "x": 2,
+            "y": 30,
+            "w": 15,
+            "h": 40
+          },
+          "cost": {
+            "minutes": 10
+          }
+        },
+        {
+          "id": "f_dolg",
+          "label": {
+            "hu": "Gáspár dolgozószobája"
+          },
+          "to": "dolgozoszoba",
+          "area": {
+            "type": "rect",
+            "x": 20,
+            "y": 30,
+            "w": 15,
+            "h": 40
+          },
+          "cost": {
+            "minutes": 10
+          }
+        },
+        {
+          "id": "f_konyv",
+          "label": {
+            "hu": "A könyvtár"
+          },
+          "to": "konyvtar",
+          "area": {
+            "type": "rect",
+            "x": 40,
+            "y": 30,
+            "w": 15,
+            "h": 40
+          },
+          "cost": {
+            "minutes": 10
+          }
+        },
+        {
+          "id": "f_mut",
+          "label": {
+            "hu": "Lenke műterme (padlás)"
+          },
+          "to": "muterem",
+          "area": {
+            "type": "rect",
+            "x": 60,
+            "y": 5,
+            "w": 15,
+            "h": 30
+          },
+          "cost": {
+            "minutes": 10
+          }
+        },
+        {
+          "id": "f_vend",
+          "label": {
+            "hu": "A vendégszárny"
+          },
+          "to": "vendegszarny",
+          "area": {
+            "type": "rect",
+            "x": 80,
+            "y": 30,
+            "w": 18,
+            "h": 40
+          },
+          "cost": {
+            "minutes": 10
+          }
+        },
+        {
+          "id": "f_konyha",
+          "label": {
+            "hu": "Le a konyhába"
+          },
+          "to": "konyha",
+          "area": {
+            "type": "rect",
+            "x": 62,
+            "y": 80,
+            "w": 15,
+            "h": 18
+          },
+          "cost": {
+            "minutes": 10
+          }
+        },
+        {
+          "id": "hallba",
+          "label": {
+            "hu": "A hallba – kihallgatások",
+            "en": "To the hall – interviews"
+          },
+          "to": "uveghaz",
+          "area": {
+            "type": "rect",
+            "x": 0,
+            "y": 88,
+            "w": 22,
+            "h": 12
+          },
+          "effects": [
+            {
+              "type": "goToChapter",
+              "chapterId": "nyomozas"
+            }
+          ]
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "h_falioras",
+          "object": "falioras",
+          "area": {
+            "type": "rect",
+            "x": 45,
+            "y": 10,
+            "w": 10,
+            "h": 15
+          }
+        }
+      ]
+    },
+    {
+      "id": "haloszoba",
+      "title": {
+        "hu": "Ilona hálószobája",
+        "en": "Ilona's bedroom"
+      },
+      "image": "images/haloszoba.jpg",
+      "map": {
+        "x": 20,
+        "y": 40
+      },
+      "exits": [
+        {
+          "id": "h_f",
+          "label": {
+            "hu": "Vissza a folyosóra"
+          },
+          "to": "folyoso",
+          "area": {
+            "type": "rect",
+            "x": 85,
+            "y": 30,
+            "w": 13,
+            "h": 50
+          },
+          "cost": {
+            "minutes": 10
+          }
+        },
+        {
+          "id": "hallba",
+          "label": {
+            "hu": "A hallba – kihallgatások",
+            "en": "To the hall – interviews"
+          },
+          "to": "uveghaz",
+          "area": {
+            "type": "rect",
+            "x": 0,
+            "y": 88,
+            "w": 22,
+            "h": 12
+          },
+          "effects": [
+            {
+              "type": "goToChapter",
+              "chapterId": "nyomozas"
+            }
+          ]
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "h_mimozas_vaza",
+          "object": "mimozas_vaza",
+          "area": {
+            "type": "rect",
+            "x": 10,
+            "y": 20,
+            "w": 15,
+            "h": 25
+          }
+        },
+        {
+          "id": "h_ejjeliszekreny",
+          "object": "ejjeliszekreny",
+          "area": {
+            "type": "rect",
+            "x": 30,
+            "y": 45,
+            "w": 15,
+            "h": 20
+          }
+        },
+        {
+          "id": "h_agy",
+          "object": "agy",
+          "area": {
+            "type": "rect",
+            "x": 45,
+            "y": 40,
+            "w": 35,
+            "h": 35
+          }
+        },
+        {
+          "id": "h_szonyeg",
+          "object": "szonyeg",
+          "area": {
+            "type": "rect",
+            "x": 30,
+            "y": 80,
+            "w": 40,
+            "h": 15
+          }
+        }
+      ]
+    },
+    {
+      "id": "dolgozoszoba",
+      "title": {
+        "hu": "Gáspár dolgozószobája",
+        "en": "Gáspár's study"
+      },
+      "image": "images/dolgozoszoba.jpg",
+      "map": {
+        "x": 25,
+        "y": 65
+      },
+      "exits": [
+        {
+          "id": "d_f",
+          "label": {
+            "hu": "Vissza a folyosóra"
+          },
+          "to": "folyoso",
+          "area": {
+            "type": "rect",
+            "x": 85,
+            "y": 30,
+            "w": 13,
+            "h": 50
+          },
+          "cost": {
+            "minutes": 10
+          }
+        },
+        {
+          "id": "hallba",
+          "label": {
+            "hu": "A hallba – kihallgatások",
+            "en": "To the hall – interviews"
+          },
+          "to": "uveghaz",
+          "area": {
+            "type": "rect",
+            "x": 0,
+            "y": 88,
+            "w": 22,
+            "h": 12
+          },
+          "effects": [
+            {
+              "type": "goToChapter",
+              "chapterId": "nyomozas"
+            }
+          ]
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "h_iroasztal",
+          "object": "iroasztal",
+          "area": {
+            "type": "rect",
+            "x": 30,
+            "y": 40,
+            "w": 35,
+            "h": 30
+          }
+        },
+        {
+          "id": "h_papucs",
+          "object": "papucs",
+          "area": {
+            "type": "rect",
+            "x": 75,
+            "y": 70,
+            "w": 15,
+            "h": 15
+          }
+        },
+        {
+          "id": "h_eskuvoi_foto",
+          "object": "eskuvoi_foto",
+          "area": {
+            "type": "rect",
+            "x": 10,
+            "y": 15,
+            "w": 15,
+            "h": 20
+          }
+        },
+        {
+          "id": "h_pancelszekreny",
+          "object": "pancelszekreny",
+          "area": {
+            "type": "rect",
+            "x": 55,
+            "y": 10,
+            "w": 20,
+            "h": 25
+          }
+        }
+      ]
+    },
+    {
+      "id": "konyvtar",
+      "title": {
+        "hu": "A könyvtár",
+        "en": "The library"
+      },
+      "image": "images/konyvtar.jpg",
+      "map": {
+        "x": 40,
+        "y": 75
+      },
+      "exits": [
+        {
+          "id": "kv_f",
+          "label": {
+            "hu": "Vissza a folyosóra"
+          },
+          "to": "folyoso",
+          "area": {
+            "type": "rect",
+            "x": 85,
+            "y": 30,
+            "w": 13,
+            "h": 50
+          },
+          "cost": {
+            "minutes": 10
+          }
+        },
+        {
+          "id": "hallba",
+          "label": {
+            "hu": "A hallba – kihallgatások",
+            "en": "To the hall – interviews"
+          },
+          "to": "uveghaz",
+          "area": {
+            "type": "rect",
+            "x": 0,
+            "y": 88,
+            "w": 22,
+            "h": 12
+          },
+          "effects": [
+            {
+              "type": "goToChapter",
+              "chapterId": "nyomozas"
+            }
+          ]
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "h_uvegszekreny",
+          "object": "uvegszekreny",
+          "area": {
+            "type": "rect",
+            "x": 20,
+            "y": 15,
+            "w": 30,
+            "h": 50
+          }
+        },
+        {
+          "id": "h_herbarium",
+          "object": "herbarium",
+          "area": {
+            "type": "rect",
+            "x": 60,
+            "y": 45,
+            "w": 20,
+            "h": 25
+          }
+        }
+      ]
+    },
+    {
+      "id": "muterem",
+      "title": {
+        "hu": "Lenke műterme",
+        "en": "Lenke's studio"
+      },
+      "image": "images/muterem.jpg",
+      "map": {
+        "x": 55,
+        "y": 85
+      },
+      "exits": [
+        {
+          "id": "m_f",
+          "label": {
+            "hu": "Le a folyosóra"
+          },
+          "to": "folyoso",
+          "area": {
+            "type": "rect",
+            "x": 85,
+            "y": 30,
+            "w": 13,
+            "h": 50
+          },
+          "cost": {
+            "minutes": 10
+          }
+        },
+        {
+          "id": "hallba",
+          "label": {
+            "hu": "A hallba – kihallgatások",
+            "en": "To the hall – interviews"
+          },
+          "to": "uveghaz",
+          "area": {
+            "type": "rect",
+            "x": 0,
+            "y": 88,
+            "w": 22,
+            "h": 12
+          },
+          "effects": [
+            {
+              "type": "goToChapter",
+              "chapterId": "nyomozas"
+            }
+          ]
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "h_portre",
+          "object": "portre",
+          "area": {
+            "type": "rect",
+            "x": 30,
+            "y": 15,
+            "w": 30,
+            "h": 45
+          }
+        },
+        {
+          "id": "h_kave",
+          "object": "kave",
+          "area": {
+            "type": "rect",
+            "x": 70,
+            "y": 65,
+            "w": 15,
+            "h": 15
+          }
+        },
+        {
+          "id": "h_fiok",
+          "object": "fiok",
+          "area": {
+            "type": "rect",
+            "x": 5,
+            "y": 60,
+            "w": 15,
+            "h": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "vendegszarny",
+      "title": {
+        "hu": "A vendégszárny",
+        "en": "The guest wing"
+      },
+      "image": "images/vendegszarny.jpg",
+      "map": {
+        "x": 70,
+        "y": 75
+      },
+      "exits": [
+        {
+          "id": "v_f",
+          "label": {
+            "hu": "Vissza a folyosóra"
+          },
+          "to": "folyoso",
+          "area": {
+            "type": "rect",
+            "x": 2,
+            "y": 30,
+            "w": 13,
+            "h": 50
+          },
+          "cost": {
+            "minutes": 10
+          }
+        },
+        {
+          "id": "hallba",
+          "label": {
+            "hu": "A hallba – kihallgatások",
+            "en": "To the hall – interviews"
+          },
+          "to": "uveghaz",
+          "area": {
+            "type": "rect",
+            "x": 0,
+            "y": 88,
+            "w": 22,
+            "h": 12
+          },
+          "effects": [
+            {
+              "type": "goToChapter",
+              "chapterId": "nyomozas"
+            }
+          ]
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "h_borbely_cipo",
+          "object": "borbely_cipo",
+          "area": {
+            "type": "rect",
+            "x": 20,
+            "y": 70,
+            "w": 15,
+            "h": 15
+          },
+          "visible": {
+            "type": "any",
+            "conditions": [
+              {
+                "type": "flag",
+                "flag": "borbely_feltartva"
+              },
+              {
+                "type": "not",
+                "condition": {
+                  "type": "flag",
+                  "flag": "borbely_elment"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "h_borond",
+          "object": "borond",
+          "area": {
+            "type": "rect",
+            "x": 40,
+            "y": 55,
+            "w": 20,
+            "h": 25
+          },
+          "visible": {
+            "type": "any",
+            "conditions": [
+              {
+                "type": "flag",
+                "flag": "borbely_feltartva"
+              },
+              {
+                "type": "not",
+                "condition": {
+                  "type": "flag",
+                  "flag": "borbely_elment"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "h_orvosi_taska",
+          "object": "orvosi_taska",
+          "area": {
+            "type": "rect",
+            "x": 70,
+            "y": 50,
+            "w": 15,
+            "h": 20
+          }
+        },
+        {
+          "id": "h_receptkonyv",
+          "object": "receptkonyv",
+          "area": {
+            "type": "rect",
+            "x": 70,
+            "y": 25,
+            "w": 15,
+            "h": 15
+          }
+        }
+      ]
+    },
+    {
+      "id": "konyha",
+      "title": {
+        "hu": "A konyha",
+        "en": "The kitchen"
+      },
+      "image": "images/konyha.jpg",
+      "map": {
+        "x": 60,
+        "y": 55
+      },
+      "exits": [
+        {
+          "id": "ko_f",
+          "label": {
+            "hu": "Fel a folyosóra"
+          },
+          "to": "folyoso",
+          "area": {
+            "type": "rect",
+            "x": 2,
+            "y": 30,
+            "w": 13,
+            "h": 50
+          },
+          "cost": {
+            "minutes": 10
+          }
+        },
+        {
+          "id": "hallba",
+          "label": {
+            "hu": "A hallba – kihallgatások",
+            "en": "To the hall – interviews"
+          },
+          "to": "uveghaz",
+          "area": {
+            "type": "rect",
+            "x": 0,
+            "y": 88,
+            "w": 22,
+            "h": 12
+          },
+          "effects": [
+            {
+              "type": "goToChapter",
+              "chapterId": "nyomozas"
+            }
+          ]
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "h_teas_talca",
+          "object": "teas_talca",
+          "area": {
+            "type": "rect",
+            "x": 30,
+            "y": 50,
+            "w": 20,
+            "h": 20
+          }
+        },
+        {
+          "id": "h_kandallo",
+          "object": "kandallo",
+          "area": {
+            "type": "rect",
+            "x": 65,
+            "y": 30,
+            "w": 25,
+            "h": 40
+          }
+        },
+        {
+          "id": "h_kulcstarto",
+          "object": "kulcstarto",
+          "area": {
+            "type": "rect",
+            "x": 5,
+            "y": 15,
+            "w": 12,
+            "h": 20
+          }
+        }
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "id": "holttest",
+      "name": {
+        "hu": "Ilona holtteste",
+        "en": "Ilona's body"
+      },
+      "initial": "alap",
+      "states": [
+        {
+          "id": "alap",
+          "text": {
+            "hu": "Ilona a hideg kövön fekszik, hálóköntösben. Az arca nyugodt; az ajka kékes."
+          }
+        }
+      ],
+      "interactions": [
+        {
+          "id": "nez",
+          "verb": "examine",
+          "text": {
+            "hu": "Fölé hajolsz. A köntös szegélyén és a vállán sárga virágpor: mimóza. A sarkán a köntös ráncai felfelé gyűrődtek – mintha a vállánál fogva húzták volna. A keze ökölbe szorult, a körme alatt zöldes festék? Nem: növényi nedv."
+          },
+          "cost": {
+            "minutes": 40
+          },
+          "effects": [
+            {
+              "type": "addClue",
+              "clueId": "e_kontos_por"
+            },
+            {
+              "type": "addClue",
+              "clueId": "e_huzasnyom"
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "nez_vera",
+          "verb": "examine",
+          "text": {
+            "hu": "Szakértő szemmel: a hullafoltok a hátán vannak, de a test oldalt fekszik. Órákig feküdt máshol, mielőtt ide hozták."
+          },
+          "cost": {
+            "minutes": 30
+          },
+          "effects": [
+            {
+              "type": "addClue",
+              "clueId": "e_hullafolt"
+            }
+          ],
+          "once": true,
+          "when": {
+            "type": "hero",
+            "heroId": "vera"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ajtozar",
+      "name": {
+        "hu": "Az üvegház ajtaja",
+        "en": "The glasshouse door"
+      },
+      "initial": "alap",
+      "states": [
+        {
+          "id": "alap",
+          "text": {
+            "hu": "Vastag üvegajtó, a zár most fel van feszítve."
+          }
+        }
+      ],
+      "interactions": [
+        {
+          "id": "nez",
+          "verb": "examine",
+          "text": {
+            "hu": "A zár belső oldalán, a kulcs feje körül friss, fényes karcolások – mintha kívülről, a kulcslyukon át egy csipesszel forgatták volna el a kulcsot. A belülről zárt ajtó tehát nem bizonyít semmit."
+          },
+          "cost": {
+            "minutes": 30
+          },
+          "effects": [
+            {
+              "type": "addClue",
+              "clueId": "e_zar_karcolas"
+            }
+          ],
+          "once": true
+        }
+      ]
+    },
+    {
+      "id": "ures_polc",
+      "name": {
+        "hu": "Az üres polc",
+        "en": "The empty shelf"
+      },
+      "initial": "alap",
+      "states": [
+        {
+          "id": "alap",
+          "text": {
+            "hu": "A Dendrobium vertessyanum helye: üres cserép, körülötte tőzegmorzsák."
+          }
+        }
+      ],
+      "interactions": [
+        {
+          "id": "nez",
+          "verb": "examine",
+          "text": {
+            "hu": "A tőzegmorzsák csíkban vezetnek a kazánház felé, nem a ház felé. Aki a virágot vitte, a hátsó úton ment ki."
+          },
+          "cost": {
+            "minutes": 20
+          },
+          "effects": [
+            {
+              "type": "addClue",
+              "clueId": "e_ures_polc"
+            }
+          ],
+          "once": true
+        }
+      ]
+    },
+    {
+      "id": "gyuszuviragok",
+      "name": {
+        "hu": "Gyűszűvirág-ágyás",
+        "en": "Foxglove bed"
+      },
+      "initial": "alap",
+      "states": [
+        {
+          "id": "alap",
+          "text": {
+            "hu": "Lila gyűszűvirágok sora. Ilona gyógynövényként tartotta."
+          }
+        },
+        {
+          "id": "takaritva",
+          "text": {
+            "hu": "A gyűszűvirág-ágyás rendezett – túlságosan is. Valaki éjjel elegyengette a földet, és a vágott szárakat eltüntette."
+          }
+        }
+      ],
+      "interactions": [
+        {
+          "id": "nez",
+          "verb": "examine",
+          "text": {
+            "hu": "Több szárról frissen vágtak le leveleket – ollóval, nem tépve. A vágásokon még nedves a nedv. A gyűszűvirág levele: digitalis. Kis adagban szívgyógyszer, nagyban méreg."
+          },
+          "cost": {
+            "minutes": 30
+          },
+          "effects": [
+            {
+              "type": "addClue",
+              "clueId": "e_gyuszu_vagas"
+            }
+          ],
+          "once": true,
+          "when": {
+            "type": "not",
+            "condition": {
+              "type": "flag",
+              "flag": "fekete_takarit"
+            }
+          }
+        },
+        {
+          "id": "emlek",
+          "verb": "examine",
+          "text": {
+            "hu": "Itt guggolt éjjel Fekete doktor, és a földet egyengette. Felírod, amit láttál: ő tüntette el a vágásokat."
+          },
+          "cost": {
+            "minutes": 10
+          },
+          "effects": [
+            {
+              "type": "addClue",
+              "clueId": "e_fekete_ejjel"
+            }
+          ],
+          "once": true,
+          "when": {
+            "type": "flag",
+            "flag": "kovetted_feketet"
+          }
+        }
+      ]
+    },
+    {
+      "id": "homero",
+      "name": {
+        "hu": "Minimum-maximum hőmérő",
+        "en": "Min–max thermometer"
+      },
+      "initial": "alap",
+      "states": [
+        {
+          "id": "alap",
+          "text": {
+            "hu": "Higanyos hőmérő a falon, két jelzőpálcikával."
+          }
+        }
+      ],
+      "interactions": [
+        {
+          "id": "nez",
+          "verb": "examine",
+          "text": {
+            "hu": "A minimum-jelző mínusz négy foknál áll. Az üvegház éjjel fagypont alá hűlt: a hideg miatt a halál időpontja a testből nem állapítható meg pontosan. Ha valaki ezt akarta, jól csinálta."
+          },
+          "cost": {
+            "minutes": 20
+          },
+          "effects": [
+            {
+              "type": "addClue",
+              "clueId": "e_homero"
+            }
+          ],
+          "once": true
+        }
+      ]
+    },
+    {
+      "id": "kazan",
+      "name": {
+        "hu": "A kazán",
+        "en": "The boiler"
+      },
+      "initial": "alap",
+      "states": [
+        {
+          "id": "alap",
+          "text": {
+            "hu": "Hideg vaskazán, a tűztér tele hamuval."
+          }
+        }
+      ],
+      "interactions": [
+        {
+          "id": "nez",
+          "verb": "examine",
+          "text": {
+            "hu": "A tüzelőanyag nem fogyott el: a tűztér félig tele szénnel. A tápszelep kézzel elzárva, ütközésig. Ez nem üzemzavar: valaki leállította."
+          },
+          "cost": {
+            "minutes": 30
+          },
+          "effects": [
+            {
+              "type": "addClue",
+              "clueId": "e_szelep"
+            }
+          ],
+          "once": true
+        }
+      ]
+    },
+    {
+      "id": "kazannaplo",
+      "name": {
+        "hu": "A kazánnapló",
+        "en": "The boiler log"
+      },
+      "initial": "alap",
+      "states": [
+        {
+          "id": "alap",
+          "text": {
+            "hu": "Zsírfoltos füzet a kazán melletti szögön."
+          }
+        }
+      ],
+      "interactions": [
+        {
+          "id": "nez",
+          "verb": "examine",
+          "text": {
+            "hu": "Marosi kerek, nehézkes betűi: „este 10 – feltöltve”. Alatta egy másik kéz, szálkás, dőlt írással: „1:10 – leállítva, szelephiba”. A szelep nem hibás."
+          },
+          "cost": {
+            "minutes": 20
+          },
+          "effects": [
+            {
+              "type": "addClue",
+              "clueId": "e_kazannaplo"
+            }
+          ],
+          "once": true
+        }
+      ]
+    },
+    {
+      "id": "hatso_ajto",
+      "name": {
+        "hu": "A kazánház hátsó ajtaja",
+        "en": "The back door"
+      },
+      "initial": "alap",
+      "states": [
+        {
+          "id": "alap",
+          "text": {
+            "hu": "A kertre nyíló vasajtó."
+          }
+        }
+      ],
+      "interactions": [
+        {
+          "id": "nez",
+          "verb": "examine",
+          "text": {
+            "hu": "Nincs bereteszelve, pedig Marosi szerint minden este bezárja. A küszöbön olvadt hó és tőzeg."
+          },
+          "cost": {
+            "minutes": 20
+          },
+          "effects": [
+            {
+              "type": "addClue",
+              "clueId": "e_hatso_ajto"
+            }
+          ],
+          "once": true
+        }
+      ]
+    },
+    {
+      "id": "ho_nyomok",
+      "name": {
+        "hu": "Nyomok a hóban",
+        "en": "Tracks in the snow"
+      },
+      "initial": "alap",
+      "states": [
+        {
+          "id": "alap",
+          "text": {
+            "hu": "A hátsó kert friss havát tócsák és sár tarkítja."
+          }
+        }
+      ],
+      "interactions": [
+        {
+          "id": "nez",
+          "verb": "examine",
+          "text": {
+            "hu": "Két mély, párhuzamos csík vezet a ház hátsó lépcsőjétől a kazánház ajtajáig – valakit vonszoltak. Mellettük nagy, lapos papucsnyomok. És egy harmadik nyomsor: cipő, hajnalban, a kazánháztól a vendégszárny ablaka alá."
+          },
+          "cost": {
+            "minutes": 30
+          },
+          "effects": [
+            {
+              "type": "addClue",
+              "clueId": "e_vonszolas_nyom"
+            },
+            {
+              "type": "addClue",
+              "clueId": "e_cipo_nyom"
+            }
+          ],
+          "once": true,
+          "when": {
+            "type": "not",
+            "condition": {
+              "type": "flag",
+              "flag": "ho_elolvadt"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "szemetes",
+      "name": {
+        "hu": "Kerti szemetes",
+        "en": "Garden bin"
+      },
+      "initial": "alap",
+      "states": [
+        {
+          "id": "alap",
+          "text": {
+            "hu": "Fedeles bádogkuka a fal tövében."
+          }
+        }
+      ],
+      "interactions": [
+        {
+          "id": "nez",
+          "verb": "examine",
+          "text": {
+            "hu": "Egy összegyűrt papírzacskó, zöld foltokkal, és benne egy kis darab gyűszűvirág-levél. A zacskón patikai pecsét: „Dr. F. Á. – rendelő”."
+          },
+          "cost": {
+            "minutes": 20
+          },
+          "effects": [
+            {
+              "type": "addClue",
+              "clueId": "e_zacsko"
+            }
+          ],
+          "once": true,
+          "when": {
+            "type": "flag",
+            "flag": "kovetted_feketet"
+          }
+        }
+      ]
+    },
+    {
+      "id": "falioras",
+      "name": {
+        "hu": "Az álló falióra",
+        "en": "The grandfather clock"
+      },
+      "initial": "alap",
+      "states": [
+        {
+          "id": "alap",
+          "text": {
+            "hu": "Öreg álló óra a folyosó végén. Pontosan jár."
+          }
+        }
+      ],
+      "interactions": [
+        {
+          "id": "nez",
+          "verb": "examine",
+          "text": {
+            "hu": "Hanna szerint a tea fél tizenegykor ment fel – ezt az óra ütése szerint tudja. Az óra hibátlanul jár: az idők, amiket a ház népe mond, egymáshoz mérhetők."
+          },
+          "cost": {
+            "minutes": 10
+          },
+          "effects": []
+        }
+      ]
+    },
+    {
+      "id": "mimozas_vaza",
+      "name": {
+        "hu": "Mimózás váza",
+        "en": "Vase of mimosa"
+      },
+      "initial": "alap",
+      "states": [
+        {
+          "id": "alap",
+          "text": {
+            "hu": "Sárga mimóza a komódon – a házban csak itt van ilyen."
+          }
+        }
+      ],
+      "interactions": [
+        {
+          "id": "nez",
+          "verb": "examine",
+          "text": {
+            "hu": "A mimóza szirmai a komódról a szőnyegre hullottak, mintha valaki nekiment volna a komódnak. Ugyanez a virágpor van a halott köntösén."
+          },
+          "cost": {
+            "minutes": 20
+          },
+          "effects": [
+            {
+              "type": "addClue",
+              "clueId": "e_mimoza"
+            }
+          ],
+          "once": true
+        }
+      ]
+    },
+    {
+      "id": "ejjeliszekreny",
+      "name": {
+        "hu": "Az éjjeliszekrény",
+        "en": "The bedside table"
+      },
+      "initial": "alap",
+      "states": [
+        {
+          "id": "alap",
+          "text": {
+            "hu": "Olvasólámpa, egy könyv, egy szívcseppes üveg kanállal."
+          }
+        }
+      ],
+      "interactions": [
+        {
+          "id": "nez",
+          "verb": "examine",
+          "text": {
+            "hu": "A szívcseppes üveg félig üres. A címke dr. Fekete kézírása: „Ilona – esténként 15 csepp”, keltezés: 1936. november 2. A folyadék zöldes, és keserű, földes szaga van."
+          },
+          "cost": {
+            "minutes": 30
+          },
+          "effects": [
+            {
+              "type": "addClue",
+              "clueId": "e_cseppek"
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "vera",
+          "verb": "examine",
+          "text": {
+            "hu": "Megszagolod a kanalat, és a lámpa fényénél megnézed: apró, zöld rostok az alján. Ez nem patikai készítmény – ezt otthon áztatták."
+          },
+          "cost": {
+            "minutes": 20
+          },
+          "effects": [
+            {
+              "type": "addClue",
+              "clueId": "e_rostok"
+            }
+          ],
+          "once": true,
+          "when": {
+            "type": "hero",
+            "heroId": "vera"
+          }
+        }
+      ]
+    },
+    {
+      "id": "agy",
+      "name": {
+        "hu": "Ilona ágya",
+        "en": "Ilona's bed"
+      },
+      "initial": "alap",
+      "states": [
+        {
+          "id": "alap",
+          "text": {
+            "hu": "Az ágy felhajtva, a párna a padlón."
+          }
+        }
+      ],
+      "interactions": [
+        {
+          "id": "nez",
+          "verb": "examine",
+          "text": {
+            "hu": "A takaró félrecsúszott, a párnahuzaton nyál és egy kis, sárgás folt – hányás. Ilona itt lett rosszul. A papucsai az ágy mellett: mezítláb vitték el innen."
+          },
+          "cost": {
+            "minutes": 30
+          },
+          "effects": [
+            {
+              "type": "addClue",
+              "clueId": "e_agy"
+            }
+          ],
+          "once": true
+        }
+      ]
+    },
+    {
+      "id": "szonyeg",
+      "name": {
+        "hu": "A szőnyeg",
+        "en": "The rug"
+      },
+      "initial": "alap",
+      "states": [
+        {
+          "id": "alap",
+          "text": {
+            "hu": "Perzsaszőnyeg az ágy és az ajtó között."
+          }
+        }
+      ],
+      "interactions": [
+        {
+          "id": "nez",
+          "verb": "examine",
+          "text": {
+            "hu": "A rojtok az ajtó felé gyűrődtek, egy csíkban. Valakit az ágytól az ajtóig húztak."
+          },
+          "cost": {
+            "minutes": 20
+          },
+          "effects": [
+            {
+              "type": "addClue",
+              "clueId": "e_szonyeg"
+            }
+          ],
+          "once": true
+        }
+      ]
+    },
+    {
+      "id": "iroasztal",
+      "name": {
+        "hu": "Gáspár íróasztala",
+        "en": "Gáspár's desk"
+      },
+      "initial": "alap",
+      "states": [
+        {
+          "id": "alap",
+          "text": {
+            "hu": "Rendezett asztal, iratok, töltőtoll."
+          }
+        }
+      ],
+      "interactions": [
+        {
+          "id": "nez",
+          "verb": "examine",
+          "text": {
+            "hu": "A bank felszólítása: január 20-ig fedezetet kell felmutatni, különben csőd. Mellette egy levél vázlata Gáspár szálkás, dőlt kézírásával."
+          },
+          "cost": {
+            "minutes": 30
+          },
+          "effects": [
+            {
+              "type": "addClue",
+              "clueId": "e_csod"
+            },
+            {
+              "type": "addClue",
+              "clueId": "e_gaspar_iras"
+            }
+          ],
+          "once": true
+        }
+      ]
+    },
+    {
+      "id": "papucs",
+      "name": {
+        "hu": "Papucs a radiátoron",
+        "en": "Slippers on the radiator"
+      },
+      "initial": "alap",
+      "states": [
+        {
+          "id": "alap",
+          "text": {
+            "hu": "Gáspár bőrpapucsa a radiátoron szárad."
+          }
+        }
+      ],
+      "interactions": [
+        {
+          "id": "nez",
+          "verb": "examine",
+          "text": {
+            "hu": "A talpán még nedves a bőr, a varrásban tőzegmorzsa és hókása. Ebben a papucsban valaki éjjel kint járt a kertben."
+          },
+          "cost": {
+            "minutes": 20
+          },
+          "effects": [
+            {
+              "type": "addClue",
+              "clueId": "e_papucs"
+            }
+          ],
+          "once": true
+        }
+      ]
+    },
+    {
+      "id": "eskuvoi_foto",
+      "name": {
+        "hu": "Esküvői fénykép",
+        "en": "Wedding photograph"
+      },
+      "initial": "alap",
+      "states": [
+        {
+          "id": "alap",
+          "text": {
+            "hu": "Ezüstkeretes fénykép a falon: Ilona fiatalon, egy bajuszos férfi oldalán – nem Gáspár."
+          }
+        },
+        {
+          "id": "megforditva",
+          "text": {
+            "hu": "A kép hátoldala: „Halmi Kornél és Ilona, 1916. Kornél † 1919. XI. 12.”"
+          }
+        }
+      ],
+      "interactions": [
+        {
+          "id": "fordit",
+          "verb": "push",
+          "state": "alap",
+          "setState": "megforditva",
+          "cost": {
+            "minutes": 5
+          },
+          "text": {
+            "hu": "Leveszed a falról és megfordítod. A hátoldalon Ilona kézírása: „Halmi Kornél és Ilona, 1916. Kornél † 1919. XI. 12.” Ilona első férje. Erről a vacsoránál senki nem beszélt."
+          },
+          "effects": [
+            {
+              "type": "addClue",
+              "clueId": "e_kornel"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pancelszekreny",
+      "name": {
+        "hu": "Páncélszekrény",
+        "en": "Safe"
+      },
+      "initial": "alap",
+      "states": [
+        {
+          "id": "alap",
+          "text": {
+            "hu": "Falba süllyesztett páncélszekrény, nyitva."
+          }
+        }
+      ],
+      "interactions": [
+        {
+          "id": "nez",
+          "verb": "examine",
+          "text": {
+            "hu": "Benne a Pannonia új életbiztosítási kötvénye Ilona nevére: a biztosítási összeg a duplája a réginek, hatályos 1937. január 14., 0 óra 0 perctől. Kedvezményezett: Vértessy Gáspár."
+          },
+          "cost": {
+            "minutes": 30
+          },
+          "effects": [
+            {
+              "type": "addClue",
+              "clueId": "e_kotveny"
+            }
+          ],
+          "once": true
+        }
+      ]
+    },
+    {
+      "id": "uvegszekreny",
+      "name": {
+        "hu": "Az üveges könyvszekrény",
+        "en": "Glass bookcase"
+      },
+      "initial": "zarva",
+      "states": [
+        {
+          "id": "zarva",
+          "text": {
+            "hu": "Zárt üveges szekrény, négyjegyű számzárral. Benne orvosi könyvek és egy köteg irat."
+          }
+        },
+        {
+          "id": "nyitva",
+          "text": {
+            "hu": "A szekrény nyitva."
+          }
+        }
+      ],
+      "interactions": [
+        {
+          "id": "kod",
+          "verb": "input",
+          "puzzle": "szekreny_kod",
+          "state": "zarva"
+        },
+        {
+          "id": "olvas",
+          "verb": "examine",
+          "text": {
+            "hu": "Az iratok közt egy boncolási jegyzőkönyv másolata, 1919. november: Halmi Kornél. A halál oka: morfinmérgezés. Mellette a hivatalos halotti bizonyítvány: „szívbénulás” – aláírás: dr. Fekete Ármin. A kettő közül csak az egyik lehet igaz. Ilona ceruzával aláhúzta a morfint."
+          },
+          "cost": {
+            "minutes": 40
+          },
+          "effects": [
+            {
+              "type": "addClue",
+              "clueId": "e_boncolas"
+            }
+          ],
+          "once": true,
+          "state": "nyitva"
+        }
+      ]
+    },
+    {
+      "id": "herbarium",
+      "name": {
+        "hu": "Ilona herbáriuma",
+        "en": "Ilona's herbarium"
+      },
+      "initial": "alap",
+      "states": [
+        {
+          "id": "alap",
+          "text": {
+            "hu": "Vaskos, préselt növényekkel teli mappa."
+          }
+        }
+      ],
+      "interactions": [
+        {
+          "id": "nez",
+          "verb": "examine",
+          "text": {
+            "hu": "A Digitalis purpurea lapján Ilona jegyzete: „Szívre: 1 levél forrázata hatásos. 5–6 levél: halálos. Íze keserű, a forrázat zöld. Ármin szerint veszélyes a házban tartani.”"
+          },
+          "cost": {
+            "minutes": 30
+          },
+          "effects": [
+            {
+              "type": "addClue",
+              "clueId": "e_herbarium"
+            }
+          ],
+          "once": true
+        }
+      ]
+    },
+    {
+      "id": "portre",
+      "name": {
+        "hu": "Ilona portréja",
+        "en": "Ilona's portrait"
+      },
+      "initial": "alap",
+      "states": [
+        {
+          "id": "alap",
+          "text": {
+            "hu": "Félkész olajportré a festőállványon."
+          }
+        },
+        {
+          "id": "megforditva",
+          "text": {
+            "hu": "A vászon hátoldala, ceruzával teleírva."
+          }
+        }
+      ],
+      "interactions": [
+        {
+          "id": "fordit",
+          "verb": "push",
+          "state": "alap",
+          "setState": "megforditva",
+          "cost": {
+            "minutes": 5
+          },
+          "text": {
+            "hu": "Megfordítod a vásznat. A hátoldalon Ilona sietős sorai, január 10-ei dátummal: „Ármin hazudott Kornélról. Láttam a boncolást. Holnap levelet írok neki: vagy maga megy el a hatósághoz, vagy én viszem.” Lenke valószínűleg sosem fordította meg."
+          },
+          "effects": [
+            {
+              "type": "addClue",
+              "clueId": "e_festmeny"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kave",
+      "name": {
+        "hu": "Két kávéscsésze",
+        "en": "Two coffee cups"
+      },
+      "initial": "alap",
+      "states": [
+        {
+          "id": "alap",
+          "text": {
+            "hu": "Két csésze az ablakpárkányon; az egyiken rúzsnyom."
+          }
+        }
+      ],
+      "interactions": [
+        {
+          "id": "nez",
+          "verb": "examine",
+          "text": {
+            "hu": "Az egyik csésze peremén Hanna rúzsa – ugyanaz a halvány rózsaszín, amit a konyhában is láttál. A zaccban még nedvesség: éjjel itta valaki."
+          },
+          "cost": {
+            "minutes": 20
+          },
+          "effects": [
+            {
+              "type": "addClue",
+              "clueId": "e_kave"
+            }
+          ],
+          "once": true
+        }
+      ]
+    },
+    {
+      "id": "fiok",
+      "name": {
+        "hu": "Lenke fiókja",
+        "en": "Lenke's drawer"
+      },
+      "initial": "zarva",
+      "states": [
+        {
+          "id": "zarva",
+          "text": {
+            "hu": "Zárt fiók."
+          }
+        },
+        {
+          "id": "nyitva",
+          "text": {
+            "hu": "Nyitott fiók, levelekkel."
+          }
+        }
+      ],
+      "interactions": [
+        {
+          "id": "nyit",
+          "verb": "use",
+          "item": "kulcscsomo",
+          "state": "zarva",
+          "setState": "nyitva",
+          "cost": {
+            "minutes": 5
+          },
+          "text": {
+            "hu": "Hanna pótkulcsa nyitja. Egy születési anyakönyvi kivonat: Lenke anyja „Halmi Ilona”. Lenke nem unokahúg – Ilona lánya, akit örökbe adtak. Az örökösök listája ezzel megváltozik."
+          },
+          "effects": [
+            {
+              "type": "addClue",
+              "clueId": "e_orokbe"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "borbely_cipo",
+      "name": {
+        "hu": "Borbély cipője",
+        "en": "Borbély's shoes"
+      },
+      "initial": "alap",
+      "states": [
+        {
+          "id": "alap",
+          "text": {
+            "hu": "Drága, angol bőrcipő az ajtó mellett."
+          }
+        }
+      ],
+      "interactions": [
+        {
+          "id": "nez",
+          "verb": "examine",
+          "text": {
+            "hu": "A cipő éle vizes foltos, a varrásban sötét tőzegmorzsa – ugyanaz, mint az üres polc körül. A cipőkanál mellett egy marék hókása olvad."
+          },
+          "cost": {
+            "minutes": 20
+          },
+          "effects": [
+            {
+              "type": "addClue",
+              "clueId": "e_tozeg_cipo"
+            }
+          ],
+          "once": true
+        }
+      ]
+    },
+    {
+      "id": "borond",
+      "name": {
+        "hu": "Borbély bőröndje",
+        "en": "Borbély's suitcase"
+      },
+      "initial": "zarva",
+      "states": [
+        {
+          "id": "zarva",
+          "text": {
+            "hu": "Nehéz bőr bőrönd, lakattal."
+          }
+        },
+        {
+          "id": "nyitva",
+          "text": {
+            "hu": "A bőrönd nyitva, a kettős fenék kiemelve."
+          }
+        }
+      ],
+      "interactions": [
+        {
+          "id": "nez_zarva",
+          "verb": "examine",
+          "state": "zarva",
+          "cost": {
+            "minutes": 5
+          },
+          "text": {
+            "hu": "Lakattal zárva. Erőszakkal nem nyitod fel – ehhez Borbély beleegyezése kell, vagy egy jó ok."
+          }
+        },
+        {
+          "id": "nyit",
+          "verb": "open",
+          "state": "zarva",
+          "when": {
+            "type": "flag",
+            "flag": "borond_nyitva"
+          },
+          "setState": "nyitva",
+          "cost": {
+            "minutes": 10
+          },
+          "text": {
+            "hu": "Borbély kinyitja a lakatot. A bőrönd kettős feneke alatt, nedves tőzegbe és újságpapírba csavarva: a Dendrobium vertessyanum. Él."
+          },
+          "effects": [
+            {
+              "type": "addClue",
+              "clueId": "e_orchidea"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "orvosi_taska",
+      "name": {
+        "hu": "Fekete orvosi táskája",
+        "en": "Fekete's medical bag"
+      },
+      "initial": "alap",
+      "states": [
+        {
+          "id": "alap",
+          "text": {
+            "hu": "Kopott fekete orvosi táska az asztalon."
+          }
+        }
+      ],
+      "interactions": [
+        {
+          "id": "nez",
+          "verb": "examine",
+          "text": {
+            "hu": "Sztetoszkóp, fecskendők, üvegcsék. Egy kis porcelán mozsár – a mozsártörő mélyedésében zöld nedv száradt be. Orvos ritkán hord mozsarat vizitre."
+          },
+          "cost": {
+            "minutes": 30
+          },
+          "effects": [
+            {
+              "type": "addClue",
+              "clueId": "e_mozsar"
+            }
+          ],
+          "once": true
+        }
+      ]
+    },
+    {
+      "id": "receptkonyv",
+      "name": {
+        "hu": "Fekete receptkönyve",
+        "en": "Fekete's prescription book"
+      },
+      "initial": "alap",
+      "states": [
+        {
+          "id": "alap",
+          "text": {
+            "hu": "Kis bőrkötéses receptkönyv."
+          }
+        }
+      ],
+      "interactions": [
+        {
+          "id": "nez",
+          "verb": "examine",
+          "text": {
+            "hu": "December 20.: „Vértessy Ilona – szívcsepp, új üveg, 15 csepp esténként.” Az éjjeliszekrényen lévő üveg címkéje novemberi. A decemberi üveg nincs a hálószobában."
+          },
+          "cost": {
+            "minutes": 30
+          },
+          "effects": [
+            {
+              "type": "addClue",
+              "clueId": "e_recept"
+            }
+          ],
+          "once": true
+        }
+      ]
+    },
+    {
+      "id": "teas_talca",
+      "name": {
+        "hu": "Hanna teás tálcája",
+        "en": "Hanna's tea tray"
+      },
+      "initial": "alap",
+      "states": [
+        {
+          "id": "alap",
+          "text": {
+            "hu": "Ezüsttálca két csészével és egy jegyzetlappal."
+          }
+        }
+      ],
+      "interactions": [
+        {
+          "id": "nez",
+          "verb": "examine",
+          "text": {
+            "hu": "Hanna ceruzás cédulája: „Asszonyom teája 22.30 – fel, cseppek is.” A cseppes kanalat Hanna hozta le reggel: zöldes maradék tapad rá."
+          },
+          "cost": {
+            "minutes": 20
+          },
+          "effects": [
+            {
+              "type": "addClue",
+              "clueId": "e_talca"
+            }
+          ],
+          "once": true
+        }
+      ]
+    },
+    {
+      "id": "kandallo",
+      "name": {
+        "hu": "A konyhai kandalló",
+        "en": "The kitchen hearth"
+      },
+      "initial": "alap",
+      "states": [
+        {
+          "id": "alap",
+          "text": {
+            "hu": "A kandallóban hamu."
+          }
+        },
+        {
+          "id": "egett",
+          "text": {
+            "hu": "Friss hamu, papírfoszlányokkal."
+          }
+        }
+      ],
+      "interactions": [
+        {
+          "id": "nez",
+          "verb": "examine",
+          "text": {
+            "hu": "A hamuban egy félig elégett levél sarka: „…a boncolást… Kornél… vagy feljelentem…” A többi elégett."
+          },
+          "cost": {
+            "minutes": 20
+          },
+          "effects": [
+            {
+              "type": "addClue",
+              "clueId": "e_hamu"
+            }
+          ],
+          "once": true,
+          "when": {
+            "type": "all",
+            "conditions": [
+              {
+                "type": "flag",
+                "flag": "level_elegett"
+              },
+              {
+                "type": "not",
+                "condition": {
+                  "type": "hasClue",
+                  "clueId": "e_level"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "kulcstarto",
+      "name": {
+        "hu": "Kulcstartó tábla",
+        "en": "Key board"
+      },
+      "initial": "alap",
+      "states": [
+        {
+          "id": "alap",
+          "text": {
+            "hu": "A konyhaajtó mellett a ház pótkulcsai lógnak."
+          }
+        },
+        {
+          "id": "ures",
+          "text": {
+            "hu": "A pótkulcsok helye üres."
+          }
+        }
+      ],
+      "interactions": [
+        {
+          "id": "elvesz",
+          "verb": "take",
+          "state": "alap",
+          "setState": "ures",
+          "cost": {
+            "minutes": 5
+          },
+          "when": {
+            "type": "flag",
+            "flag": "kulcs_engedely"
+          },
+          "text": {
+            "hu": "Hanna bólint: viheted. A pótkulcscsomó nálad van."
+          },
+          "effects": [
+            {
+              "type": "addItem",
+              "itemId": "kulcscsomo"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "combinations": [],
+  "puzzles": [
+    {
+      "id": "szekreny_kod",
+      "kind": "digits",
+      "length": 4,
+      "title": {
+        "hu": "Számzár",
+        "en": "Combination lock"
+      },
+      "prompt": {
+        "hu": "Négyjegyű számzár. Ilona számára fontos dátum lehet – hónap és nap.",
+        "en": "A four-digit lock. Probably a date that mattered to Ilona – month and day."
+      },
+      "salt": "5e0b9a7c3d1f2e4a6b8c0d2e4f6a8b0c",
+      "hashes": [
+        "b4b2a4e35877f7d5d987026183995a9590f4db02780ae6cfc17baa3a3f46819e"
+      ],
+      "hints": [
+        {
+          "hu": "Ki halt meg ebben a családban, és mikor? Nézz körül a dolgozószobában."
+        },
+        {
+          "hu": "Hónap, aztán nap: november tizenkettő."
+        }
+      ],
+      "hintCost": {
+        "minutes": 60
+      },
+      "onSolve": {
+        "text": {
+          "hu": "Kattan a zár. A szekrény nyitva."
+        },
+        "setState": "nyitva"
+      },
+      "onFail": {
+        "text": {
+          "hu": "A zár nem enged."
+        }
+      }
+    }
+  ]
+}

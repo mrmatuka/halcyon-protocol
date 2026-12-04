@@ -1,0 +1,55 @@
+{
+  "startNodeId": "igazsag",
+  "deathEndingId": "lezaratlan",
+  "nodes": [
+    {
+      "kind": "ending",
+      "id": "igazsag",
+      "title": "Az igazság",
+      "text": "A könyvtárban mindenki előtt rakod ki: a mimózapor, a szívcsepp, a háromnegyed tizenegy, a boncolás. Fekete doktor nem tagad. Leül, leveszi a szemüvegét, és azt mondja: „Harminc évig gyógyítottam. Egy hibáért.” Gáspár a falnak fordul, amikor a kötvényről beszélsz; a csendőrség a biztosítási csalásért is felel majd. Borbély szó nélkül hozza le a bőröndöt, és a Dendrobium visszakerül az üvegházba – ahol Lenke, Ilona lánya, másnap reggel újra begyújtja a kazánt. A Pannonia nem fizet. A te jelentésed lesz az, amit a bíróságon felolvasnak.",
+      "endingType": "victory"
+    },
+    {
+      "kind": "ending",
+      "id": "felig",
+      "title": "Félig tiszta ügy",
+      "text": "Fekete doktort elviszik. Az ügy fő vonala áll. De amit nem raktál össze, az a te jelentésedből is hiányzik: valaki a házban megússza azt, amit tett, és a Pannonia jogászai hónapokig kérdezgetnek majd arról, amit nem tudtál megmondani.",
+      "endingType": "victory"
+    },
+    {
+      "kind": "ending",
+      "id": "gyanu",
+      "title": "A gyanú árnyéka",
+      "text": "Feketét megvádolják – a te szavad alapján. A bizonyításod azonban lyukas, és egy jó ügyvéd minden lyukon átbújik. Fél év múlva olvasod az újságban: felmentették. A doktor továbbra is rendel a Krisztinavárosban.",
+      "endingType": "victory"
+    },
+    {
+      "kind": "ending",
+      "id": "kenyelmes",
+      "title": "A kényelmes bűnös",
+      "text": "Gáspár ellen minden szól: a kötvény, a csőd, a kazánnapló, a papucs. Letartóztatják. A tárgyaláson nem védekezik – talán mert azt hiszi, valóban megölte, amikor a hidegbe vitte. Fekete doktor tanúként vall ellene, és a halotti bizonyítványon a „szívroham” helyett „mérgezés” áll, aláírás: dr. Fekete Ármin.",
+      "endingType": "victory"
+    },
+    {
+      "kind": "ending",
+      "id": "termeszetes",
+      "title": "Természetes halál",
+      "text": "A jelentésedben szívroham és a hideg áll. Fekete aláírja a bizonyítványt. A Pannonia a régi, fele akkora összeget fizeti ki, Gáspár bankja januárban összeomlik. Lenke tavasszal elköltözik. Te pedig sokáig nem tudod kiverni a fejedből a zöldes, keserű cseppet.",
+      "endingType": "victory"
+    },
+    {
+      "kind": "ending",
+      "id": "vakvagany",
+      "title": "Vakvágány",
+      "text": "Kimondod a nevet, és látod az arcán, hogy tévedtél. Az epilógus nem a tiéd: hónapokkal később egy kórházi orvos jelentése hozza fel újra az ügyet – egy gyűszűvirággal mérgezett beteget, és egy idős doktort, akinek a neve ismerős. Addigra a hó régen elolvadt a Svábhegyen.",
+      "endingType": "victory"
+    },
+    {
+      "kind": "ending",
+      "id": "lezaratlan",
+      "title": "Lezáratlan akta",
+      "text": "Az ügy lezáratlan maradt. A hó elolvadt, a csendőrök megérkeztek, és senki nem kérdezte meg tőled, mit láttál.",
+      "endingType": "death"
+    }
+  ]
+}
