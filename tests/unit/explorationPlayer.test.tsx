@@ -70,6 +70,8 @@ describe('ExplorationPlayer', () => {
     await click('Felvesz', panel('Váza'));
     await click('Fiók', await list());
     await click(/Használ: Rézkulcs/, panel('Fiók'));
+    // Egy művelet után a lap bezárul; a következő lépéshez újra rá kell koppintani.
+    await click('Fiók', await list());
     await click('Felvesz', panel('Fiók'));
     await click('Tábla', await list());
     await click('Megvizsgál', panel('Tábla'));
@@ -95,8 +97,10 @@ describe('ExplorationPlayer', () => {
     await click('Vissza', await list());
     await click('Bejárati ajtó', await list());
     await click(/Használ: Kijárati kulcs/, panel('Bejárati ajtó'));
-    for (let i = 0; i < 20 && s.host.game.book.endingId === null; i++)
+    for (let i = 0; i < 20 && s.host.game.book.endingId === null; i++) {
+      await click('Bejárati ajtó', await list());
       await click('Megmozdít', panel('Bejárati ajtó'));
+    }
     expect(s.host.game.book.endingId).toBeTruthy();
     expect(screen.getByRole('status').textContent).toContain('véget ért');
   }, 60_000);

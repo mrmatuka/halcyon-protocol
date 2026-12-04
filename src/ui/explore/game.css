@@ -115,7 +115,7 @@
   gap: 0.9rem;
   padding: 0.6rem 0 1.75rem;
 }
-.combined-game .explore-player > :not(.explore-stage):not(.explore-header) {
+.combined-game .explore-player > :not(.scene-viewport):not(.explore-header) {
   margin-inline: 0.9rem;
 }
 .combined-game .explore-header {
@@ -168,8 +168,10 @@
   border-radius: 999px;
   cursor: pointer;
 }
-.combined-game .explore-stage {
+.combined-game .scene-viewport {
+  position: relative;
   margin-inline: 0.6rem;
+  overflow: hidden;
   border: 1px solid color-mix(in srgb, var(--accent) 55%, #000);
   border-radius: 0 0 12px 12px;
   box-shadow:
@@ -183,11 +185,15 @@
     border-inline: none;
     border-radius: 0;
   }
-  .combined-game .explore-stage {
+  .combined-game .scene-viewport {
     margin-inline: 0;
     border-inline: none;
     border-radius: 0;
   }
+}
+.combined-game .explore-stage {
+  border: none;
+  border-radius: 0;
 }
 @media (orientation: landscape) and (max-height: 540px), (min-width: 840px) {
   .combined-game .explore-player > .explore-header {
@@ -195,10 +201,10 @@
     border-bottom: 1px solid color-mix(in srgb, var(--accent) 55%, #000);
     border-radius: 12px;
   }
-  .combined-game .explore-player > .explore-stage {
+  .combined-game .explore-player > .scene-viewport {
     border-radius: 12px;
   }
-  .combined-game .explore-player > :not(.explore-stage):not(.explore-header) {
+  .combined-game .explore-player > :not(.scene-viewport):not(.explore-header) {
     margin-inline: 0 0.9rem;
   }
 }
@@ -518,7 +524,7 @@
   .combined-game .explore-player > .explore-header {
     padding-block: 0.15rem;
   }
-  .combined-game .explore-player > .explore-stage {
+  .combined-game .scene-viewport > .explore-stage {
     max-height: calc(100dvh - 7.5rem);
   }
   .combined-game .scene-bubble::before {
@@ -533,10 +539,10 @@
 
 /* ================= V7: telefonra tervezett kezelés ================= */
 /* Dokk: a tárgyak és az eszközök mindig kéznél, a lap (tárgy, ember, térkép…) fölötte csúszik fel. */
-.combined-game .explore-player > .scene-dock {
+.combined-game .explore-player > .scene-dock.scene-dock {
   display: grid;
   gap: 0.5rem;
-  margin-inline: 0;
+  margin-inline: 0 !important;
   padding: 0.5rem 0.75rem 0.4rem;
   background: color-mix(in srgb, var(--game-bg) 92%, #000);
   border-top: 1px solid var(--line);
@@ -765,17 +771,16 @@
 }
 .combined-game .scene-map__node {
   position: absolute;
+  z-index: 2;
   display: grid;
-  justify-items: center;
-  gap: 0.15rem;
-  min-width: 44px;
-  min-height: 44px;
-  padding: 0.2rem;
-  color: var(--text);
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
   background: none;
   border: none;
-  font: inherit;
-  transform: translate(-50%, -14px);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
   cursor: pointer;
 }
 .scene-map__dot {
@@ -786,20 +791,25 @@
   border-radius: 50%;
 }
 .scene-map__label {
+  position: absolute;
+  z-index: 1;
   max-width: 7.5rem;
   padding: 0.05rem 0.35rem;
   font-size: 0.72rem;
   line-height: 1.2;
   text-align: center;
+  color: var(--text);
   background: rgb(0 0 0 / 0.55);
   border-radius: 6px;
+  transform: translate(-50%, 12px);
+  pointer-events: none;
 }
 .scene-map__node[data-status='current'] .scene-map__dot {
   background: var(--accent);
   border-color: var(--accent);
   box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 30%, transparent);
 }
-.scene-map__node[data-status='current'] .scene-map__label {
+.scene-map__label[data-status='current'] {
   color: var(--game-bg);
   background: var(--accent);
   font-weight: 700;
@@ -807,7 +817,7 @@
 .scene-map__node[aria-pressed='true'] .scene-map__dot {
   border-color: var(--accent);
 }
-.scene-map__node[aria-pressed='true'] .scene-map__label {
+.scene-map__label[data-selected] {
   outline: 2px solid var(--accent);
 }
 .scene-map__bar {
@@ -837,25 +847,111 @@
   cursor: pointer;
 }
 
-/* Álló telefon: görgetés nélküli képernyő, a dokk alul rögzítve. */
+/*
+ * Álló telefon: a játék pontosan egy képernyő (a magasságot a lejátszó méri: --scene-avail).
+ * A jelenet kitölti a fejléc és a dokk közti helyet; ha a kép szélesebb a képernyőnél, ujjal oldalra
+ * húzható (mint a mobilos kalandjátékokban), így a tárgyak nagyok és jól eltalálhatók.
+ */
 @media (max-width: 839px) and (orientation: portrait) {
   .combined-game .explore-player--scene {
     display: flex;
     flex-direction: column;
-    min-height: calc(
-      100dvh - var(--comic-nav-height, 0px) - env(safe-area-inset-bottom) - 1rem - 3.7rem
-    );
-    padding-bottom: 0;
+    gap: 0;
+    height: var(--scene-avail, calc(100dvh - 8rem));
+    padding: 0;
+    overflow: hidden;
   }
-  .combined-game .explore-player > .scene-dock {
-    position: sticky;
-    bottom: calc(var(--comic-nav-height, 0px) + env(safe-area-inset-bottom));
-    z-index: 30;
-    margin-top: auto;
+  .combined-game .explore-player--scene > .explore-header {
+    flex: 0 0 auto;
+    margin: 0;
+    border-inline: none;
+    border-radius: 0;
+  }
+  .combined-game .explore-player--scene > .scene-viewport {
+    display: flex;
+    flex: 1 1 auto;
+    min-height: 0;
+    margin: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    background: #000;
+    border-inline: none;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .combined-game .scene-viewport::-webkit-scrollbar {
+    display: none;
+  }
+  .combined-game .scene-viewport > .explore-stage {
+    flex: 0 0 auto;
+    height: 100%;
+    width: auto;
+    min-width: 100%;
+    max-width: none;
+    margin: 0 auto;
+  }
+  .combined-game .explore-player--scene > .scene-caption {
+    flex: 0 0 auto;
+    max-height: 4.8em;
+    margin: 0.55rem 0.9rem 0.35rem;
+    overflow-y: auto;
+    font-size: 0.95rem;
+  }
+  .combined-game .explore-player--scene > .scene-dock {
+    position: relative;
+    flex: 0 0 auto;
+    margin: 0;
+    padding-bottom: 0.3rem;
   }
   .combined-game .scene-dock .scene-sheet {
-    max-height: 56dvh;
+    /* A lap a dokk fölé csúszik, a jelenet mérete nem változik. */
+    position: absolute;
+    right: 0.5rem;
+    bottom: calc(100% + 0.4rem);
+    left: 0.5rem;
+    z-index: 40;
+    max-height: calc(var(--scene-avail, 100dvh) * 0.62);
   }
+}
+/* A húzhatóság jelzése: árnyék és nyíl azon a szélen, amerre még van kép (nem fogja el a koppintást). */
+.scene-pan {
+  display: none;
+}
+@media (max-width: 839px) and (orientation: portrait) {
+  .combined-game .scene-viewport[data-pan] > .scene-pan {
+    display: grid;
+  }
+}
+.combined-game .scene-viewport[data-pan] > .scene-pan {
+  position: sticky;
+  z-index: 6;
+  flex: 0 0 34px;
+  place-items: center;
+  align-self: stretch;
+  color: #fff;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.combined-game .scene-viewport > .scene-pan--left {
+  left: 0;
+  margin-right: -34px;
+  background: linear-gradient(90deg, rgb(0 0 0 / 0.6), transparent);
+}
+.combined-game .scene-viewport > .scene-pan--right {
+  right: 0;
+  margin-left: -34px;
+  background: linear-gradient(270deg, rgb(0 0 0 / 0.6), transparent);
+}
+.combined-game .scene-viewport:is([data-pan='left'], [data-pan='both']) > .scene-pan--left,
+.combined-game .scene-viewport:is([data-pan='right'], [data-pan='both']) > .scene-pan--right {
+  opacity: 1;
+}
+.combined-game.app-shell {
+  max-width: none;
+  padding-inline: 0;
 }
 /* Fekvő nézet és asztal: a dokk a jobb oszlopban, a lap fölötte. */
 @media (orientation: landscape) and (max-height: 540px), (min-width: 840px) {
@@ -884,4 +980,74 @@
 }
 .combined-game .scene-sheet--person .scene-sheet__head {
   min-height: 1.4rem;
+}
+
+.platform:has(.combined-game),
+.platform.comic-platform:has(.combined-game) {
+  background: var(--game-page-bg, var(--bg));
+}
+.combined-game .scene-exit {
+  max-width: 30%;
+  font-size: 0.74rem;
+}
+@media (max-width: 420px) {
+  .combined-game .explore-header h2 {
+    font-size: 1rem;
+  }
+  .combined-game .explore-loop {
+    font-size: 0.75rem;
+  }
+}
+@media (max-width: 839px) and (orientation: portrait) {
+  /* Jelenet közben a lap nem görgethető el: pontosan a navigációig tart. */
+  .platform.comic-platform:has(.explore-player--scene) {
+    padding-bottom: calc(var(--comic-nav-height) + env(safe-area-inset-bottom));
+  }
+}
+@media (max-width: 839px) and (orientation: portrait) {
+  .scene-dock .scene-map__board {
+    height: calc(var(--scene-avail, 100dvh) * 0.62 - 11.5rem);
+    min-height: 14rem;
+  }
+}
+
+.scene-map__places {
+  display: flex;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0 0 0.2rem;
+  overflow-x: auto;
+  list-style: none;
+  scrollbar-width: none;
+}
+.scene-map__places li {
+  flex: 0 0 auto;
+}
+.combined-game .scene-map__places button {
+  min-height: 40px;
+  padding: 0 0.8rem;
+  white-space: nowrap;
+  color: var(--text);
+  background: var(--raised);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font: inherit;
+  font-size: 0.85rem;
+}
+.combined-game .scene-map__places button[aria-pressed='true'] {
+  color: var(--game-bg);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+@media (max-width: 839px) and (orientation: portrait) {
+  html:has(.explore-player--scene),
+  html:has(.explore-player--scene) body {
+    overflow: hidden;
+  }
+}
+@media (max-width: 839px) and (orientation: portrait) {
+  .combined-game:has(.explore-player--scene) {
+    min-height: 0;
+    padding-bottom: 0;
+  }
 }

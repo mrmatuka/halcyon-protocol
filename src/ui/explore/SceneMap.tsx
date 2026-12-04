@@ -21,6 +21,7 @@ const T = {
     hu: 'Koppints egy helyre: megmutatom, mennyi idő odaérni.',
     en: 'Tap a place to see how long it takes to get there.',
   },
+  places: { hu: 'Helyek', en: 'Places' },
   noRoute: { hu: 'Innen most nem vezet oda ismert út.', en: 'No known way leads there from here.' },
 };
 
@@ -86,22 +87,50 @@ export function SceneMap({
               );
             })}
           </svg>
+          {/* A feliratok külön rétegben, a pontok alatt: nem fogják el a koppintást. */}
+          {spread.map((n) => (
+            <span
+              key={`l-${n.id}`}
+              className="scene-map__label"
+              data-status={n.id === current ? 'current' : n.status}
+              data-selected={target === n.id || undefined}
+              style={{ left: `${n.x}%`, top: `${n.y}%` }}
+              aria-hidden="true"
+            >
+              {pick(n.title, locale)}
+            </span>
+          ))}
           {spread.map((n) => (
             <button
               key={n.id}
               type="button"
               className="scene-map__node"
+              aria-label={pick(n.title, locale)}
               data-status={n.id === current ? 'current' : n.status}
               aria-pressed={target === n.id}
               style={{ left: `${n.x}%`, top: `${n.y}%` }}
               onClick={() => setTarget(n.id === current ? null : n.id)}
             >
               <span className="scene-map__dot" aria-hidden="true" />
-              <span className="scene-map__label">{pick(n.title, locale)}</span>
             </button>
           ))}
         </div>
       </div>
+      <ul className="scene-map__places" aria-label={pick(T.places, locale)}>
+        {spread
+          .filter((n) => n.id !== current)
+          .map((n) => (
+            <li key={n.id}>
+              <button
+                type="button"
+                aria-pressed={target === n.id}
+                onClick={() => setTarget(target === n.id ? null : n.id)}
+              >
+                {pick(n.title, locale)}
+              </button>
+            </li>
+          ))}
+      </ul>
       <div className="scene-map__bar" aria-live="polite">
         {!targetNode ? (
           <p>{pick(T.pickPlace, locale)}</p>
