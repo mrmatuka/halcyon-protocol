@@ -77,8 +77,34 @@ export function loadBook(files: BookFiles): LoadedBook {
       errors.push({ path: `${decl.id}: ${e.path}`, message: e.message });
   }
 
+  if (normalized.loop && !clock)
+    errors.push({ path: 'chapters.loop', message: 'Az időhurokhoz óra modul kell.' });
+  if (clock)
+    clock.deadlines.forEach((d, i) => {
+      if (d.exit?.type === 'resetLoop' && !normalized.loop)
+        errors.push({
+          path: `manifest.clock.deadlines[${i}]`,
+          message: 'A resetLoop kilépéshez időhurok (chapters.json loop) kell.',
+        });
+    });
+  const loop = normalized.loop
+    ? {
+        ...normalized.loop,
+        knowledgeFlags: normalized.flags.filter((f) => f.scope === 'knowledge').map((f) => f.id),
+        knowledgeCounters: normalized.counters
+          .filter((c) => c.scope === 'knowledge')
+          .map((c) => c.id),
+      }
+    : undefined;
+
   return {
-    book: { start: normalized.start, chapters, view, ...(clock ? { clock } : {}) },
+    book: {
+      start: normalized.start,
+      chapters,
+      view,
+      ...(clock ? { clock } : {}),
+      ...(loop ? { loop } : {}),
+    },
     normalized,
     hasClock,
     hasCharacter,

@@ -1,6 +1,7 @@
-import type { ClockDeclaration } from '../chapters';
+import type { ClockDeclaration, LoopDeclaration } from '../chapters';
 import type { CounterBounds } from '../core/declarations';
 import { applyEffects } from '../core/effects';
+import { resetKeepingKnowledge } from '../core/knowledge';
 import { createRng, type RngState } from '../core/rng';
 import type { BookState, CoreState, GameStateV2, Snapshot } from '../state/gameStateV2';
 import { getEngine } from './registry';
@@ -22,6 +23,8 @@ export interface Book {
   counters?: Readonly<Record<Id, CounterBounds>>;
   /** Óra modul (manifest `clock`); az óra állása abszolút percekben a `core.clock`-ban. */
   clock?: ClockDeclaration;
+  /** Időhurok modul (`chapters.json` `loop`) a `knowledge` hatókörű flagek és számlálók listájával. */
+  loop?: LoopDeclaration & { knowledgeFlags: readonly Id[]; knowledgeCounters: readonly Id[] };
 }
 
 export interface HostState {
@@ -63,6 +66,7 @@ export function startBook(book: Book, core: CoreState, seed: number | string): H
   return {
     rng: createRng(seed),
     game: {
+      ...(book.loop ? { loop: { origin: withoutCustomHero(startCore) } } : {}),
       core: entered.core,
       book: {
         chapterId: book.start,
@@ -72,6 +76,78 @@ export function startBook(book: Book, core: CoreState, seed: number | string): H
         route: { segments: [{ chapterId: book.start, ids: [routeId] }], partial: false },
       },
     },
+  };
+}
+
+function withoutCustomHero(core: CoreState): Snapshot['core'] {
+  const copy: Record<string, unknown> = { ...core };
+  delete copy.customHero;
+  return copy as Snapshot['core'];
+}
+
+/**
+ * Időhurok: a világ újraindul a hurok kezdőmagjával; csak a tudás (knowledge flagek/számlálók, nyomok) marad.
+ * A fejezetállapotok (a motor `onLoopReset`-je szerinti jegyzeteken kívül) és az idővonal törlődik; az útvonal
+ * folytatódik.
+ */
+function resetLoop(
+  book: Book,
+  game: GameStateV2,
+  core: CoreState,
+  route: BookState['route'],
+  events: EngineEvent[],
+): GameStateV2 {
+  const loop = book.loop!;
+  const origin = game.loop?.origin;
+  if (!origin) throw new Error('A hurok kezdőállapota hiányzik a mentésből.');
+  const count = (core.counters[loop.counter] ?? 0) + 1;
+  let next = resetKeepingKnowledge(
+    core,
+    { ...origin, ...(core.customHero ? { customHero: core.customHero } : {}) },
+    {
+      flags: loop.knowledgeFlags,
+      counters: loop.knowledgeCounters,
+      keepClues: loop.keepClues,
+    },
+  );
+  next = { ...next, counters: { ...next.counters, [loop.counter]: count } };
+  // A motorok dönthetnek úgy, hogy a fejezetállapot egy része (a hurkokon átívelő jegyzet) megmarad.
+  const kept: BookState['chapters'] = {};
+  const carried: Record<string, unknown> = {};
+  for (const [id, envelope] of Object.entries(game.book.chapters)) {
+    const ch = book.chapters[id];
+    if (!ch) continue;
+    const eng = getEngine(ch.engine);
+    if (!eng.onLoopReset) continue;
+    const state = eng.onLoopReset(ch.def, eng.parseState(envelope.state, envelope.v));
+    if (state !== undefined) {
+      carried[id] = state;
+      kept[id] = { engine: eng.id, v: eng.version, state };
+    }
+  }
+  const chapter = chapterOf(book, loop.restart.chapterId);
+  const engine = getEngine(chapter.engine);
+  const entered = engine.enter(
+    chapter.def,
+    { core: next, entry: loop.restart.entry, view: book.view },
+    carried[loop.restart.chapterId],
+  );
+  events.push({ type: 'loopReset', count });
+  return {
+    ...game,
+    core: entered.core,
+    book: {
+      chapterId: loop.restart.chapterId,
+      chapters: {
+        ...kept,
+        [loop.restart.chapterId]: { engine: engine.id, v: engine.version, state: entered.state },
+      },
+      // Az útvonal folytatódik, ezért az elhagyott fejezetek a `visited`-ben maradnak (mentési invariáns).
+      visited: [...new Set([...game.book.visited, game.book.chapterId])],
+      endingId: engine.endingOf?.(chapter.def, entered.state) ?? null,
+      route: appendRoute(route, loop.restart.chapterId, engine.routeId(entered.state)),
+    },
+    timeline: [],
   };
 }
 
@@ -134,6 +210,7 @@ export function dispatchHostAction(
 
   let core: CoreState = step.core;
   let exit = step.exit;
+  let loopReset = false;
   const events: EngineEvent[] = [...step.events];
   // Határidők: az óra átlépte az `at` értéket (növekvő `at`, azonos értéknél deklarációs sorrend), pontosan egyszer.
   const clockBefore = game.core.clock;
@@ -145,7 +222,9 @@ export function dispatchHostAction(
     for (const { d } of crossed) {
       core = applyEffects(core, d.effects) as CoreState;
       events.push({ type: 'deadline', id: d.id });
-      if (d.exit && exit?.kind !== 'ending')
+      if (d.text) events.push({ type: 'message', text: d.text });
+      if (d.exit?.type === 'resetLoop') loopReset = true;
+      else if (d.exit && exit?.kind !== 'ending')
         exit =
           d.exit.type === 'ending'
             ? { kind: 'ending', endingId: d.exit.endingId }
@@ -156,10 +235,18 @@ export function dispatchHostAction(
               };
     }
   }
-  // A halál mindig felülír mindent, beleértve a fejezetváltási kérést is.
+  // A halál mindig felülír mindent, beleértve a fejezetváltási kérést is (Időhurokban: újraindulás).
   const deathId = book.view.deathEndingId;
-  if (deathId !== undefined && core.stats !== undefined && core.stats.eletero <= 0) {
+  const dead = core.stats !== undefined && core.stats.eletero <= 0;
+  if (dead && book.loop?.onDeath === 'reset') loopReset = true;
+  else if (deathId !== undefined && dead) {
     exit = { kind: 'ending', endingId: deathId };
+  }
+  // Időhurok: a hurok vége (resetAt) – hacsak egy befejezés meg nem előzi.
+  if (book.loop && core.clock !== undefined && core.clock >= book.loop.resetAt) loopReset = true;
+  if (loopReset && book.loop && exit?.kind !== 'ending') {
+    const route = appendRoute(game.book.route, game.book.chapterId, engine.routeId(step.state));
+    return { events, host: { rng: step.rng, game: resetLoop(book, game, core, route, events) } };
   }
 
   const chapters: BookState['chapters'] = {

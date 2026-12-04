@@ -242,18 +242,24 @@ export const puzzleSchema = z
   });
 export type Puzzle = z.infer<typeof puzzleSchema>;
 
-export const explorationSchema = z
-  .strictObject({
-    start: idSchema,
-    highlight: z.enum(['button', 'always', 'off']).optional(),
-    map: z.boolean().optional(),
-    locations: z.array(locationSchema).min(1),
-    objects: z.array(objectSchema),
-    combinations: z.array(combinationSchema),
-    puzzles: z.array(puzzleSchema),
-  })
-  .superRefine((d, ctx) => {
-    if (!d.locations.some((l) => l.id === d.start))
-      ctx.addIssue({ code: 'custom', message: 'A kezdő helyszín nem létezik', path: ['start'] });
-  });
+/** Az exploration fejezet mezői (a `town` motor ezt bővíti). */
+export const explorationFields = {
+  start: idSchema,
+  highlight: z.enum(['button', 'always', 'off']).optional(),
+  map: z.boolean().optional(),
+  locations: z.array(locationSchema).min(1),
+  objects: z.array(objectSchema),
+  combinations: z.array(combinationSchema),
+  puzzles: z.array(puzzleSchema),
+};
+
+export const startExists = (
+  d: { start: string; locations: { id: string }[] },
+  ctx: z.RefinementCtx,
+) => {
+  if (!d.locations.some((l) => l.id === d.start))
+    ctx.addIssue({ code: 'custom', message: 'A kezdő helyszín nem létezik', path: ['start'] });
+};
+
+export const explorationSchema = z.strictObject(explorationFields).superRefine(startExists);
 export type ExplorationDef = z.infer<typeof explorationSchema>;

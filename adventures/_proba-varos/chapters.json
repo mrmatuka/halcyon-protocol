@@ -1,0 +1,44 @@
+{
+  "start": "prologus",
+  "deathEndingId": "elarasztva",
+  "chapters": [
+    {
+      "id": "prologus",
+      "engine": "story",
+      "file": "prologus.json"
+    },
+    {
+      "id": "varos",
+      "engine": "town",
+      "file": "varos.json"
+    },
+    {
+      "id": "vege",
+      "engine": "story",
+      "file": "vege.json"
+    }
+  ],
+  "counters": [
+    {
+      "id": "hurok",
+      "scope": "knowledge"
+    }
+  ],
+  "flags": [
+    {
+      "id": "tudja_kodot",
+      "scope": "knowledge"
+    },
+    {
+      "id": "zsilip_nyitva"
+    }
+  ],
+  "loop": {
+    "resetAt": 1439,
+    "restart": {
+      "chapterId": "varos",
+      "entry": "allomas"
+    },
+    "counter": "hurok"
+  }
+}

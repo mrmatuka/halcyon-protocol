@@ -148,7 +148,7 @@ Városi térkép (az E6.5 minitérképe nagyobban): helyszínek, utazási idők,
 ### N0 – Specifikáció
 
 - [x] **N0.1** `docs/deduction-spec.md`: tartalommodell, akciók, pontozás, UI-vázlat.
-- [ ] **N0.2** `docs/timeloop-spec.md`: `loop` modul, `town` motor, mentésbővítés.
+- [x] **N0.2** `docs/timeloop-spec.md`: `loop` modul, `town` motor, mentésbővítés.
 - [ ] **N0.3** Történettervek véglegesítése (a két spoileres doksi) és a megoldáskulcsok vázlata.
 
 ### N1 – Közös mag
@@ -179,20 +179,20 @@ Városi térkép (az E6.5 minitérképe nagyobban): helyszínek, utazási idők,
 
 ### N5 – `loop` modul
 
-- [ ] **N5.1** Gazda: újraindítás `resetAt`/halál/hatás esetén, tudásmegőrzés, `loopCount`.
-- [ ] **N5.2** Mentésbővítés (`book.loop`), séma + tesztek; hurkonkénti idővonal.
+- [x] **N5.1** (a `loop` a `chapters.json`-ban; `resetLoop` határidő-kilépés; motor-hook `onLoopReset`) Gazda: újraindítás `resetAt`/halál/hatás esetén, tudásmegőrzés, `loopCount`.
+- [x] **N5.2** Mentésbővítés (`game.loop.origin`; a hurokszámláló `knowledge` számláló), séma + tesztek; az idővonal hurkonként törlődik.
 
 ### N6 – `town` motor
 
-- [ ] **N6.1** Utazás, várakozás, NPC-menetrend, időzített események, beavatkozások.
-- [ ] **N6.2** Validátor (menetrend, gráf) + hurok-megoldó (tudáshalmaz-kulcs).
-- [ ] **N6.3** Fejlesztői próbaváros (`adventures/_proba-varos`): 3 helyszín, 2 NPC, 3 hurkos megoldás.
+- [x] **N6.1** (`src/engine/town/`: az exploration bővítése; események = óra-határidők `text`-tel; beavatkozás = flag + feltétel) Utazás, várakozás, NPC-menetrend, időzített események, beavatkozások.
+- [x] **N6.2** Validátor (menetrend, gráf) + hurok-megoldó (tudáshalmaz-kulcs).
+- [x] **N6.3** (`adventures/_proba-varos`, generátor: `tools/content/proba_varos.py`) Fejlesztői próbaváros (`adventures/_proba-varos`): 3 helyszín, 2 NPC, 3 hurkos megoldás.
 
 ### N7 – Időhurok UI
 
-- [ ] **N7.1** Várostérkép utazási időkkel, óra, hurokszámláló, hurok-újraindulás animáció/átvezetés.
-- [ ] **N7.2** Napló: Amit tudok, Menetrend (játékos-építette), korábbi hurkok.
-- [ ] **N7.3** e2e a próbavárosra; mobil / fekvő / tablet.
+- [x] **N7.1** Várostérkép utazási időkkel, óra, hurokszámláló, hurok-újraindulás animáció/átvezetés.
+- [x] **N7.2** Napló: Amit tudok, Menetrend (játékos-építette), korábbi hurkok.
+- [x] **N7.3** (`tests/e2e/timeloop.spec.ts`; Súgó „Időhurok” téma HU+EN; polccímke; `bookEngineVersion = 4`) e2e a próbavárosra; mobil / fekvő / tablet.
 
 ### N8 – „Feketevíz” (tartalom, ívenként külön PR)
 

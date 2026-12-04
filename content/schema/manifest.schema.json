@@ -368,6 +368,23 @@
                   ]
                 }
               },
+              "text": {
+                "type": "object",
+                "properties": {
+                  "hu": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "en": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "hu"
+                ],
+                "additionalProperties": false
+              },
               "exit": {
                 "anyOf": [
                   {
@@ -407,6 +424,19 @@
                     "required": [
                       "type",
                       "endingId"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "const": "resetLoop"
+                      }
+                    },
+                    "required": [
+                      "type"
                     ],
                     "additionalProperties": false
                   }
