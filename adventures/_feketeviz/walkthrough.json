@@ -1,0 +1,284 @@
+{
+  "ending": "hajnal",
+  "steps": [
+    {
+      "type": "choose",
+      "choiceId": "leszall"
+    },
+    {
+      "type": "move",
+      "exitId": "a_ter"
+    },
+    {
+      "type": "move",
+      "exitId": "t_torony"
+    },
+    {
+      "type": "interact",
+      "objectId": "oraszerkezet",
+      "verb": "examine"
+    },
+    {
+      "type": "move",
+      "exitId": "to_ter"
+    },
+    {
+      "type": "move",
+      "exitId": "t_templom"
+    },
+    {
+      "type": "interact",
+      "objectId": "emlektabla",
+      "verb": "examine"
+    },
+    {
+      "type": "interact",
+      "objectId": "terkep",
+      "verb": "examine"
+    },
+    {
+      "type": "move",
+      "exitId": "te_ter"
+    },
+    {
+      "type": "move",
+      "exitId": "t_gator"
+    },
+    {
+      "type": "interact",
+      "objectId": "gatnaplo",
+      "verb": "examine"
+    },
+    {
+      "type": "move",
+      "exitId": "g_ter"
+    },
+    {
+      "type": "move",
+      "exitId": "t_templom"
+    },
+    {
+      "type": "interact",
+      "objectId": "korus",
+      "verb": "examine"
+    },
+    {
+      "type": "move",
+      "exitId": "te_ter"
+    },
+    {
+      "type": "move",
+      "exitId": "t_torony"
+    },
+    {
+      "type": "move",
+      "exitId": "to_gat"
+    },
+    {
+      "type": "talk",
+      "npc": "fodor",
+      "topic": "terv"
+    },
+    {
+      "type": "move",
+      "exitId": "ga_torony"
+    },
+    {
+      "type": "waitUntil",
+      "time": 720
+    },
+    {
+      "type": "interact",
+      "objectId": "rajzasztal",
+      "verb": "examine"
+    },
+    {
+      "type": "move",
+      "exitId": "to_gat"
+    },
+    {
+      "type": "waitUntil",
+      "time": 1320
+    },
+    {
+      "type": "talk",
+      "npc": "balla",
+      "topic": "ejjel"
+    },
+    {
+      "type": "waitUntil",
+      "time": 1439
+    },
+    {
+      "type": "input",
+      "objectId": "tavirogep",
+      "puzzleId": "hivokod",
+      "value": "3618"
+    },
+    {
+      "type": "move",
+      "exitId": "a_ter"
+    },
+    {
+      "type": "move",
+      "exitId": "t_igazg"
+    },
+    {
+      "type": "input",
+      "objectId": "szef",
+      "puzzleId": "szefkod",
+      "value": "0914"
+    },
+    {
+      "type": "interact",
+      "objectId": "szef",
+      "verb": "take"
+    },
+    {
+      "type": "move",
+      "exitId": "i_ter"
+    },
+    {
+      "type": "move",
+      "exitId": "t_templom"
+    },
+    {
+      "type": "waitUntil",
+      "time": 480
+    },
+    {
+      "type": "talk",
+      "npc": "jolan",
+      "topic": "rozika"
+    },
+    {
+      "type": "move",
+      "exitId": "te_ter"
+    },
+    {
+      "type": "waitUntil",
+      "time": 540
+    },
+    {
+      "type": "talk",
+      "npc": "hollosi",
+      "topic": "penz"
+    },
+    {
+      "type": "move",
+      "exitId": "t_gator"
+    },
+    {
+      "type": "interact",
+      "objectId": "palack",
+      "verb": "take"
+    },
+    {
+      "type": "move",
+      "exitId": "g_ter"
+    },
+    {
+      "type": "move",
+      "exitId": "t_fogado"
+    },
+    {
+      "type": "talk",
+      "npc": "terez",
+      "topic": "pince"
+    },
+    {
+      "type": "interact",
+      "objectId": "pinceajto",
+      "verb": "use",
+      "itemId": "pincekulcs"
+    },
+    {
+      "type": "interact",
+      "objectId": "dinamit",
+      "verb": "take"
+    },
+    {
+      "type": "waitUntil",
+      "time": 720
+    },
+    {
+      "type": "talk",
+      "npc": "szendrey",
+      "topic": "konyv"
+    },
+    {
+      "type": "talk",
+      "npc": "arato",
+      "topic": "nap"
+    },
+    {
+      "type": "talk",
+      "npc": "arato",
+      "topic": "rozika"
+    },
+    {
+      "type": "move",
+      "exitId": "f_ter"
+    },
+    {
+      "type": "move",
+      "exitId": "t_templom"
+    },
+    {
+      "type": "waitUntil",
+      "time": 840
+    },
+    {
+      "type": "talk",
+      "npc": "vida",
+      "topic": "harang"
+    },
+    {
+      "type": "move",
+      "exitId": "te_ter"
+    },
+    {
+      "type": "move",
+      "exitId": "t_allomas"
+    },
+    {
+      "type": "waitUntil",
+      "time": 1260
+    },
+    {
+      "type": "interact",
+      "objectId": "valaszlap",
+      "verb": "take"
+    },
+    {
+      "type": "move",
+      "exitId": "a_ter"
+    },
+    {
+      "type": "move",
+      "exitId": "t_gator"
+    },
+    {
+      "type": "talk",
+      "npc": "kovacs",
+      "topic": "parancs"
+    },
+    {
+      "type": "move",
+      "exitId": "g_gat"
+    },
+    {
+      "type": "move",
+      "exitId": "ga_torony"
+    },
+    {
+      "type": "interact",
+      "objectId": "oraszerkezet",
+      "verb": "push"
+    },
+    {
+      "type": "choose",
+      "choiceId": "hajnal"
+    }
+  ]
+}

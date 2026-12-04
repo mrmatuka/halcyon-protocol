@@ -1,0 +1,28 @@
+[
+  {
+    "id": "daniel",
+    "name": "Rozs Dániel",
+    "role": "Vasúti távírász",
+    "description": "Huszonhét éves, a pesti távírdából helyezték ide. Gyors kéz, jó memória – most a memóriája az egyetlen, ami nem indul újra.",
+    "stats": {
+      "reflex": 7,
+      "technika": 9,
+      "kitartas": 7,
+      "szerencse": 6,
+      "eletero": 6
+    },
+    "card": {
+      "id": "ismetles",
+      "name": "Már láttam ezt",
+      "description": "Egy Lélekjelenlét-próba újradobható.",
+      "options": [
+        {
+          "type": "reroll",
+          "stats": [
+            "reflex"
+          ]
+        }
+      ]
+    }
+  }
+]

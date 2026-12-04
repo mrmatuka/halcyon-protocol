@@ -1,0 +1,22 @@
+[
+  {
+    "id": "penztarkonyv",
+    "name": "Szendrey pénztárkönyve",
+    "description": "A gát építésének valódi kiadásai, Szendrey kézírásával."
+  },
+  {
+    "id": "rozika_level",
+    "name": "Rozika levele",
+    "description": "Arató Rozália utolsó levele az apjának, 1909-ből. Felbontatlan."
+  },
+  {
+    "id": "zsilipparancs",
+    "name": "Zsilipnyitási parancs",
+    "description": "A megyei mérnöki hivatal távirata: a zsilipet 22 órakor nyitni."
+  },
+  {
+    "id": "pincekulcs",
+    "name": "Pincekulcs",
+    "description": "A Hollós fogadó pincéjének kulcsa."
+  }
+]

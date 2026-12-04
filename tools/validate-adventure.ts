@@ -7,6 +7,7 @@ import {
   isCombinedBook,
   readAnswers,
   readBookFiles,
+  readWalkthrough,
 } from './lib/bookTools';
 
 const directories = process.argv.slice(2);
@@ -27,7 +28,11 @@ function readJson(directory: string, name: string, optional = false): unknown {
 for (const directory of directories) {
   if (isCombinedBook(directory)) {
     try {
-      const report = checkBook(readBookFiles(directory), readAnswers(directory));
+      const report = checkBook(
+        readBookFiles(directory),
+        readAnswers(directory),
+        readWalkthrough(directory),
+      );
       console.log(
         `Fejezetes könyv ${directory}: ${report.solver?.status ?? 'nem futott a megoldó'}` +
           (report.solver
@@ -35,6 +40,10 @@ for (const directory of directories) {
             : ''),
       );
       for (const line of deductionReport(report.loaded)) console.log(line);
+      if (report.walkthrough)
+        console.log(
+          `Végigjátszás: ${report.walkthrough.ending ?? 'nem ért véget'} (várt: ${report.walkthrough.expected})`,
+        );
       if (report.unreachedEndings.length)
         console.warn(`Nem elért befejezések: ${report.unreachedEndings.join(', ')}`);
       for (const problem of report.problems) console.error(problem);

@@ -9,3 +9,10 @@ npx tsx tools/validate-adventure.ts adventures/_uveghaz
 ```
 
 Az `answers.json` (megoldókulcs) a könyvtárban marad, de a kiadott csomagba soha nem kerül.
+
+Az időhurkos könyvek állapottere a megoldónak túl nagy: helyette a `walkthrough.json` (szerzői végigjátszás, `waitUntil` álakcióval) bizonyítja a megoldhatóságot; a `validate-adventure` és a tesztek lejátsszák.
+
+```sh
+python3 tools/content/feketeviz.py adventures/_feketeviz
+python3 tools/content/proba_varos.py adventures/_proba-varos
+```
