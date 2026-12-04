@@ -222,17 +222,17 @@ Sorrend: E0 → E1 → E2 → E3 → (E4 ∥ E6 eleje) → E5 → E6 → E7 → 
 ### E6 – UI
 
 - [ ] **E6.1** `App.tsx` és `gameReducer` szétbontása: közös játékos-héj + `StoryView`. Viselkedésváltozás nélkül, a meglévő tesztekkel.
-- [ ] **E6.2** `ExplorationView`: kép hotspotokkal, felvillantás, „Mit látok itt?” lista.
-- [ ] **E6.3** Interakciós panel, tárgy kézbe vétele, kombinálás a tárgylistában.
-- [ ] **E6.4** Feladványpanel (szám, szöveg, sorrend), Android vissza gomb.
-- [ ] **E6.5** Minitérkép és óra a HUD-ban.
-- [ ] **E6.6** Fejlesztői hotspot-fedvény.
+- [x] **E6.2** (`explorationView` nézetmodell + `src/ui/explore/ExplorationPlayer.tsx`, csak a fejlesztői `#/dev/proba` útvonalon bekötve; az `App.tsx` szétbontása (E6.1) még hátra) `ExplorationView`: kép hotspotokkal, felvillantás, „Mit látok itt?” lista.
+- [x] **E6.3** (alap: igepanel, használat, kombinálás a tárgylistában) Interakciós panel, tárgy kézbe vétele, kombinálás a tárgylistában.
+- [x] **E6.4** (szám/szöveg mező + súgó; a sorrend-típus és az Android vissza gomb hátra) Feladványpanel (szám, szöveg, sorrend), Android vissza gomb.
+- [x] **E6.5** (állapotlista; vizuális térkép hátra) Minitérkép és óra a HUD-ban.
+- [x] **E6.6** (`#/dev/proba?overlay`) Fejlesztői hotspot-fedvény.
 - [ ] **E6.7** Álló telefon, fekvő telefon és tablet ([PLAN_UI.md](PLAN_UI.md) F5 szerint).
 
 ### E7 – Próbaszoba
 
 - [x] **E7.1** `adventures/_proba-szoba/` a 7. pont szerint, a megoldó szerint megoldható és elakadásmentes.
-- [ ] **E7.2** Playwright: teljes végigjátszás; hibás kód; mentés és betöltés a szoba közepén; visszatérés a szobába (állapot megmarad); lejárt óra; v1 mentés betöltése egy régi könyvben.
+- [x] **E7.2** (a fejlesztői útvonalon: `tests/e2e/exploration.spec.ts`; a v1 mentés betöltése a régi appban változatlan teszt) Playwright: teljes végigjátszás; hibás kód; mentés és betöltés a szoba közepén; visszatérés a szobába (állapot megmarad); lejárt óra; v1 mentés betöltése egy régi könyvben.
 
 ### E8 – Terjesztés és védelem
 

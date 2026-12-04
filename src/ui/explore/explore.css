@@ -1,0 +1,68 @@
+.explore-player {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  max-width: 60rem;
+  margin: 0 auto;
+}
+.explore-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.explore-stage {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  background: #8a8a8a center / cover no-repeat;
+  border: 2px solid #222;
+  border-radius: 6px;
+}
+.explore-hotspot {
+  position: absolute;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  color: #fff;
+  font-size: 0.75rem;
+}
+.explore-stage[data-overlay='on'] .explore-hotspot {
+  outline: 2px dashed #ff0;
+  background: rgb(255 255 0 / 0.15);
+}
+.explore-hotspot:focus-visible {
+  outline: 3px solid #1a73e8;
+}
+.explore-list ul,
+.explore-inventory ul,
+.explore-panel ul,
+.explore-map ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.explore-list button,
+.explore-inventory button,
+.explore-panel button {
+  min-height: 44px;
+  padding: 0 0.9rem;
+}
+.explore-list button[data-locked='true'] {
+  opacity: 0.6;
+}
+.explore-inventory button[aria-pressed='true'] {
+  outline: 3px solid #1a73e8;
+}
+.explore-map li[data-status='current'] {
+  font-weight: 700;
+}
+.explore-log {
+  border-left: 4px solid #888;
+  padding-left: 0.5rem;
+}
