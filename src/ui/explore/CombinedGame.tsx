@@ -1,4 +1,7 @@
-import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
+import { GameToolbar } from '../components/GameToolbar';
+import { HeroSelectScreen, type HeroOption } from '../screens/HeroSelectScreen';
+import { BookDetails } from '../../platform/BookDetails';
 import { registerBuiltinEngines } from '../../engine/host/engines';
 import { startBook, type HostState } from '../../engine/host/host';
 import { initialBookCore, loadBook } from '../../engine/host/loadBook';
@@ -8,7 +11,8 @@ import type { KeyValueStorage } from '../../persistence/playerStorage';
 import type { Hero } from '../../engine/schema';
 import { CombinedProgress } from './CombinedProgress';
 import { ExplorationPlayer } from './ExplorationPlayer';
-import './game.css';
+import '../game-skin.css';
+import { themeStyle, useGamePageBackground } from '../gameTheme';
 import {
   COMBINED_SLOTS,
   combinedSaveKey,
@@ -17,18 +21,6 @@ import {
   writeCombinedSave,
 } from './combinedSaves';
 
-/** A könyv saját színvilága (manifest.theme) a játékképernyőn: minden könyvnek saját arculata van. */
-function themeStyle(theme: Adventure['manifest']['theme'] | undefined): CSSProperties | undefined {
-  if (!theme) return undefined;
-  return {
-    '--game-bg': theme.background,
-    '--surface-elevated': theme.surface,
-    '--accent': theme.accent,
-    '--text': theme.text,
-    '--border': `color-mix(in srgb, ${theme.accent} 35%, transparent)`,
-  } as CSSProperties;
-}
-
 const newSeed = (): number => crypto.getRandomValues(new Uint32Array(1))[0];
 
 interface Props {
@@ -36,6 +28,8 @@ interface Props {
   locale: 'hu' | 'en';
   storage: KeyValueStorage;
   onLibrary: () => void;
+  bookCover?: ReactNode;
+  bookActions?: ReactNode;
   /** A profilból a könyvhöz igazított hordozható karakter (saját karakter). */
   portableHero?: Hero;
 }
@@ -44,7 +38,15 @@ interface Props {
  * Fejezetes (több motoros) könyv lejátszója: a könyvszintű gazdán fut, v2 mentéssel (egy automatikus hely).
  * A csak story könyvek változatlanul a mai `App` útján mennek.
  */
-export function CombinedGame({ adventure, locale, storage, onLibrary, portableHero }: Props) {
+export function CombinedGame({
+  adventure,
+  locale,
+  storage,
+  onLibrary,
+  portableHero,
+  bookCover,
+  bookActions,
+}: Props) {
   const loaded = useMemo(() => {
     registerBuiltinEngines();
     return loadBook(adventure.combined!);
@@ -67,145 +69,144 @@ export function CombinedGame({ adventure, locale, storage, onLibrary, portableHe
   const begin = (heroId: string, custom?: Hero) =>
     setHost(startBook(loaded.book, initialBookCore(loaded, heroId, custom), newSeed()));
   const heroes = loaded.book.view.heroes;
-  const menuRef = useRef<HTMLDetailsElement>(null);
-  // A lap háttere is a könyv színe (különben a platform alsó margója lila csíkként látszik).
-  const pageBg = adventure.manifest.theme?.background;
-  useEffect(() => {
-    if (!pageBg) return undefined;
-    document.documentElement.style.setProperty('--game-page-bg', pageBg);
-    return () => {
-      document.documentElement.style.removeProperty('--game-page-bg');
-    };
-  }, [pageBg]);
-  // A nyitott Menü ne takarja a jelenetet: bármilyen koppintás a menün kívül becsukja.
-  useEffect(() => {
-    const close = (event: PointerEvent) => {
-      const menu = menuRef.current;
-      if (menu?.open && !menu.contains(event.target as Node)) menu.open = false;
-    };
-    document.addEventListener('pointerdown', close);
-    return () => document.removeEventListener('pointerdown', close);
-  }, []);
+  useGamePageBackground(adventure.manifest.theme?.background);
+  const [screen, setScreen] = useState<'menu' | 'hero'>('menu');
+  const [pickedHero, setPickedHero] = useState<string | undefined>(heroes[0]?.id);
+  const [pickedCustom, setPickedCustom] = useState(false);
+  const heroOptions: HeroOption[] = [
+    ...heroes.map((hero) => ({ hero: hero as unknown as Hero, custom: false })),
+    ...(portableHero ? [{ hero: portableHero, custom: true }] : []),
+  ];
+  const selected = pickedCustom
+    ? portableHero
+    : heroOptions.find((o) => o.hero.id === pickedHero)?.hero;
+  const title = localizedLabel(adventure.manifest.title, locale);
+  const statLabels = Object.fromEntries(
+    Object.entries(adventure.manifest.statLabels).map(([id, label]) => [
+      id,
+      localizedLabel(label, locale),
+    ]),
+  );
+  const auto = saves.find((x) => x.slot === 'auto');
 
   return (
-    <main className="app-shell combined-game" style={themeStyle(adventure.manifest.theme)}>
-      <div className="combined-toolbar">
-        <button
-          type="button"
-          className="combined-toolbar__icon"
-          aria-label={hu ? 'Vissza a polcra' : 'Back to the shelf'}
-          title={hu ? 'Vissza a polcra' : 'Back to the shelf'}
-          onClick={onLibrary}
-        >
-          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
-            <path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" strokeWidth="2.2" />
-          </svg>
-        </button>
-        <h1>{localizedLabel(adventure.manifest.title, locale)}</h1>
-        {host && (
-          <details className="combined-menu" ref={menuRef}>
-            <summary className="combined-toolbar__menu">{hu ? 'Menü' : 'Menu'}</summary>
-            <div
-              className="combined-menu__panel"
-              onClick={(event) => {
-                // Egy menüpont után a menü becsukódik (a Haladás lenyitása nem gomb, az nyitva hagyja).
-                if ((event.target as HTMLElement).closest('button') && menuRef.current)
-                  menuRef.current.open = false;
-              }}
+    <main
+      className="app-shell game-skin combined-game"
+      style={themeStyle(adventure.manifest.theme)}
+    >
+      {host ? (
+        <>
+          <GameToolbar
+            title={title}
+            backLabel={hu ? 'Vissza' : 'Back'}
+            onBack={() => {
+              setHost(null);
+              setScreen('menu');
+            }}
+            menuLabel={hu ? 'Menü' : 'Menu'}
+            menu={[
+              ...(['slot1', 'slot2'] as const).map((slot, i) => ({
+                label: hu ? `Mentés ${i + 1}` : `Save ${i + 1}`,
+                onClick: () => {
+                  writeCombinedSave(storage, bookId, slot, host);
+                  setVersion((v) => v + 1);
+                },
+              })),
+              {
+                label: hu ? 'Főmenü' : 'Main menu',
+                onClick: () => {
+                  setHost(null);
+                  setScreen('menu');
+                },
+              },
+              {
+                label: hu ? 'Újrakezdés' : 'Restart',
+                onClick: () => {
+                  storage.removeItem(combinedSaveKey(bookId, 'auto'));
+                  setHost(null);
+                  setScreen('hero');
+                },
+              },
+            ]}
+            menuExtra={<CombinedProgress book={loaded.book} host={host} locale={locale} />}
+          />
+          <ExplorationPlayer
+            book={loaded.book}
+            host={host}
+            locale={locale}
+            resolveImage={(path) => adventure.images[path]}
+            resolveIllustration={(nodeId) => {
+              const image = adventure.illustrations[nodeId];
+              const url = image && adventure.images[image.path];
+              return image && url ? { url, alt: image.alt, focus: image.focus } : undefined;
+            }}
+            statLabels={statLabels}
+            showLockedChoices={adventure.manifest.showLockedChoices}
+            onHost={(next) => {
+              writeCombinedSave(storage, bookId, 'auto', next);
+              setHost(next);
+            }}
+          />
+        </>
+      ) : heroes.length === 0 && !portableHero ? (
+        <p>{hu ? 'Ehhez a könyvhöz nincs hős.' : 'This book has no hero.'}</p>
+      ) : screen === 'hero' ? (
+        <HeroSelectScreen
+          heroOptions={heroOptions}
+          selectedHero={selected}
+          customSelected={pickedCustom}
+          statLabels={statLabels}
+          showDifficulty={false}
+          difficulty={0}
+          seedInput=""
+          onSelect={(id) => {
+            setPickedCustom(id === undefined);
+            if (id) setPickedHero(id);
+          }}
+          onDifficulty={() => undefined}
+          onSeedInput={() => undefined}
+          onStart={() => {
+            if (!selected) return;
+            begin(selected.id, pickedCustom ? portableHero : undefined);
+          }}
+          onBack={() => setScreen('menu')}
+        />
+      ) : (
+        <BookDetails manifest={adventure.manifest} title={title} cover={bookCover}>
+          <div className="menu-screen__actions">
+            {auto && (
+              <button type="button" className="btn btn--primary" onClick={() => setHost(auto.host)}>
+                {hu ? 'Folytatás' : 'Continue'}
+                {auto.info.title ? ` – ${auto.info.title}` : ''}
+                {auto.info.ended ? (hu ? ' (befejezett)' : ' (finished)') : ''}
+              </button>
+            )}
+            <button
+              type="button"
+              className={auto ? 'btn btn--secondary' : 'btn btn--primary'}
+              onClick={() => setScreen('hero')}
             >
-              {(['slot1', 'slot2'] as const).map((slot, i) => (
+              {hu ? 'Új játék' : 'New game'}
+            </button>
+            {saves
+              .filter((x) => x.slot !== 'auto')
+              .map(({ slot, host: h, info }) => (
                 <button
                   key={slot}
                   type="button"
                   className="btn btn--secondary"
-                  onClick={() => {
-                    writeCombinedSave(storage, bookId, slot, host);
-                    setVersion((v) => v + 1);
-                  }}
+                  onClick={() => setHost(h)}
                 >
-                  {hu ? `Mentés ${i + 1}` : `Save ${i + 1}`}
+                  {hu ? `Betöltés ${slot.slice(-1)}` : `Load ${slot.slice(-1)}`}
+                  {info.title ? ` – ${info.title}` : ''}
                 </button>
               ))}
-              <button type="button" className="btn btn--secondary" onClick={() => setHost(null)}>
-                {hu ? 'Főmenü' : 'Main menu'}
-              </button>
-              <button
-                type="button"
-                className="btn btn--secondary"
-                onClick={() => {
-                  storage.removeItem(combinedSaveKey(bookId, 'auto'));
-                  setHost(null);
-                }}
-              >
-                {hu ? 'Újrakezdés' : 'Restart'}
-              </button>
-              <CombinedProgress book={loaded.book} host={host} locale={locale} />
-            </div>
-          </details>
-        )}
-      </div>
-      {host ? (
-        <ExplorationPlayer
-          book={loaded.book}
-          host={host}
-          locale={locale}
-          resolveImage={(path) => adventure.images[path]}
-          resolveIllustration={(nodeId) => {
-            const image = adventure.illustrations[nodeId];
-            const url = image && adventure.images[image.path];
-            return image && url ? { url, alt: image.alt, focus: image.focus } : undefined;
-          }}
-          statLabels={Object.fromEntries(
-            Object.entries(adventure.manifest.statLabels).map(([id, label]) => [
-              id,
-              localizedLabel(label, locale),
-            ]),
-          )}
-          showLockedChoices={adventure.manifest.showLockedChoices}
-          onHost={(next) => {
-            writeCombinedSave(storage, bookId, 'auto', next);
-            setHost(next);
-          }}
-        />
-      ) : heroes.length === 0 && !portableHero ? (
-        <p>{hu ? 'Ehhez a könyvhöz nincs hős.' : 'This book has no hero.'}</p>
-      ) : (
-        <>
-          {saves.length > 0 && (
-            <section aria-label={hu ? 'Folytatás' : 'Continue'}>
-              <h2>{hu ? 'Folytatás' : 'Continue'}</h2>
-              <ul>
-                {saves.map(({ slot, host: h, info }) => (
-                  <li key={slot}>
-                    <button type="button" className="btn" onClick={() => setHost(h)}>
-                      {slot === 'auto'
-                        ? hu
-                          ? 'Folytatás'
-                          : 'Continue'
-                        : hu
-                          ? `Betöltés ${slot.slice(-1)}`
-                          : `Load ${slot.slice(-1)}`}
-                      {info.title ? ` – ${info.title}` : ''}
-                      {info.ended ? (hu ? ' (befejezett)' : ' (finished)') : ''}
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )}
-          <section aria-label={hu ? 'Hős választása' : 'Choose a hero'}>
-            <h2>{hu ? 'Válassz hőst' : 'Choose a hero'}</h2>
-            <ul>
-              {heroes.map((hero) => (
-                <li key={hero.id}>
-                  <button type="button" className="btn" onClick={() => begin(hero.id)}>
-                    {hero.name} – {hero.role}
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </section>
-        </>
+            <button type="button" className="btn btn--secondary" onClick={onLibrary}>
+              {hu ? 'Vissza a Kalandpolcra' : 'Back to Adventure Shelf'}
+            </button>
+          </div>
+          {bookActions}
+        </BookDetails>
       )}
     </main>
   );

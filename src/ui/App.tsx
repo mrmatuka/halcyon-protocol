@@ -28,6 +28,9 @@ import { localizedLabel, type AdventureManifest } from '../platform/adventure';
 import { brandName } from '../platform/brand';
 import { useLanguage } from '../platform/language';
 import { LANDSCAPE_TABLET_QUERY, useMediaQuery } from '../platform/useMediaQuery';
+import './game-skin.css';
+import { GameToolbar } from './components/GameToolbar';
+import { themeStyle, useGamePageBackground } from './gameTheme';
 
 export interface AppProps {
   content: Content;
@@ -170,6 +173,7 @@ export function App({
   const passage = previousNode && previousNode.compact ? previousNode.text : undefined;
   const image = currentNode ? resolveIllustration?.(currentNode.id) : undefined;
   const playing = ui.screen === 'playing';
+  useGamePageBackground(manifest?.theme?.background);
 
   // Automentés minden állapotváltozás után játék közben
   useEffect(() => {
@@ -336,7 +340,10 @@ export function App({
   };
 
   return (
-    <div className={playing ? 'app-shell comic-reader' : 'app-shell comic-adventure'}>
+    <div
+      className={`${playing ? 'app-shell comic-reader' : 'app-shell comic-adventure'}${manifest?.theme ? ' game-skin' : ''}`}
+      style={themeStyle(manifest?.theme)}
+    >
       {ui.screen === 'menu' && (
         <BookDetails manifest={manifest} title={title} cover={bookCover}>
           {loadError && (
@@ -419,23 +426,37 @@ export function App({
 
       {ui.screen === 'playing' && ui.gameState && currentHero && currentNode && (
         <>
-          <header className="comic-reader-header">
-            <button
-              type="button"
-              className="comic-icon-button"
-              aria-label={t('Vissza', 'Back')}
-              data-android-back
-              onClick={() => {
-                if (showJournal) setJournalOpen(false);
-                else {
-                  if (ui.gameState?.endingId) rememberRun();
-                  dispatch({ type: 'GO_MENU' });
-                }
-              }}
-            >
-              <ComicIcon name="back" />
-            </button>
-            <span>{showJournal ? t('Napló', 'Journal') : title}</span>
+          <GameToolbar
+            title={showJournal ? t('Napló', 'Journal') : title}
+            backLabel={t('Vissza', 'Back')}
+            onBack={() => {
+              if (showJournal) setJournalOpen(false);
+              else {
+                if (ui.gameState?.endingId) rememberRun();
+                dispatch({ type: 'GO_MENU' });
+              }
+            }}
+            menuLabel={t('Menü', 'Menu')}
+            menu={
+              showJournal
+                ? undefined
+                : [
+                    { label: t('Mentések', 'Saves'), onClick: openModal },
+                    {
+                      label: t('Napló', 'Journal'),
+                      ariaLabel: t('Napló megnyitása', 'Open journal'),
+                      onClick: () => setJournalOpen(true),
+                    },
+                    {
+                      label: t('Főmenü', 'Main menu'),
+                      onClick: () => {
+                        if (ui.gameState?.endingId) rememberRun();
+                        dispatch({ type: 'GO_MENU' });
+                      },
+                    },
+                  ]
+            }
+          >
             {showJournal && readingSize && onReadingSize && (
               <span
                 className="comic-reader-size"
@@ -462,29 +483,7 @@ export function App({
                 </button>
               </span>
             )}
-            {!showJournal && (
-              <button
-                type="button"
-                className="comic-icon-button comic-reader-journal"
-                aria-label={t('Mentések', 'Saves')}
-                onClick={openModal}
-              >
-                <ComicIcon name="save" />
-                <small>{t('Mentések', 'Saves')}</small>
-              </button>
-            )}
-            {!showJournal && (
-              <button
-                type="button"
-                className="comic-icon-button comic-reader-journal"
-                aria-label={t('Napló megnyitása', 'Open journal')}
-                onClick={() => setJournalOpen(true)}
-              >
-                <ComicIcon name="book" />
-                <small>{t('Napló', 'Journal')}</small>
-              </button>
-            )}
-          </header>
+          </GameToolbar>
 
           {ui.error && (
             <p role="alert" className="error-text">

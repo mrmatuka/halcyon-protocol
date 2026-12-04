@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { dockButton, openKalandpolc, openShelfBook } from './openKalandpolc';
+import { dockButton, openKalandpolc, openShelfBook, startNewGame } from './openKalandpolc';
 
 // A tulajdonos telefonja (Android-alkalmazás): 360×740 CSS px, 3× sűrűség, érintés.
 test.use({
@@ -43,7 +43,7 @@ test('telefon: A tizenharmadik szoba kitölti a képernyőt, a kép oldalra húz
   await openKalandpolc(page);
   await page.evaluate(() => localStorage.removeItem('kalandjatek:combined:tizenharmadik-szoba'));
   await openShelfBook(page, 'A tizenharmadik szoba');
-  await page.getByRole('button', { name: /A vendég/ }).click();
+  await startNewGame(page, /A vendég/);
   await page.getByRole('button', { name: 'Felállsz, és körülnézel' }).click();
   await expect(page.getByRole('heading', { name: 'Előcsarnok' })).toBeVisible();
   await expectPhoneFit(page);
@@ -60,7 +60,7 @@ test('telefon: Feketevíz – szereplők a képen, térkép a dokkból', async (
   await openKalandpolc(page);
   await page.evaluate(() => localStorage.removeItem('kalandjatek:combined:feketeviz'));
   await openShelfBook(page, 'Feketevíz');
-  await page.getByRole('button', { name: /Rozs Dániel/ }).click();
+  await startNewGame(page, /Rozs Dániel/);
   await page.getByRole('button', { name: 'Leszállsz a vonatról' }).click();
   await expect(page.getByRole('heading', { name: 'Állomás és távírda' })).toBeVisible();
   await expectPhoneFit(page);

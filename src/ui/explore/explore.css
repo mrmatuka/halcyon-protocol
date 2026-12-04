@@ -311,34 +311,22 @@
   }
 }
 
-.combined-toolbar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.5rem 0.75rem 0;
-}
-.combined-toolbar h1 {
-  flex: 1 1 10rem;
-  margin: 0;
-  font-size: 1.1rem;
-}
 .combined-progress {
   padding: 0 0.75rem;
 }
 @media (orientation: landscape) and (max-height: 540px) {
   /* Fekvő telefonon a vezérlősor egy vékony sáv, hogy a kép elférjen a képernyőn. */
-  .combined-toolbar {
+  .game-toolbar {
     flex-wrap: nowrap;
     overflow-x: auto;
     padding-top: 0.25rem;
   }
-  .combined-toolbar h1 {
+  .game-toolbar h1 {
     flex: 1 0 auto;
     font-size: 0.95rem;
     white-space: nowrap;
   }
-  .combined-toolbar .btn {
+  .game-toolbar .btn {
     min-height: 36px;
     padding: 0 0.6rem;
     white-space: nowrap;
@@ -401,34 +389,6 @@
   padding: 0.2rem 0.4rem;
   border-bottom: 1px solid rgba(128, 128, 128, 0.3);
   vertical-align: top;
-}
-
-.combined-menu {
-  position: relative;
-}
-.combined-menu > summary {
-  list-style: none;
-  cursor: pointer;
-}
-.combined-menu > summary::-webkit-details-marker {
-  display: none;
-}
-.combined-menu__panel {
-  position: absolute;
-  right: 0;
-  z-index: 20;
-  display: grid;
-  gap: 0.4rem;
-  min-width: 14rem;
-  margin-top: 0.4rem;
-  padding: 0.6rem;
-  background: var(--surface-elevated, #2a2a2a);
-  border: 1px solid var(--border, #555);
-  border-radius: 10px;
-  box-shadow: 0 8px 24px rgb(0 0 0 / 0.45);
-}
-.combined-menu__panel .combined-progress {
-  padding: 0;
 }
 
 /* V4: a városban jelen lévő szereplők alakja a jeleneten. */

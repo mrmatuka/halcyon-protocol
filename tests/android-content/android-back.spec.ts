@@ -21,7 +21,11 @@ test('az Android vissza gomb a legfelső réteget zárja: Mentések ablak, jelen
   await expect(page.locator('#scene-heading')).toBeVisible();
 
   const saveDialog = page.getByRole('dialog', { name: 'Mentések' });
-  await page.getByRole('button', { name: 'Mentések', exact: true }).first().click();
+  await page.locator('details.game-menu > summary').click();
+  await page
+    .locator('.game-menu__panel')
+    .getByRole('button', { name: 'Mentések', exact: true })
+    .click();
   await expect(saveDialog).toBeVisible();
 
   // First back closes only the save dialog; the game stays open behind it.
@@ -49,7 +53,11 @@ test('az Android vissza gomb a mentés törlésének megerősítését is külö
     .click();
   await page.getByRole('button', { name: 'Új játék', exact: true }).click();
   await page.getByRole('button', { name: /^Kaland indítása/ }).click();
-  await page.getByRole('button', { name: 'Mentések', exact: true }).first().click();
+  await page.locator('details.game-menu > summary').click();
+  await page
+    .locator('.game-menu__panel')
+    .getByRole('button', { name: 'Mentések', exact: true })
+    .click();
 
   const saveDialog = page.getByRole('dialog', { name: 'Mentések' });
   await saveDialog.getByRole('button', { name: /Mentés: 1\. mentés/ }).click();

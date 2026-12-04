@@ -57,7 +57,7 @@ export async function openSheet(page: Page, name: string) {
 
 /** A fejléc Menü gombja (Mentés, Főmenü, Újrakezdés, Haladás) kinyitása. */
 export async function openMenu(page: Page) {
-  const details = page.locator('details.combined-menu');
+  const details = page.locator('details.game-menu');
   if (!(await details.evaluate((d) => (d as HTMLDetailsElement).open)))
     await details.locator('> summary').click();
 }
@@ -73,4 +73,23 @@ export async function dial(page: Page, code: string) {
 export async function tapInList(page: Page, name: string | RegExp) {
   const list = await openList(page);
   await list.getByRole('button', { name, exact: typeof name === 'string' }).click();
+}
+
+/**
+ * Új játék indítása a könyv adatlapjáról, ugyanúgy minden könyvtípusnál:
+ * Új játék → hős kiválasztása a „Kaland előkészítése” képernyőn → Kaland indítása.
+ */
+export async function startNewGame(page: Page, hero: RegExp) {
+  await page.getByRole('button', { name: 'Új játék', exact: true }).click();
+  await page
+    .getByRole('group', { name: 'Karakterválasztás' })
+    .getByRole('button', { name: hero })
+    .click();
+  await page.getByRole('button', { name: /^Kaland indítása/ }).click();
+}
+
+/** Menüpont a játék felső sávjának Menüjéből (minden könyvtípusnál ugyanott): pl. Mentések, Napló. */
+export async function gameMenu(page: Page, item: string) {
+  await openMenu(page);
+  await page.locator('.game-menu__panel').getByRole('button', { name: item, exact: true }).click();
 }

@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { openKalandpolc } from './openKalandpolc';
+import { openKalandpolc, gameMenu } from './openKalandpolc';
 
 async function openBook(page: Page, name: string) {
   await openKalandpolc(page);
@@ -17,13 +17,13 @@ test('a döntés új ága megőrzi az eredeti menetet', async ({ page }) => {
   await openBook(page, 'A ködlámpás őre');
   await page.getByRole('button', { name: /Felfutsz a toronyba/ }).click();
   await expect(page.getByRole('heading', { name: 'A hideg lámpa', exact: true })).toBeVisible();
-  await page.getByRole('button', { name: 'Napló megnyitása' }).click();
+  await gameMenu(page, 'Napló megnyitása');
   await page.getByRole('button', { name: 'Jegyzetek' }).click();
   await page.getByText('Döntések története', { exact: true }).click();
   await expect(page.getByText(/Felfutsz a toronyba.*A hideg lámpa/)).toBeVisible();
   await page.getByRole('button', { name: 'Új ág innen' }).click();
   await expect(page.getByRole('heading', { name: 'A part', exact: true })).toBeVisible();
-  await page.getByRole('button', { name: 'Mentések', exact: true }).click();
+  await gameMenu(page, 'Mentések');
   await expect(page.getByRole('dialog')).toContainText('A hideg lámpa');
 });
 

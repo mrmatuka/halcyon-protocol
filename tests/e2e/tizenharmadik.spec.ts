@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { openKalandpolc, openShelfBook } from './openKalandpolc';
+import { openKalandpolc, openShelfBook, startNewGame } from './openKalandpolc';
 
 const SHOTS = process.env.KP_SHOTS;
 const shot = async (page: Page, name: string) => {
@@ -32,7 +32,7 @@ test('A tizenharmadik szoba: végigjátszható csak a képre kattintva', async (
   await openKalandpolc(page);
   await page.evaluate(() => localStorage.removeItem('kalandjatek:combined:tizenharmadik-szoba'));
   await openShelfBook(page, 'A tizenharmadik szoba');
-  await page.getByRole('button', { name: /A vendég/ }).click();
+  await startNewGame(page, /A vendég/);
   await page.getByRole('button', { name: 'Felállsz, és körülnézel' }).click();
   await expect(page.getByTestId('clock')).toHaveText('22:00');
   await shot(page, '01-eloscarnok');
