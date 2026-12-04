@@ -147,20 +147,20 @@ Városi térkép (az E6.5 minitérképe nagyobban): helyszínek, utazási idők,
 
 ### N0 – Specifikáció
 
-- [ ] **N0.1** `docs/deduction-spec.md`: tartalommodell, akciók, pontozás, UI-vázlat.
+- [x] **N0.1** `docs/deduction-spec.md`: tartalommodell, akciók, pontozás, UI-vázlat.
 - [ ] **N0.2** `docs/timeloop-spec.md`: `loop` modul, `town` motor, mentésbővítés.
 - [ ] **N0.3** Történettervek véglegesítése (a két spoileres doksi) és a megoldáskulcsok vázlata.
 
 ### N1 – Közös mag
 
-- [ ] **N1.1** Párbeszéd modul (`dialogue.ts`), tesztek.
-- [ ] **N1.2** `scope: knowledge` működés a magban (megőrzés-segédfüggvény), tesztek.
-- [ ] **N1.3** Általános sózott válasz-hash (táblakérdések, kódok).
+- [x] **N1.1** Párbeszéd modul (`src/engine/core/dialogue.ts`), tesztek.
+- [x] **N1.2** `scope: knowledge` a deklarációkban + `resetKeepingKnowledge` (`src/engine/core/knowledge.ts`), tesztek.
+- [x] **N1.3** Általános sózott válasz-hash (`src/engine/core/answers.ts`).
 
 ### N2 – `deduction` motor
 
-- [ ] **N2.1** Séma + `ChapterEngine` (ask, confront, synthesize, setAnswer, accuse), tiszta és determinisztikus.
-- [ ] **N2.2** Validátor + „két út” ellenőrzés + időbudget-ellenőrzés.
+- [x] **N2.1** Séma + `ChapterEngine` (ask, confront, synthesize, setAnswer, accuse, goTo, hint), tiszta és determinisztikus (`src/engine/deduction/`), JSON Schema.
+- [x] **N2.2** (hivatkozások + szigorú „két út” ellenőrzés; az időbudget a végigjátszás-tesztben, N2.3/N4.5) Validátor + „két út” ellenőrzés + időbudget-ellenőrzés.
 - [ ] **N2.3** Fejlesztői próbaügy (`adventures/_proba-ugy`): 3 személy, 8 bizonyíték, 3 kérdés, végigjátszás-teszt.
 
 ### N3 – Nyomozás UI

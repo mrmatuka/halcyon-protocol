@@ -87,6 +87,7 @@
             "type": "string",
             "enum": [
               "run",
+              "knowledge",
               "persistent"
             ]
           }
@@ -113,6 +114,7 @@
             "type": "string",
             "enum": [
               "run",
+              "knowledge",
               "persistent"
             ]
           }
