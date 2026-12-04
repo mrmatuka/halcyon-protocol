@@ -117,7 +117,7 @@ test('restores a bundled edition from local archives after it leaves the APK sna
   await page.route('**/.androidCatalogSources.ts*', (route) =>
     route.fulfill({
       contentType: 'application/javascript',
-      body: 'export const manifests = {}, json = {}, assets = {}, bundledVersions = {};',
+      body: 'export const manifests = {}, json = {}, assets = {}, chapterLists = {}, bundledVersions = {};',
     }),
   );
   await page.reload();

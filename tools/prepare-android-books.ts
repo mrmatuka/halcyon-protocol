@@ -34,6 +34,7 @@ if (snapshot) {
       `export const bundledVersions: Record<string, string> = ${JSON.stringify(snapshot.books)};`,
       `export const manifests = import.meta.glob<unknown>(${JSON.stringify(paths.filter((path) => path.endsWith('/manifest.json')))}, { eager: true, import: 'default' });`,
       `export const json = import.meta.glob<unknown>(${JSON.stringify(paths.filter((path) => path.endsWith('.json') && !path.endsWith('/manifest.json')))}, { import: 'default' });`,
+      `export const chapterLists = import.meta.glob<unknown>(${JSON.stringify(paths.filter((path) => path.endsWith('/chapters.json')))}, { eager: true, import: 'default' });`,
       `export const assets = import.meta.glob<string>(${JSON.stringify(paths.filter((path) => path.includes('/images/')))}, { eager: true, query: '?url', import: 'default' });`,
       '',
     ].join('\n'),
