@@ -48,6 +48,10 @@ export async function buildBookRelease(
   id: string,
   minEngineVersion = bookEngineVersion,
 ) {
+  if (await readOptional(join(directory, 'chapters.json')))
+    throw new Error(
+      'Multi-chapter books (chapters.json) cannot be published yet: the app cannot play them (PLAN_ENGINE E8.1).',
+    );
   const files = new Map<string, Buffer>();
   const json = Object.fromEntries(
     await Promise.all(

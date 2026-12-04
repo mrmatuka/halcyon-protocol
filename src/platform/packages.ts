@@ -1,4 +1,5 @@
 import { strFromU8, strToU8, unzipSync, zipSync } from 'fflate';
+import { chaptersFileSchema, KNOWN_ENGINES } from '../engine/chapters';
 import { adventureFiles, imagePath, parseAdventure, type Adventure } from './adventure';
 
 const jsonPaths = {
@@ -9,6 +10,27 @@ const jsonPaths = {
   illustrations: 'illustrations.json',
   translations: 'translations.json',
 } as const;
+const chaptersPath = 'chapters.json';
+
+/** Az app ezeket a motorokat tudja lejátszani (a fejezetes könyvek lejátszása a gazda bekötésével bővül). */
+const playableEngines: readonly string[] = ['story'];
+
+/** E8.2: érthető hiba, ha a csomag olyan motort kér, amelyet ez az app nem ismer vagy még nem játszik le. */
+export function assertPlayableChapters(raw: unknown): void {
+  const list = (raw as { chapters?: unknown } | null)?.chapters;
+  if (!Array.isArray(list)) throw new Error('A chapters.json érvénytelen.');
+  for (const entry of list) {
+    const engine = (entry as { engine?: unknown } | null)?.engine;
+    if (typeof engine !== 'string') throw new Error('A chapters.json érvénytelen.');
+    if (!(KNOWN_ENGINES as readonly string[]).includes(engine))
+      throw new Error(`Ehhez a könyvhöz frissítsd az alkalmazást (ismeretlen motor: ${engine}).`);
+    if (!playableEngines.includes(engine))
+      throw new Error(
+        `Ehhez a könyvhöz frissítsd az alkalmazást (a(z) ${engine} fejezet lejátszása ebben a verzióban még nem érhető el).`,
+      );
+  }
+  if (!chaptersFileSchema.safeParse(raw).success) throw new Error('A chapters.json érvénytelen.');
+}
 const sizeLimit = 32 * 1024 * 1024;
 const mediaType = (name: string) =>
   /\.png$/i.test(name) ? 'image/png' : /\.webp$/i.test(name) ? 'image/webp' : 'image/jpeg';
@@ -19,6 +41,7 @@ export async function importAdventure(file: Blob): Promise<Adventure> {
   const entries = unzipSync(new Uint8Array(await file.arrayBuffer()), {
     filter({ name, originalSize }) {
       if (
+        name !== chaptersPath &&
         !Object.values(jsonPaths).some((path) => path === name) &&
         !imagePath.safeParse(name).success
       )
@@ -31,6 +54,7 @@ export async function importAdventure(file: Blob): Promise<Adventure> {
   function read(path: string): unknown {
     return entries[path] ? JSON.parse(strFromU8(entries[path]).replace(/^\uFEFF/, '')) : undefined;
   }
+  if (entries[chaptersPath]) assertPlayableChapters(read(chaptersPath));
   const images = Object.fromEntries(
     await Promise.all(
       Object.entries(entries)

@@ -236,10 +236,10 @@ Sorrend: E0 → E1 → E2 → E3 → (E4 ∥ E6 eleje) → E5 → E6 → E7 → 
 
 ### E8 – Terjesztés és védelem
 
-- [ ] **E8.1** `bookEngineVersion = 2`, a publikáló eszköz exploration fejezetnél `minEngineVersion: 2`-t ír.
-- [ ] **E8.2** ZIP-import: érthető hiba ismeretlen motornál (a `chapters.json` fejezetei `engine` mezője alapján).
-- [ ] **E8.3** Stúdió: kombinált könyv csak olvasásra, jelzéssel.
-- [ ] **E8.4** A `_` előtagú könyvek kizárása a katalógusból és az Android-csomagból, teszttel.
+- [ ] **E8.1** (**szándékosan várakozik** az app v2-re állításáig (E2.2 2/2): a `bookEngineVersion` emelése azt állítaná, hogy az app lejátssza az exploration fejezetet; addig a publikáló eszköz megtagadja a `chapters.json`-os könyvet) `bookEngineVersion = 2`, a publikáló eszköz exploration fejezetnél `minEngineVersion: 2`-t ír.
+- [x] **E8.2** (`assertPlayableChapters`: ismeretlen vagy még nem játszható motornál „frissítsd az alkalmazást”) ZIP-import: érthető hiba ismeretlen motornál (a `chapters.json` fejezetei `engine` mezője alapján).
+- [ ] **E8.3** Stúdió: kombinált könyv csak olvasásra, jelzéssel. (Részben: az import most érthető hibával elutasítja a fejezetes csomagot, így a Stúdió nem tudja elrontani; az olvasásra megnyitás hátra.)
+- [x] **E8.4** (katalógus-glob kizárás, bizonyítva build-del; teszt) A `_` előtagú könyvek kizárása a katalógusból és az Android-csomagból, teszttel.
 - [ ] **E8.5** Az első valódi, játékosnak látható exploration könyvvel együtt: a polc típuscímkéje és a Súgó (HU + EN).
 
 ## 10. Nyitott kérdések
