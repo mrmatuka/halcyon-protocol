@@ -7,7 +7,14 @@ const manifestsRelease = import.meta.glob<unknown>(
   { eager: true, import: 'default' },
 );
 const jsonRelease = import.meta.glob<unknown>(
-  ['/adventures/*/*.json', '!/adventures/*/manifest.json', '!/adventures/_*/**'],
+  [
+    '/adventures/*/*.json',
+    '!/adventures/*/manifest.json',
+    // A szerzői megoldókulcs és végigjátszás soha nem kerülhet a buildbe.
+    '!/adventures/*/answers.json',
+    '!/adventures/*/walkthrough.json',
+    '!/adventures/_*/**',
+  ],
   { import: 'default' },
 );
 const assetsRelease = import.meta.glob<string>(['/adventures/*/images/*', '!/adventures/_*/**'], {
@@ -26,9 +33,15 @@ const manifestsDev = import.meta.env.DEV
   ? import.meta.glob<unknown>('/adventures/_*/manifest.json', { eager: true, import: 'default' })
   : {};
 const jsonDev = import.meta.env.DEV
-  ? import.meta.glob<unknown>(['/adventures/_*/*.json', '!/adventures/_*/manifest.json'], {
-      import: 'default',
-    })
+  ? import.meta.glob<unknown>(
+      [
+        '/adventures/_*/*.json',
+        '!/adventures/_*/manifest.json',
+        '!/adventures/_*/answers.json',
+        '!/adventures/_*/walkthrough.json',
+      ],
+      { import: 'default' },
+    )
   : {};
 
 const chaptersDev = import.meta.env.DEV

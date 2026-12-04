@@ -5,7 +5,7 @@ import { initialBookCore, loadBook } from '../../src/engine/host/loadBook';
 import { resetEnginesForTest } from '../../src/engine/host/registry';
 import { readBookFiles } from '../../tools/lib/bookTools';
 
-const DIR = 'adventures/_uveghaz';
+const DIR = 'adventures/uveghaz';
 type A = Record<string, unknown> & { type: string };
 
 /** A villa útvonalai: honnan hová melyik kijárat. */

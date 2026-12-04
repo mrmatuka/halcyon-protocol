@@ -10,7 +10,7 @@ import {
   type Walkthrough,
 } from '../../tools/lib/bookTools';
 
-const DIR = 'adventures/_feketeviz';
+const DIR = 'adventures/feketeviz';
 type Step = Walkthrough['steps'][number];
 
 const base = () => readWalkthrough(DIR)!;

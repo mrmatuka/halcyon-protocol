@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import {
   applyChoice,
@@ -88,9 +88,15 @@ export function loadBookContent(bookId: string, root = 'adventures'): Content {
   };
 }
 
+/** A story (`nodes.json`) könyvek; a fejezetes könyveket a saját végigjátszás-tesztjeik őrzik. */
 export function listBookIds(root = 'adventures'): string[] {
   return readdirSync(root, { withFileTypes: true })
-    .filter((entry) => entry.isDirectory() && !entry.name.startsWith('_'))
+    .filter(
+      (entry) =>
+        entry.isDirectory() &&
+        !entry.name.startsWith('_') &&
+        existsSync(join(root, entry.name, 'nodes.json')),
+    )
     .map((entry) => entry.name)
     .sort();
 }

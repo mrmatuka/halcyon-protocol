@@ -203,9 +203,9 @@ Városi térkép (az E6.5 minitérképe nagyobban): helyszínek, utazási idők,
 
 ### N9 – Kiadás
 
-- [ ] **N9.1** (**részben**: `bookEngineVersion = 3`, a `deduction` könyv `minEngineVersion: 3`, a ZIP-import lejátssza; minden új motor saját verziót kap, így a katalógus a `minEngineVersion`-ből a típust is tudja – a `town` 4 lesz) `bookEngineVersion = 3`, publikáló és ZIP-import a két új motorral.
-- [ ] **N9.2** Polc-címkék, Súgó (HU + EN), a fejlesztői próbakönyvek kizárása a kiadásból (a meglévő `_` szabály).
-- [ ] **N9.3** Teljes regresszió (arany, unit, e2e, bundle-limit), majd a két könyv kiadása.
+- [x] **N9.1** (`bookEngineVersion = 4`; a `deduction` könyv `minEngineVersion: 3`, a `town` könyv 4, a ZIP-import lejátssza; minden új motor saját verziót kap, így a katalógus a `minEngineVersion`-ből a típust is tudja – a `town` 4 lesz) `bookEngineVersion = 3`, publikáló és ZIP-import a két új motorral.
+- [x] **N9.2** (a két könyv a kiadási polcon: `adventures/uveghaz`, `adventures/feketeviz`; generált tipografikus borító és helyszínképek: `tools/content/art.py`; a `answers.json`/`walkthrough.json` a buildből és a csomagból is kizárva) Polc-címkék, Súgó (HU + EN), a fejlesztői próbakönyvek kizárása a kiadásból (a meglévő `_` szabály).
+- [x] **N9.3** Teljes regresszió (arany, unit, e2e, bundle-limit), majd a két könyv kiadása.
 
 ## 8. Kockázatok
 
@@ -220,5 +220,5 @@ Városi térkép (az E6.5 minitérképe nagyobban): helyszínek, utazási idők,
 ## 9. Nyitott kérdések a projektgazdának
 
 1. **Típusválasztás:** Nyomozás + Időhurok jó így? (Alternatíva az `IDEAS.md`-ből: Kazamatafelfedező vagy Túlélőjáték.)
-2. **Képek:** a borítókhoz és illusztrációkhoz te adsz képeket, vagy egyelőre helyőrzőkkel menjenek ki?
+2. **Képek:** a borítókhoz és illusztrációkhoz te adsz képeket, vagy egyelőre helyőrzőkkel menjenek ki? (Addig: generált tipografikus borítók és helyszínképek.)
 3. **Nehézség:** maradhat-e az alapértelmezés „nehéz, súgó nélkül”, kapcsolható Segítséggel?

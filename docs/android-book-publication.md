@@ -5,7 +5,7 @@ The Android app reads the public catalog from the repository’s `book-catalog` 
 ## Publish an edition
 
 1. Validate the book with `node --import tsx tools/validate-adventure.ts adventures/<book-id>` and merge the source to `main`.
-2. Run **Publish book catalog** on `main` in GitHub Actions with the folder name and minimum book engine version. The current engine version is 1.
+2. Run **Publish book catalog** on `main` in GitHub Actions with the folder name and minimum book engine version. The publisher raises the minimum to what the book's chapter engines need: story-only books 1, `chapters.json` books with exploration 2, detective (`deduction`) books 3, time-loop (`town`) books 4. The app's engine version is 4. The author's `answers.json` and `walkthrough.json` never go into the package.
 3. Check the resulting `book-catalog` commit. The immutable package and cover become visible together with the catalog entry. An identical rerun keeps the public catalog unchanged.
 
 For the initial catalog, run **Publish book catalog** on `main` with **Publish the initial Android book catalog** enabled and the book directory empty. The job checks each package against `content/android-catalog-books.json` before updating the index, then pushes the entire snapshot in one commit. Repeating the run with the same snapshot keeps the catalog unchanged.

@@ -1,4 +1,4 @@
-# Feketevíz – tartalomgenerátor (Időhurok). Futtatás: python3 tools/content/feketeviz.py adventures/_feketeviz
+# Feketevíz – tartalomgenerátor (Időhurok). Futtatás: python3 tools/content/feketeviz.py adventures/feketeviz
 import hashlib, json, os, sys
 
 OUT = sys.argv[1]
@@ -50,7 +50,7 @@ w('manifest.json', {
         '1911. október 9. Rozs Dániel, a vasúti távírász a reggeli vonattal érkezik Feketevízre, a gát alatti bányászvárosba. Éjfél előtt egy perccel átszakad a gát. Dániel a víz hangjára… újra a vonaton ébred. Ugyanaz a nap, újra és újra. Csak az marad meg, amit megtudsz. Nagyon nehéz: tíz ember tíz napirendje, hat titok, és egy terv, amelynek az utolsó hurokban percre pontosan kell sikerülnie.',
         '9 October 1911. Dániel Rozs, a railway telegraphist, arrives in Blackwater, a mining town below a dam. One minute before midnight the dam bursts. At the roar of the water Dániel… wakes on the morning train again. The same day, over and over. Only what you learn stays. Very hard: ten people with ten routines, six secrets, and a plan that has to work to the minute in the final loop.'),
     'genre': t('Időhurok', 'Time loop'),
-    'difficulty': 'hard', 'minutes': 600, 'defaultLocale': 'hu',
+    'difficulty': 'hard', 'minutes': 600, 'cover': 'images/cover.jpg', 'defaultLocale': 'hu',
     'statLabels': {'reflex': t('Lélekjelenlét', 'Presence of mind'), 'technika': t('Távírász-szakértelem', 'Telegraphy'),
                    'kitartas': t('Kitartás', 'Endurance'), 'szerencse': t('Szerencse', 'Luck')},
     'theme': {'background': '#111417', 'surface': '#1b2025', 'accent': '#d9a441', 'text': '#ecebe7', 'font': 'system'},
