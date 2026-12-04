@@ -102,3 +102,71 @@ describe('ExplorationPlayer', () => {
     expect(screen.getByText('Túl sötét van, nem látsz be.')).toBeTruthy();
   }, 30_000);
 });
+
+describe('ExplorationPlayer: sorrend-feladvány', () => {
+  beforeEach(() => document.body.replaceChildren());
+
+  it('a szimbólumokat sorrendben kiválasztva, a Megad gombbal adja be (hibás után az idő nő, helyesnél kinyílik)', async () => {
+    const { sampleExploration, hash } = await import('../fixtures/exploreSample');
+    resetEnginesForTest();
+    registerBuiltinEngines();
+    const symbols = ['a', 'b', 'c'].map((id) => ({ id, label: { hu: `Jel ${id}` } }));
+    const def = {
+      ...sampleExploration,
+      puzzles: sampleExploration.puzzles.map((p) => ({
+        ...p,
+        kind: 'sequence' as const,
+        length: 3,
+        symbols,
+        hashes: [hash('a,c,b')],
+      })),
+    };
+    const book = {
+      start: 'main',
+      chapters: { main: { engine: 'exploration' as const, def } },
+      view: { heroes: [], items: [] },
+      clock: undefined,
+    };
+    const start = startBook(
+      book as never,
+      { items: [], flags: {}, counters: {}, clues: [], clock: 0 },
+      3,
+    );
+    let latest: HostState = start;
+    function Harness() {
+      const [host, setHost] = useState(start);
+      return (
+        <ExplorationPlayer
+          book={book as never}
+          host={host}
+          onHost={(h) => {
+            latest = h;
+            setHost(h);
+          }}
+        />
+      );
+    }
+    render(<Harness />);
+    await click('Széf', list());
+    const submit = () => screen.getByRole('button', { name: 'Megad' }) as HTMLButtonElement;
+    expect(submit().disabled).toBe(true);
+
+    await click('Jel b');
+    await click('Jel a');
+    await click('Jel c');
+    expect(screen.getByTestId('sequence-chosen').textContent).toBe('Jel b → Jel a → Jel c');
+    expect(screen.getByRole('button', { name: 'Jel a' })).toHaveProperty('disabled', true);
+    await userEvent.click(submit());
+    expect(latest.game.core.clock).toBeGreaterThan(0);
+    expect(screen.getByTestId('sequence-chosen').textContent).toBe('…');
+
+    await click('Jel a');
+    await click('Jel b');
+    await click('Töröl');
+    await click('Jel c');
+    await click('Jel b');
+    await userEvent.click(submit());
+    const state = latest.game.book.chapters.main.state as { objectStates: Record<string, string> };
+    expect(state.objectStates.szef).toBe('nyitva');
+  });
+});
