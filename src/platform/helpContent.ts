@@ -123,6 +123,39 @@ export const helpTopics: readonly GuideTopic[] = [
     ],
   },
   {
+    title: ['Nyomozás', 'Detective cases'],
+    steps: [
+      {
+        title: ['Mi ez?', 'What is it?'],
+        text: [
+          'A „Nyomozás” címkés könyvekben egy bűnügyet kell megoldanod. A tetthelyen bizonyítékokat gyűjtesz, aztán a jegyzetfüzetben kihallgatod a szereplőket, és a végén az Ügytáblán vádat emelsz. Minden művelet időbe kerül, és a nap egyszer véget ér: nem fér bele minden, tervezz.',
+          'Books tagged “Detective case” ask you to solve a crime. You gather evidence at the scene, question people in the notebook, and finally make your accusation on the Case board. Every action takes time and the day ends: you cannot do everything, so plan ahead.',
+        ],
+      },
+      {
+        title: ['Személyek: kérdezés és szembesítés', 'People: questions and confrontation'],
+        text: [
+          'A Személyek fülön válassz valakit, majd egy témát a „Kérdezd erről” listából; az „új” jelölésű témának van még mondanivalója. Az elhangzott állításoknál a Szembesít gombbal egy bizonyítékot tarthatsz elé. Ha a bizonyíték megcáfolja az állítást, új vallomás hangzik el; ha nem, időt veszítesz és csökken a bizalma. Akinek elfogy a bizalma, egy ideig nem beszél veled.',
+          'On the People tab pick someone, then a topic from “Ask about”; topics marked “new” still have something to say. Under a statement, Confront lets you present a piece of evidence. If it disproves the statement, a new confession follows; if not, you lose time and their trust drops. Someone with no trust left will not talk to you for a while.',
+        ],
+      },
+      {
+        title: ['Bizonyítékok: összevetés', 'Evidence: comparing'],
+        text: [
+          'A Bizonyítékok fülön jelölj ki két kártyát, majd nyomd meg az Összevet gombot. Ha a kettő együtt jelent valamit, új következtetést kapsz, amely maga is bizonyíték. A haszontalan összevetés csak időbe kerül.',
+          'On the Evidence tab select two cards and press Compare. If the two mean something together you gain a new deduction, which is evidence in itself. A pointless comparison only costs time.',
+        ],
+      },
+      {
+        title: ['Ügytábla és vádemelés', 'Case board and accusation'],
+        text: [
+          'Az Ügytábla minden kérdésére válassz választ (bármikor módosíthatod). Ha mind megvan, a Vádemelés gombbal és a megerősítéssel lezárod az ügyet; ezután nincs visszaút. A befejezés attól függ, hány kérdésre adtál jó választ, és kit vádoltál. A Segítség gomb tippet ad, de időbe kerül, és a végén számít. A játék minden lépés után magától ment.',
+          'Answer every question on the Case board (you can change them any time). When all are set, Make the accusation and confirm to close the case; there is no going back. The ending depends on how many answers are right and whom you accused. Help gives a tip but costs time and counts at the end. The game saves after every step.',
+        ],
+      },
+    ],
+  },
+  {
     title: ['Felfedezős kalandok', 'Exploration adventures'],
     steps: [
       {

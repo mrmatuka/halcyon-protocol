@@ -19,7 +19,10 @@ export interface SolverOptions {
   seed?: number | string;
   /** Állapotkeret; túllépésnél az eredmény `inconclusive`. */
   maxStates?: number;
-  /** A feladványok helyes válasza (nem kerül a repóba). Hiányzó válasz: a feladvány nem oldható meg. */
+  /**
+   * A feladványok helyes válasza (nem kerül a repóba). Hiányzó válasz: a feladvány nem oldható meg.
+   * Nyomozásnál az ügytábla válaszai `board.<kérdés>` kulccsal.
+   */
   answers?: (puzzleId: string) => string | string[] | undefined;
   /** Hány rng-mintával keresi a próba másik kimenetét. */
   rollSamples?: number;
@@ -97,9 +100,41 @@ export function solveBook(book: Book, core: CoreState, options: SolverOptions = 
   const queue: string[] = [rootKey];
   let inconclusive = false;
 
+  /** Nyomozás: vádemelés a megoldókulcs szerinti táblával, és egy szándékosan hibás változattal. */
+  const accusations = (host: HostState): HostAction[] => {
+    const { chapterId, chapters, endingId } = host.game.book;
+    const chapter = book.chapters[chapterId];
+    if (endingId !== null || chapter?.engine !== 'deduction') return [];
+    if ((chapters[chapterId].state as { accused?: unknown }).accused) return [];
+    const questions = (
+      chapter.def as { board: { questions: Array<{ id: string; options: Array<{ id: string }> }> } }
+    ).board.questions;
+    const right: Record<string, string> = {};
+    for (const q of questions) {
+      const a = options.answers?.(`board.${q.id}`);
+      if (typeof a !== 'string') return [];
+      right[q.id] = a;
+    }
+    const first = questions[0];
+    const wrong = first.options.find((o) => o.id !== right[first.id])!.id;
+    return [
+      { chapterId, action: { type: 'accuse', answers: right } },
+      { chapterId, action: { type: 'accuse', answers: { ...right, [first.id]: wrong } } },
+    ];
+  };
+
   const successors = (host: HostState): Array<{ action: HostAction; next: HostState }> => {
     const out: Array<{ action: HostAction; next: HostState }> = [];
-    for (const listed of hostActions(book, host)) {
+    const listedActions = [
+      // A nyomozás súgója és tábla nélküli vádemelése nem nyit új állapotot a megoldónak.
+      ...hostActions(book, host).filter(
+        (x) =>
+          book.chapters[x.chapterId]?.engine !== 'deduction' ||
+          (x.action.type !== 'accuse' && x.action.type !== 'hint'),
+      ),
+      ...accusations(host),
+    ];
+    for (const listed of listedActions) {
       const a = listed.action as { type: string; puzzleId?: string; value?: unknown };
       const variants: HostAction[] = [];
       if (a.type === 'input') {

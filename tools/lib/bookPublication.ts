@@ -10,6 +10,7 @@ import {
   bookDigestSchema,
   bookIdSchema,
   combinedBookEngineVersion,
+  engineVersionFor,
   storyBookEngineVersion,
   bookPackageLimit,
   bookPackagePath,
@@ -67,7 +68,9 @@ export async function buildBookRelease(
   let book: { manifest: { id: string; cover?: string }; images: Record<string, string> };
   if (chaptersBytes) {
     // Fejezetes (több motoros) könyv: csak ezek a fájlok kerülnek a csomagba (az `answers.json` soha).
-    const chapters = parseJsonFile(chaptersBytes) as { chapters: Array<{ file: string }> };
+    const chapters = parseJsonFile(chaptersBytes) as {
+      chapters: Array<{ file: string; engine?: string }>;
+    };
     files.set('chapters.json', chaptersBytes);
     const names = [...jsonNames.filter((n) => n !== 'nodes' && n !== 'illustrations')];
     const raw: Record<string, unknown> = {};
@@ -97,7 +100,14 @@ export async function buildBookRelease(
       },
       imagePaths,
     );
-    minEngineVersion = Math.max(minEngineVersion, combinedBookEngineVersion);
+    minEngineVersion = Math.max(
+      minEngineVersion,
+      combinedBookEngineVersion,
+      ...chapters.chapters.map(
+        (c) => engineVersionFor[(c as { engine?: string }).engine ?? ''] ?? Infinity,
+      ),
+    );
+    if (!Number.isFinite(minEngineVersion)) throw new Error('Ismeretlen motor a fejezetek között.');
   } else {
     const json = Object.fromEntries(
       await Promise.all(

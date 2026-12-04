@@ -1,0 +1,26 @@
+{
+  "start": "bevezeto",
+  "deathEndingId": "idovege",
+  "chapters": [
+    {
+      "id": "bevezeto",
+      "engine": "story",
+      "file": "bevezeto.json"
+    },
+    {
+      "id": "tetthely",
+      "engine": "exploration",
+      "file": "tetthely.json"
+    },
+    {
+      "id": "nyomozas",
+      "engine": "deduction",
+      "file": "nyomozas.json"
+    },
+    {
+      "id": "vege",
+      "engine": "story",
+      "file": "vege.json"
+    }
+  ]
+}

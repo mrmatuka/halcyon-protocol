@@ -16,6 +16,12 @@ const assetsRelease = import.meta.glob<string>(['/adventures/*/images/*', '!/adv
   import: 'default',
 });
 
+/** A fejezetlisták (kicsik) azonnal kellenek: a polc ezekből tudja a könyv típusát. */
+const chaptersRelease = import.meta.glob<unknown>(
+  ['/adventures/*/chapters.json', '!/adventures/_*/**'],
+  { eager: true, import: 'default' },
+);
+
 const manifestsDev = import.meta.env.DEV
   ? import.meta.glob<unknown>('/adventures/_*/manifest.json', { eager: true, import: 'default' })
   : {};
@@ -25,7 +31,12 @@ const jsonDev = import.meta.env.DEV
     })
   : {};
 
+const chaptersDev = import.meta.env.DEV
+  ? import.meta.glob<unknown>('/adventures/_*/chapters.json', { eager: true, import: 'default' })
+  : {};
+
 export const manifests = { ...manifestsRelease, ...manifestsDev };
+export const chapterLists = { ...chaptersRelease, ...chaptersDev };
 export const json = { ...jsonRelease, ...jsonDev };
 export const assets = assetsRelease;
 

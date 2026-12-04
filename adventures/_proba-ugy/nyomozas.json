@@ -1,0 +1,362 @@
+{
+  "title": {
+    "hu": "Próbaügy",
+    "en": "Test case"
+  },
+  "days": [
+    {
+      "id": "nap1",
+      "title": {
+        "hu": "Első nap",
+        "en": "Day one"
+      },
+      "start": 480
+    }
+  ],
+  "persons": [
+    {
+      "id": "kertesz",
+      "name": {
+        "hu": "Marosi, a kertész"
+      },
+      "role": {
+        "hu": "Kertész"
+      },
+      "present": {
+        "type": "clockBefore",
+        "time": 1200
+      },
+      "absentText": {
+        "hu": "A kertész este nyolckor hazament."
+      },
+      "topics": [
+        {
+          "id": "este",
+          "label": {
+            "hu": "Mit csinált éjjel?"
+          },
+          "statements": [
+            {
+              "id": "k_aludt",
+              "text": {
+                "hu": "Egész éjjel aludtam, semmit nem hallottam."
+              },
+              "lie": true
+            },
+            {
+              "id": "k_kazan",
+              "text": {
+                "hu": "Este tízkor még én töltöttem fel a kazánt."
+              },
+              "effects": [
+                {
+                  "type": "addClue",
+                  "clueId": "b_vallomas"
+                }
+              ]
+            },
+            {
+              "id": "k_bevallja",
+              "text": {
+                "hu": "Jól van… Egykor felkeltem. A gazdát láttam a kazánnál, ő zárta el a szelepet."
+              },
+              "visible": {
+                "type": "contradictionFound",
+                "contradiction": "c_kertesz"
+              },
+              "effects": [
+                {
+                  "type": "addClue",
+                  "clueId": "b_tanu"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ferj",
+      "name": {
+        "hu": "Vértessy Gáspár"
+      },
+      "role": {
+        "hu": "A férj"
+      },
+      "trust": 2,
+      "topics": [
+        {
+          "id": "ejjel",
+          "label": {
+            "hu": "Az éjszaka"
+          },
+          "statements": [
+            {
+              "id": "f_aludt",
+              "text": {
+                "hu": "Aludtam. Reggel tudtam meg, mi történt."
+              },
+              "lie": true
+            },
+            {
+              "id": "f_beismer",
+              "text": {
+                "hu": "Rendben. Bevittem az üvegházba. Azt hittem, a szíve… A kötvény éjféltől élt."
+              },
+              "visible": {
+                "type": "contradictionFound",
+                "contradiction": "c_ferj"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "b_naplo",
+      "title": {
+        "hu": "Kazánnapló"
+      },
+      "text": {
+        "hu": "„1:10 – leállítva.”"
+      },
+      "category": "document"
+    },
+    {
+      "id": "b_iras",
+      "title": {
+        "hu": "Szálkás kézírás"
+      },
+      "text": {
+        "hu": "A napló utolsó sora nem a kertész írása."
+      },
+      "category": "observation"
+    },
+    {
+      "id": "b_vallomas",
+      "title": {
+        "hu": "A kertész vallomása"
+      },
+      "text": {
+        "hu": "Este tízkor feltöltötte a kazánt."
+      },
+      "category": "testimony"
+    },
+    {
+      "id": "b_tanu",
+      "title": {
+        "hu": "Szemtanú"
+      },
+      "text": {
+        "hu": "A kertész látta a gazdát a kazánnál egykor."
+      },
+      "category": "testimony"
+    },
+    {
+      "id": "b_virag",
+      "title": {
+        "hu": "Virágpor"
+      },
+      "text": {
+        "hu": "Mimóza a hálószobából – a köntösön is."
+      },
+      "category": "object"
+    },
+    {
+      "id": "b_kovetk",
+      "title": {
+        "hu": "A férj írása"
+      },
+      "text": {
+        "hu": "A naplót a férj írta: ő állította le a kazánt."
+      },
+      "category": "observation"
+    }
+  ],
+  "syntheses": [
+    {
+      "id": "s_iras",
+      "a": "b_iras",
+      "b": "b_vallomas",
+      "gives": "b_kovetk",
+      "text": {
+        "hu": "Ha a kertész tízkor feltöltötte, és a leállítást más írta be… a szálkás írás a férjé!"
+      }
+    }
+  ],
+  "contradictions": [
+    {
+      "id": "c_kertesz",
+      "statement": "k_aludt",
+      "evidence": "b_naplo",
+      "text": {
+        "hu": "— Ha aludt, ki látta a kazánt egykor? A napló szerint valaki ott volt."
+      },
+      "reveals": [
+        "k_bevallja"
+      ]
+    },
+    {
+      "id": "c_ferj",
+      "statement": "f_aludt",
+      "evidence": "b_kovetk",
+      "text": {
+        "hu": "— A napló utolsó sorát az ön keze írta."
+      },
+      "reveals": [
+        "f_beismer"
+      ]
+    },
+    {
+      "id": "c_ferj2",
+      "statement": "f_aludt",
+      "evidence": "b_tanu",
+      "text": {
+        "hu": "— A kertész látta önt a kazánnál, egykor."
+      },
+      "reveals": [
+        "f_beismer"
+      ]
+    }
+  ],
+  "board": {
+    "salt": "a3f19c0b7e2d4c6a8b1e5f7d9c0a2b4e",
+    "questions": [
+      {
+        "id": "rendezo",
+        "prompt": {
+          "hu": "Ki vitte a holttestet az üvegházba?"
+        },
+        "options": [
+          {
+            "id": "ferj",
+            "label": {
+              "hu": "A férj"
+            }
+          },
+          {
+            "id": "kertesz",
+            "label": {
+              "hu": "A kertész"
+            }
+          }
+        ],
+        "solution": [
+          "fc539260ae116c1169dc064d43d56468ce4c9a744f4bf6616da4e14cbe924664"
+        ],
+        "support": [
+          [
+            "c_ferj"
+          ],
+          [
+            "c_ferj2"
+          ]
+        ]
+      },
+      {
+        "id": "hely",
+        "prompt": {
+          "hu": "Hol halt meg valójában?"
+        },
+        "options": [
+          {
+            "id": "uveghaz",
+            "label": {
+              "hu": "Az üvegházban"
+            }
+          },
+          {
+            "id": "haloszoba",
+            "label": {
+              "hu": "A hálószobában"
+            }
+          }
+        ],
+        "solution": [
+          "931f043e8cf9ebf159239f00c05b327266bc1bb4878fb8e454033e14b345292a"
+        ],
+        "support": [
+          [
+            "b_virag"
+          ],
+          [
+            "f_beismer"
+          ]
+        ]
+      }
+    ]
+  },
+  "verdicts": [
+    {
+      "id": "igazsag",
+      "minCorrect": 2,
+      "text": {
+        "hu": "Minden darab a helyére kerül."
+      },
+      "exit": {
+        "type": "goToChapter",
+        "chapterId": "vege",
+        "entry": "igazsag"
+      }
+    },
+    {
+      "id": "rossz",
+      "answers": [
+        {
+          "question": "rendezo",
+          "option": "kertesz"
+        }
+      ],
+      "text": {
+        "hu": "A kertész sápadtan néz rád."
+      },
+      "exit": {
+        "type": "goToChapter",
+        "chapterId": "vege",
+        "entry": "vakvagany"
+      }
+    },
+    {
+      "id": "felig",
+      "text": {
+        "hu": "Valami nem stimmel, de lezárod az ügyet."
+      },
+      "exit": {
+        "type": "goToChapter",
+        "chapterId": "vege",
+        "entry": "felig"
+      }
+    }
+  ],
+  "hints": [
+    {
+      "id": "s1",
+      "when": {
+        "type": "not",
+        "condition": {
+          "type": "hasClue",
+          "clueId": "b_naplo"
+        }
+      },
+      "text": {
+        "hu": "Nézd meg a kazánházat, mielőtt kérdezel."
+      }
+    },
+    {
+      "id": "s2",
+      "when": {
+        "type": "not",
+        "condition": {
+          "type": "contradictionFound",
+          "contradiction": "c_kertesz"
+        }
+      },
+      "text": {
+        "hu": "A kertész azt mondja, aludt. Mit szól ehhez a napló?"
+      }
+    }
+  ],
+  "fairness": "strict"
+}

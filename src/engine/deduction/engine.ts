@@ -43,7 +43,8 @@ export type DeductionAction =
   | { type: 'confront'; statement: string; evidence: string }
   | { type: 'synthesize'; a: string; b: string }
   | { type: 'setAnswer'; question: string; option: string | null }
-  | { type: 'accuse' }
+  /** `answers`: a tábla kitöltése és a vádemelés egy lépésben (megoldó, végigjátszás). */
+  | { type: 'accuse'; answers?: Record<string, string> }
   | { type: 'goTo'; location: string }
   | { type: 'hint' };
 
@@ -495,10 +496,16 @@ export const deductionEngine: ChapterEngine<DeductionDef, DeductionState, Deduct
         break;
       }
       case 'accuse': {
-        if (!def.board.questions.every((q) => st0.answers[q.id]))
+        const answers = { ...st0.answers, ...action.answers };
+        for (const [qid, opt] of Object.entries(action.answers ?? {})) {
+          const q = def.board.questions.find((x) => x.id === qid);
+          if (!q || !q.options.some((o) => o.id === opt))
+            throw new Error(`Ismeretlen kérdés vagy válasz: „${qid}.${opt}".`);
+        }
+        if (!def.board.questions.every((q) => answers[q.id]))
           throw new Error('Vádemelés előtt minden kérdésre válaszolni kell.');
-        const { verdict, correct } = chooseVerdict(def, st0.answers);
-        w.st = { ...w.st, accused: { correct, verdict: verdict.id } };
+        const { verdict, correct } = chooseVerdict(def, answers);
+        w.st = { ...w.st, answers, accused: { correct, verdict: verdict.id } };
         message(w, verdict.text);
         runEffects(w, verdict.effects);
         w.exit =

@@ -1,0 +1,26 @@
+{
+  "startNodeId": "erkezes",
+  "deathEndingId": "idovege",
+  "nodes": [
+    {
+      "kind": "scene",
+      "id": "erkezes",
+      "title": "Reggel a villában",
+      "text": "A gazdasszonyt holtan találták a hideg üvegházban. A férje és a kertész a hallban vár. Először nézz körül, aztán beszélj velük.",
+      "choices": [
+        {
+          "id": "korulnez",
+          "text": "Körülnézel a kazánházban",
+          "target": "chapter:tetthely#kazanhaz"
+        }
+      ]
+    },
+    {
+      "kind": "ending",
+      "id": "idovege",
+      "title": "Este lett",
+      "text": "Lejárt a nap, az ügy lezáratlan maradt.",
+      "endingType": "death"
+    }
+  ]
+}

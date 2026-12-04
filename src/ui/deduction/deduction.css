@@ -1,0 +1,136 @@
+.deduction {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0.75rem max(0.75rem, env(safe-area-inset-right)) 1.5rem
+    max(0.75rem, env(safe-area-inset-left));
+  max-width: 60rem;
+  margin: 0 auto;
+}
+.deduction__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+}
+.deduction__header h2 {
+  flex: 1 1 12rem;
+  margin: 0;
+}
+.deduction__time {
+  margin: 0;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.deduction__muted {
+  opacity: 0.75;
+  font-size: 0.9em;
+}
+.deduction__tabs {
+  display: flex;
+  gap: 0.25rem;
+  border-bottom: 2px solid currentColor;
+}
+.deduction__tabs button {
+  min-height: 44px;
+  padding: 0 0.9rem;
+  border: 2px solid transparent;
+  border-bottom: none;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+.deduction__tabs button[aria-selected='true'] {
+  border-color: currentColor;
+  font-weight: 700;
+}
+.deduction__panel ul,
+.deduction__panel ol {
+  padding-left: 0;
+  list-style: none;
+  margin: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+.deduction__panel ol {
+  padding-left: 1.25rem;
+  list-style: decimal;
+  gap: 0.75rem;
+}
+.deduction__panel button:not(.btn) {
+  min-height: 44px;
+  text-align: left;
+  font: inherit;
+  padding: 0.35rem 0.6rem;
+  border: 2px solid currentColor;
+  border-radius: 6px;
+  background: transparent;
+  cursor: pointer;
+}
+.deduction__panel button[aria-pressed='true'] {
+  background: rgba(255, 180, 0, 0.25);
+  font-weight: 700;
+}
+.deduction__panel button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.deduction__people {
+  grid-auto-flow: row;
+}
+.deduction__people button[data-absent] {
+  opacity: 0.6;
+}
+.deduction__statements li {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.4rem 0;
+  border-bottom: 1px dashed rgba(128, 128, 128, 0.5);
+}
+.deduction__badge {
+  font-size: 0.8em;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.deduction__small {
+  justify-self: start;
+  min-height: 36px !important;
+}
+.deduction__confirm {
+  display: grid;
+  gap: 0.4rem;
+  padding: 0.5rem;
+  border: 2px dashed currentColor;
+  border-radius: 6px;
+}
+.deduction__cards {
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+}
+.deduction__card {
+  display: grid;
+  gap: 0.2rem;
+  width: 100%;
+  height: 100%;
+}
+.deduction__board label {
+  display: grid;
+  gap: 0.3rem;
+}
+.deduction__board select {
+  min-height: 44px;
+  font: inherit;
+}
+.deduction__portrait {
+  max-width: 8rem;
+  border-radius: 6px;
+}
+@media (orientation: landscape) and (max-height: 540px), (min-width: 840px) {
+  .deduction__persons {
+    display: grid;
+    grid-template-columns: minmax(10rem, 14rem) minmax(0, 1fr);
+    gap: 0.75rem;
+    align-items: start;
+  }
+  .deduction__places {
+    grid-column: 1;
+  }
+}

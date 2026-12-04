@@ -1,0 +1,28 @@
+[
+  {
+    "id": "nyomozo",
+    "name": "Szalai Vera",
+    "role": "Kárszakértő",
+    "description": "Éles szemű biztosítási nyomozó.",
+    "stats": {
+      "kitartas": 6,
+      "reflex": 6,
+      "technika": 7,
+      "szerencse": 6,
+      "eletero": 6
+    },
+    "card": {
+      "id": "jegyzet",
+      "name": "Jegyzetfüzet",
+      "description": "Egy Technika-próba újradobható.",
+      "options": [
+        {
+          "type": "reroll",
+          "stats": [
+            "technika"
+          ]
+        }
+      ]
+    }
+  }
+]

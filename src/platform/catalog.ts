@@ -6,15 +6,16 @@ import {
   type AdventureManifest,
 } from './adventure';
 
-import { assets, bundledVersions, json, manifests } from './catalogSources';
+import { bookTypeForEngines, type BookType } from './bookRelease';
+import { assets, bundledVersions, chapterLists, json, manifests } from './catalogSources';
 
 export interface CatalogEntry {
   manifest: AdventureManifest;
   coverUrl?: string;
   load: () => Promise<Adventure>;
   builtIn: boolean;
-  /** Fejezetes (`chapters.json`-os, felfedezős lehetőségű) könyv: a polc típuscímkéjéhez. */
-  combined?: boolean;
+  /** A könyv típusa (a polc címkéjéhez); hiányában csak story. */
+  bookType?: BookType;
   version?: string;
   localCover?: () => Promise<string | undefined>;
   downloadBytes?: number;
@@ -53,7 +54,7 @@ export function builtInCatalog(): CatalogEntry[] {
       return {
         manifest,
         builtIn: true,
-        combined: Boolean(json[`${directory}chapters.json`]),
+        bookType: typeOfChapters(chapterLists[`${directory}chapters.json`]),
         version: bundledVersions[manifest.id],
         coverUrl: manifest.cover && assets[directory + manifest.cover],
         load: () => {
@@ -83,12 +84,19 @@ async function loadAdventure(directory: string, manifest: AdventureManifest): Pr
   return parseAdventure({ manifest, heroes, items, nodes, illustrations, translations }, images);
 }
 
+/** A `chapters.json` motorjaiból a könyv típusa (story-only könyvnél nincs fejezetlista). */
+function typeOfChapters(raw: unknown): BookType | undefined {
+  const chapters = (raw as { chapters?: Array<{ engine?: unknown }> } | undefined)?.chapters;
+  if (!Array.isArray(chapters)) return undefined;
+  return bookTypeForEngines(chapters.map((c) => String(c.engine)));
+}
+
 export function importedCatalogEntry(adventure: Adventure): CatalogEntry {
   const { manifest, images } = adventure;
   return {
     manifest,
     builtIn: false,
-    combined: Boolean(adventure.combined),
+    bookType: typeOfChapters(adventure.combined?.chapters),
     coverUrl: manifest.cover && images[manifest.cover],
     load: () => Promise.resolve(adventure),
   };
