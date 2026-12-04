@@ -8,7 +8,10 @@ import { CharacterSheet } from '../components/CharacterSheet';
 import { GameHud } from '../components/GameHud';
 import { InventoryPanel } from '../components/InventoryPanel';
 import { SceneView } from '../components/SceneView';
+import type { DeductionState } from '../../engine/deduction/engine';
+import type { DeductionDef } from '../../engine/deduction/schema';
 import { explorationView, type ExplorationState } from '../../engine/explore/engine';
+import { DeductionNotebook } from '../deduction/DeductionNotebook';
 import type { ExplorationDef, Localized, Shape, Verb } from '../../engine/explore/schema';
 import {
   dispatchHostAction,
@@ -322,6 +325,23 @@ export function ExplorationPlayer({
           )}
           {logView}
         </div>
+      </Language.Provider>
+    );
+  }
+
+  if (chapter.engine === 'deduction') {
+    return (
+      <Language.Provider value={locale}>
+        <DeductionNotebook
+          def={chapter.def as DeductionDef}
+          core={game.core}
+          state={game.book.chapters[chapterId].state as DeductionState}
+          locale={locale}
+          clockText={clockText}
+          act={act}
+          resolveImage={resolveImage}
+          log={logView}
+        />
       </Language.Provider>
     );
   }

@@ -1,0 +1,34 @@
+{
+  "startNodeId": "igazsag",
+  "deathEndingId": "idovege",
+  "nodes": [
+    {
+      "kind": "ending",
+      "id": "igazsag",
+      "title": "Az igazság",
+      "text": "A férj beismeri, hogy ő vitte át a holttestet a biztosítás miatt.",
+      "endingType": "victory"
+    },
+    {
+      "kind": "ending",
+      "id": "felig",
+      "title": "Félig tiszta ügy",
+      "text": "A tettest megnevezted, de a részletekben tévedtél.",
+      "endingType": "victory"
+    },
+    {
+      "kind": "ending",
+      "id": "vakvagany",
+      "title": "Vakvágány",
+      "text": "Ártatlant vádoltál. A férj megússza.",
+      "endingType": "victory"
+    },
+    {
+      "kind": "ending",
+      "id": "idovege",
+      "title": "Este lett",
+      "text": "Lejárt a nap, az ügy lezáratlan maradt.",
+      "endingType": "death"
+    }
+  ]
+}

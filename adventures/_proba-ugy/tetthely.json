@@ -1,0 +1,193 @@
+{
+  "start": "kazanhaz",
+  "map": true,
+  "locations": [
+    {
+      "id": "kazanhaz",
+      "title": {
+        "hu": "Kazánház",
+        "en": "Boiler room"
+      },
+      "image": "images/kazanhaz.jpg",
+      "map": {
+        "x": 30,
+        "y": 50
+      },
+      "exits": [
+        {
+          "id": "fel",
+          "label": {
+            "hu": "A hálószobába"
+          },
+          "to": "haloszoba",
+          "area": {
+            "type": "rect",
+            "x": 40,
+            "y": 60,
+            "w": 20,
+            "h": 35
+          },
+          "cost": {
+            "minutes": 5
+          }
+        },
+        {
+          "id": "hall",
+          "label": {
+            "hu": "Vissza a hallba (kihallgatás)"
+          },
+          "to": "kazanhaz",
+          "area": {
+            "type": "rect",
+            "x": 0,
+            "y": 85,
+            "w": 20,
+            "h": 15
+          },
+          "effects": [
+            {
+              "type": "goToChapter",
+              "chapterId": "nyomozas",
+              "entry": "nap1"
+            }
+          ]
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "h_naplo",
+          "object": "naplo",
+          "area": {
+            "type": "rect",
+            "x": 10,
+            "y": 10,
+            "w": 30,
+            "h": 40
+          }
+        }
+      ]
+    },
+    {
+      "id": "haloszoba",
+      "title": {
+        "hu": "Hálószoba",
+        "en": "Bedroom"
+      },
+      "image": "images/haloszoba.jpg",
+      "map": {
+        "x": 70,
+        "y": 30
+      },
+      "exits": [
+        {
+          "id": "le",
+          "label": {
+            "hu": "Le a kazánházba"
+          },
+          "to": "kazanhaz",
+          "area": {
+            "type": "rect",
+            "x": 40,
+            "y": 60,
+            "w": 20,
+            "h": 35
+          },
+          "cost": {
+            "minutes": 5
+          }
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "h_vaza",
+          "object": "vaza",
+          "area": {
+            "type": "rect",
+            "x": 60,
+            "y": 10,
+            "w": 30,
+            "h": 40
+          }
+        }
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "id": "naplo",
+      "name": {
+        "hu": "Kazánnapló",
+        "en": "Boiler log"
+      },
+      "initial": "alap",
+      "states": [
+        {
+          "id": "alap",
+          "text": {
+            "hu": "Kopott füzet a kazán mellett."
+          }
+        }
+      ],
+      "interactions": [
+        {
+          "id": "olvas",
+          "verb": "examine",
+          "once": true,
+          "cost": {
+            "minutes": 10
+          },
+          "text": {
+            "hu": "Az utolsó bejegyzés: „1:10 – leállítva.” Az írás szálkás, nem a kertészé."
+          },
+          "effects": [
+            {
+              "type": "addClue",
+              "clueId": "b_naplo"
+            },
+            {
+              "type": "addClue",
+              "clueId": "b_iras"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vaza",
+      "name": {
+        "hu": "Mimózás váza",
+        "en": "Vase of mimosa"
+      },
+      "initial": "alap",
+      "states": [
+        {
+          "id": "alap",
+          "text": {
+            "hu": "Mimóza a komódon, a szirmok szétszórva."
+          }
+        }
+      ],
+      "interactions": [
+        {
+          "id": "nez",
+          "verb": "examine",
+          "once": true,
+          "cost": {
+            "minutes": 10
+          },
+          "text": {
+            "hu": "A szőnyegen sárga virágpor – ugyanaz, ami a halott köntösén volt."
+          },
+          "effects": [
+            {
+              "type": "addClue",
+              "clueId": "b_virag"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "combinations": [],
+  "puzzles": []
+}

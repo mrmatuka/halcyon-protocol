@@ -161,13 +161,13 @@ Városi térkép (az E6.5 minitérképe nagyobban): helyszínek, utazási idők,
 
 - [x] **N2.1** Séma + `ChapterEngine` (ask, confront, synthesize, setAnswer, accuse, goTo, hint), tiszta és determinisztikus (`src/engine/deduction/`), JSON Schema.
 - [x] **N2.2** (hivatkozások + szigorú „két út” ellenőrzés; az időbudget a végigjátszás-tesztben, N2.3/N4.5) Validátor + „két út” ellenőrzés + időbudget-ellenőrzés.
-- [ ] **N2.3** Fejlesztői próbaügy (`adventures/_proba-ugy`): 3 személy, 8 bizonyíték, 3 kérdés, végigjátszás-teszt.
+- [x] **N2.3** (`adventures/_proba-ugy`: story → tetthely → nyomozás → epilógus; megoldó + végigjátszás-teszt; a megoldó a táblát `board.<kérdés>` kulccsal az `answers.json`-ból tölti ki) Fejlesztői próbaügy (`adventures/_proba-ugy`): 3 személy, 8 bizonyíték, 3 kérdés, végigjátszás-teszt.
 
 ### N3 – Nyomozás UI
 
-- [ ] **N3.1** Jegyzetfüzet (Személyek, Bizonyítékok, Ügytábla), szembesítés- és összevetés-folyamat.
-- [ ] **N3.2** Napváltás-közjáték, verdikt-befejezés pontszámmal, Segítség-szintek.
-- [ ] **N3.3** e2e a próbaügyre; mobil / fekvő / tablet.
+- [x] **N3.1** (`src/ui/deduction/DeductionNotebook.tsx`) Jegyzetfüzet (Személyek, Bizonyítékok, Ügytábla), szembesítés- és összevetés-folyamat.
+- [x] **N3.2** (napváltás: óra-határidő → story közjáték → `#napN` belépés; verdikt-befejezés; Segítség megerősítéssel, időköltséggel) Napváltás-közjáték, verdikt-befejezés pontszámmal, Segítség-szintek.
+- [x] **N3.3** (`tests/e2e/deduction.spec.ts`; Súgó: „Nyomozás” téma HU+EN; polccímke „Nyomozás”) e2e a próbaügyre; mobil / fekvő / tablet.
 
 ### N4 – „Az üvegház” (tartalom, fejezetenként külön PR)
 
@@ -203,7 +203,7 @@ Városi térkép (az E6.5 minitérképe nagyobban): helyszínek, utazási idők,
 
 ### N9 – Kiadás
 
-- [ ] **N9.1** `bookEngineVersion = 3`, publikáló és ZIP-import a két új motorral.
+- [ ] **N9.1** (**részben**: `bookEngineVersion = 3`, a `deduction` könyv `minEngineVersion: 3`, a ZIP-import lejátssza; minden új motor saját verziót kap, így a katalógus a `minEngineVersion`-ből a típust is tudja – a `town` 4 lesz) `bookEngineVersion = 3`, publikáló és ZIP-import a két új motorral.
 - [ ] **N9.2** Polc-címkék, Súgó (HU + EN), a fejlesztői próbakönyvek kizárása a kiadásból (a meglévő `_` szabály).
 - [ ] **N9.3** Teljes regresszió (arany, unit, e2e, bundle-limit), majd a két könyv kiadása.
 

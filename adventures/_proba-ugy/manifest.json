@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "id": "proba-ugy",
+  "title": {
+    "hu": "Próbaügy",
+    "en": "Test case"
+  },
+  "description": {
+    "hu": "Fejlesztői próbakönyv: egy rövid nyomozás a jegyzetfüzettel.",
+    "en": "Developer test book: a short investigation with the notebook."
+  },
+  "genre": {
+    "hu": "Nyomozás",
+    "en": "Detective"
+  },
+  "difficulty": "easy",
+  "minutes": 10,
+  "defaultLocale": "hu",
+  "statLabels": {
+    "reflex": {
+      "hu": "Reflex"
+    },
+    "technika": {
+      "hu": "Technika"
+    },
+    "kitartas": {
+      "hu": "Kitartás"
+    },
+    "szerencse": {
+      "hu": "Szerencse"
+    }
+  },
+  "theme": {
+    "background": "#1d1a16",
+    "surface": "#29241e",
+    "accent": "#c9a227",
+    "text": "#f3ede2",
+    "font": "system"
+  },
+  "characterMode": "preset",
+  "clock": {
+    "start": 480,
+    "display": "hhmm",
+    "deadlines": [
+      {
+        "id": "nap1_vege",
+        "at": 1320,
+        "effects": [],
+        "exit": {
+          "type": "goToChapter",
+          "chapterId": "vege",
+          "entry": "idovege"
+        },
+        "once": true
+      }
+    ]
+  }
+}

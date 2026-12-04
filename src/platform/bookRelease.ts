@@ -1,12 +1,36 @@
 import { z } from 'zod';
 import { adventureManifestSchema } from './adventure';
 
-/** Az app által lejátszható legnagyobb könyvmotor-verzió. 2: fejezetes (`chapters.json`) könyvek. */
-export const bookEngineVersion = 2;
+/** Az app által lejátszható legnagyobb könyvmotor-verzió. 2: fejezetes (`chapters.json`) könyvek; 3: nyomozás. */
+export const bookEngineVersion = 3;
 /** A csak story (`nodes.json`-os) könyvek minimális motorverziója: változatlanul 1, így a régi appok is látják. */
 export const storyBookEngineVersion = 1;
 /** A fejezetes könyvek minimális motorverziója. */
 export const combinedBookEngineVersion = 2;
+/** A nyomozás (`deduction`) motor minimális motorverziója. */
+export const deductionBookEngineVersion = 3;
+/**
+ * Fejezetmotor → a lejátszásához szükséges legkisebb app-motorverzió. Minden új motor saját verziót kap, így a
+ * katalógus (amely szigorú séma miatt nem bővíthető) a `minEngineVersion`-ből a könyv típusát is ismeri.
+ */
+export const engineVersionFor: Readonly<Record<string, number>> = {
+  story: 1,
+  exploration: combinedBookEngineVersion,
+  deduction: deductionBookEngineVersion,
+};
+
+/** A könyv típusa a polc címkéjéhez. */
+export type BookType = 'story' | 'exploration' | 'deduction';
+
+export function bookTypeForEngineVersion(minEngineVersion: number): BookType {
+  if (minEngineVersion >= deductionBookEngineVersion) return 'deduction';
+  if (minEngineVersion >= combinedBookEngineVersion) return 'exploration';
+  return 'story';
+}
+
+export function bookTypeForEngines(engines: readonly string[]): BookType {
+  return bookTypeForEngineVersion(Math.max(1, ...engines.map((e) => engineVersionFor[e] ?? 1)));
+}
 export const bookPackageLimit = 32 * 1024 * 1024;
 export const bookIdSchema = adventureManifestSchema.shape.id;
 export const bookDigestSchema = z.string().regex(/^[a-f0-9]{64}$/);
