@@ -8,7 +8,7 @@
         "hu": "Az üvegház",
         "en": "The glasshouse"
       },
-      "image": "images/uveghaz.jpg",
+      "image": "images/uveghaz.svg",
       "map": {
         "x": 50,
         "y": 20
@@ -80,6 +80,9 @@
             "y": 55,
             "w": 30,
             "h": 25
+          },
+          "sprites": {
+            "default": "images/t_holttest.svg"
           }
         },
         {
@@ -91,6 +94,9 @@
             "y": 20,
             "w": 12,
             "h": 30
+          },
+          "sprites": {
+            "default": "images/t_ajtozar.svg"
           }
         },
         {
@@ -102,6 +108,9 @@
             "y": 15,
             "w": 20,
             "h": 25
+          },
+          "sprites": {
+            "default": "images/t_ures_polc.svg"
           }
         },
         {
@@ -113,6 +122,10 @@
             "y": 15,
             "w": 18,
             "h": 25
+          },
+          "sprites": {
+            "alap": "images/t_gyuszuviragok_alap.svg",
+            "takaritva": "images/t_gyuszuviragok_takaritva.svg"
           }
         },
         {
@@ -124,6 +137,9 @@
             "y": 10,
             "w": 10,
             "h": 15
+          },
+          "sprites": {
+            "default": "images/t_homero.svg"
           }
         }
       ]
@@ -134,7 +150,7 @@
         "hu": "A kazánház",
         "en": "The boiler room"
       },
-      "image": "images/kazanhaz.jpg",
+      "image": "images/kazanhaz.svg",
       "map": {
         "x": 80,
         "y": 30
@@ -206,6 +222,9 @@
             "y": 20,
             "w": 30,
             "h": 50
+          },
+          "sprites": {
+            "default": "images/t_kazan.svg"
           }
         },
         {
@@ -217,6 +236,9 @@
             "y": 15,
             "w": 10,
             "h": 15
+          },
+          "sprites": {
+            "default": "images/t_kazannaplo.svg"
           }
         },
         {
@@ -228,6 +250,9 @@
             "y": 5,
             "w": 15,
             "h": 30
+          },
+          "sprites": {
+            "default": "images/t_hatso_ajto.svg"
           }
         }
       ]
@@ -238,7 +263,7 @@
         "hu": "A hátsó kert",
         "en": "The back garden"
       },
-      "image": "images/kert.jpg",
+      "image": "images/kert.svg",
       "map": {
         "x": 85,
         "y": 60
@@ -293,6 +318,9 @@
             "y": 55,
             "w": 50,
             "h": 30
+          },
+          "sprites": {
+            "default": "images/t_ho_nyomok.svg"
           }
         },
         {
@@ -304,6 +332,9 @@
             "y": 60,
             "w": 15,
             "h": 25
+          },
+          "sprites": {
+            "default": "images/t_szemetes.svg"
           }
         }
       ]
@@ -314,7 +345,7 @@
         "hu": "Az emeleti folyosó",
         "en": "The upstairs corridor"
       },
-      "image": "images/folyoso.jpg",
+      "image": "images/folyoso.svg",
       "map": {
         "x": 40,
         "y": 50
@@ -328,10 +359,10 @@
           "to": "uveghaz",
           "area": {
             "type": "rect",
-            "x": 45,
-            "y": 80,
-            "w": 15,
-            "h": 18
+            "x": 40,
+            "y": 76,
+            "w": 14,
+            "h": 20
           },
           "cost": {
             "minutes": 10
@@ -346,9 +377,9 @@
           "area": {
             "type": "rect",
             "x": 2,
-            "y": 30,
-            "w": 15,
-            "h": 40
+            "y": 8,
+            "w": 14,
+            "h": 36
           },
           "cost": {
             "minutes": 10
@@ -362,10 +393,10 @@
           "to": "dolgozoszoba",
           "area": {
             "type": "rect",
-            "x": 20,
-            "y": 30,
-            "w": 15,
-            "h": 40
+            "x": 18,
+            "y": 46,
+            "w": 14,
+            "h": 36
           },
           "cost": {
             "minutes": 10
@@ -379,10 +410,10 @@
           "to": "konyvtar",
           "area": {
             "type": "rect",
-            "x": 40,
-            "y": 30,
-            "w": 15,
-            "h": 40
+            "x": 38,
+            "y": 8,
+            "w": 14,
+            "h": 36
           },
           "cost": {
             "minutes": 10
@@ -396,10 +427,10 @@
           "to": "muterem",
           "area": {
             "type": "rect",
-            "x": 60,
-            "y": 5,
-            "w": 15,
-            "h": 30
+            "x": 66,
+            "y": 2,
+            "w": 12,
+            "h": 26
           },
           "cost": {
             "minutes": 10
@@ -413,9 +444,9 @@
           "to": "vendegszarny",
           "area": {
             "type": "rect",
-            "x": 80,
-            "y": 30,
-            "w": 18,
+            "x": 82,
+            "y": 26,
+            "w": 16,
             "h": 40
           },
           "cost": {
@@ -430,10 +461,10 @@
           "to": "konyha",
           "area": {
             "type": "rect",
-            "x": 62,
-            "y": 80,
-            "w": 15,
-            "h": 18
+            "x": 80,
+            "y": 76,
+            "w": 16,
+            "h": 20
           },
           "cost": {
             "minutes": 10
@@ -467,10 +498,13 @@
           "object": "falioras",
           "area": {
             "type": "rect",
-            "x": 45,
-            "y": 10,
-            "w": 10,
-            "h": 15
+            "x": 55,
+            "y": 38,
+            "w": 8,
+            "h": 26
+          },
+          "sprites": {
+            "default": "images/t_falioras.svg"
           }
         }
       ]
@@ -481,7 +515,7 @@
         "hu": "Ilona hálószobája",
         "en": "Ilona's bedroom"
       },
-      "image": "images/haloszoba.jpg",
+      "image": "images/haloszoba.svg",
       "map": {
         "x": 20,
         "y": 40
@@ -536,6 +570,9 @@
             "y": 20,
             "w": 15,
             "h": 25
+          },
+          "sprites": {
+            "default": "images/t_mimozas_vaza.svg"
           }
         },
         {
@@ -547,6 +584,9 @@
             "y": 45,
             "w": 15,
             "h": 20
+          },
+          "sprites": {
+            "default": "images/t_ejjeliszekreny.svg"
           }
         },
         {
@@ -558,6 +598,9 @@
             "y": 40,
             "w": 35,
             "h": 35
+          },
+          "sprites": {
+            "default": "images/t_agy.svg"
           }
         },
         {
@@ -569,6 +612,9 @@
             "y": 80,
             "w": 40,
             "h": 15
+          },
+          "sprites": {
+            "default": "images/t_szonyeg.svg"
           }
         }
       ]
@@ -579,7 +625,7 @@
         "hu": "Gáspár dolgozószobája",
         "en": "Gáspár's study"
       },
-      "image": "images/dolgozoszoba.jpg",
+      "image": "images/dolgozoszoba.svg",
       "map": {
         "x": 25,
         "y": 65
@@ -634,6 +680,9 @@
             "y": 40,
             "w": 35,
             "h": 30
+          },
+          "sprites": {
+            "default": "images/t_iroasztal.svg"
           }
         },
         {
@@ -645,6 +694,9 @@
             "y": 70,
             "w": 15,
             "h": 15
+          },
+          "sprites": {
+            "default": "images/t_papucs.svg"
           }
         },
         {
@@ -656,6 +708,10 @@
             "y": 15,
             "w": 15,
             "h": 20
+          },
+          "sprites": {
+            "alap": "images/t_eskuvoi_foto_alap.svg",
+            "megforditva": "images/t_eskuvoi_foto_megforditva.svg"
           }
         },
         {
@@ -667,6 +723,9 @@
             "y": 10,
             "w": 20,
             "h": 25
+          },
+          "sprites": {
+            "default": "images/t_pancelszekreny.svg"
           }
         }
       ]
@@ -677,7 +736,7 @@
         "hu": "A könyvtár",
         "en": "The library"
       },
-      "image": "images/konyvtar.jpg",
+      "image": "images/konyvtar.svg",
       "map": {
         "x": 40,
         "y": 75
@@ -732,6 +791,10 @@
             "y": 15,
             "w": 30,
             "h": 50
+          },
+          "sprites": {
+            "zarva": "images/t_uvegszekreny_zarva.svg",
+            "nyitva": "images/t_uvegszekreny_nyitva.svg"
           }
         },
         {
@@ -743,6 +806,9 @@
             "y": 45,
             "w": 20,
             "h": 25
+          },
+          "sprites": {
+            "default": "images/t_herbarium.svg"
           }
         }
       ]
@@ -753,7 +819,7 @@
         "hu": "Lenke műterme",
         "en": "Lenke's studio"
       },
-      "image": "images/muterem.jpg",
+      "image": "images/muterem.svg",
       "map": {
         "x": 55,
         "y": 85
@@ -808,6 +874,10 @@
             "y": 15,
             "w": 30,
             "h": 45
+          },
+          "sprites": {
+            "alap": "images/t_portre_alap.svg",
+            "megforditva": "images/t_portre_megforditva.svg"
           }
         },
         {
@@ -819,6 +889,9 @@
             "y": 65,
             "w": 15,
             "h": 15
+          },
+          "sprites": {
+            "default": "images/t_kave.svg"
           }
         },
         {
@@ -830,6 +903,10 @@
             "y": 60,
             "w": 15,
             "h": 20
+          },
+          "sprites": {
+            "zarva": "images/t_fiok_zarva.svg",
+            "nyitva": "images/t_fiok_nyitva.svg"
           }
         }
       ]
@@ -840,7 +917,7 @@
         "hu": "A vendégszárny",
         "en": "The guest wing"
       },
-      "image": "images/vendegszarny.jpg",
+      "image": "images/vendegszarny.svg",
       "map": {
         "x": 70,
         "y": 75
@@ -911,6 +988,9 @@
                 }
               }
             ]
+          },
+          "sprites": {
+            "default": "images/t_borbely_cipo.svg"
           }
         },
         {
@@ -938,6 +1018,10 @@
                 }
               }
             ]
+          },
+          "sprites": {
+            "zarva": "images/t_borond_zarva.svg",
+            "nyitva": "images/t_borond_nyitva.svg"
           }
         },
         {
@@ -949,6 +1033,9 @@
             "y": 50,
             "w": 15,
             "h": 20
+          },
+          "sprites": {
+            "default": "images/t_orvosi_taska.svg"
           }
         },
         {
@@ -960,6 +1047,9 @@
             "y": 25,
             "w": 15,
             "h": 15
+          },
+          "sprites": {
+            "default": "images/t_receptkonyv.svg"
           }
         }
       ]
@@ -970,7 +1060,7 @@
         "hu": "A konyha",
         "en": "The kitchen"
       },
-      "image": "images/konyha.jpg",
+      "image": "images/konyha.svg",
       "map": {
         "x": 60,
         "y": 55
@@ -1025,6 +1115,9 @@
             "y": 50,
             "w": 20,
             "h": 20
+          },
+          "sprites": {
+            "default": "images/t_teas_talca.svg"
           }
         },
         {
@@ -1036,6 +1129,10 @@
             "y": 30,
             "w": 25,
             "h": 40
+          },
+          "sprites": {
+            "alap": "images/t_kandallo_alap.svg",
+            "egett": "images/t_kandallo_egett.svg"
           }
         },
         {
@@ -1047,6 +1144,10 @@
             "y": 15,
             "w": 12,
             "h": 20
+          },
+          "sprites": {
+            "alap": "images/t_kulcstarto_alap.svg",
+            "ures": "images/t_kulcstarto_ures.svg"
           }
         }
       ]

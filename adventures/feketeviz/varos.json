@@ -9,7 +9,7 @@
         "hu": "Állomás és távírda",
         "en": "Station and telegraph office"
       },
-      "image": "images/allomas.jpg",
+      "image": "images/allomas.svg",
       "map": {
         "x": 12,
         "y": 78
@@ -44,6 +44,9 @@
             "y": 35,
             "w": 20,
             "h": 25
+          },
+          "sprites": {
+            "default": "images/t_tavirogep.svg"
           }
         },
         {
@@ -71,6 +74,9 @@
                 }
               }
             ]
+          },
+          "sprites": {
+            "default": "images/t_valaszlap.svg"
           }
         },
         {
@@ -82,6 +88,9 @@
             "y": 10,
             "w": 15,
             "h": 20
+          },
+          "sprites": {
+            "default": "images/t_menetrend.svg"
           }
         }
       ]
@@ -92,7 +101,7 @@
         "hu": "Főtér",
         "en": "Main square"
       },
-      "image": "images/ter.jpg",
+      "image": "images/ter.svg",
       "map": {
         "x": 42,
         "y": 62
@@ -108,9 +117,9 @@
           "area": {
             "type": "rect",
             "x": 2,
-            "y": 30,
-            "w": 15,
-            "h": 30
+            "y": 36,
+            "w": 14,
+            "h": 26
           },
           "cost": {
             "minutes": 15
@@ -125,10 +134,10 @@
           "to": "fogado",
           "area": {
             "type": "rect",
-            "x": 20,
-            "y": 70,
-            "w": 15,
-            "h": 25
+            "x": 8,
+            "y": 68,
+            "w": 16,
+            "h": 28
           },
           "cost": {
             "minutes": 5
@@ -143,10 +152,10 @@
           "to": "templom",
           "area": {
             "type": "rect",
-            "x": 40,
-            "y": 70,
-            "w": 15,
-            "h": 25
+            "x": 50,
+            "y": 68,
+            "w": 16,
+            "h": 28
           },
           "cost": {
             "minutes": 5
@@ -161,10 +170,10 @@
           "to": "torony",
           "area": {
             "type": "rect",
-            "x": 45,
-            "y": 5,
-            "w": 15,
-            "h": 25
+            "x": 36,
+            "y": 4,
+            "w": 14,
+            "h": 26
           },
           "cost": {
             "minutes": 5
@@ -179,10 +188,10 @@
           "to": "igazgatosag",
           "area": {
             "type": "rect",
-            "x": 80,
-            "y": 70,
-            "w": 18,
-            "h": 25
+            "x": 84,
+            "y": 40,
+            "w": 14,
+            "h": 28
           },
           "cost": {
             "minutes": 15
@@ -196,10 +205,10 @@
           "to": "gatorhaz",
           "area": {
             "type": "rect",
-            "x": 80,
-            "y": 5,
-            "w": 18,
-            "h": 25
+            "x": 84,
+            "y": 4,
+            "w": 14,
+            "h": 26
           },
           "cost": {
             "minutes": 45
@@ -212,10 +221,13 @@
           "object": "hirdetotabla",
           "area": {
             "type": "rect",
-            "x": 20,
-            "y": 30,
-            "w": 15,
-            "h": 25
+            "x": 38,
+            "y": 40,
+            "w": 12,
+            "h": 24
+          },
+          "sprites": {
+            "default": "images/t_hirdetotabla.svg"
           }
         }
       ]
@@ -226,7 +238,7 @@
         "hu": "Toronyóra és órásműhely",
         "en": "Clock tower and workshop"
       },
-      "image": "images/torony.jpg",
+      "image": "images/torony.svg",
       "map": {
         "x": 48,
         "y": 45
@@ -282,6 +294,9 @@
             "y": 10,
             "w": 30,
             "h": 35
+          },
+          "sprites": {
+            "default": "images/t_oraszerkezet.svg"
           }
         },
         {
@@ -309,6 +324,9 @@
                 "time": 780
               }
             ]
+          },
+          "sprites": {
+            "default": "images/t_rajzasztal.svg"
           }
         },
         {
@@ -339,6 +357,9 @@
                 }
               ]
             }
+          },
+          "sprites": {
+            "default": "images/t_rajzasztal_zart.svg"
           }
         }
       ]
@@ -349,7 +370,7 @@
         "hu": "Hollós fogadó",
         "en": "The Raven inn"
       },
-      "image": "images/fogado.jpg",
+      "image": "images/fogado.svg",
       "map": {
         "x": 32,
         "y": 52
@@ -384,6 +405,10 @@
             "y": 50,
             "w": 15,
             "h": 30
+          },
+          "sprites": {
+            "zarva": "images/t_pinceajto_zarva.svg",
+            "nyitva": "images/t_pinceajto_nyitva.svg"
           }
         },
         {
@@ -400,6 +425,9 @@
             "type": "objectState",
             "object": "pinceajto",
             "state": "nyitva"
+          },
+          "sprites": {
+            "default": "images/t_dinamit.svg"
           }
         }
       ]
@@ -410,7 +438,7 @@
         "hu": "Szent Borbála-templom",
         "en": "St Barbara church"
       },
-      "image": "images/templom.jpg",
+      "image": "images/templom.svg",
       "map": {
         "x": 55,
         "y": 70
@@ -445,6 +473,9 @@
             "y": 25,
             "w": 20,
             "h": 25
+          },
+          "sprites": {
+            "default": "images/t_emlektabla.svg"
           }
         },
         {
@@ -456,6 +487,9 @@
             "y": 5,
             "w": 25,
             "h": 20
+          },
+          "sprites": {
+            "default": "images/t_korus.svg"
           }
         },
         {
@@ -467,6 +501,9 @@
             "y": 40,
             "w": 15,
             "h": 25
+          },
+          "sprites": {
+            "default": "images/t_terkep.svg"
           }
         }
       ]
@@ -477,7 +514,7 @@
         "hu": "Bányaigazgatóság",
         "en": "Mine office"
       },
-      "image": "images/igazgatosag.jpg",
+      "image": "images/igazgatosag.svg",
       "map": {
         "x": 70,
         "y": 60
@@ -530,6 +567,10 @@
             "y": 30,
             "w": 20,
             "h": 30
+          },
+          "sprites": {
+            "zarva": "images/t_szef_zarva.svg",
+            "nyitva": "images/t_szef_nyitva.svg"
           }
         }
       ]
@@ -540,7 +581,7 @@
         "hu": "Bányászkolónia",
         "en": "Miners’ colony"
       },
-      "image": "images/kolonia.jpg",
+      "image": "images/kolonia.svg",
       "map": {
         "x": 82,
         "y": 75
@@ -592,6 +633,9 @@
             "y": 50,
             "w": 15,
             "h": 20
+          },
+          "sprites": {
+            "default": "images/t_kut.svg"
           }
         }
       ]
@@ -602,7 +646,7 @@
         "hu": "Gátőrház",
         "en": "Dam keeper’s house"
       },
-      "image": "images/gatorhaz.jpg",
+      "image": "images/gatorhaz.svg",
       "map": {
         "x": 72,
         "y": 25
@@ -672,6 +716,10 @@
             "y": 55,
             "w": 10,
             "h": 15
+          },
+          "sprites": {
+            "alap": "images/t_palack_alap.svg",
+            "ures": "images/t_palack_ures.svg"
           }
         },
         {
@@ -683,6 +731,9 @@
             "y": 40,
             "w": 15,
             "h": 20
+          },
+          "sprites": {
+            "default": "images/t_gatnaplo.svg"
           }
         }
       ]
@@ -693,7 +744,7 @@
         "hu": "A gát koronája",
         "en": "The dam crest"
       },
-      "image": "images/gat.jpg",
+      "image": "images/gat.svg",
       "map": {
         "x": 58,
         "y": 10
@@ -749,6 +800,9 @@
             "y": 40,
             "w": 25,
             "h": 30
+          },
+          "sprites": {
+            "default": "images/t_zsilip.svg"
           }
         },
         {
@@ -760,6 +814,9 @@
             "y": 30,
             "w": 15,
             "h": 50
+          },
+          "sprites": {
+            "default": "images/t_piller.svg"
           }
         }
       ]
@@ -1644,7 +1701,7 @@
       "role": {
         "hu": "Postamesternő"
       },
-      "portrait": "images/arc_anna.jpg",
+      "portrait": "images/alak_anna.svg",
       "schedule": [
         {
           "from": 360,
@@ -1751,7 +1808,7 @@
       "role": {
         "hu": "Órásmester"
       },
-      "portrait": "images/arc_arato.jpg",
+      "portrait": "images/alak_arato.svg",
       "schedule": [
         {
           "from": 360,
@@ -1900,7 +1957,7 @@
       "role": {
         "hu": "Bányaigazgató"
       },
-      "portrait": "images/arc_szendrey.jpg",
+      "portrait": "images/alak_szendrey.svg",
       "schedule": [
         {
           "from": 420,
@@ -2016,7 +2073,7 @@
       "role": {
         "hu": "Gátőr"
       },
-      "portrait": "images/arc_kovacs.jpg",
+      "portrait": "images/alak_kovacs.svg",
       "schedule": [
         {
           "from": 360,
@@ -2131,7 +2188,7 @@
       "role": {
         "hu": "Bányász, szakszervezeti szervező"
       },
-      "portrait": "images/arc_balla.jpg",
+      "portrait": "images/alak_balla.svg",
       "schedule": [
         {
           "from": 870,
@@ -2277,7 +2334,7 @@
       "role": {
         "hu": "Fogadósné"
       },
-      "portrait": "images/arc_terez.jpg",
+      "portrait": "images/alak_terez.svg",
       "schedule": [
         {
           "from": 360,
@@ -2366,7 +2423,7 @@
       "role": {
         "hu": "Csendőr őrmester"
       },
-      "portrait": "images/arc_hollosi.jpg",
+      "portrait": "images/alak_hollosi.svg",
       "schedule": [
         {
           "from": 360,
@@ -2458,7 +2515,7 @@
       "role": {
         "hu": "Plébános"
       },
-      "portrait": "images/arc_vida.jpg",
+      "portrait": "images/alak_vida.svg",
       "schedule": [
         {
           "from": 360,
@@ -2577,7 +2634,7 @@
       "role": {
         "hu": "Varrónő"
       },
-      "portrait": "images/arc_jolan.jpg",
+      "portrait": "images/alak_jolan.svg",
       "schedule": [
         {
           "from": 480,
@@ -2675,7 +2732,7 @@
       "role": {
         "hu": "Mérnök-segéd"
       },
-      "portrait": "images/arc_fodor.jpg",
+      "portrait": "images/alak_fodor.svg",
       "schedule": [
         {
           "from": 360,

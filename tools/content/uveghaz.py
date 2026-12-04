@@ -371,6 +371,11 @@ objects = [
           'effects': [{'type': 'addItem', 'itemId': 'kulcscsomo'}]}]),
 ]
 
+# V4.1: kóddal rajzolt jelenetek és tárgyképek (tools/content/uveghaz_scenes.py).
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import uveghaz_scenes  # noqa: E402
+uveghaz_scenes.apply(locations, objects, OUT)
+
 w('villa.json', {
     'start': 'uveghaz', 'map': True,
     'locations': locations, 'objects': objects, 'combinations': [],
@@ -754,6 +759,8 @@ hints = [
     {'id': 'sg7', 'when': not_(any_(found('c_borbely_cipo'), found('c_borbely_hanna'))), 'text': t('A virág a kazánház felé tűnt el. Nézd meg, kinek a cipőjén van tőzeg – és mielőtt elmegy.')},
     {'id': 'sg8', 'when': not_(found('c_gaspar_kotveny')), 'text': t('Miért kellett Gáspárnak a hideg? Nézd meg, mikor lép hatályba a kötvény, és mi vár rá január 20-án.')},
 ]
+
+uveghaz_scenes.portraits(persons, OUT)
 
 w('nyomozas.json', {
     'title': t('Az üvegház', 'The Glasshouse'),
