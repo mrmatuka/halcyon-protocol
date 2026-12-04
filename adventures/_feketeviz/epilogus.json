@@ -1,0 +1,325 @@
+{
+  "startNodeId": "dontes",
+  "deathEndingId": "utolso_ejszaka",
+  "nodes": [
+    {
+      "kind": "scene",
+      "id": "dontes",
+      "title": "A toronyóra",
+      "text": "A torony tetején vagy, a fogaskerekek között. Az idegen, csillogó szerkezet lassan forog, a nagymutató a tizenkettő felé araszol. Egy mozdulat, és az óra megáll – vele együtt a hurok is. Ami ezután jön, az már nem ismétlődik.",
+      "choices": [
+        {
+          "id": "hajnal",
+          "text": "Leállítod az órát: a gát áll, a város biztonságban, mindenki tudja az igazat",
+          "condition": {
+            "type": "all",
+            "conditions": [
+              {
+                "type": "all",
+                "conditions": [
+                  {
+                    "type": "all",
+                    "conditions": [
+                      {
+                        "type": "flag",
+                        "flag": "zsilip_nyitva"
+                      },
+                      {
+                        "type": "flag",
+                        "flag": "robbantas_meghiusitva"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "flag",
+                    "flag": "kiurites"
+                  },
+                  {
+                    "type": "flag",
+                    "flag": "szendrey_leleplezve"
+                  },
+                  {
+                    "type": "flag",
+                    "flag": "arato_elengedi"
+                  }
+                ]
+              },
+              {
+                "type": "flag",
+                "flag": "gyors"
+              }
+            ]
+          },
+          "target": "hajnal"
+        },
+        {
+          "id": "reggel",
+          "text": "Leállítod az órát: a gát áll, a város biztonságban – végre",
+          "condition": {
+            "type": "all",
+            "conditions": [
+              {
+                "type": "all",
+                "conditions": [
+                  {
+                    "type": "all",
+                    "conditions": [
+                      {
+                        "type": "flag",
+                        "flag": "zsilip_nyitva"
+                      },
+                      {
+                        "type": "flag",
+                        "flag": "robbantas_meghiusitva"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "flag",
+                    "flag": "kiurites"
+                  },
+                  {
+                    "type": "flag",
+                    "flag": "szendrey_leleplezve"
+                  },
+                  {
+                    "type": "flag",
+                    "flag": "arato_elengedi"
+                  }
+                ]
+              },
+              {
+                "type": "not",
+                "condition": {
+                  "type": "flag",
+                  "flag": "gyors"
+                }
+              }
+            ]
+          },
+          "target": "reggel"
+        },
+        {
+          "id": "orok",
+          "text": "Hagyod járni az órát",
+          "condition": {
+            "type": "all",
+            "conditions": [
+              {
+                "type": "all",
+                "conditions": [
+                  {
+                    "type": "flag",
+                    "flag": "zsilip_nyitva"
+                  },
+                  {
+                    "type": "flag",
+                    "flag": "robbantas_meghiusitva"
+                  }
+                ]
+              },
+              {
+                "type": "flag",
+                "flag": "kiurites"
+              },
+              {
+                "type": "flag",
+                "flag": "szendrey_leleplezve"
+              },
+              {
+                "type": "flag",
+                "flag": "arato_elengedi"
+              }
+            ]
+          },
+          "target": "orok_oktober"
+        },
+        {
+          "id": "csendes",
+          "text": "Leállítod az órát: a gát áll – a többi majd holnap",
+          "condition": {
+            "type": "all",
+            "conditions": [
+              {
+                "type": "all",
+                "conditions": [
+                  {
+                    "type": "flag",
+                    "flag": "zsilip_nyitva"
+                  },
+                  {
+                    "type": "flag",
+                    "flag": "robbantas_meghiusitva"
+                  }
+                ]
+              },
+              {
+                "type": "flag",
+                "flag": "arato_elengedi"
+              },
+              {
+                "type": "not",
+                "condition": {
+                  "type": "all",
+                  "conditions": [
+                    {
+                      "type": "flag",
+                      "flag": "kiurites"
+                    },
+                    {
+                      "type": "flag",
+                      "flag": "szendrey_leleplezve"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "target": "csendes"
+        },
+        {
+          "id": "erovel",
+          "text": "Arató nem engedi. Erővel állítod meg a szerkezetet",
+          "condition": {
+            "type": "all",
+            "conditions": [
+              {
+                "type": "all",
+                "conditions": [
+                  {
+                    "type": "flag",
+                    "flag": "zsilip_nyitva"
+                  },
+                  {
+                    "type": "flag",
+                    "flag": "robbantas_meghiusitva"
+                  }
+                ]
+              },
+              {
+                "type": "not",
+                "condition": {
+                  "type": "flag",
+                  "flag": "arato_elengedi"
+                }
+              }
+            ]
+          },
+          "target": "megtort"
+        },
+        {
+          "id": "kiuritve",
+          "text": "Leállítod az órát. A gátat nem mentetted meg, de a völgy üres",
+          "condition": {
+            "type": "all",
+            "conditions": [
+              {
+                "type": "not",
+                "condition": {
+                  "type": "all",
+                  "conditions": [
+                    {
+                      "type": "flag",
+                      "flag": "zsilip_nyitva"
+                    },
+                    {
+                      "type": "flag",
+                      "flag": "robbantas_meghiusitva"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "flag",
+                "flag": "kiurites"
+              }
+            ]
+          },
+          "target": "kiuritett"
+        },
+        {
+          "id": "vege",
+          "text": "Leállítod az órát, akármi lesz",
+          "condition": {
+            "type": "all",
+            "conditions": [
+              {
+                "type": "not",
+                "condition": {
+                  "type": "all",
+                  "conditions": [
+                    {
+                      "type": "flag",
+                      "flag": "zsilip_nyitva"
+                    },
+                    {
+                      "type": "flag",
+                      "flag": "robbantas_meghiusitva"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "not",
+                "condition": {
+                  "type": "flag",
+                  "flag": "kiurites"
+                }
+              }
+            ]
+          },
+          "target": "utolso_ejszaka"
+        }
+      ]
+    },
+    {
+      "kind": "ending",
+      "id": "hajnal",
+      "title": "Feketevíz hajnala",
+      "text": "A mutató átlép a tizenkettőn. Semmi nem történik – és ez a csoda. A gát áll, a víz a leeresztett zsilipen zúg le a mederben. A domboldalon a kiürített város népe virraszt, a csendőrök Szendreyt kísérik a kocsihoz. Arató a toronyablakban ül, Rozika levelével a kezében, és sír. Hajnalban, nyolc perccel hat után, nem jön vonat. Október 10. van.",
+      "endingType": "victory"
+    },
+    {
+      "kind": "ending",
+      "id": "reggel",
+      "title": "Reggel",
+      "text": "Megmentetted a várost – de olyan sok hurok után, hogy már a saját arcodra sem emlékszel pontosan. Reggel kilépsz az állomásra. Október 10. Anna rád köszön, mintha először látna. Neked minden arc ismerős, és ez így marad életed végéig.",
+      "endingType": "victory"
+    },
+    {
+      "kind": "ending",
+      "id": "orok_oktober",
+      "title": "Örök október",
+      "text": "Nem nyúlsz az órához. A gát áll, a város biztonságban, és ezt a napot most már ismered, mint a tenyeredet. Éjfél előtt egy perccel az óra üt – és te újra a vonaton ébredsz. Mosolyogsz. Arató is mosolyog majd a torony ablakában. Két ember, akinek elég egy jó nap. Örökké.",
+      "endingType": "victory"
+    },
+    {
+      "kind": "ending",
+      "id": "csendes",
+      "title": "Csendes reggel",
+      "text": "A gát kitart, a hurok megszakad. De a városban senki nem tudja, mi történt majdnem: Szendrey reggel ugyanúgy beül az irodájába, és a következő gátat is ő építi majd. Megmentetted Feketevizet ma éjjel. Holnapra nem.",
+      "endingType": "victory"
+    },
+    {
+      "kind": "ending",
+      "id": "megtort",
+      "title": "Megtört ember",
+      "text": "Feszítővassal töröd ki a szerkezetet. Arató nem véd meg; csak nézi, ahogy az óra megáll, aztán kimegy a toronyerkélyre. A gát áll, a város él. Reggel a torony alatt találják meg. A hurok véget ért, és vele az egyetlen ember, aki tudta, milyen volt.",
+      "endingType": "victory"
+    },
+    {
+      "kind": "ending",
+      "id": "kiuritett",
+      "title": "Kiürített völgy",
+      "text": "Éjfél előtt egy perccel a gát átszakad. A víz falként zúdul le a völgybe, a házakat, a templomot, a bányatelepet viszi – de a hegyoldalon ott áll a város népe, élve, a harang hívására. Feketevíz nincs többé. A feketevíziek vannak.",
+      "endingType": "victory"
+    },
+    {
+      "kind": "ending",
+      "id": "utolso_ejszaka",
+      "title": "Az utolsó éjszaka",
+      "text": "A toronyóra megáll. A hurok megszakad – és a gát éjfél előtt egy perccel átszakad, utoljára, végérvényesen. Nincs több reggel, nincs több vonat. Feketevíz a víz alatt marad, és te vele.",
+      "endingType": "death"
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "version": 1,
+  "id": "feketeviz",
+  "title": {
+    "hu": "Feketevíz",
+    "en": "Blackwater"
+  },
+  "description": {
+    "hu": "1911. október 9. Rozs Dániel, a vasúti távírász a reggeli vonattal érkezik Feketevízre, a gát alatti bányászvárosba. Éjfél előtt egy perccel átszakad a gát. Dániel a víz hangjára… újra a vonaton ébred. Ugyanaz a nap, újra és újra. Csak az marad meg, amit megtudsz. Nagyon nehéz: tíz ember tíz napirendje, hat titok, és egy terv, amelynek az utolsó hurokban percre pontosan kell sikerülnie.",
+    "en": "9 October 1911. Dániel Rozs, a railway telegraphist, arrives in Blackwater, a mining town below a dam. One minute before midnight the dam bursts. At the roar of the water Dániel… wakes on the morning train again. The same day, over and over. Only what you learn stays. Very hard: ten people with ten routines, six secrets, and a plan that has to work to the minute in the final loop."
+  },
+  "genre": {
+    "hu": "Időhurok",
+    "en": "Time loop"
+  },
+  "difficulty": "hard",
+  "minutes": 600,
+  "defaultLocale": "hu",
+  "statLabels": {
+    "reflex": {
+      "hu": "Lélekjelenlét",
+      "en": "Presence of mind"
+    },
+    "technika": {
+      "hu": "Távírász-szakértelem",
+      "en": "Telegraphy"
+    },
+    "kitartas": {
+      "hu": "Kitartás",
+      "en": "Endurance"
+    },
+    "szerencse": {
+      "hu": "Szerencse",
+      "en": "Luck"
+    }
+  },
+  "theme": {
+    "background": "#111417",
+    "surface": "#1b2025",
+    "accent": "#d9a441",
+    "text": "#ecebe7",
+    "font": "system"
+  },
+  "characterMode": "preset",
+  "clock": {
+    "start": 370,
+    "display": "hhmm",
+    "deadlines": [
+      {
+        "id": "deli_harang",
+        "at": 720,
+        "effects": [],
+        "text": {
+          "hu": "Delet harangoznak. A toronyóra pontosan üt."
+        },
+        "once": true
+      },
+      {
+        "id": "vonat",
+        "at": 1140,
+        "effects": [],
+        "text": {
+          "hu": "Fütyül az esti vonat; Fodor mérnök-segéd elutazik vele."
+        },
+        "once": true
+      },
+      {
+        "id": "reccs",
+        "at": 1380,
+        "effects": [],
+        "text": {
+          "hu": "A gát felől mély, elnyújtott recsegés hallatszik."
+        },
+        "once": true
+      },
+      {
+        "id": "durranas",
+        "at": 1430,
+        "effects": [],
+        "text": {
+          "hu": "Valami dörren a völgyben, a zsilip felől – vagy csak a gát nyög?"
+        },
+        "once": true
+      },
+      {
+        "id": "szakadas",
+        "at": 1438,
+        "effects": [
+          {
+            "type": "addClue",
+            "clueId": "n_gatszakadas"
+          }
+        ],
+        "once": true
+      }
+    ]
+  }
+}
