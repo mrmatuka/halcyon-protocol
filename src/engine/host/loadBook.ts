@@ -6,7 +6,7 @@ import type { Book } from './host';
 import { initialStoryCore } from '../story/chapterEngine';
 import type { CoreState } from '../state/gameStateV2';
 import { getEngine } from './registry';
-import type { ContentError } from './types';
+import type { BookView, ContentError } from './types';
 
 /** A betöltő bemenete: már beolvasott JSON-értékek (a fájlolvasás a platform dolga). */
 export interface BookFiles {
@@ -87,8 +87,13 @@ export function loadBook(files: BookFiles): LoadedBook {
 }
 
 /** A könyv kezdő magja a megadott (vagy az első) hőssel; a kezdőfejezettől függetlenül az első story fejezetből. */
-export function initialBookCore(loaded: LoadedBook, heroId?: string): CoreState {
-  const heroes = loaded.book.view.heroes;
+export function initialBookCore(
+  loaded: LoadedBook,
+  heroId?: string,
+  /** Hordozható (profil) karakter: a könyv hősei helyett ez indul, a mag `customHero`-ban hordozza. */
+  customHero?: BookView['heroes'][number],
+): CoreState {
+  const heroes = customHero ? [customHero] : loaded.book.view.heroes;
   const hero = heroId ?? heroes[0]?.id;
   if (hero === undefined)
     throw new Error(
@@ -96,7 +101,7 @@ export function initialBookCore(loaded: LoadedBook, heroId?: string): CoreState 
     );
   const story = Object.values(loaded.book.chapters).find((c) => c.engine === 'story');
   if (!story) throw new Error('A könyvben nincs story fejezet, amelyből a kezdő mag levezethető.');
-  return initialStoryCore(
+  const core = initialStoryCore(
     {
       heroes: [...heroes],
       items: [...loaded.book.view.items],
@@ -104,4 +109,5 @@ export function initialBookCore(loaded: LoadedBook, heroId?: string): CoreState 
     },
     hero,
   );
+  return customHero ? { ...core, customHero } : core;
 }

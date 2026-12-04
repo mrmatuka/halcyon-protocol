@@ -5,6 +5,7 @@ import { initialBookCore, loadBook } from '../../engine/host/loadBook';
 import type { Adventure } from '../../platform/adventure';
 import { localizedLabel } from '../../platform/adventure';
 import type { KeyValueStorage } from '../../persistence/playerStorage';
+import type { Hero } from '../../engine/schema';
 import { CombinedProgress } from './CombinedProgress';
 import { ExplorationPlayer } from './ExplorationPlayer';
 import {
@@ -22,13 +23,15 @@ interface Props {
   locale: 'hu' | 'en';
   storage: KeyValueStorage;
   onLibrary: () => void;
+  /** A profilból a könyvhöz igazított hordozható karakter (saját karakter). */
+  portableHero?: Hero;
 }
 
 /**
  * Fejezetes (több motoros) könyv lejátszója: a könyvszintű gazdán fut, v2 mentéssel (egy automatikus hely).
  * A csak story könyvek változatlanul a mai `App` útján mennek.
  */
-export function CombinedGame({ adventure, locale, storage, onLibrary }: Props) {
+export function CombinedGame({ adventure, locale, storage, onLibrary, portableHero }: Props) {
   const loaded = useMemo(() => {
     registerBuiltinEngines();
     return loadBook(adventure.combined!);
@@ -48,8 +51,8 @@ export function CombinedGame({ adventure, locale, storage, onLibrary }: Props) {
     [storage, bookId, loaded, version, host],
   );
   const hu = locale === 'hu';
-  const begin = (heroId: string) =>
-    setHost(startBook(loaded.book, initialBookCore(loaded, heroId), newSeed()));
+  const begin = (heroId: string, custom?: Hero) =>
+    setHost(startBook(loaded.book, initialBookCore(loaded, heroId, custom), newSeed()));
   const heroes = loaded.book.view.heroes;
 
   return (
@@ -116,7 +119,7 @@ export function CombinedGame({ adventure, locale, storage, onLibrary }: Props) {
             setHost(next);
           }}
         />
-      ) : heroes.length === 0 ? (
+      ) : heroes.length === 0 && !portableHero ? (
         <p>{hu ? 'Ehhez a könyvhöz nincs hős.' : 'This book has no hero.'}</p>
       ) : (
         <>
