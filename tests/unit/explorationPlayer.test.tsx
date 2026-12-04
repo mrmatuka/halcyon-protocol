@@ -74,12 +74,17 @@ describe('ExplorationPlayer', () => {
     await click('Titkos ajtó', list());
     expect(screen.getByRole('heading', { name: 'Kamra' })).toBeTruthy();
     await click('Széf', list());
-    const safe = panel('Széf');
-    await userEvent.type(within(safe).getByLabelText('Négyjegyű kód?'), '0000');
-    await click('Megad', safe);
+    const dial = async (code: string) => {
+      for (const [i, d] of [...code].entries()) {
+        const input = within(panel('Széf')).getByLabelText(`${i + 1}. számjegy`);
+        await userEvent.clear(input);
+        await userEvent.type(input, d);
+      }
+      await click('Kipróbálom', panel('Széf'));
+    };
+    await dial('0000');
     expect(s.host.game.core.items).not.toContain('kijarat_kulcs');
-    await userEvent.type(within(panel('Széf')).getByLabelText('Négyjegyű kód?'), '1927');
-    await click('Megad', panel('Széf'));
+    await dial('1927');
     expect(s.host.game.core.items).toContain('kijarat_kulcs');
 
     await click('Vissza', list());
@@ -99,7 +104,7 @@ describe('ExplorationPlayer', () => {
     await click('Megmozdít', panel('Könyvespolc'));
     await click('Titkos ajtó', list());
     expect(screen.getByRole('heading', { name: 'Dolgozószoba' })).toBeTruthy();
-    expect(screen.getByText('Túl sötét van, nem látsz be.')).toBeTruthy();
+    expect(screen.getAllByText('Túl sötét van, nem látsz be.').length).toBeGreaterThan(0);
   }, 30_000);
 });
 

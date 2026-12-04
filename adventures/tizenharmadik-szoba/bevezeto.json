@@ -1,0 +1,26 @@
+{
+  "startNodeId": "ebredes",
+  "deathEndingId": "ejfel",
+  "nodes": [
+    {
+      "kind": "scene",
+      "id": "ebredes",
+      "title": "Este tíz óra",
+      "text": "Hideg kövön ébredsz. Egy kastély előcsarnoka: gyertyafény, vörös tapéta, a sarokban álló falióra éppen tízet üt. A zsebedben egy levél: „Jöjjön el a tizenharmadikán. A ház várja.” A bejárati ajtó zárva. A falióra alatt valaki krétával a padlóra írta: ÉJFÉLIG.",
+      "choices": [
+        {
+          "id": "felall",
+          "text": "Felállsz, és körülnézel",
+          "target": "chapter:kastely#eloscarnok"
+        }
+      ]
+    },
+    {
+      "kind": "ending",
+      "id": "ejfel",
+      "title": "Éjfél",
+      "text": "A falióra tizenkettőt üt. A könyvtár falában a titkos ajtó csendesen bezárul, és a ház sóhajt egyet, mintha végre teljes lenne. A tizenharmadik szoba megtalálta a lakóját.",
+      "endingType": "death"
+    }
+  ]
+}

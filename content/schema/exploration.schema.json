@@ -590,6 +590,17 @@
                 },
                 "visible": {
                   "$ref": "#/$defs/__schema0"
+                },
+                "sprites": {
+                  "type": "object",
+                  "propertyNames": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9_]*$"
+                  },
+                  "additionalProperties": {
+                    "type": "string",
+                    "minLength": 1
+                  }
                 }
               },
               "required": [

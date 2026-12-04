@@ -1,7 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
-import { openKalandpolc, openShelfBook } from './openKalandpolc';
+import { dial, openKalandpolc, openMenu, openShelfBook, tapInList } from './openKalandpolc';
 
-const list = (page: Page) => page.getByRole('region', { name: 'Mit látok itt?' });
 const panel = (page: Page, name: string) => page.getByRole('region', { name });
 
 async function openRoom(page: Page) {
@@ -16,7 +15,7 @@ async function openRoom(page: Page) {
 }
 
 async function act(page: Page, object: string, verb: string | RegExp) {
-  await list(page).getByRole('button', { name: object, exact: true }).click();
+  await tapInList(page, object);
   await panel(page, object).getByRole('button', { name: verb }).click();
 }
 
@@ -42,28 +41,25 @@ test('a próbaszoba a polcról indítva végigjátszható, v2 mentéssel folytat
   expect(JSON.parse(saved!).version).toBe(2);
 
   await act(page, 'Váza', 'Felvesz');
-  await list(page).getByRole('button', { name: 'Fiók' }).click();
+  await tapInList(page, 'Fiók');
   await panel(page, 'Fiók')
     .getByRole('button', { name: /Használ: Rézkulcs/ })
     .click();
   await panel(page, 'Fiók').getByRole('button', { name: 'Felvesz' }).click();
   await act(page, 'Tábla', 'Megvizsgál');
   await act(page, 'Könyvespolc', 'Megmozdít');
-  await list(page).getByRole('button', { name: 'Titkos ajtó' }).click();
+  await tapInList(page, 'Titkos ajtó');
   await expect(page.getByRole('heading', { name: 'Kamra' })).toBeVisible();
   await expect(page.getByTestId('minimap').locator('[data-status="current"]')).toHaveCount(1);
 
-  await list(page).getByRole('button', { name: 'Széf' }).click();
-  const safe = panel(page, 'Széf');
-  await safe.getByLabel('Négyjegyű kód?').fill('0000');
-  await safe.getByRole('button', { name: 'Megad' }).click();
+  await tapInList(page, 'Széf');
+  await dial(page, '0000');
   await expect(page.getByTestId('clock')).toHaveText('23:13');
-  await panel(page, 'Széf').getByLabel('Négyjegyű kód?').fill('1927');
-  await panel(page, 'Széf').getByRole('button', { name: 'Megad' }).click();
+  await dial(page, '1927');
   await expect(items.getByRole('button', { name: 'Kijárati kulcs' })).toBeVisible();
 
-  await list(page).getByRole('button', { name: 'Vissza' }).click();
-  await list(page).getByRole('button', { name: 'Bejárati ajtó' }).click();
+  await tapInList(page, 'Vissza');
+  await tapInList(page, 'Bejárati ajtó');
   await panel(page, 'Bejárati ajtó')
     .getByRole('button', { name: /Használ: Kijárati kulcs/ })
     .click();
@@ -82,12 +78,11 @@ test('az éjféli határidő idovege befejezést ad', async ({ page }) => {
   await items.getByRole('button', { name: 'Zseblámpa', exact: true }).click();
   await items.getByRole('button', { name: 'Elem', exact: true }).click();
   await act(page, 'Könyvespolc', 'Megmozdít');
-  await list(page).getByRole('button', { name: 'Titkos ajtó' }).click();
-  await list(page).getByRole('button', { name: 'Széf' }).click();
+  await tapInList(page, 'Titkos ajtó');
+  await tapInList(page, 'Széf');
   for (let i = 0; i < 20; i++) {
     if (await page.getByTestId('ending-id').isVisible()) break;
-    await panel(page, 'Széf').getByLabel('Négyjegyű kód?').fill('0000');
-    await panel(page, 'Széf').getByRole('button', { name: 'Megad' }).click();
+    await dial(page, '0000');
   }
   await expect(page.getByTestId('ending-id')).toHaveText('idovege');
 });
@@ -96,10 +91,16 @@ test('a fejezetes könyvnek főmenüje, két kézi mentési helye és folytatás
   page,
 }) => {
   await openRoom(page);
+  await openMenu(page);
   await expect(page.getByText(/Haladás · 2 \/ 3 fejezet/)).toBeVisible();
+  // Koppintás a menün kívül: becsukódik.
+  await page.getByRole('heading', { name: 'Dolgozószoba' }).click();
+  await expect(page.getByRole('button', { name: 'Mentés 1' })).toBeHidden();
   await act(page, 'Fogas', 'Felvesz');
+  await openMenu(page);
   await page.getByRole('button', { name: 'Mentés 1' }).click();
   await act(page, 'Fali óra', 'Felvesz');
+  await openMenu(page);
   await page.getByRole('button', { name: 'Főmenü' }).click();
 
   const resume = page.getByRole('region', { name: 'Folytatás' });
@@ -113,12 +114,13 @@ test('a fejezetes könyvnek főmenüje, két kézi mentési helye és folytatás
 test('a felfedezős könyv típuscímkét kap a polcon, a csak story könyv nem', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('kalandjatek:dev-books', '1'));
   await openKalandpolc(page);
-  await expect(page.getByTestId('book-type')).toHaveCount(5);
+  await expect(page.getByTestId('book-type')).toHaveCount(6);
   await expect(page.getByTestId('book-type')).toHaveText([
     'Felfedezős kaland',
     'Nyomozás',
     'Időhurok',
     'Időhurok',
+    'Felfedezős kaland',
     'Nyomozás',
   ]);
 });
@@ -129,7 +131,7 @@ test('fekvő telefonon a kép és a kijáratok görgetés nélkül látszanak (k
   await page.setViewportSize({ width: 844, height: 390 });
   await openRoom(page);
   const stage = await page.locator('.explore-stage').boundingBox();
-  const side = await list(page).boundingBox();
+  const side = await page.getByRole('region', { name: 'Tárgyaim' }).boundingBox();
   expect(stage).not.toBeNull();
   expect(side).not.toBeNull();
   expect(stage!.y + stage!.height).toBeLessThanOrEqual(390);
@@ -141,6 +143,6 @@ test('fekvő tableten a kép és a lista egymás mellett van', async ({ page }) 
   await page.setViewportSize({ width: 1194, height: 834 });
   await openRoom(page);
   const stage = await page.locator('.explore-stage').boundingBox();
-  const side = await list(page).boundingBox();
+  const side = await page.getByRole('region', { name: 'Tárgyaim' }).boundingBox();
   expect(side!.x).toBeGreaterThan(stage!.x + stage!.width - 1);
 });

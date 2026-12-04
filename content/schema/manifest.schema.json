@@ -466,7 +466,7 @@
     },
     "cover": {
       "type": "string",
-      "pattern": "^images\\/[a-z0-9][a-z0-9_.-]*\\.(png|jpe?g|webp)$"
+      "pattern": "^images\\/[a-z0-9][a-z0-9_.-]*\\.(png|jpe?g|webp|svg)$"
     },
     "showLockedChoices": {
       "type": "boolean"

@@ -1,0 +1,28 @@
+[
+  {
+    "id": "vendeg",
+    "name": "A vendég",
+    "role": "Meghívott vendég",
+    "description": "Levelet kaptál: „Jöjjön el a tizenharmadikán. A ház várja.” Nem emlékszel, hogyan kerültél ide.",
+    "stats": {
+      "kitartas": 6,
+      "reflex": 6,
+      "technika": 6,
+      "szerencse": 6,
+      "eletero": 6
+    },
+    "card": {
+      "id": "nyugalom",
+      "name": "Hidegvér",
+      "description": "Egy próba újradobható.",
+      "options": [
+        {
+          "type": "reroll",
+          "stats": [
+            "technika"
+          ]
+        }
+      ]
+    }
+  }
+]

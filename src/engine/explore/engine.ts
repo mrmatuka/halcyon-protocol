@@ -276,7 +276,15 @@ const message = (w: Working, text: Localized) => w.events.push({ type: 'message'
 
 export interface ExplorationView {
   location: { id: string; title: Localized; image: string };
-  hotspots: Array<{ id: string; objectId: string; name: Localized; area: Shape }>;
+  hotspots: Array<{
+    id: string;
+    objectId: string;
+    name: Localized;
+    area: Shape;
+    /** Az objektum jelenlegi állapotához tartozó tárgykép (ha van). */
+    sprite?: string;
+    state: string;
+  }>;
   exits: Array<{
     id: string;
     label: Localized;
@@ -317,12 +325,19 @@ export function explorationView(
   const actions = explorationEngine.getActions(def, core, st, book);
   const hotspots = loc.hotspots
     .filter((h) => holds(def, core, st, h.visible))
-    .map((h) => ({
-      id: h.id,
-      objectId: h.object,
-      name: objectOf(def, h.object).name,
-      area: h.area,
-    }));
+    .map((h) => {
+      const obj = objectOf(def, h.object);
+      const state = st.objectStates[h.object] ?? obj.initial;
+      const sprite = h.sprites?.[state] ?? h.sprites?.default;
+      return {
+        id: h.id,
+        objectId: h.object,
+        name: obj.name,
+        area: h.area,
+        state,
+        ...(sprite ? { sprite } : {}),
+      };
+    });
   const exits = loc.exits
     .filter((e) => holds(def, core, st, e.visible))
     .map((e) => {
@@ -367,7 +382,12 @@ export function explorationView(
           : 'known') as 'current' | 'visited' | 'known',
     }));
   return {
-    location: { id: loc.id, title: loc.title, image: loc.image },
+    location: {
+      id: loc.id,
+      title: loc.title,
+      // Az első teljesülő képváltozat (pl. sötét pince lámpa nélkül), különben az alapkép.
+      image: loc.imageVariants?.find((v) => holds(def, core, st, v.when))?.image ?? loc.image,
+    },
     hotspots,
     exits,
     objects,

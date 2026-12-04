@@ -185,6 +185,10 @@ export function validateExploration(def: ExplorationDef, book: ExploreBookInfo):
       if (!objects.has(hs.object)) err(`${p}.object`, `A(z) „${hs.object}" objektum nem létezik.`);
       hotspotObjects.add(hs.object);
       checkCondition(hs.visible, `${p}.visible`);
+      const obj = def.objects.find((o) => o.id === hs.object);
+      for (const key of Object.keys(hs.sprites ?? {}))
+        if (key !== 'default' && obj && !obj.states.some((st) => st.id === key))
+          err(`${p}.sprites`, `A(z) „${key}" nem állapota a(z) „${hs.object}" objektumnak.`);
     }
     const all = [
       ...loc.exits.map((e) => ({ id: e.id, area: e.area })),

@@ -194,15 +194,29 @@ export const helpTopics: readonly GuideTopic[] = [
       {
         title: ['Hogyan játszom?', 'How do I play?'],
         text: [
-          'Koppints egy kiemelt területre a képen, vagy válaszd ki a tárgyat a „Mit látok itt?” listából, majd válassz műveletet. A Kijáratok közül lépsz tovább a következő helyszínre. A Tárgyaim között két tárgyat egymás után kijelölve összekapcsolhatod őket. A feladványoknál a Súgó gomb segít, de nem lövi le a megoldást.',
-          'Tap a highlighted area in the picture, or pick an object from the “What do I see here?” list, then choose an action. Use Exits to move to the next place. In Items, select two items in a row to combine them. On puzzles, the Hint button helps without giving the answer away.',
+          'Koppints a képen egy tárgyra: mellette buborék nyílik a lehetséges műveletekkel (Megvizsgál, Felvesz, Kinyit, Megmozdít). A képen a ➜ jelű címkékkel lépsz át egy másik helyszínre; a szaggatott keretes kijárat zárva van. A „Mi kattintható?” gomb másfél másodpercre megmutatja az összes kattintható tárgyat. Ha nem találsz valamit, a kép alatti „Mit látok itt? (lista nézet)” lenyitható listában minden tárgy és kijárat felsorolva szerepel.',
+          'Tap an object in the picture: a bubble opens next to it with the possible actions (Examine, Take, Open, Push). Tap a label marked ➜ in the picture to go to another place; a dashed exit is locked. The “What can I tap?” button shows every tappable object for a second and a half. If you cannot find something, the collapsible “What do I see here? (list view)” under the picture lists every object and exit.',
+        ],
+      },
+      {
+        title: ['Tárgyak kézben, kombinálás', 'Holding and combining items'],
+        text: [
+          'A Tárgyaim között koppints egy tárgyra: a kezedbe veszed (kiemelve látszik, és alatta kiírja, mi van a kezedben). Ezután koppints a képen arra, amin használni szeretnéd – például a kulcsot a zárra. Ha nem illik oda, a felirat jelzi. Ha kézben lévő tárgy mellé egy másik tárgyra koppintasz a Tárgyaim között, megpróbálod összekapcsolni őket. Ugyanarra a tárgyra újra koppintva leteszed.',
+          'In Items, tap an item to hold it (it is highlighted, with a note below showing what you hold). Then tap what you want to use it on in the picture – for example the key on the lock. If it does not fit, the caption says so. While holding an item, tap another item in Items to try combining them. Tap the held item again to put it down.',
+        ],
+      },
+      {
+        title: ['Számzárak és szimbólumzárak', 'Dials and symbol locks'],
+        text: [
+          'Számzárnál minden számjegyet külön tárcsán állítasz a ▲ és ▼ gombbal, vagy beírod a mezőbe, majd a Kipróbálom gombbal próbálod ki. Szimbólumzárnál a szimbólumokat a helyes sorrendben nyomod meg, és a Megad gombbal adod be. A Súgó gomb időbe kerül.',
+          'On a combination lock, set each digit on its own dial with ▲ and ▼ or type it into the box, then select Try it. On a symbol lock, press the symbols in the right order and select Submit. The Hint button costs time.',
         ],
       },
       {
         title: ['Idő, mentés, folytatás', 'Time, saving and resuming'],
         text: [
-          'Egyes könyvekben óra látszik, és a határidők lejárhatnak: a cselekedeteid idővel járnak. A játék minden lépés után magától ment; a Mentés 1 és Mentés 2 gombbal két saját mentési helyet is használhatsz. A Főmenüből a Folytatás listában tölthetsz be mentést.',
-          'Some books show a clock, and deadlines can pass: your actions take time. The game saves itself after every step; Save 1 and Save 2 give you two extra slots of your own. Load a save from the Continue list in the main menu.',
+          'Egyes könyvekben óra látszik, és a határidők lejárhatnak: a cselekedeteid idővel járnak. A játék minden lépés után magától ment; a fejléc Menü gombja alatt a Mentés 1 és Mentés 2 gombbal két saját mentési helyet is használhatsz, itt találod a Haladást, a Főmenüt és az Újrakezdést is. A Főmenüből a Folytatás listában tölthetsz be mentést.',
+          'Some books show a clock, and deadlines can pass: your actions take time. The game saves itself after every step; under the Menu button in the header, Save 1 and Save 2 give you two extra slots of your own, together with Progress, Main menu and Restart. Load a save from the Continue list in the main menu.',
         ],
       },
     ],

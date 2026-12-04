@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "id": "tizenharmadik-szoba",
+  "title": {
+    "hu": "A tizenharmadik szoba",
+    "en": "The Thirteenth Room"
+  },
+  "description": {
+    "hu": "Egy elhagyatott kastély előcsarnokában ébredsz, este tízkor. A bejárati ajtó zárva, a falióra üt. Éjfélig ki kell jutnod – mielőtt a tizenharmadik szoba bezárul mögötted. Szabadulószoba: kattints a képen a tárgyakra, vedd kézbe, amit találsz, és használd ott, ahol kell.",
+    "en": "You wake in the hall of an abandoned manor at ten at night. The front door is locked, the clock strikes. You must get out by midnight – before the thirteenth room closes behind you. An escape room: tap things in the picture, take what you find, and use it where it fits."
+  },
+  "genre": {
+    "hu": "Szabadulószoba",
+    "en": "Escape room"
+  },
+  "difficulty": "normal",
+  "minutes": 45,
+  "defaultLocale": "hu",
+  "cover": "images/cover.svg",
+  "statLabels": {
+    "reflex": {
+      "hu": "Reflex"
+    },
+    "technika": {
+      "hu": "Ügyesség"
+    },
+    "kitartas": {
+      "hu": "Kitartás"
+    },
+    "szerencse": {
+      "hu": "Szerencse"
+    }
+  },
+  "theme": {
+    "background": "#1a1210",
+    "surface": "#26190f",
+    "accent": "#d9a441",
+    "text": "#f5ead8",
+    "font": "system"
+  },
+  "characterMode": "preset",
+  "clock": {
+    "start": 1320,
+    "display": "hhmm",
+    "deadlines": [
+      {
+        "id": "tizenegy",
+        "at": 1380,
+        "effects": [],
+        "text": {
+          "hu": "A falióra tizenegyet üt. Még egy óra."
+        },
+        "once": true
+      },
+      {
+        "id": "fel",
+        "at": 1410,
+        "effects": [],
+        "text": {
+          "hu": "Fél tizenkettő. Valahol a házban egy ajtó lassan becsukódik."
+        },
+        "once": true
+      },
+      {
+        "id": "ejfel",
+        "at": 1440,
+        "effects": [],
+        "exit": {
+          "type": "goToChapter",
+          "chapterId": "vege",
+          "entry": "ejfel"
+        },
+        "once": true
+      }
+    ]
+  }
+}

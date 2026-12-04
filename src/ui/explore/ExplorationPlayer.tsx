@@ -74,6 +74,18 @@ const T = {
   deadline: { hu: 'Lejárt egy határidő.', en: 'A deadline has passed.' },
   map: { hu: 'Térkép', en: 'Map' },
   clock: { hu: 'Idő', en: 'Time' },
+  listSummary: { hu: 'Mit látok itt? (lista nézet)', en: 'What do I see here? (list view)' },
+  flash: { hu: 'Mi kattintható?', en: 'What can I tap?' },
+  holding: { hu: 'A kezedben', en: 'In your hand' },
+  holdingHint: {
+    hu: 'koppints a képen arra, amin használnád, vagy egy másik tárgyra, hogy összekapcsold.',
+    en: 'tap what you want to use it on in the picture, or another item to combine them.',
+  },
+  noUse: { hu: 'Ez itt nem használható.', en: 'That does not work here.' },
+  digit: { hu: 'számjegy', en: 'digit' },
+  digitUp: { hu: 'számjegy fel', en: 'digit up' },
+  digitDown: { hu: 'számjegy le', en: 'digit down' },
+  tryCode: { hu: 'Kipróbálom', en: 'Try it' },
 };
 
 const pick = (t: Localized, locale: Locale) => (locale === 'en' && t.en ? t.en : t.hu);
@@ -122,6 +134,9 @@ export function ExplorationPlayer({
   const [picked, setPicked] = useState<string | null>(null);
   const [answer, setAnswer] = useState('');
   const [sequence, setSequence] = useState<string[]>([]);
+  const [digits, setDigits] = useState<number[]>([]);
+  const [flash, setFlash] = useState(false);
+  const [ratio, setRatio] = useState('16 / 9');
   const [log, setLog] = useState<string[]>([]);
   const [lastCheck, setLastCheck] = useState<CheckResult | null>(null);
   const itemName = (id: string) => book.view.items.find((i) => i.id === id)?.name ?? id;
@@ -166,39 +181,6 @@ export function ExplorationPlayer({
       {log.slice(0, 4).map((line, i) => (
         <p key={`${i}-${line}`}>{line}</p>
       ))}
-    </section>
-  );
-
-  const inventory = (
-    <section aria-label={pick(T.inventory, locale)} className="explore-inventory">
-      <h3>{pick(T.inventory, locale)}</h3>
-      {game.core.items.length === 0 ? (
-        <p>{pick(T.empty, locale)}</p>
-      ) : (
-        <ul>
-          {game.core.items.map((id) => (
-            <li key={id}>
-              <button
-                type="button"
-                aria-pressed={picked === id}
-                onClick={() => {
-                  if (picked && picked !== id) {
-                    act({ type: 'combine', a: picked, b: id });
-                    setPicked(null);
-                  } else setPicked(picked === id ? null : id);
-                }}
-              >
-                {itemName(id)}
-              </button>
-            </li>
-          ))}
-        </ul>
-      )}
-      {picked && (
-        <p className="explore-hint">
-          {pick(T.combine, locale)}: {itemName(picked)} + …
-        </p>
-      )}
     </section>
   );
 
@@ -371,9 +353,74 @@ export function ExplorationPlayer({
   const object = view.objects.find((o) => o.id === selected);
   const puzzle = object?.puzzleId ? def.puzzles.find((p) => p.id === object.puzzleId) : undefined;
   const image = resolveImage?.(view.location.image);
+  const heldName = picked ? itemName(picked) : undefined;
+  const lastLine = log[0];
+
+  const tapObject = (objectId: string) => {
+    const target = view.objects.find((o) => o.id === objectId);
+    if (picked && target) {
+      if (target.useItems.includes(picked)) {
+        act({ type: 'interact', objectId, verb: 'use', itemId: picked });
+        setPicked(null);
+        setSelected(objectId);
+      } else {
+        setLog((old) => [
+          `${pick(T.noUse, locale)} (${itemName(picked)} → ${pick(target.name, locale)})`,
+          ...old,
+        ]);
+      }
+      return;
+    }
+    setSequence([]);
+    setDigits([]);
+    setSelected(selected === objectId ? null : objectId);
+  };
+
+  const sceneInventory = (
+    <section aria-label={pick(T.inventory, locale)} className="explore-inventory scene-inventory">
+      <h3>{pick(T.inventory, locale)}</h3>
+      {game.core.items.length === 0 ? (
+        <p className="explore-hint">{pick(T.empty, locale)}</p>
+      ) : (
+        <ul>
+          {game.core.items.map((id) => (
+            <li key={id}>
+              <button
+                type="button"
+                className="scene-item"
+                aria-pressed={picked === id}
+                onClick={() => {
+                  if (picked && picked !== id) {
+                    act({ type: 'combine', a: picked, b: id });
+                    setPicked(null);
+                  } else setPicked(picked === id ? null : id);
+                }}
+              >
+                {itemName(id)}
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+      {heldName && (
+        <p className="explore-hint" role="status">
+          {pick(T.holding, locale)}: <strong>{heldName}</strong> – {pick(T.holdingHint, locale)}
+        </p>
+      )}
+    </section>
+  );
+
+  const digitCount = puzzle?.kind === 'digits' ? (puzzle.length ?? 4) : 0;
+  const digitValue = (i: number) => digits[i] ?? 0;
+  const setDigit = (i: number, v: number) =>
+    setDigits((old) => {
+      const next = Array.from({ length: digitCount }, (_, k) => old[k] ?? 0);
+      next[i] = ((v % 10) + 10) % 10;
+      return next;
+    });
 
   return (
-    <div className="explore-player">
+    <div className="explore-player explore-player--scene" data-holding={picked ?? undefined}>
       <header className="explore-header">
         <h2>{pick(view.location.title, locale)}</h2>
         {clockText && (
@@ -386,66 +433,100 @@ export function ExplorationPlayer({
             {locale === 'en' ? `Loop ${loopCount}` : `${loopCount}. hurok`}
           </span>
         )}
+        <button
+          type="button"
+          className="scene-flash"
+          aria-pressed={flash}
+          onClick={() => {
+            setFlash(true);
+            window.setTimeout(() => setFlash(false), 1500);
+          }}
+        >
+          {pick(T.flash, locale)}
+        </button>
       </header>
 
       <div
         className="explore-stage"
-        style={image ? { backgroundImage: `url(${image})` } : undefined}
-        data-overlay={overlay ? 'on' : 'off'}
+        style={{ aspectRatio: ratio }}
+        data-overlay={overlay || flash ? 'on' : 'off'}
+        data-has-image={image ? 'true' : 'false'}
       >
+        {image && (
+          <img
+            className="explore-stage__bg"
+            src={image}
+            alt=""
+            draggable={false}
+            onLoad={(event) => {
+              const img = event.currentTarget;
+              if (img.naturalWidth && img.naturalHeight)
+                setRatio(`${img.naturalWidth} / ${img.naturalHeight}`);
+            }}
+          />
+        )}
         {view.hotspots.map((h) => {
           const b = boxOf(h.area);
+          const sprite = h.sprite ? resolveImage?.(h.sprite) : undefined;
           return (
-            <button
+            <div
               key={h.id}
-              type="button"
-              className="explore-hotspot"
-              aria-label={pick(h.name, locale)}
+              className="explore-hotspot-box"
+              data-selected={selected === h.objectId || undefined}
               style={{
                 left: `${b.left}%`,
                 top: `${b.top}%`,
                 width: `${b.width}%`,
                 height: `${b.height}%`,
-                clipPath: b.clip,
               }}
-              onClick={() => setSelected(h.objectId)}
             >
-              {overlay && <span>{pick(h.name, locale)}</span>}
+              {sprite && <img className="explore-sprite" src={sprite} alt="" draggable={false} />}
+              <button
+                type="button"
+                className="explore-hotspot"
+                aria-label={pick(h.name, locale)}
+                data-state={h.state}
+                style={{ clipPath: b.clip }}
+                onClick={() => tapObject(h.objectId)}
+              >
+                {(overlay || flash) && <span>{pick(h.name, locale)}</span>}
+              </button>
+            </div>
+          );
+        })}
+        {view.exits.map((e) => {
+          const b = boxOf(e.area);
+          const cx = b.left + b.width / 2;
+          // A szélső ajtók címkéje az ajtó külső széléhez igazodik, hogy ne lógjon ki a képből.
+          const edge = cx > 75 ? 'right' : cx < 25 ? 'left' : 'center';
+          return (
+            <button
+              key={e.id}
+              type="button"
+              className="scene-exit"
+              data-locked={e.locked}
+              data-edge={edge}
+              aria-disabled={e.locked}
+              style={{
+                left: `${edge === 'right' ? b.left + b.width : edge === 'left' ? b.left : cx}%`,
+                top: `${Math.min(92, Math.max(8, b.top + b.height / 2))}%`,
+              }}
+              onClick={() => act({ type: 'move', exitId: e.id })}
+            >
+              <span aria-hidden="true">➜</span> {pick(e.label, locale)}
             </button>
           );
         })}
       </div>
 
-      <section aria-label={pick(T.list, locale)} className="explore-list">
-        <h3>{pick(T.list, locale)}</h3>
-        <ul>
-          {view.objects.map((o) => (
-            <li key={o.id}>
-              <button type="button" onClick={() => setSelected(o.id)}>
-                {pick(o.name, locale)}
-              </button>
-            </li>
-          ))}
-        </ul>
-        <h3>{pick(T.exits, locale)}</h3>
-        <ul>
-          {view.exits.map((e) => (
-            <li key={e.id}>
-              <button
-                type="button"
-                aria-disabled={e.locked}
-                data-locked={e.locked}
-                onClick={() => act({ type: 'move', exitId: e.id })}
-              >
-                {pick(e.label, locale)}
-              </button>
-            </li>
-          ))}
-        </ul>
-      </section>
+      {lastLine && (
+        <p className="scene-caption" aria-live="polite" data-testid="caption">
+          {lastLine}
+        </p>
+      )}
 
       {object && (
-        <section aria-label={pick(object.name, locale)} className="explore-panel">
+        <section aria-label={pick(object.name, locale)} className="explore-panel scene-bubble">
           <h3>{pick(object.name, locale)}</h3>
           <p>{pick(object.text, locale)}</p>
           <ul>
@@ -528,7 +609,59 @@ export function ExplorationPlayer({
               </button>
             </div>
           )}
-          {puzzle && puzzle.kind !== 'sequence' && (
+          {puzzle && puzzle.kind === 'digits' && (
+            <div className="scene-dials" role="group" aria-label={pick(puzzle.prompt, locale)}>
+              <p>{pick(puzzle.prompt, locale)}</p>
+              <div className="scene-dials__row">
+                {Array.from({ length: digitCount }, (_, i) => (
+                  <div key={i} className="scene-dial">
+                    <button
+                      type="button"
+                      aria-label={`${i + 1}. ${pick(T.digitUp, locale)}`}
+                      onClick={() => setDigit(i, digitValue(i) + 1)}
+                    >
+                      ▲
+                    </button>
+                    <input
+                      aria-label={`${i + 1}. ${pick(T.digit, locale)}`}
+                      inputMode="numeric"
+                      value={String(digitValue(i))}
+                      onChange={(event) => {
+                        const v = Number(event.target.value.replace(/\D/g, '').slice(-1) || '0');
+                        setDigit(i, v);
+                      }}
+                      onFocus={(event) => event.target.select()}
+                    />
+                    <button
+                      type="button"
+                      aria-label={`${i + 1}. ${pick(T.digitDown, locale)}`}
+                      onClick={() => setDigit(i, digitValue(i) - 1)}
+                    >
+                      ▼
+                    </button>
+                  </div>
+                ))}
+              </div>
+              <button
+                type="button"
+                className="scene-dials__try"
+                onClick={() =>
+                  act({
+                    type: 'input',
+                    objectId: object.id,
+                    puzzleId: puzzle.id,
+                    value: Array.from({ length: digitCount }, (_, i) => digitValue(i)).join(''),
+                  })
+                }
+              >
+                {pick(T.tryCode, locale)}
+              </button>
+              <button type="button" onClick={() => act({ type: 'hint', puzzleId: puzzle.id })}>
+                {pick(T.hint, locale)}
+              </button>
+            </div>
+          )}
+          {puzzle && puzzle.kind === 'text' && (
             <form
               onSubmit={(event) => {
                 event.preventDefault();
@@ -538,12 +671,7 @@ export function ExplorationPlayer({
             >
               <label>
                 {pick(puzzle.prompt, locale)}
-                <input
-                  value={answer}
-                  inputMode={puzzle.kind === 'digits' ? 'numeric' : 'text'}
-                  maxLength={puzzle.kind === 'digits' ? puzzle.length : undefined}
-                  onChange={(event) => setAnswer(event.target.value)}
-                />
+                <input value={answer} onChange={(event) => setAnswer(event.target.value)} />
               </label>
               <button type="submit">{pick(T.submit, locale)}</button>
               <button type="button" onClick={() => act({ type: 'hint', puzzleId: puzzle.id })}>
@@ -557,6 +685,7 @@ export function ExplorationPlayer({
             onClick={() => {
               setSelected(null);
               setSequence([]);
+              setDigits([]);
             }}
           >
             {pick(T.close, locale)}
@@ -564,8 +693,40 @@ export function ExplorationPlayer({
         </section>
       )}
 
+      {sceneInventory}
       {town && <TownPanels view={town} locale={locale} act={act} />}
-      {inventory}
+
+      <details className="explore-list-details">
+        <summary>{pick(T.listSummary, locale)}</summary>
+        <section aria-label={pick(T.list, locale)} className="explore-list">
+          <h3>{pick(T.list, locale)}</h3>
+          <ul>
+            {view.objects.map((o) => (
+              <li key={o.id}>
+                <button type="button" onClick={() => tapObject(o.id)}>
+                  {pick(o.name, locale)}
+                </button>
+              </li>
+            ))}
+          </ul>
+          <h3>{pick(T.exits, locale)}</h3>
+          <ul>
+            {view.exits.map((e) => (
+              <li key={e.id}>
+                <button
+                  type="button"
+                  aria-disabled={e.locked}
+                  data-locked={e.locked}
+                  onClick={() => act({ type: 'move', exitId: e.id })}
+                >
+                  {pick(e.label, locale)}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </details>
+
       {mapNodes.length > 1 && (
         <section aria-label={pick(T.map, locale)} className="explore-map">
           <h3>{pick(T.map, locale)}</h3>

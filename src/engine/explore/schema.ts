@@ -189,6 +189,11 @@ export const hotspotSchema = z.strictObject({
   object: idSchema,
   area: shapeSchema,
   visible: conditionSchema.optional(),
+  /**
+   * Állapotfüggő tárgykép a terület dobozában (nyitott fiók, eltűnt kulcs). Kulcs: az objektum állapota vagy
+   * `default`. Hiányzó kép esetén a háttérkép látszik.
+   */
+  sprites: z.record(z.string().regex(/^[a-z][a-z0-9_]*$/), z.string().min(1)).optional(),
 });
 
 export const locationSchema = z.strictObject({

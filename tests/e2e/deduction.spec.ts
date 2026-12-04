@@ -1,7 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { openKalandpolc, openShelfBook } from './openKalandpolc';
-
-const room = (page: Page) => page.getByRole('region', { name: 'Mit látok itt?' });
+import { openKalandpolc, openShelfBook, tapInList } from './openKalandpolc';
 
 async function openCase(page: Page) {
   await page.addInitScript(() => localStorage.setItem('kalandjatek:dev-books', '1'));
@@ -14,7 +12,7 @@ async function openCase(page: Page) {
 }
 
 async function examine(page: Page, object: string) {
-  await room(page).getByRole('button', { name: object, exact: true }).click();
+  await tapInList(page, object);
   await page
     .getByRole('region', { name: object })
     .getByRole('button', { name: 'Megvizsgál' })
