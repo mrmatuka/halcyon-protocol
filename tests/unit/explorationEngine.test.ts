@@ -6,6 +6,7 @@ import {
   type ExplorationState,
 } from '../../src/engine/explore/engine';
 import { normalizeAnswer } from '../../src/engine/explore/puzzle';
+import { sampleHeroes } from '../fixtures/sampleContent';
 import { sampleExploration } from '../fixtures/exploreSample';
 import { explorationSchema } from '../../src/engine/explore/schema';
 import type { CoreState } from '../../src/engine/state/gameStateV2';
@@ -384,5 +385,58 @@ describe('exploration: állapot típus', () => {
     expect(explorationEngine.parseState(s, 1)).toEqual(s);
     expect(() => explorationEngine.parseState({ ...s, extra: 1 }, 1)).toThrow();
     expect(() => explorationEngine.parseState(s, 2)).toThrow(/verzió/);
+  });
+});
+
+describe('exploration: gyógyító kártya', () => {
+  const healer = {
+    id: 'gy',
+    name: 'Gyógyító',
+    role: '',
+    description: '',
+    stats: {
+      eletero: 3,
+      ero: 1,
+      ugyesseg: 1,
+      eszre: 1,
+      kitartas: 1,
+      reflex: 1,
+      tudas: 1,
+      empatia: 1,
+    },
+    card: {
+      id: 'k',
+      name: 'Kötszer',
+      description: '',
+      options: [{ type: 'heal' as const, amount: 3 }],
+    },
+  } as unknown as (typeof sampleHeroes)[number];
+  const hview = { heroes: [healer], items: [] };
+  const hcore = (extra: Partial<CoreState> = {}) =>
+    core({ heroId: 'gy', cardUsed: false, stats: healer.stats, ...extra });
+
+  it('egyszer listázva, életerőt ad és elhasználódik', () => {
+    const { state, core: c0 } = explorationEngine.enter(def, { core: hcore(), view: hview });
+    const heals = (s: typeof state, c: CoreState) =>
+      explorationEngine.getActions(def, c, s, hview).filter((a) => a.type === 'useHealCard').length;
+    expect(heals(state, c0)).toBe(1);
+    const r = explorationEngine.applyAction(
+      def,
+      { ...c0, stats: { ...healer.stats, eletero: 1 } },
+      state,
+      { type: 'useHealCard' },
+      createRng(1),
+      hview,
+    );
+    expect(r.core.stats?.eletero).toBe(4);
+    expect(r.core.cardUsed).toBe(true);
+    expect(heals(r.state, r.core)).toBe(0);
+  });
+
+  it('gyógyító opció nélküli hősnek nincs ilyen akciója', () => {
+    const { state, core: c0 } = start();
+    expect(
+      explorationEngine.getActions(def, c0, state, view).some((a) => a.type === 'useHealCard'),
+    ).toBe(false);
   });
 });
