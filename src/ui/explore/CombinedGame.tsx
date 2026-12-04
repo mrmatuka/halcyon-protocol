@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { registerBuiltinEngines } from '../../engine/host/engines';
 import { startBook, type HostState } from '../../engine/host/host';
 import { initialBookCore, loadBook } from '../../engine/host/loadBook';
@@ -54,6 +54,16 @@ export function CombinedGame({ adventure, locale, storage, onLibrary, portableHe
   const begin = (heroId: string, custom?: Hero) =>
     setHost(startBook(loaded.book, initialBookCore(loaded, heroId, custom), newSeed()));
   const heroes = loaded.book.view.heroes;
+  const menuRef = useRef<HTMLDetailsElement>(null);
+  // A nyitott Menü ne takarja a jelenetet: bármilyen koppintás a menün kívül becsukja.
+  useEffect(() => {
+    const close = (event: PointerEvent) => {
+      const menu = menuRef.current;
+      if (menu?.open && !menu.contains(event.target as Node)) menu.open = false;
+    };
+    document.addEventListener('pointerdown', close);
+    return () => document.removeEventListener('pointerdown', close);
+  }, []);
 
   return (
     <main className="app-shell">
@@ -63,39 +73,47 @@ export function CombinedGame({ adventure, locale, storage, onLibrary, portableHe
         </button>
         <h1>{localizedLabel(adventure.manifest.title, locale)}</h1>
         {host && (
-          <button
-            type="button"
-            className="btn btn--secondary"
-            onClick={() => {
-              storage.removeItem(combinedSaveKey(bookId, 'auto'));
-              setHost(null);
-            }}
-          >
-            {hu ? 'Újrakezdés' : 'Restart'}
-          </button>
-        )}
-        {host && (
-          <>
-            {(['slot1', 'slot2'] as const).map((slot, i) => (
+          <details className="combined-menu" ref={menuRef}>
+            <summary className="btn btn--secondary">{hu ? 'Menü' : 'Menu'}</summary>
+            <div
+              className="combined-menu__panel"
+              onClick={(event) => {
+                // Egy menüpont után a menü becsukódik (a Haladás lenyitása nem gomb, az nyitva hagyja).
+                if ((event.target as HTMLElement).closest('button') && menuRef.current)
+                  menuRef.current.open = false;
+              }}
+            >
+              {(['slot1', 'slot2'] as const).map((slot, i) => (
+                <button
+                  key={slot}
+                  type="button"
+                  className="btn btn--secondary"
+                  onClick={() => {
+                    writeCombinedSave(storage, bookId, slot, host);
+                    setVersion((v) => v + 1);
+                  }}
+                >
+                  {hu ? `Mentés ${i + 1}` : `Save ${i + 1}`}
+                </button>
+              ))}
+              <button type="button" className="btn btn--secondary" onClick={() => setHost(null)}>
+                {hu ? 'Főmenü' : 'Main menu'}
+              </button>
               <button
-                key={slot}
                 type="button"
                 className="btn btn--secondary"
                 onClick={() => {
-                  writeCombinedSave(storage, bookId, slot, host);
-                  setVersion((v) => v + 1);
+                  storage.removeItem(combinedSaveKey(bookId, 'auto'));
+                  setHost(null);
                 }}
               >
-                {hu ? `Mentés ${i + 1}` : `Save ${i + 1}`}
+                {hu ? 'Újrakezdés' : 'Restart'}
               </button>
-            ))}
-            <button type="button" className="btn btn--secondary" onClick={() => setHost(null)}>
-              {hu ? 'Főmenü' : 'Menu'}
-            </button>
-          </>
+              <CombinedProgress book={loaded.book} host={host} locale={locale} />
+            </div>
+          </details>
         )}
       </div>
-      {host && <CombinedProgress book={loaded.book} host={host} locale={locale} />}
       {host ? (
         <ExplorationPlayer
           book={loaded.book}

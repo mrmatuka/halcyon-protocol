@@ -24,12 +24,12 @@ test('mind a hat polcelrendezés választható, szűrhető és elfér mobilon é
     ['carousel', 'Lapozható polc'],
   ] as const;
   const mobileRows: Record<string, number[]> = {
-    album: [2, 2, 2],
-    index: [1, 1, 1, 1, 1, 1],
-    feature: [1, 2, 2, 1],
-    panels: [1, 2, 1, 1, 1],
-    strips: [1, 1, 1, 1, 1, 1],
-    carousel: [6],
+    album: [2, 2, 2, 1],
+    index: [1, 1, 1, 1, 1, 1, 1],
+    feature: [1, 2, 2, 2],
+    panels: [1, 2, 1, 1, 2],
+    strips: [1, 1, 1, 1, 1, 1, 1],
+    carousel: [7],
   };
   const books = page.getByRole('article');
   const shelf = page.locator('.bookshelf [data-shelf-layout]');
@@ -73,6 +73,7 @@ test('mind a hat polcelrendezés választható, szűrhető és elfér mobilon é
       'Feketevíz',
       'A Háromszor Ellopott Óra',
       'Örökölt éjszaka',
+      'A tizenharmadik szoba',
       'Az üvegház',
     ]);
     for (const width of [1280, 320]) {

@@ -1,0 +1,38 @@
+{
+  "start": "bevezeto",
+  "deathEndingId": "ejfel",
+  "chapters": [
+    {
+      "id": "bevezeto",
+      "engine": "story",
+      "file": "bevezeto.json",
+      "title": {
+        "hu": "Ébredés",
+        "en": "Waking"
+      }
+    },
+    {
+      "id": "kastely",
+      "engine": "exploration",
+      "file": "kastely.json",
+      "title": {
+        "hu": "A kastély",
+        "en": "The manor"
+      }
+    },
+    {
+      "id": "vege",
+      "engine": "story",
+      "file": "vege.json",
+      "title": {
+        "hu": "Éjfél",
+        "en": "Midnight"
+      }
+    }
+  ],
+  "flags": [
+    {
+      "id": "titkos_nyitva"
+    }
+  ]
+}

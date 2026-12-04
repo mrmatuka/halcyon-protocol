@@ -1,0 +1,37 @@
+[
+  {
+    "id": "rezkulcs",
+    "name": "Rézkulcs",
+    "description": "Kis, kopott rézkulcs. Fiókba illik."
+  },
+  {
+    "id": "level",
+    "name": "Levél",
+    "description": "„A vörös könyv a harmadik polcon nyitja a tizenharmadikat.”"
+  },
+  {
+    "id": "elem",
+    "name": "Elem",
+    "description": "Egy zseblámpaelem."
+  },
+  {
+    "id": "zseblampa",
+    "name": "Zseblámpa (üres)",
+    "description": "Nincs benne elem."
+  },
+  {
+    "id": "zseblampa_ego",
+    "name": "Zseblámpa",
+    "description": "Erős fénnyel világít."
+  },
+  {
+    "id": "pincekulcs",
+    "name": "Pincekulcs",
+    "description": "Nehéz vaskulcs."
+  },
+  {
+    "id": "nagykulcs",
+    "name": "Kapukulcs",
+    "description": "A bejárati ajtó hatalmas kulcsa."
+  }
+]

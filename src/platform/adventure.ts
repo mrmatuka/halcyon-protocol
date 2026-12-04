@@ -9,7 +9,8 @@ export type Locale = 'hu' | 'en';
 const text = z.string().trim().min(1);
 const labels = z.strictObject({ hu: text, en: text.optional() });
 const hex = z.string().regex(/^#[0-9a-f]{6}$/i);
-export const imagePath = z.string().regex(/^images\/[a-z0-9][a-z0-9_.-]*\.(png|jpe?g|webp)$/i);
+/** Képek: raszter vagy SVG (az SVG-t mindig `<img>` jeleníti meg, így szkript nem fut belőle). */
+export const imagePath = z.string().regex(/^images\/[a-z0-9][a-z0-9_.-]*\.(png|jpe?g|webp|svg)$/i);
 export const adventureManifestSchema = z.strictObject({
   version: z.literal(1),
   id: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),

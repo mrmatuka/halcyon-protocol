@@ -1,0 +1,143 @@
+{
+  "ending": "szabad",
+  "steps": [
+    {
+      "type": "choose",
+      "choiceId": "felall"
+    },
+    {
+      "type": "interact",
+      "objectId": "szonyeg",
+      "verb": "push"
+    },
+    {
+      "type": "interact",
+      "objectId": "rezkulcs_obj",
+      "verb": "take"
+    },
+    {
+      "type": "move",
+      "exitId": "e_dolg"
+    },
+    {
+      "type": "interact",
+      "objectId": "fiok",
+      "verb": "use",
+      "itemId": "rezkulcs"
+    },
+    {
+      "type": "interact",
+      "objectId": "fiok",
+      "verb": "take"
+    },
+    {
+      "type": "interact",
+      "objectId": "festmeny",
+      "verb": "push"
+    },
+    {
+      "type": "input",
+      "objectId": "szef",
+      "puzzleId": "szefkod",
+      "value": "1311"
+    },
+    {
+      "type": "interact",
+      "objectId": "pincekulcs_obj",
+      "verb": "take"
+    },
+    {
+      "type": "move",
+      "exitId": "d_elo"
+    },
+    {
+      "type": "move",
+      "exitId": "e_fel"
+    },
+    {
+      "type": "interact",
+      "objectId": "ejjeli",
+      "verb": "open"
+    },
+    {
+      "type": "interact",
+      "objectId": "lampa_obj",
+      "verb": "take"
+    },
+    {
+      "type": "move",
+      "exitId": "h_le"
+    },
+    {
+      "type": "move",
+      "exitId": "e_konyv"
+    },
+    {
+      "type": "interact",
+      "objectId": "foldgomb",
+      "verb": "open"
+    },
+    {
+      "type": "interact",
+      "objectId": "elem_obj",
+      "verb": "take"
+    },
+    {
+      "type": "combine",
+      "a": "zseblampa",
+      "b": "elem"
+    },
+    {
+      "type": "interact",
+      "objectId": "polc",
+      "verb": "push"
+    },
+    {
+      "type": "move",
+      "exitId": "k_titkos"
+    },
+    {
+      "type": "interact",
+      "objectId": "oltar",
+      "verb": "examine"
+    },
+    {
+      "type": "move",
+      "exitId": "t_konyv"
+    },
+    {
+      "type": "move",
+      "exitId": "k_elo"
+    },
+    {
+      "type": "move",
+      "exitId": "e_pince"
+    },
+    {
+      "type": "input",
+      "objectId": "lada",
+      "puzzleId": "ladakod",
+      "value": [
+        "hold",
+        "csillag",
+        "nap",
+        "korona"
+      ]
+    },
+    {
+      "type": "interact",
+      "objectId": "nagykulcs_obj",
+      "verb": "take"
+    },
+    {
+      "type": "move",
+      "exitId": "p_fel"
+    },
+    {
+      "type": "interact",
+      "objectId": "bejarati_ajto",
+      "verb": "use",
+      "itemId": "nagykulcs"
+    }
+  ]
+}

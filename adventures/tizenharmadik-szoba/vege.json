@@ -1,0 +1,20 @@
+{
+  "startNodeId": "szabad",
+  "deathEndingId": "ejfel",
+  "nodes": [
+    {
+      "kind": "ending",
+      "id": "szabad",
+      "title": "Szabadon",
+      "text": "A kapukulcs nehezen fordul, aztán a hatalmas ajtó kitárul. Hideg novemberi levegő, csillagok, a kavicsos út a kapu felé. Mögötted a falióra még nem ütött éjfélt. Amikor visszanézel, a könyvtár ablakában mintha gyertya gyulladna. Nem vársz meg, mi lesz.",
+      "endingType": "victory"
+    },
+    {
+      "kind": "ending",
+      "id": "ejfel",
+      "title": "Éjfél",
+      "text": "A falióra tizenkettőt üt. A könyvtár falában a titkos ajtó csendesen bezárul, és a ház sóhajt egyet, mintha végre teljes lenne. A tizenharmadik szoba megtalálta a lakóját.",
+      "endingType": "death"
+    }
+  ]
+}

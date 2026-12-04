@@ -1,0 +1,1609 @@
+{
+  "start": "eloscarnok",
+  "map": true,
+  "highlight": "button",
+  "locations": [
+    {
+      "id": "eloscarnok",
+      "title": {
+        "hu": "Előcsarnok",
+        "en": "Hall"
+      },
+      "image": "images/eloscarnok.svg",
+      "map": {
+        "x": 50,
+        "y": 60
+      },
+      "exits": [
+        {
+          "id": "e_konyv",
+          "label": {
+            "hu": "Könyvtár",
+            "en": "Library"
+          },
+          "to": "konyvtar",
+          "area": {
+            "type": "rect",
+            "x": 33.33,
+            "y": 37.78,
+            "w": 9.17,
+            "h": 28.89
+          },
+          "cost": {
+            "minutes": 2
+          }
+        },
+        {
+          "id": "e_dolg",
+          "label": {
+            "hu": "Dolgozó",
+            "en": "Study"
+          },
+          "to": "dolgozoszoba",
+          "area": {
+            "type": "rect",
+            "x": 85.83,
+            "y": 33.33,
+            "w": 11.67,
+            "h": 33.33
+          },
+          "cost": {
+            "minutes": 2
+          }
+        },
+        {
+          "id": "e_fel",
+          "label": {
+            "hu": "Fel a lépcsőn",
+            "en": "Upstairs"
+          },
+          "to": "haloszoba",
+          "area": {
+            "type": "rect",
+            "x": 10.0,
+            "y": 36.67,
+            "w": 13.33,
+            "h": 13.33
+          },
+          "cost": {
+            "minutes": 3
+          }
+        },
+        {
+          "id": "e_pince",
+          "label": {
+            "hu": "Le a pincébe",
+            "en": "Down to the cellar"
+          },
+          "to": "pince",
+          "area": {
+            "type": "rect",
+            "x": 16.67,
+            "y": 57.78,
+            "w": 7.5,
+            "h": 11.11
+          },
+          "cost": {
+            "minutes": 3
+          },
+          "enabled": {
+            "type": "hasItem",
+            "itemId": "pincekulcs"
+          },
+          "lockedText": {
+            "hu": "A pinceajtó zárva. Kulcs kell hozzá."
+          }
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "h_ajto",
+          "object": "bejarati_ajto",
+          "area": {
+            "type": "rect",
+            "x": 62.5,
+            "y": 28.89,
+            "w": 13.33,
+            "h": 37.78
+          },
+          "sprites": {
+            "zarva": "images/frontdoor.svg",
+            "nyitva": "images/frontdoor_open.svg"
+          }
+        },
+        {
+          "id": "h_ora",
+          "object": "falio",
+          "area": {
+            "type": "rect",
+            "x": 50.83,
+            "y": 24.44,
+            "w": 9.17,
+            "h": 44.44
+          },
+          "sprites": {
+            "default": "images/clock.svg"
+          }
+        },
+        {
+          "id": "h_szonyeg",
+          "object": "szonyeg",
+          "area": {
+            "type": "rect",
+            "x": 31.67,
+            "y": 73.33,
+            "w": 36.67,
+            "h": 18.89
+          },
+          "sprites": {
+            "lapos": "images/rug_flat.svg",
+            "felhajtva": "images/rug_folded.svg"
+          }
+        },
+        {
+          "id": "h_rezkulcs",
+          "object": "rezkulcs_obj",
+          "area": {
+            "type": "rect",
+            "x": 46.67,
+            "y": 76.67,
+            "w": 6.67,
+            "h": 5.56
+          },
+          "sprites": {
+            "default": "images/key_brass.svg"
+          },
+          "visible": {
+            "type": "all",
+            "conditions": [
+              {
+                "type": "objectState",
+                "object": "szonyeg",
+                "state": "felhajtva"
+              },
+              {
+                "type": "objectState",
+                "object": "rezkulcs_obj",
+                "state": "ott"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "konyvtar",
+      "title": {
+        "hu": "Könyvtár",
+        "en": "Library"
+      },
+      "image": "images/konyvtar.svg",
+      "map": {
+        "x": 20,
+        "y": 40
+      },
+      "exits": [
+        {
+          "id": "k_elo",
+          "label": {
+            "hu": "Előcsarnok",
+            "en": "Hall"
+          },
+          "to": "eloscarnok",
+          "area": {
+            "type": "rect",
+            "x": 81.67,
+            "y": 36.67,
+            "w": 10.0,
+            "h": 30.0
+          },
+          "cost": {
+            "minutes": 2
+          }
+        },
+        {
+          "id": "k_titkos",
+          "label": {
+            "hu": "A titkos ajtón át",
+            "en": "Through the secret door"
+          },
+          "to": "titkos",
+          "area": {
+            "type": "rect",
+            "x": 3.33,
+            "y": 6.67,
+            "w": 30.0,
+            "h": 58.89
+          },
+          "cost": {
+            "minutes": 3
+          },
+          "visible": {
+            "type": "flag",
+            "flag": "titkos_nyitva"
+          }
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "h_polc",
+          "object": "polc",
+          "area": {
+            "type": "rect",
+            "x": 3.75,
+            "y": 35.56,
+            "w": 29.17,
+            "h": 13.33
+          },
+          "sprites": {
+            "alap": "images/shelf_alap.svg",
+            "kihuzva": "images/shelf_kihuzva.svg"
+          },
+          "visible": {
+            "type": "not",
+            "condition": {
+              "type": "flag",
+              "flag": "titkos_nyitva"
+            }
+          }
+        },
+        {
+          "id": "h_kandallo",
+          "object": "kandallo",
+          "area": {
+            "type": "rect",
+            "x": 51.67,
+            "y": 33.33,
+            "w": 26.67,
+            "h": 33.33
+          },
+          "sprites": {
+            "default": "images/fireplace.svg"
+          }
+        },
+        {
+          "id": "h_foldgomb",
+          "object": "foldgomb",
+          "area": {
+            "type": "rect",
+            "x": 37.5,
+            "y": 44.44,
+            "w": 13.33,
+            "h": 18.89
+          },
+          "sprites": {
+            "zarva": "images/globe.svg",
+            "nyitva": "images/globe_open.svg"
+          }
+        },
+        {
+          "id": "h_elem",
+          "object": "elem_obj",
+          "area": {
+            "type": "rect",
+            "x": 41.67,
+            "y": 48.89,
+            "w": 5.0,
+            "h": 4.44
+          },
+          "sprites": {
+            "default": "images/battery.svg"
+          },
+          "visible": {
+            "type": "all",
+            "conditions": [
+              {
+                "type": "objectState",
+                "object": "foldgomb",
+                "state": "nyitva"
+              },
+              {
+                "type": "objectState",
+                "object": "elem_obj",
+                "state": "ott"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "dolgozoszoba",
+      "title": {
+        "hu": "Dolgozószoba",
+        "en": "Study"
+      },
+      "image": "images/dolgozoszoba.svg",
+      "map": {
+        "x": 80,
+        "y": 40
+      },
+      "exits": [
+        {
+          "id": "d_elo",
+          "label": {
+            "hu": "Előcsarnok",
+            "en": "Hall"
+          },
+          "to": "eloscarnok",
+          "area": {
+            "type": "rect",
+            "x": 3.33,
+            "y": 35.56,
+            "w": 10.83,
+            "h": 31.11
+          },
+          "cost": {
+            "minutes": 2
+          }
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "h_fiok",
+          "object": "fiok",
+          "area": {
+            "type": "rect",
+            "x": 39.17,
+            "y": 52.22,
+            "w": 21.67,
+            "h": 13.33
+          },
+          "sprites": {
+            "zarva": "images/drawer_zarva.svg",
+            "nyitva": "images/drawer_nyitva.svg",
+            "ures": "images/drawer_ures.svg"
+          }
+        },
+        {
+          "id": "h_festmeny",
+          "object": "festmeny",
+          "area": {
+            "type": "rect",
+            "x": 37.5,
+            "y": 10.0,
+            "w": 25.0,
+            "h": 26.67
+          },
+          "sprites": {
+            "alap": "images/painting.svg",
+            "eltolva": "images/painting_moved.svg"
+          }
+        },
+        {
+          "id": "h_szef",
+          "object": "szef",
+          "area": {
+            "type": "rect",
+            "x": 40.83,
+            "y": 14.44,
+            "w": 13.33,
+            "h": 17.78
+          },
+          "sprites": {
+            "zarva": "images/safe.svg",
+            "nyitva": "images/safe_open.svg"
+          },
+          "visible": {
+            "type": "objectState",
+            "object": "festmeny",
+            "state": "eltolva"
+          }
+        },
+        {
+          "id": "h_pincekulcs",
+          "object": "pincekulcs_obj",
+          "area": {
+            "type": "rect",
+            "x": 44.17,
+            "y": 21.11,
+            "w": 6.67,
+            "h": 5.56
+          },
+          "sprites": {
+            "default": "images/key_big.svg"
+          },
+          "visible": {
+            "type": "all",
+            "conditions": [
+              {
+                "type": "objectState",
+                "object": "szef",
+                "state": "nyitva"
+              },
+              {
+                "type": "objectState",
+                "object": "pincekulcs_obj",
+                "state": "ott"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "haloszoba",
+      "title": {
+        "hu": "Hálószoba",
+        "en": "Bedroom"
+      },
+      "image": "images/haloszoba.svg",
+      "map": {
+        "x": 50,
+        "y": 15
+      },
+      "exits": [
+        {
+          "id": "h_le",
+          "label": {
+            "hu": "Le a lépcsőn",
+            "en": "Downstairs"
+          },
+          "to": "eloscarnok",
+          "area": {
+            "type": "rect",
+            "x": 3.33,
+            "y": 27.78,
+            "w": 6.67,
+            "h": 41.11
+          },
+          "cost": {
+            "minutes": 3
+          }
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "h_ejjeli",
+          "object": "ejjeli",
+          "area": {
+            "type": "rect",
+            "x": 73.33,
+            "y": 50.0,
+            "w": 13.33,
+            "h": 16.67
+          },
+          "sprites": {
+            "zarva": "images/nightstand_zarva.svg",
+            "nyitva": "images/nightstand_nyitva.svg"
+          }
+        },
+        {
+          "id": "h_lampa",
+          "object": "lampa_obj",
+          "area": {
+            "type": "rect",
+            "x": 75.0,
+            "y": 55.56,
+            "w": 7.5,
+            "h": 4.44
+          },
+          "sprites": {
+            "default": "images/flashlight.svg"
+          },
+          "visible": {
+            "type": "all",
+            "conditions": [
+              {
+                "type": "objectState",
+                "object": "ejjeli",
+                "state": "nyitva"
+              },
+              {
+                "type": "objectState",
+                "object": "lampa_obj",
+                "state": "ott"
+              }
+            ]
+          }
+        },
+        {
+          "id": "h_naptar",
+          "object": "naptar",
+          "area": {
+            "type": "rect",
+            "x": 15.83,
+            "y": 16.67,
+            "w": 10.0,
+            "h": 16.67
+          },
+          "sprites": {
+            "default": "images/calendar.svg"
+          }
+        },
+        {
+          "id": "h_tukor",
+          "object": "tukor",
+          "area": {
+            "type": "rect",
+            "x": 56.67,
+            "y": 6.67,
+            "w": 14.17,
+            "h": 26.67
+          },
+          "sprites": {
+            "default": "images/mirror.svg"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pince",
+      "title": {
+        "hu": "Pince",
+        "en": "Cellar"
+      },
+      "image": "images/pince.svg",
+      "map": {
+        "x": 30,
+        "y": 85
+      },
+      "imageVariants": [
+        {
+          "when": {
+            "type": "not",
+            "condition": {
+              "type": "hasItem",
+              "itemId": "zseblampa_ego"
+            }
+          },
+          "image": "images/pince_sotet.svg"
+        }
+      ],
+      "exits": [
+        {
+          "id": "p_fel",
+          "label": {
+            "hu": "Fel az előcsarnokba",
+            "en": "Up to the hall"
+          },
+          "to": "eloscarnok",
+          "area": {
+            "type": "rect",
+            "x": 86.67,
+            "y": 28.89,
+            "w": 10.0,
+            "h": 42.22
+          },
+          "cost": {
+            "minutes": 3
+          }
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "h_lada",
+          "object": "lada",
+          "area": {
+            "type": "rect",
+            "x": 40.0,
+            "y": 53.33,
+            "w": 18.33,
+            "h": 17.78
+          },
+          "sprites": {
+            "zarva": "images/chest.svg",
+            "nyitva": "images/chest_open.svg"
+          },
+          "visible": {
+            "type": "hasItem",
+            "itemId": "zseblampa_ego"
+          }
+        },
+        {
+          "id": "h_hordok",
+          "object": "hordok",
+          "area": {
+            "type": "rect",
+            "x": 8.33,
+            "y": 46.67,
+            "w": 25.0,
+            "h": 24.44
+          },
+          "sprites": {
+            "default": "images/barrels.svg"
+          },
+          "visible": {
+            "type": "hasItem",
+            "itemId": "zseblampa_ego"
+          }
+        },
+        {
+          "id": "h_nagykulcs",
+          "object": "nagykulcs_obj",
+          "area": {
+            "type": "rect",
+            "x": 46.67,
+            "y": 58.89,
+            "w": 6.67,
+            "h": 5.56
+          },
+          "sprites": {
+            "default": "images/key_big.svg"
+          },
+          "visible": {
+            "type": "all",
+            "conditions": [
+              {
+                "type": "hasItem",
+                "itemId": "zseblampa_ego"
+              },
+              {
+                "type": "objectState",
+                "object": "lada",
+                "state": "nyitva"
+              },
+              {
+                "type": "objectState",
+                "object": "nagykulcs_obj",
+                "state": "ott"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "titkos",
+      "title": {
+        "hu": "A tizenharmadik szoba",
+        "en": "The thirteenth room"
+      },
+      "image": "images/titkos.svg",
+      "map": {
+        "x": 10,
+        "y": 15
+      },
+      "exits": [
+        {
+          "id": "t_konyv",
+          "label": {
+            "hu": "Vissza a könyvtárba",
+            "en": "Back to the library"
+          },
+          "to": "konyvtar",
+          "area": {
+            "type": "rect",
+            "x": 3.33,
+            "y": 32.22,
+            "w": 9.17,
+            "h": 38.89
+          },
+          "cost": {
+            "minutes": 3
+          }
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "h_oltar",
+          "object": "oltar",
+          "area": {
+            "type": "rect",
+            "x": 35.0,
+            "y": 42.22,
+            "w": 30.0,
+            "h": 28.89
+          },
+          "sprites": {
+            "default": "images/altar.svg"
+          }
+        }
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "id": "bejarati_ajto",
+      "name": {
+        "hu": "Bejárati ajtó",
+        "en": "Front door"
+      },
+      "initial": "zarva",
+      "states": [
+        {
+          "id": "zarva",
+          "text": {
+            "hu": "Hatalmas tölgyajtó, a zárja akkora, mint a tenyered."
+          }
+        },
+        {
+          "id": "nyitva",
+          "text": {
+            "hu": "Az ajtó nyitva."
+          }
+        }
+      ],
+      "interactions": [
+        {
+          "id": "nez",
+          "verb": "examine",
+          "text": {
+            "hu": "Rázod, de meg sem moccan. A kulcslyukba nagy, régi kulcs kell."
+          },
+          "cost": {
+            "minutes": 2
+          },
+          "state": "zarva"
+        },
+        {
+          "id": "nyit",
+          "verb": "use",
+          "item": "nagykulcs",
+          "state": "zarva",
+          "setState": "nyitva",
+          "cost": {
+            "minutes": 2
+          },
+          "text": {
+            "hu": "A kapukulcs csikorogva fordul…"
+          },
+          "effects": [
+            {
+              "type": "goToChapter",
+              "chapterId": "vege",
+              "entry": "szabad"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "falio",
+      "name": {
+        "hu": "Álló falióra",
+        "en": "Grandfather clock"
+      },
+      "initial": "alap",
+      "states": [
+        {
+          "id": "alap",
+          "text": {
+            "hu": "Az óra hangosan ketyeg. Az ingája mögött a szekrény sötét."
+          }
+        }
+      ],
+      "interactions": [
+        {
+          "id": "nez",
+          "verb": "examine",
+          "text": {
+            "hu": "A számlapon a tizenkettes helyén XIII áll. Az ingaszekrény belsejébe karcolva: „Ami a lábad alatt van, azt nem látod.”"
+          },
+          "cost": {
+            "minutes": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "szonyeg",
+      "name": {
+        "hu": "Perzsaszőnyeg",
+        "en": "Persian rug"
+      },
+      "initial": "lapos",
+      "states": [
+        {
+          "id": "lapos",
+          "text": {
+            "hu": "Vastag, vörös szőnyeg a kövön."
+          }
+        },
+        {
+          "id": "felhajtva",
+          "text": {
+            "hu": "A szőnyeg sarka felhajtva."
+          }
+        }
+      ],
+      "interactions": [
+        {
+          "id": "felhajt",
+          "verb": "push",
+          "state": "lapos",
+          "setState": "felhajtva",
+          "cost": {
+            "minutes": 1
+          },
+          "text": {
+            "hu": "Felhajtod a szőnyeg sarkát. Alatta, a kövön valami megcsillan."
+          }
+        },
+        {
+          "id": "nez",
+          "verb": "examine",
+          "text": {
+            "hu": "Kopott, de szép darab. Az egyik sarka mintha fel lenne púposodva."
+          },
+          "cost": {
+            "minutes": 2
+          },
+          "state": "lapos"
+        }
+      ]
+    },
+    {
+      "id": "rezkulcs_obj",
+      "name": {
+        "hu": "Rézkulcs",
+        "en": "Brass key"
+      },
+      "initial": "ott",
+      "states": [
+        {
+          "id": "ott",
+          "text": {
+            "hu": "Kis rézkulcs a kövön."
+          }
+        },
+        {
+          "id": "elvitt",
+          "text": {
+            "hu": "Már nálad van."
+          }
+        }
+      ],
+      "interactions": [
+        {
+          "id": "felvesz",
+          "verb": "take",
+          "state": "ott",
+          "setState": "elvitt",
+          "cost": {
+            "minutes": 1
+          },
+          "text": {
+            "hu": "Felveszed a kis rézkulcsot."
+          },
+          "effects": [
+            {
+              "type": "addItem",
+              "itemId": "rezkulcs"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "polc",
+      "name": {
+        "hu": "Könyvespolc",
+        "en": "Bookshelf"
+      },
+      "initial": "alap",
+      "states": [
+        {
+          "id": "alap",
+          "text": {
+            "hu": "Bőrkötéses könyvek sora. A harmadik polcon egy feltűnően vörös könyv."
+          }
+        },
+        {
+          "id": "kihuzva",
+          "text": {
+            "hu": "A vörös könyv ki van billentve."
+          }
+        }
+      ],
+      "interactions": [
+        {
+          "id": "nez",
+          "verb": "examine",
+          "text": {
+            "hu": "A vörös könyv gerincén aranybetűkkel: XIII. Meghúzod, de nem enged – mintha tudni kellene, miért."
+          },
+          "cost": {
+            "minutes": 2
+          },
+          "state": "alap",
+          "when": {
+            "type": "not",
+            "condition": {
+              "type": "hasItem",
+              "itemId": "level"
+            }
+          }
+        },
+        {
+          "id": "huz",
+          "verb": "push",
+          "state": "alap",
+          "setState": "kihuzva",
+          "when": {
+            "type": "hasItem",
+            "itemId": "level"
+          },
+          "cost": {
+            "minutes": 2
+          },
+          "text": {
+            "hu": "„A vörös könyv a harmadik polcon nyitja a tizenharmadikat.” Meghúzod a vörös könyvet. Kattanás – a polc egy része befelé fordul, mögötte sötét átjáró."
+          },
+          "effects": [
+            {
+              "type": "setFlag",
+              "flag": "titkos_nyitva"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kandallo",
+      "name": {
+        "hu": "Kandalló",
+        "en": "Fireplace"
+      },
+      "initial": "alap",
+      "states": [
+        {
+          "id": "alap",
+          "text": {
+            "hu": "Kialvóban lévő parázs, a hamuban egy papírfecni."
+          }
+        }
+      ],
+      "interactions": [
+        {
+          "id": "nez",
+          "verb": "examine",
+          "text": {
+            "hu": "A félig elégett fecnin ennyi olvasható: „…a széf kódja: előbb a NAP, aztán a HÓNAP…”"
+          },
+          "cost": {
+            "minutes": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "foldgomb",
+      "name": {
+        "hu": "Földgömb",
+        "en": "Globe"
+      },
+      "initial": "zarva",
+      "states": [
+        {
+          "id": "zarva",
+          "text": {
+            "hu": "Régi földgömb sárgaréz állványon. Az egyenlítő mentén vékony rés fut körbe."
+          }
+        },
+        {
+          "id": "nyitva",
+          "text": {
+            "hu": "A földgömb felső fele felnyitva."
+          }
+        }
+      ],
+      "interactions": [
+        {
+          "id": "nyit",
+          "verb": "open",
+          "state": "zarva",
+          "setState": "nyitva",
+          "cost": {
+            "minutes": 1
+          },
+          "text": {
+            "hu": "A földgömb kettényílik: titkos rekesz – benne egy elem."
+          }
+        }
+      ]
+    },
+    {
+      "id": "elem_obj",
+      "name": {
+        "hu": "Elem",
+        "en": "Battery"
+      },
+      "initial": "ott",
+      "states": [
+        {
+          "id": "ott",
+          "text": {
+            "hu": "Elem a földgömb rekeszében."
+          }
+        },
+        {
+          "id": "elvitt",
+          "text": {
+            "hu": "Már nálad van."
+          }
+        }
+      ],
+      "interactions": [
+        {
+          "id": "felvesz",
+          "verb": "take",
+          "state": "ott",
+          "setState": "elvitt",
+          "cost": {
+            "minutes": 1
+          },
+          "text": {
+            "hu": "Kiveszed az elemet."
+          },
+          "effects": [
+            {
+              "type": "addItem",
+              "itemId": "elem"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fiok",
+      "name": {
+        "hu": "Íróasztal fiókja",
+        "en": "Desk drawer"
+      },
+      "initial": "zarva",
+      "states": [
+        {
+          "id": "zarva",
+          "text": {
+            "hu": "Zárt fiók, apró kulcslyukkal."
+          }
+        },
+        {
+          "id": "nyitva",
+          "text": {
+            "hu": "Nyitott fiók, benne egy levél."
+          }
+        },
+        {
+          "id": "ures",
+          "text": {
+            "hu": "Üres fiók."
+          }
+        }
+      ],
+      "interactions": [
+        {
+          "id": "nez",
+          "verb": "examine",
+          "text": {
+            "hu": "Zárva. A kulcslyuk kicsi – rézkulcs kellene."
+          },
+          "cost": {
+            "minutes": 2
+          },
+          "state": "zarva"
+        },
+        {
+          "id": "nyit",
+          "verb": "use",
+          "item": "rezkulcs",
+          "state": "zarva",
+          "setState": "nyitva",
+          "cost": {
+            "minutes": 1
+          },
+          "text": {
+            "hu": "A rézkulcs pontosan illik. A fiókban egy levél."
+          }
+        },
+        {
+          "id": "level",
+          "verb": "take",
+          "state": "nyitva",
+          "setState": "ures",
+          "cost": {
+            "minutes": 1
+          },
+          "text": {
+            "hu": "A levélen egy kéz írása: „A vörös könyv a harmadik polcon nyitja a tizenharmadikat. Aki belép, az ott is marad – hacsak éjfél előtt ki nem nyitja a kaput.”"
+          },
+          "effects": [
+            {
+              "type": "addItem",
+              "itemId": "level"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "festmeny",
+      "name": {
+        "hu": "Festmény",
+        "en": "Painting"
+      },
+      "initial": "alap",
+      "states": [
+        {
+          "id": "alap",
+          "text": {
+            "hu": "Tájkép aranykeretben, alján XIII felirat. Kicsit ferdén lóg."
+          }
+        },
+        {
+          "id": "eltolva",
+          "text": {
+            "hu": "A festmény félretolva; mögötte széf."
+          }
+        }
+      ],
+      "interactions": [
+        {
+          "id": "tol",
+          "verb": "push",
+          "state": "alap",
+          "setState": "eltolva",
+          "cost": {
+            "minutes": 1
+          },
+          "text": {
+            "hu": "Félretolod a festményt. Mögötte egy falba épített széf, számtárcsával."
+          }
+        }
+      ]
+    },
+    {
+      "id": "szef",
+      "name": {
+        "hu": "Széf",
+        "en": "Safe"
+      },
+      "initial": "zarva",
+      "states": [
+        {
+          "id": "zarva",
+          "text": {
+            "hu": "Négyjegyű számtárcsás széf."
+          }
+        },
+        {
+          "id": "nyitva",
+          "text": {
+            "hu": "A széf nyitva."
+          }
+        }
+      ],
+      "interactions": [
+        {
+          "id": "kod",
+          "verb": "input",
+          "puzzle": "szefkod",
+          "state": "zarva"
+        }
+      ]
+    },
+    {
+      "id": "pincekulcs_obj",
+      "name": {
+        "hu": "Vaskulcs",
+        "en": "Iron key"
+      },
+      "initial": "ott",
+      "states": [
+        {
+          "id": "ott",
+          "text": {
+            "hu": "Vaskulcs a széfben."
+          }
+        },
+        {
+          "id": "elvitt",
+          "text": {
+            "hu": "Már nálad van."
+          }
+        }
+      ],
+      "interactions": [
+        {
+          "id": "felvesz",
+          "verb": "take",
+          "state": "ott",
+          "setState": "elvitt",
+          "cost": {
+            "minutes": 1
+          },
+          "text": {
+            "hu": "Kiveszed a nehéz vaskulcsot. A fogóján: PINCE."
+          },
+          "effects": [
+            {
+              "type": "addItem",
+              "itemId": "pincekulcs"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ejjeli",
+      "name": {
+        "hu": "Éjjeliszekrény",
+        "en": "Nightstand"
+      },
+      "initial": "zarva",
+      "states": [
+        {
+          "id": "zarva",
+          "text": {
+            "hu": "Kis éjjeliszekrény, csukott fiókkal."
+          }
+        },
+        {
+          "id": "nyitva",
+          "text": {
+            "hu": "A fiók kihúzva."
+          }
+        }
+      ],
+      "interactions": [
+        {
+          "id": "nyit",
+          "verb": "open",
+          "state": "zarva",
+          "setState": "nyitva",
+          "cost": {
+            "minutes": 1
+          },
+          "text": {
+            "hu": "Kihúzod a fiókot. Egy zseblámpa – üres, nincs benne elem."
+          }
+        }
+      ]
+    },
+    {
+      "id": "lampa_obj",
+      "name": {
+        "hu": "Zseblámpa",
+        "en": "Flashlight"
+      },
+      "initial": "ott",
+      "states": [
+        {
+          "id": "ott",
+          "text": {
+            "hu": "Zseblámpa a fiókban."
+          }
+        },
+        {
+          "id": "elvitt",
+          "text": {
+            "hu": "Már nálad van."
+          }
+        }
+      ],
+      "interactions": [
+        {
+          "id": "felvesz",
+          "verb": "take",
+          "state": "ott",
+          "setState": "elvitt",
+          "cost": {
+            "minutes": 1
+          },
+          "text": {
+            "hu": "Elteszed a zseblámpát. Elem nélkül nem világít."
+          },
+          "effects": [
+            {
+              "type": "addItem",
+              "itemId": "zseblampa"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "naptar",
+      "name": {
+        "hu": "Falinaptár",
+        "en": "Wall calendar"
+      },
+      "initial": "alap",
+      "states": [
+        {
+          "id": "alap",
+          "text": {
+            "hu": "Régi naptár, novembernél kinyitva."
+          }
+        }
+      ],
+      "interactions": [
+        {
+          "id": "nez",
+          "verb": "examine",
+          "text": {
+            "hu": "November. A 13-a pirossal bekarikázva. Alatta apró betűkkel: „a vendég napja”."
+          },
+          "cost": {
+            "minutes": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "tukor",
+      "name": {
+        "hu": "Tükör",
+        "en": "Mirror"
+      },
+      "initial": "alap",
+      "states": [
+        {
+          "id": "alap",
+          "text": {
+            "hu": "Ovális tükör. A párán mintha betűk látszanának."
+          }
+        }
+      ],
+      "interactions": [
+        {
+          "id": "nez",
+          "verb": "examine",
+          "text": {
+            "hu": "A párába valaki tükörírással írt. Megfordítva: „NAP · HÓ”."
+          },
+          "cost": {
+            "minutes": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "lada",
+      "name": {
+        "hu": "Vasalt láda",
+        "en": "Iron-bound chest"
+      },
+      "initial": "zarva",
+      "states": [
+        {
+          "id": "zarva",
+          "text": {
+            "hu": "Vasalt láda; a zárján négy szimbólumgomb: hold, csillag, nap, korona."
+          }
+        },
+        {
+          "id": "nyitva",
+          "text": {
+            "hu": "A láda nyitva."
+          }
+        }
+      ],
+      "interactions": [
+        {
+          "id": "kod",
+          "verb": "input",
+          "puzzle": "ladakod",
+          "state": "zarva"
+        }
+      ]
+    },
+    {
+      "id": "hordok",
+      "name": {
+        "hu": "Borosordók",
+        "en": "Wine barrels"
+      },
+      "initial": "alap",
+      "states": [
+        {
+          "id": "alap",
+          "text": {
+            "hu": "Poros hordók, rajtuk évszám: 1913."
+          }
+        }
+      ],
+      "interactions": [
+        {
+          "id": "nez",
+          "verb": "examine",
+          "text": {
+            "hu": "A hordókra krétával: „A sorrendet a tizenharmadik szoba tudja.”"
+          },
+          "cost": {
+            "minutes": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "nagykulcs_obj",
+      "name": {
+        "hu": "Kapukulcs",
+        "en": "Gate key"
+      },
+      "initial": "ott",
+      "states": [
+        {
+          "id": "ott",
+          "text": {
+            "hu": "Kapukulcs a ládában."
+          }
+        },
+        {
+          "id": "elvitt",
+          "text": {
+            "hu": "Már nálad van."
+          }
+        }
+      ],
+      "interactions": [
+        {
+          "id": "felvesz",
+          "verb": "take",
+          "state": "ott",
+          "setState": "elvitt",
+          "cost": {
+            "minutes": 1
+          },
+          "text": {
+            "hu": "Felveszed a hatalmas kapukulcsot."
+          },
+          "effects": [
+            {
+              "type": "addItem",
+              "itemId": "nagykulcs"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "oltar",
+      "name": {
+        "hu": "Kőoltár",
+        "en": "Stone altar"
+      },
+      "initial": "alap",
+      "states": [
+        {
+          "id": "alap",
+          "text": {
+            "hu": "Kőoltár két gyertyával; az előlapján négy szimbólum."
+          }
+        }
+      ],
+      "interactions": [
+        {
+          "id": "nez",
+          "verb": "examine",
+          "text": {
+            "hu": "Balról jobbra: ☾ hold, ★ csillag, ☀ nap, ♛ korona. A kőbe vésve: „Éjből a fényig, a fénytől a trónig.”"
+          },
+          "cost": {
+            "minutes": 3
+          }
+        }
+      ]
+    }
+  ],
+  "combinations": [
+    {
+      "id": "lampa_elem",
+      "a": "zseblampa",
+      "b": "elem",
+      "consume": [
+        "zseblampa",
+        "elem"
+      ],
+      "gives": [
+        "zseblampa_ego"
+      ],
+      "text": {
+        "hu": "Beteszed az elemet. A zseblámpa erős, fehér fénnyel felvillan.",
+        "en": "The flashlight flares into life."
+      }
+    }
+  ],
+  "puzzles": [
+    {
+      "id": "szefkod",
+      "kind": "digits",
+      "length": 4,
+      "title": {
+        "hu": "Számtárcsa",
+        "en": "Dial"
+      },
+      "prompt": {
+        "hu": "Négyjegyű kód. Forgasd a tárcsákat.",
+        "en": "A four-digit code. Turn the dials."
+      },
+      "salt": "a1b2c3d4e5f60718293a4b5c6d7e8f90",
+      "hashes": [
+        "1aec8392de027564b0e7eb81888d4ed20d8393080e32095a95822aa8a9852e38"
+      ],
+      "hints": [
+        {
+          "hu": "A kandallóban egy fecni, a hálószobában egy naptár."
+        },
+        {
+          "hu": "Nap: 13, hónap: 11."
+        }
+      ],
+      "hintCost": {
+        "minutes": 10
+      },
+      "onSolve": {
+        "text": {
+          "hu": "Kattanás. A széf ajtaja kitárul – benne egy vaskulcs."
+        },
+        "setState": "nyitva"
+      },
+      "onFail": {
+        "text": {
+          "hu": "A tárcsa visszapörög. Nem ez az."
+        }
+      }
+    },
+    {
+      "id": "ladakod",
+      "kind": "sequence",
+      "length": 4,
+      "title": {
+        "hu": "Szimbólumzár",
+        "en": "Symbol lock"
+      },
+      "prompt": {
+        "hu": "Nyomd meg a szimbólumokat a helyes sorrendben.",
+        "en": "Press the symbols in the right order."
+      },
+      "symbols": [
+        {
+          "id": "hold",
+          "label": {
+            "hu": "☾ Hold",
+            "en": "☾ Moon"
+          }
+        },
+        {
+          "id": "csillag",
+          "label": {
+            "hu": "★ Csillag",
+            "en": "★ Star"
+          }
+        },
+        {
+          "id": "nap",
+          "label": {
+            "hu": "☀ Nap",
+            "en": "☀ Sun"
+          }
+        },
+        {
+          "id": "korona",
+          "label": {
+            "hu": "♛ Korona",
+            "en": "♛ Crown"
+          }
+        }
+      ],
+      "salt": "0f1e2d3c4b5a69788796a5b4c3d2e1f0",
+      "hashes": [
+        "51aca7e4c79ba13d2fb1a3ed963c8f201a473932cfa41bd598422b9ca6fb2825"
+      ],
+      "hints": [
+        {
+          "hu": "A sorrendet a tizenharmadik szoba tudja."
+        },
+        {
+          "hu": "Hold, csillag, nap, korona."
+        }
+      ],
+      "hintCost": {
+        "minutes": 10
+      },
+      "onSolve": {
+        "text": {
+          "hu": "A láda fedele felpattan. Benne a kapukulcs!"
+        },
+        "setState": "nyitva"
+      },
+      "onFail": {
+        "text": {
+          "hu": "A gombok visszaugranak."
+        }
+      }
+    }
+  ]
+}

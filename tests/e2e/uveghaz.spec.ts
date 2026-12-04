@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { openKalandpolc, openShelfBook } from './openKalandpolc';
+import { openKalandpolc, openShelfBook, tapInList } from './openKalandpolc';
 
 test('Az üvegház: a polcról indul, a tetthelyről a kihallgatásra lehet menni', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('kalandjatek:dev-books', '1'));
@@ -17,8 +17,7 @@ test('Az üvegház: a polcról indul, a tetthelyről a kihallgatásra lehet menn
   await expect(page.getByRole('heading', { name: 'Az üvegház', level: 2 })).toBeVisible();
   await expect(page.getByTestId('clock')).toHaveText('08:00');
 
-  const room = page.getByRole('region', { name: 'Mit látok itt?' });
-  await room.getByRole('button', { name: 'Ilona holtteste', exact: true }).click();
+  await tapInList(page, 'Ilona holtteste');
   await page
     .getByRole('region', { name: 'Ilona holtteste' })
     .getByRole('button', { name: 'Megvizsgál' })

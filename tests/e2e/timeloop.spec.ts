@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { openKalandpolc, openShelfBook } from './openKalandpolc';
+import { dial, openKalandpolc, openShelfBook, tapInList } from './openKalandpolc';
 
 async function openTown(page: Page) {
   await page.addInitScript(() => localStorage.setItem('kalandjatek:dev-books', '1'));
@@ -48,12 +48,8 @@ test('időhurok: tudás a hurkokon át, menetrend-napló, megoldás a második h
 
   await page.getByRole('button', { name: 'A főtérre' }).click();
   await page.getByRole('button', { name: 'Fel a gátra' }).click();
-  await page
-    .getByRole('region', { name: 'Mit látok itt?' })
-    .getByRole('button', { name: 'Zsilipkerék' })
-    .click();
-  await page.getByRole('textbox').fill('427');
-  await page.getByRole('button', { name: 'Megad' }).click();
+  await tapInList(page, 'Zsilipkerék');
+  await dial(page, '427');
   await expect(page.getByRole('heading', { name: 'Hajnal' })).toBeVisible();
 });
 
@@ -85,10 +81,7 @@ test('Feketevíz: a vonatról indul, a toronyóra titka a „Amit tudok” napl�
   await expect(page.getByRole('region', { name: 'Itt van' })).toContainText('Szabó Anna');
   await page.getByRole('button', { name: 'Főtér' }).click();
   await page.getByRole('button', { name: 'Toronyóra és órásműhely' }).click();
-  await page
-    .getByRole('region', { name: 'Mit látok itt?' })
-    .getByRole('button', { name: 'A toronyóra szerkezete', exact: true })
-    .click();
+  await tapInList(page, 'A toronyóra szerkezete');
   await page
     .getByRole('region', { name: 'A toronyóra szerkezete' })
     .getByRole('button', { name: 'Megvizsgál' })

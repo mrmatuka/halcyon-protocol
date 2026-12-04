@@ -7,34 +7,198 @@
 }
 .explore-header {
   display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
   justify-content: space-between;
   align-items: baseline;
 }
+.explore-header h2 {
+  margin: 0;
+  margin-right: auto;
+}
+/* V1: jelenet-központú nézet. A jelenet a kép saját képarányával, a tárgyak és kijáratok magán a képen. */
 .explore-stage {
   position: relative;
-  aspect-ratio: 16 / 9;
   width: 100%;
-  background: #8a8a8a center / cover no-repeat;
-  border: 2px solid #222;
-  border-radius: 6px;
+  overflow: hidden;
+  background: #1a1a1a;
+  border: 2px solid color-mix(in srgb, var(--accent, #c9a227) 45%, #000);
+  border-radius: 10px;
+  touch-action: manipulation;
+  user-select: none;
+}
+.explore-stage__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  pointer-events: none;
+}
+.explore-hotspot-box {
+  position: absolute;
+}
+.explore-sprite {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  pointer-events: none;
 }
 .explore-hotspot {
   position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  height: 100%;
   min-width: 44px;
   min-height: 44px;
   padding: 0;
   background: transparent;
   border: 0;
+  border-radius: 8px;
   cursor: pointer;
   color: #fff;
   font-size: 0.75rem;
 }
+.explore-hotspot:hover {
+  box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.45);
+}
+.explore-hotspot-box[data-selected] .explore-hotspot {
+  box-shadow:
+    inset 0 0 0 3px var(--accent, #c9a227),
+    0 0 18px rgb(255 220 120 / 0.45);
+}
+.explore-player[data-holding] .explore-hotspot {
+  cursor: crosshair;
+  box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.35);
+}
 .explore-stage[data-overlay='on'] .explore-hotspot {
   outline: 2px dashed #ff0;
-  background: rgb(255 255 0 / 0.15);
+  background: rgb(255 255 0 / 0.18);
 }
-.explore-hotspot:focus-visible {
+.explore-stage[data-overlay='on'] .explore-hotspot span {
+  display: inline-block;
+  padding: 0.1rem 0.3rem;
+  background: rgb(0 0 0 / 0.7);
+  border-radius: 4px;
+}
+.explore-hotspot:focus-visible,
+.scene-exit:focus-visible {
   outline: 3px solid #1a73e8;
+}
+.scene-exit {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  max-width: 46%;
+  min-height: 36px;
+  padding: 0.2rem 0.65rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: inherit;
+  font-size: 0.8rem;
+  color: #fff;
+  background: rgb(0 0 0 / 0.62);
+  border: 1px solid var(--accent, #c9a227);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.scene-exit[data-edge='right'] {
+  transform: translate(-100%, -50%);
+}
+.scene-exit[data-edge='left'] {
+  transform: translate(0, -50%);
+}
+.scene-exit[data-locked='true'] {
+  opacity: 0.6;
+  border-style: dashed;
+}
+.scene-flash {
+  margin-left: auto;
+}
+.scene-caption {
+  margin: 0;
+  padding: 0.6rem 0.8rem;
+  background: var(--surface-elevated, #2a2a2a);
+  border-left: 4px solid var(--accent, #c9a227);
+  border-radius: 6px;
+  line-height: 1.45;
+}
+.scene-bubble {
+  position: relative;
+  padding: 0.75rem;
+  background: var(--surface-elevated, #2a2a2a);
+  border: 1px solid var(--accent, #c9a227);
+  border-radius: 10px;
+}
+.scene-bubble::before {
+  content: '';
+  position: absolute;
+  top: -8px;
+  left: 2rem;
+  width: 14px;
+  height: 14px;
+  background: inherit;
+  border-left: 1px solid var(--accent, #c9a227);
+  border-top: 1px solid var(--accent, #c9a227);
+  transform: rotate(45deg);
+}
+.scene-bubble h3 {
+  margin-top: 0;
+}
+.scene-item[aria-pressed='true'] {
+  background: var(--accent, #c9a227) !important;
+  color: #111 !important;
+}
+.scene-dials__row {
+  display: flex;
+  gap: 0.5rem;
+  margin: 0.5rem 0;
+}
+.scene-dial {
+  display: grid;
+  justify-items: center;
+  gap: 0.2rem;
+}
+.scene-dial input {
+  width: 2.6rem;
+  height: 3rem;
+  text-align: center;
+  font: inherit;
+  font-size: 1.6rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--text, #fff);
+  background: #111;
+  border: 2px solid var(--accent, #c9a227);
+  border-radius: 8px;
+}
+.scene-dial button {
+  min-height: 36px !important;
+  width: 2.6rem;
+  padding: 0 !important;
+}
+.explore-list-details summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  opacity: 0.8;
+}
+/* Olvasható gombok minden arculaton. */
+.explore-player button:not(.explore-hotspot):not(.scene-exit) {
+  color: var(--text, #f3ede5);
+  background: var(--surface-elevated, #2a2a2a);
+  border: 1px solid var(--border, #555);
+  border-radius: 8px;
+  font: inherit;
+  cursor: pointer;
+}
+.explore-player button:not(.explore-hotspot):not(.scene-exit):disabled {
+  opacity: 0.5;
+  cursor: default;
 }
 .explore-list ul,
 .explore-inventory ul,
@@ -236,4 +400,32 @@
   padding: 0.2rem 0.4rem;
   border-bottom: 1px solid rgba(128, 128, 128, 0.3);
   vertical-align: top;
+}
+
+.combined-menu {
+  position: relative;
+}
+.combined-menu > summary {
+  list-style: none;
+  cursor: pointer;
+}
+.combined-menu > summary::-webkit-details-marker {
+  display: none;
+}
+.combined-menu__panel {
+  position: absolute;
+  right: 0;
+  z-index: 20;
+  display: grid;
+  gap: 0.4rem;
+  min-width: 14rem;
+  margin-top: 0.4rem;
+  padding: 0.6rem;
+  background: var(--surface-elevated, #2a2a2a);
+  border: 1px solid var(--border, #555);
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.45);
+}
+.combined-menu__panel .combined-progress {
+  padding: 0;
 }

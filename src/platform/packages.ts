@@ -40,7 +40,13 @@ export function assertPlayableChapters(raw: unknown): void {
 }
 const sizeLimit = 32 * 1024 * 1024;
 const mediaType = (name: string) =>
-  /\.png$/i.test(name) ? 'image/png' : /\.webp$/i.test(name) ? 'image/webp' : 'image/jpeg';
+  /\.png$/i.test(name)
+    ? 'image/png'
+    : /\.webp$/i.test(name)
+      ? 'image/webp'
+      : /\.svg$/i.test(name)
+        ? 'image/svg+xml'
+        : 'image/jpeg';
 
 export async function importAdventure(file: Blob): Promise<Adventure> {
   if (file.size > sizeLimit) throw new Error('ZIP: max. 32 MB.');
@@ -109,10 +115,13 @@ export async function importAdventure(file: Blob): Promise<Adventure> {
 
 export async function encodeImage(blob: Blob): Promise<string> {
   if (blob.size > 8 * 1024 * 1024) throw new Error('Image: max. 8 MB.');
-  const bitmap = await createImageBitmap(blob);
-  const pixels = bitmap.width * bitmap.height;
-  bitmap.close();
-  if (pixels > 16000000) throw new Error('Image: max. 16 megapixels.');
+  // Az SVG-t a böngésző nem bitképként dekódolja; csak `<img>`-ben jelenik meg, így a méretkorlát elég.
+  if (blob.type !== 'image/svg+xml') {
+    const bitmap = await createImageBitmap(blob);
+    const pixels = bitmap.width * bitmap.height;
+    bitmap.close();
+    if (pixels > 16000000) throw new Error('Image: max. 16 megapixels.');
+  }
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onload = () => resolve(String(reader.result));
