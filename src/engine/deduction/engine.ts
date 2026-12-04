@@ -449,7 +449,11 @@ export const deductionEngine: ChapterEngine<DeductionDef, DeductionState, Deduct
           w.st = { ...w.st, contradictions: [...w.st.contradictions, hit.id] };
           message(w, hit.text);
           runEffects(w, hit.effects);
-          for (const id of hit.reveals ?? []) hear(w, def, id);
+          // Csak a most látható állítások hangzanak el (pl. az elégett levelet már nem adhatja oda).
+          for (const id of hit.reveals ?? []) {
+            const found = findStatement(def.persons, id);
+            if (found && holds(w.core, w.st, found.statement.visible)) hear(w, def, id);
+          }
         } else {
           advanceClock(w, c.wrongConfront);
           message(w, T.wrongConfront);

@@ -1,6 +1,7 @@
 # MVP állapot, ismert hiányosságok és következő lépések (F10.3)
 
 ## Elkészült funkciók
+
 - **Játékmotor (`src/engine/`):** determinisztikus, seedelhető RNG, `2d6 ≤ tulajdonság + módosító` próbák, Szerencse-fogyás, hősönkénti képességkártyák (`autoSuccess`, `reroll`, `heal`), 0 életerő → halál-befejezés, verziózott szerializálás.
 - **Mentés (`src/persistence/`):** cserélhető `SaveRepository` interfész, `localStorage` implementáció 3 kézi slottal + 1 automentéssel, sérült/ismeretlen verziójú mentés és megtelt tárhely kezelése.
 - **Felület (`src/ui/`):** React + `useReducer`, reszponzív sötét sci-fi megjelenés, karakterlap, tárgylista, kockadobás-visszajelzés, mentés/betöltés ablak, alap hozzáférhetőség.
@@ -15,4 +16,5 @@
 - **Statikus hosting (Q12):** A GitHub Pages workflow a `main` ágra érkező push vagy kézi indítás után telepíti a buildet.
 
 ## Továbbfejlesztési irányok (MVP után)
+
 - Procedurális történetgenerálás, dinamikus mesélő, gyűjthető kártyák, térkép, állapotfüggő illusztrációk, közös játékmód, szerveroldali `SaveRepository` implementáció.

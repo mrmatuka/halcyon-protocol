@@ -1,0 +1,54 @@
+[
+  {
+    "id": "vera",
+    "name": "Szalai Vera",
+    "role": "Kárszakértő, Pannonia Biztosító",
+    "description": "Harmincegy éves, a biztosító legfiatalabb kárszakértője. Mindent felír, és semmit nem felejt el. A villába az orchidea biztosítása miatt jött – a vihar itt tartotta.",
+    "stats": {
+      "reflex": 8,
+      "technika": 9,
+      "kitartas": 6,
+      "szerencse": 5,
+      "eletero": 6
+    },
+    "card": {
+      "id": "vera_jegyzet",
+      "name": "Precíz jegyzet",
+      "description": "Egy Szakértelem-próba újradobható.",
+      "options": [
+        {
+          "type": "reroll",
+          "stats": [
+            "technika"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "bence",
+    "name": "Kardos Bence",
+    "role": "Kárszakértő, Pannonia Biztosító",
+    "description": "Vera kollégája, egykori rendőrtiszt. Az emberek megnyílnak neki – a cselédek különösen. Az iratokkal kevésbé türelmes.",
+    "stats": {
+      "reflex": 7,
+      "technika": 6,
+      "kitartas": 8,
+      "szerencse": 7,
+      "eletero": 7
+    },
+    "card": {
+      "id": "bence_bizalom",
+      "name": "Bizalmas szó",
+      "description": "Egy Kitartás-próba újradobható.",
+      "options": [
+        {
+          "type": "reroll",
+          "stats": [
+            "kitartas"
+          ]
+        }
+      ]
+    }
+  }
+]

@@ -1,7 +1,13 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseAdventure } from '../src/platform/adventure';
-import { checkBook, isCombinedBook, readAnswers, readBookFiles } from './lib/bookTools';
+import {
+  checkBook,
+  deductionReport,
+  isCombinedBook,
+  readAnswers,
+  readBookFiles,
+} from './lib/bookTools';
 
 const directories = process.argv.slice(2);
 if (!directories.length) {
@@ -28,6 +34,7 @@ for (const directory of directories) {
             ? `, ${report.solver.states} állapot, tanúút ${report.solver.witness.length} lépés`
             : ''),
       );
+      for (const line of deductionReport(report.loaded)) console.log(line);
       if (report.unreachedEndings.length)
         console.warn(`Nem elért befejezések: ${report.unreachedEndings.join(', ')}`);
       for (const problem of report.problems) console.error(problem);

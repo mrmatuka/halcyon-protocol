@@ -171,11 +171,11 @@ Városi térkép (az E6.5 minitérképe nagyobban): helyszínek, utazási idők,
 
 ### N4 – „Az üvegház” (tartalom, fejezetenként külön PR)
 
-- [ ] **N4.1** Bevezető + tetthely (exploration: üvegház, kazánház, könyvtár, dolgozószoba).
-- [ ] **N4.2** 1. nap: hat személy, alaptémák, első ellentmondások.
-- [ ] **N4.3** 2. nap: romló bizonyítékok, éjszakai esemény, második tetthely.
-- [ ] **N4.4** 3. nap: végső szembesítések, ügytábla (8 kérdés), 5 verdikt-befejezés + epilógus.
-- [ ] **N4.5** Megoldókulcs + arany végigjátszások + nehézségi riport; finomhangolás.
+- [x] **N4.1** (`adventures/_uveghaz`, generátor: `tools/content/uveghaz.py`; a villa 10 helyszíne, 31 objektum, számzár) Bevezető + tetthely (exploration: üvegház, kazánház, könyvtár, dolgozószoba).
+- [x] **N4.2** 1. nap: hat személy, alaptémák, első ellentmondások.
+- [x] **N4.3** (hónyomok délig, Hanna 2. nap 21:00-kor elégeti a levelet, Fekete az első éjjel eltünteti a vágásokat, Gáspár menetrendje) 2. nap: romló bizonyítékok, éjszakai esemény, második tetthely.
+- [x] **N4.4** (Borbély a 3. nap 14:00-kor elmegy a bőrönddel, ha nem tartod fel; a 3. nap végén kötelező vádemelés; 6 befejezés) 3. nap: végső szembesítések, ügytábla (8 kérdés), 5 verdikt-befejezés + epilógus.
+- [x] **N4.5** (`tests/unit/uveghaz.test.ts`: mindkét hős, a mindent tudó út a 2. nap délutánján végez; rossz utak; romló bizonyítékok; `validate-adventure` nehézségi riport) Megoldókulcs + arany végigjátszások + nehézségi riport; finomhangolás.
 
 ### N5 – `loop` modul
 

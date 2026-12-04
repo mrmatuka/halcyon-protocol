@@ -1,3 +1,4 @@
+import type { DeductionDef } from '../../src/engine/deduction/schema';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { registerBuiltinEngines } from '../../src/engine/host/engines';
@@ -128,4 +129,25 @@ export function simulateBook(
     else endings[end] = (endings[end] ?? 0) + 1;
   }
   return { runs, endings, deadlocks, averageSteps: Math.round(steps / runs) };
+}
+
+/** Nehézségi riport a nyomozás fejezetekhez (PLAN_NEWTYPES.md 5.). */
+export function deductionReport(loaded: LoadedBook): string[] {
+  const lines: string[] = [];
+  const deadlines = loaded.book.clock?.deadlines ?? [];
+  for (const [id, chapter] of Object.entries(loaded.book.chapters)) {
+    if (chapter.engine !== 'deduction') continue;
+    const def = chapter.def as DeductionDef;
+    const topics = def.persons.flatMap((p) => p.topics);
+    const statements = topics.flatMap((t) => t.statements);
+    const lies = statements.filter((s) => s.lie).length;
+    const routes = def.board.questions.map((q) => q.support?.length ?? 0);
+    lines.push(
+      `Nyomozás „${id}": ${def.persons.length} személy, ${topics.length} téma, ${statements.length} állítás (${lies} hazugság), ` +
+        `${def.evidence.length} bizonyíték, ${def.syntheses.length} összevetés, ${def.contradictions.length} szembesítés, ` +
+        `${def.board.questions.length} táblakérdés (bizonyítékutak: ${routes.join('/')}), ${def.hints?.length ?? 0} súgó, ` +
+        `${def.days?.length ?? 0} nap, ${deadlines.length} határidő a könyvben.`,
+    );
+  }
+  return lines;
 }

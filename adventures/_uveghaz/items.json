@@ -1,0 +1,17 @@
+[
+  {
+    "id": "zseblampa",
+    "name": "Zseblámpa",
+    "description": "Vera táskájából. Gyenge, de világít."
+  },
+  {
+    "id": "csipesz",
+    "name": "Hosszú csipesz",
+    "description": "A kertészeti szerszámok közül."
+  },
+  {
+    "id": "kulcscsomo",
+    "name": "Hanna kulcscsomója",
+    "description": "A szobák pótkulcsai."
+  }
+]
