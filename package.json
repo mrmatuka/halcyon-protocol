@@ -19,6 +19,7 @@
     "optimize:images": "tsx tools/optimize-images.ts",
     "validate:graph": "tsx tools/validate-graph.ts",
     "simulate": "tsx tools/simulate.ts",
+    "simulate:book": "tsx tools/simulate-book.ts",
     "golden:record": "tsx tools/record-golden.ts",
     "validate:adventure": "tsx tools/validate-adventure.ts",
     "android:sync": "node --import tsx tools/prepare-android-books.ts && tsc -b && vite build --mode android --base / --target chrome105 && cap sync android"

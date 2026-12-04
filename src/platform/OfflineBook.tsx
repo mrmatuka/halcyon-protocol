@@ -16,10 +16,17 @@ function publishStatus(id: string) {
   window.dispatchEvent(new CustomEvent(statusEvent, { detail: id }));
 }
 
-export function OfflineBook({ entry, statusOnly = false }: { entry: CatalogEntry; statusOnly?: boolean }) {
+export function OfflineBook({
+  entry,
+  statusOnly = false,
+}: {
+  entry: CatalogEntry;
+  statusOnly?: boolean;
+}) {
   const { t } = useLanguage();
   const id = entry.manifest.id;
-  const supported = !androidBuild && entry.builtIn && import.meta.env.PROD && supportsOfflineBooks();
+  const supported =
+    !androidBuild && entry.builtIn && import.meta.env.PROD && supportsOfflineBooks();
   const [available, setAvailable] = useState<boolean>();
   const [working, setWorking] = useState(() => pending.has(id));
   const [failed, setFailed] = useState(false);
@@ -53,17 +60,21 @@ export function OfflineBook({ entry, statusOnly = false }: { entry: CatalogEntry
   }, [entry, id, supported]);
 
   if (androidBuild && entry.builtIn) {
-    return <span className="offline-book__badge">{t('Offline elérhető', 'Available offline')}</span>;
+    return (
+      <span className="offline-book__badge">{t('Offline elérhető', 'Available offline')}</span>
+    );
   }
   if (androidBuild && entry.offlineAvailable) {
-    return available
-      ? <span className="offline-book__badge">{t('Offline elérhető', 'Available offline')}</span>
-      : null;
+    return available ? (
+      <span className="offline-book__badge">{t('Offline elérhető', 'Available offline')}</span>
+    ) : null;
   }
   if (!supported) return null;
 
   const badge = available && (
-    <span className="offline-book__badge">{t('Offline letöltve', 'Downloaded for offline play')}</span>
+    <span className="offline-book__badge">
+      {t('Offline letöltve', 'Downloaded for offline play')}
+    </span>
   );
   if (statusOnly) return badge || null;
 
@@ -98,7 +109,11 @@ export function OfflineBook({ entry, statusOnly = false }: { entry: CatalogEntry
             ? t('Offline példány törlése', 'Remove offline copy')
             : t('Letöltés offline játékhoz', 'Download for offline play')}
       </button>
-      {failed && <p role="status">{t('Az offline művelet nem sikerült.', 'The offline operation failed.')}</p>}
+      {failed && (
+        <p role="status">
+          {t('Az offline művelet nem sikerült.', 'The offline operation failed.')}
+        </p>
+      )}
     </div>
   );
 }

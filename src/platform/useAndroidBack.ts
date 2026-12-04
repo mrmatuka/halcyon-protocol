@@ -76,5 +76,14 @@ export function useAndroidBack(state: AndroidBackState) {
     return () => window.removeEventListener('kalandpolc:android-back', handleBack);
     // The callbacks only call state setters, so they are intentionally not dependencies.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [adventure, bookDetails, busy, genresOpen, searchOpen, section, settingsOpen, shelfLayoutPickerOpen]);
+  }, [
+    adventure,
+    bookDetails,
+    busy,
+    genresOpen,
+    searchOpen,
+    section,
+    settingsOpen,
+    shelfLayoutPickerOpen,
+  ]);
 }

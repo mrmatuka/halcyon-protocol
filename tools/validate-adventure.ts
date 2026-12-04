@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseAdventure } from '../src/platform/adventure';
+import { checkBook, isCombinedBook, readAnswers, readBookFiles } from './lib/bookTools';
 
 const directories = process.argv.slice(2);
 if (!directories.length) {
@@ -18,6 +19,25 @@ function readJson(directory: string, name: string, optional = false): unknown {
 }
 
 for (const directory of directories) {
+  if (isCombinedBook(directory)) {
+    try {
+      const report = checkBook(readBookFiles(directory), readAnswers(directory));
+      console.log(
+        `Fejezetes könyv ${directory}: ${report.solver?.status ?? 'nem futott a megoldó'}` +
+          (report.solver
+            ? `, ${report.solver.states} állapot, tanúút ${report.solver.witness.length} lépés`
+            : ''),
+      );
+      if (report.unreachedEndings.length)
+        console.warn(`Nem elért befejezések: ${report.unreachedEndings.join(', ')}`);
+      for (const problem of report.problems) console.error(problem);
+      if (report.problems.length) process.exitCode = 1;
+    } catch (error) {
+      console.error(error instanceof Error ? error.message : error);
+      process.exitCode = 1;
+    }
+    continue;
+  }
   try {
     const directoryImages = readdirSync(join(directory), { withFileTypes: true }).some(
       (entry) => entry.isDirectory() && entry.name === 'images',

@@ -120,15 +120,22 @@ export function SaveLoadModal({
                     <span className="muted">
                       {t('Üres', 'Empty')}
                       {canSave && isManual && currentTitle && (
-                        <> · {t('Mentés ide:', 'Save here:')} {currentTitle}</>
+                        <>
+                          {' '}
+                          · {t('Mentés ide:', 'Save here:')} {currentTitle}
+                        </>
                       )}
                     </span>
                   )}
                   {slot.status === 'ok' && (
                     <span>
                       {slot.metadata.heroName} – {slot.metadata.nodeTitle} ·{' '}
-                      <time dateTime={slot.metadata.savedAt} title={formatDate(slot.metadata.savedAt, locale)}>
-                        {relativeTime(slot.metadata.savedAt, locale) ?? formatDate(slot.metadata.savedAt, locale)}
+                      <time
+                        dateTime={slot.metadata.savedAt}
+                        title={formatDate(slot.metadata.savedAt, locale)}
+                      >
+                        {relativeTime(slot.metadata.savedAt, locale) ??
+                          formatDate(slot.metadata.savedAt, locale)}
                       </time>
                     </span>
                   )}

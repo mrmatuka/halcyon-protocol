@@ -3,7 +3,10 @@ import { localizedLabel, type AdventureManifest } from './adventure';
 import { useLanguage } from './language';
 
 export function BookDetails({
-  manifest, title, cover, children,
+  manifest,
+  title,
+  cover,
+  children,
 }: {
   manifest?: AdventureManifest;
   title: string;
@@ -20,8 +23,14 @@ export function BookDetails({
           {manifest && (
             <p className="muted">
               {localizedLabel(manifest.genre, locale)} ·{' '}
-              {({ easy: t('Könnyű', 'Easy'), normal: t('Normál', 'Normal'), hard: t('Nehéz', 'Hard') })[manifest.difficulty]} ·{' '}
-              {manifest.minutes} {t('perc', 'min')}
+              {
+                {
+                  easy: t('Könnyű', 'Easy'),
+                  normal: t('Normál', 'Normal'),
+                  hard: t('Nehéz', 'Hard'),
+                }[manifest.difficulty]
+              }{' '}
+              · {manifest.minutes} {t('perc', 'min')}
             </p>
           )}
         </div>

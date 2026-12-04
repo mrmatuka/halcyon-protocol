@@ -7,7 +7,10 @@ import type { CatalogEntry } from './catalog';
 import { useLanguage } from './language';
 import type { ShelfLayout } from './shelfLayouts';
 
-type ShelfBook = Pick<CatalogEntry, 'coverUrl' | 'localCover' | 'builtIn' | 'offlineAvailable' | 'downloadBytes'> & {
+type ShelfBook = Pick<
+  CatalogEntry,
+  'coverUrl' | 'localCover' | 'builtIn' | 'offlineAvailable' | 'downloadBytes'
+> & {
   manifest: Pick<CatalogEntry['manifest'], 'id' | 'title' | 'genre' | 'difficulty' | 'minutes'>;
 };
 
@@ -30,9 +33,11 @@ function AdventureCard({
   const size =
     adventure.downloadBytes === undefined
       ? undefined
-      : new Intl.NumberFormat(locale, { style: 'unit', unit: 'megabyte', maximumFractionDigits: 1 }).format(
-          adventure.downloadBytes / 1_000_000,
-        );
+      : new Intl.NumberFormat(locale, {
+          style: 'unit',
+          unit: 'megabyte',
+          maximumFractionDigits: 1,
+        }).format(adventure.downloadBytes / 1_000_000);
   const showOngoing = ongoing && !showDownloadIcon;
   const ongoingId = `book-ongoing-${manifest.id}`;
 
@@ -66,7 +71,11 @@ function AdventureCard({
           className="book-cover"
           aria-label={t('Kaland megnyitása', 'Open adventure')}
           aria-describedby={
-            showDownloadIcon ? `${titleId} ${downloadId}` : showOngoing ? `${titleId} ${ongoingId}` : titleId
+            showDownloadIcon
+              ? `${titleId} ${downloadId}`
+              : showOngoing
+                ? `${titleId} ${ongoingId}`
+                : titleId
           }
           onClick={onPlay}
         >
@@ -77,7 +86,12 @@ function AdventureCard({
             </span>
           )}
           {showDownloadIcon && (
-            <span id={downloadId} className="book-cover__status" role="img" aria-label={downloadLabel}>
+            <span
+              id={downloadId}
+              className="book-cover__status"
+              role="img"
+              aria-label={downloadLabel}
+            >
               <ComicIcon name="download" />
               <span aria-hidden="true">
                 {t('Letölthető', 'Downloadable')}
@@ -124,7 +138,11 @@ type ShelfBooksProps<Entry extends ShelfBook> = {
   ongoingIds?: ReadonlySet<string>;
 };
 
-function ShelfCarousel<Entry extends ShelfBook>({ entries, onPlay, ongoingIds }: ShelfBooksProps<Entry>) {
+function ShelfCarousel<Entry extends ShelfBook>({
+  entries,
+  onPlay,
+  ongoingIds,
+}: ShelfBooksProps<Entry>) {
   const { locale, t } = useLanguage();
   const track = useRef<HTMLDivElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
@@ -219,7 +237,8 @@ export function Bookshelf<Entry extends ShelfBook>({
   onPlay,
   ongoingIds,
 }: ShelfBooksProps<Entry> & { layout: ShelfLayout }) {
-  if (layout === 'carousel') return <ShelfCarousel entries={entries} onPlay={onPlay} ongoingIds={ongoingIds} />;
+  if (layout === 'carousel')
+    return <ShelfCarousel entries={entries} onPlay={onPlay} ongoingIds={ongoingIds} />;
 
   return (
     <div className="book-grid" data-shelf-layout={layout}>

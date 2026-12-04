@@ -25,10 +25,17 @@ export function useCatalog() {
     () => [
       ...builtIn.map((entry) => {
         if (!remote) return entry;
-        const edition = remoteEditionOfBundledBook(entry, remoteCatalog.books[entry.manifest.id] ?? []);
+        const edition = remoteEditionOfBundledBook(
+          entry,
+          remoteCatalog.books[entry.manifest.id] ?? [],
+        );
         return edition ? remote.entry(edition) : entry;
       }),
-      ...(remote ? releasedBooks(remoteCatalog).filter(({ manifest }) => !bundledIds.has(manifest.id)).map(remote.entry) : []),
+      ...(remote
+        ? releasedBooks(remoteCatalog)
+            .filter(({ manifest }) => !bundledIds.has(manifest.id))
+            .map(remote.entry)
+        : []),
       ...imported
         .filter((entry) => !builtIn.some((built) => built.manifest.id === entry.manifest.id))
         .map(importedCatalogEntry),
@@ -41,9 +48,12 @@ export function useCatalog() {
       ...adventures,
       ...builtIn,
       ...archived.map(archivedBookEntry),
-      ...(remote ? Object.values(remoteCatalog.books).flat()
-        .filter(({ minEngineVersion }) => minEngineVersion <= bookEngineVersion)
-        .map(remote.entry) : []),
+      ...(remote
+        ? Object.values(remoteCatalog.books)
+            .flat()
+            .filter(({ minEngineVersion }) => minEngineVersion <= bookEngineVersion)
+            .map(remote.entry)
+        : []),
     ];
     const seen = new Set<string>();
     return entries.filter(({ manifest, version }) => {
@@ -78,9 +88,12 @@ export function useCatalog() {
         }
         if (remote) {
           await readStoredCatalog();
-          void remote.refreshCatalog().then((catalog) => {
-            if (active) setRemoteCatalog(catalog);
-          }).catch(() => undefined);
+          void remote
+            .refreshCatalog()
+            .then((catalog) => {
+              if (active) setRemoteCatalog(catalog);
+            })
+            .catch(() => undefined);
         }
         return androidBuild ? [] : listImportedAdventures();
       })

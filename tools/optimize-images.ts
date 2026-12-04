@@ -14,7 +14,12 @@ const root = 'adventures';
 const args = process.argv.slice(2);
 const write = args.includes('--write');
 const ids = args.filter((arg) => !arg.startsWith('--'));
-const books = ids.length > 0 ? ids : (await readdir(root, { withFileTypes: true })).filter((d) => d.isDirectory()).map((d) => d.name);
+const books =
+  ids.length > 0
+    ? ids
+    : (await readdir(root, { withFileTypes: true }))
+        .filter((d) => d.isDirectory())
+        .map((d) => d.name);
 
 let before = 0;
 let after = 0;
@@ -43,10 +48,15 @@ for (const book of books) {
     if (text === undefined) continue;
     for (const file of converted) {
       text = text.replaceAll(`"${file}"`, `"${file.replace(/\.(jpe?g|png)$/i, '.webp')}"`);
-      text = text.replaceAll(`"images/${file}"`, `"images/${file.replace(/\.(jpe?g|png)$/i, '.webp')}"`);
+      text = text.replaceAll(
+        `"images/${file}"`,
+        `"images/${file.replace(/\.(jpe?g|png)$/i, '.webp')}"`,
+      );
     }
     await writeFile(path, text);
   }
   console.log(`${book}: ${converted.length} images converted`);
 }
-console.log(`${write ? 'Converted' : 'Would convert'}: ${Math.round(before / 1024)} KB -> ${Math.round(after / 1024)} KB`);
+console.log(
+  `${write ? 'Converted' : 'Would convert'}: ${Math.round(before / 1024)} KB -> ${Math.round(after / 1024)} KB`,
+);

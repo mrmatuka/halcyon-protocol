@@ -1,4 +1,10 @@
-import { isChapterTarget, type Choice, type Condition, type Effect, type StoryNode } from '../../src/engine/schema';
+import {
+  isChapterTarget,
+  type Choice,
+  type Condition,
+  type Effect,
+  type StoryNode,
+} from '../../src/engine/schema';
 import { validateContent, type Content } from '../../src/engine/story/validate';
 
 export type GraphIssueCode =

@@ -36,22 +36,26 @@ export function HelpGuide({
         </button>
       </header>
       <div className="help-guide__topics">
-        {helpTopics.filter((topic) => !androidBuild || !topic.webOnly).map(({ id, title, steps }) => (
-          <details key={title[0]} id={id} open={showInstallation && id === 'pwa-install'}>
-            <summary>{t(...title)}</summary>
-            <dl>
-              {steps.filter((step) => !androidBuild || !step.webOnly).map((step) => (
-                <div key={step.title[0]}>
-                  <dt>
-                    {step.icon && <ComicIcon name={step.icon} />}
-                    {t(...step.title)}
-                  </dt>
-                  <dd>{t(...step.text)}</dd>
-                </div>
-              ))}
-            </dl>
-          </details>
-        ))}
+        {helpTopics
+          .filter((topic) => !androidBuild || !topic.webOnly)
+          .map(({ id, title, steps }) => (
+            <details key={title[0]} id={id} open={showInstallation && id === 'pwa-install'}>
+              <summary>{t(...title)}</summary>
+              <dl>
+                {steps
+                  .filter((step) => !androidBuild || !step.webOnly)
+                  .map((step) => (
+                    <div key={step.title[0]}>
+                      <dt>
+                        {step.icon && <ComicIcon name={step.icon} />}
+                        {t(...step.title)}
+                      </dt>
+                      <dd>{t(...step.text)}</dd>
+                    </div>
+                  ))}
+              </dl>
+            </details>
+          ))}
       </div>
     </dialog>
   );

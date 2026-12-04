@@ -8,7 +8,7 @@ async function adventureProgress(entry: CatalogEntry) {
   const repository = adventureSaves(entry.manifest.id, playerStorage, entry.version);
   const results = await Promise.allSettled(ALL_SLOT_IDS.map((slot) => repository.load(slot)));
   const saves = results
-    .flatMap((result) => result.status === 'fulfilled' ? [result.value] : [])
+    .flatMap((result) => (result.status === 'fulfilled' ? [result.value] : []))
     .sort((a, b) => b.metadata.savedAt.localeCompare(a.metadata.savedAt));
 
   // Only the latest checkpoint of a run determines whether that run can be continued.
@@ -55,7 +55,9 @@ export function useAdventureProgress(
       setSaved(progress);
       onLoaded(progress);
     });
-    return () => { current = false; };
+    return () => {
+      current = false;
+    };
   }, [enabled, entries, revision, onLoaded]);
   return saved;
 }

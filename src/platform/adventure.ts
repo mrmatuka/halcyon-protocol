@@ -47,7 +47,9 @@ const illustrationSchema = z.object({
   /** CSS object-position keywords or percentages, e.g. "center top" or "50% 20%". */
   focus: z
     .string()
-    .regex(/^(?:left|center|right|top|bottom|\d{1,3}%)(?: (?:left|center|right|top|bottom|\d{1,3}%))?$/)
+    .regex(
+      /^(?:left|center|right|top|bottom|\d{1,3}%)(?: (?:left|center|right|top|bottom|\d{1,3}%))?$/,
+    )
     .optional(),
 });
 
@@ -95,7 +97,11 @@ export function parseAdventure(
       .parse(files.illustrations ?? [])
       .map((entry) => [
         entry.nodeId,
-        { path: imagePath.parse(`images/${entry.file}`), alt: entry.alt, ...(entry.focus ? { focus: entry.focus } : {}) },
+        {
+          path: imagePath.parse(`images/${entry.file}`),
+          alt: entry.alt,
+          ...(entry.focus ? { focus: entry.focus } : {}),
+        },
       ]),
   );
   for (const [id, image] of Object.entries(illustrations)) {
@@ -173,11 +179,13 @@ export function adventureFiles(adventure: Adventure): AdventureFiles {
     items: adventure.content.items,
     nodes: adventure.content.story,
     translations: adventure.translations,
-    illustrations: Object.entries(adventure.illustrations).map(([nodeId, { path, alt, focus }]) => ({
-      nodeId,
-      file: path.slice('images/'.length),
-      alt,
-      ...(focus ? { focus } : {}),
-    })),
+    illustrations: Object.entries(adventure.illustrations).map(
+      ([nodeId, { path, alt, focus }]) => ({
+        nodeId,
+        file: path.slice('images/'.length),
+        alt,
+        ...(focus ? { focus } : {}),
+      }),
+    ),
   };
 }

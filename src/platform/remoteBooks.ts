@@ -70,12 +70,17 @@ export function remoteBooks(
     const key = packageKey(release);
     const previous = localBookInfo.get(key);
     if (previous) return previous;
-    const pending = readStored(release).then((book) => book && ({
-      cover: book.manifest.cover ? book.images?.[book.manifest.cover] : undefined,
-    })).catch((error: unknown) => {
-      localBookInfo.delete(key);
-      throw error;
-    });
+    const pending = readStored(release)
+      .then(
+        (book) =>
+          book && {
+            cover: book.manifest.cover ? book.images?.[book.manifest.cover] : undefined,
+          },
+      )
+      .catch((error: unknown) => {
+        localBookInfo.delete(key);
+        throw error;
+      });
     localBookInfo.set(key, pending);
     return pending;
   }
@@ -97,7 +102,8 @@ export function remoteBooks(
           for (;;) {
             const { value, done } = await reader.read();
             if (done) break;
-            if (value.length > buffer.length - offset) throw new Error('Invalid book download size.');
+            if (value.length > buffer.length - offset)
+              throw new Error('Invalid book download size.');
             buffer.set(value, offset);
             offset += value.length;
             onProgress?.(offset);
@@ -125,9 +131,14 @@ export function remoteBooks(
         throw new Error('Book package does not match the catalog.');
       }
       await storage.write(key, adventure);
-      localBookInfo.set(key, Promise.resolve({
-        cover: adventure.manifest.cover ? adventure.images?.[adventure.manifest.cover] : undefined,
-      }));
+      localBookInfo.set(
+        key,
+        Promise.resolve({
+          cover: adventure.manifest.cover
+            ? adventure.images?.[adventure.manifest.cover]
+            : undefined,
+        }),
+      );
       return adventure;
     })().finally(() => inFlight.delete(key));
     inFlight.set(key, promise);
@@ -163,7 +174,10 @@ export function remoteBooks(
     async refreshCatalog() {
       const fetchedAt = Date.now();
       const catalog = await withRequestTimeout(12000, async (signal) => {
-        const response = await request(new URL('catalog.json', base), { cache: 'no-cache', signal });
+        const response = await request(new URL('catalog.json', base), {
+          cache: 'no-cache',
+          signal,
+        });
         if (!response.ok) throw new Error('Book catalog unavailable.');
         return bookCatalogSchema.parse(await response.json());
       });

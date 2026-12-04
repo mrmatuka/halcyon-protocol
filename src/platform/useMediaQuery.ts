@@ -2,7 +2,10 @@ import { useEffect, useState } from 'react';
 
 /** Tracks a CSS media query; false where matchMedia is unavailable (tests, SSR). */
 export function useMediaQuery(query: string): boolean {
-  const get = () => typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia(query).matches;
+  const get = () =>
+    typeof window !== 'undefined' &&
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia(query).matches;
   const [matches, setMatches] = useState(get);
   useEffect(() => {
     if (typeof window.matchMedia !== 'function') return undefined;
@@ -15,4 +18,5 @@ export function useMediaQuery(query: string): boolean {
   return matches;
 }
 
-export const LANDSCAPE_TABLET_QUERY = '(orientation: landscape) and (min-width: 840px) and (min-height: 541px)';
+export const LANDSCAPE_TABLET_QUERY =
+  '(orientation: landscape) and (min-width: 840px) and (min-height: 541px)';
