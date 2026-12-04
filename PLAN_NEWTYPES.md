@@ -149,7 +149,7 @@ Városi térkép (az E6.5 minitérképe nagyobban): helyszínek, utazási idők,
 
 - [x] **N0.1** `docs/deduction-spec.md`: tartalommodell, akciók, pontozás, UI-vázlat.
 - [x] **N0.2** `docs/timeloop-spec.md`: `loop` modul, `town` motor, mentésbővítés.
-- [ ] **N0.3** Történettervek véglegesítése (a két spoileres doksi) és a megoldáskulcsok vázlata.
+- [x] **N0.3** (a doksik a végleges eltérésekkel; a megoldókulcsok a könyvek `answers.json`/`walkthrough.json` fájljaiban) Történettervek véglegesítése (a két spoileres doksi) és a megoldáskulcsok vázlata.
 
 ### N1 – Közös mag
 
@@ -218,6 +218,8 @@ Városi térkép (az E6.5 minitérképe nagyobban): helyszínek, utazási idők,
 | Mobilon túl sok információ (jegyzetfüzet) | fülek, kártyák, keresés a bizonyítékok közt; fekvő/tablet két oszlop                             |
 
 ## 9. Nyitott kérdések a projektgazdának
+
+Állapot (2026-12-04): a terv minden lépése kész; mindkét könyv a polcon és a katalógusban. Az alábbiakra alapértékekkel mentünk tovább.
 
 1. **Típusválasztás:** Nyomozás + Időhurok jó így? (Alternatíva az `IDEAS.md`-ből: Kazamatafelfedező vagy Túlélőjáték.)
 2. **Képek:** a borítókhoz és illusztrációkhoz te adsz képeket, vagy egyelőre helyőrzőkkel menjenek ki? (Addig: generált tipografikus borítók és helyszínképek.)
