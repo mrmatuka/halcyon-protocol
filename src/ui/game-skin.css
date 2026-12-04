@@ -3,7 +3,7 @@
  * A színek a könyv saját arculatából jönnek (manifest.theme → CombinedGame themeStyle).
  * Egyetlen hangsúlyos elem: a keretezett jelenet a rézcímkével; minden más visszafogott.
  */
-.combined-game {
+.game-skin {
   --bg: var(--game-bg);
   --surface: var(--surface-elevated);
   --text-muted: color-mix(in srgb, var(--text) 66%, var(--game-bg));
@@ -25,14 +25,54 @@
   white-space: nowrap;
 }
 
+/* ---------- Közös felső sáv és Menü (minden könyvtípus) ---------- */
+.game-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.75rem 0;
+}
+.game-toolbar h1 {
+  flex: 1 1 10rem;
+  margin: 0;
+  font-size: 1.1rem;
+}
+.game-menu {
+  position: relative;
+}
+.game-menu > summary {
+  list-style: none;
+  cursor: pointer;
+}
+.game-menu > summary::-webkit-details-marker {
+  display: none;
+}
+.game-menu__panel {
+  position: absolute;
+  right: 0;
+  z-index: 20;
+  display: grid;
+  gap: 0.4rem;
+  min-width: 14rem;
+  margin-top: 0.4rem;
+  padding: 0.6rem;
+  background: var(--surface-elevated, #2a2a2a);
+  border: 1px solid var(--border, #555);
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.45);
+}
+.game-menu__panel .combined-progress {
+  padding: 0;
+}
 /* ---------- Eszköztár: egy halk sor ---------- */
-.combined-game .combined-toolbar {
+.game-skin .game-toolbar {
   flex-wrap: nowrap;
   gap: 0.6rem;
   padding: 0.55rem 0.75rem;
   border-bottom: 1px solid var(--line);
 }
-.combined-game .combined-toolbar h1 {
+.game-skin .game-toolbar h1 {
   flex: 1 1 auto;
   min-width: 0;
   overflow: hidden;
@@ -42,8 +82,8 @@
   text-overflow: ellipsis;
   color: var(--text-muted);
 }
-.combined-toolbar__icon,
-.combined-toolbar__menu {
+.game-toolbar__icon,
+.game-toolbar__menu {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -57,20 +97,20 @@
   font-weight: 600;
   cursor: pointer;
 }
-.combined-toolbar__menu {
+.game-toolbar__menu {
   padding: 0 1rem;
 }
-.combined-menu[open] > .combined-toolbar__menu,
-.combined-toolbar__icon:hover,
-.combined-toolbar__menu:hover {
+.game-menu[open] > .game-toolbar__menu,
+.game-toolbar__icon:hover,
+.game-toolbar__menu:hover {
   border-color: var(--accent);
 }
-.combined-game .combined-menu__panel {
+.game-skin .game-menu__panel {
   background: var(--surface-elevated);
   border-color: var(--line);
 }
-.comic-platform .combined-game .btn,
-.combined-game .btn {
+.comic-platform .game-skin .btn,
+.game-skin .btn {
   color: var(--text);
   background: var(--raised);
   border: 1px solid var(--line);
@@ -78,47 +118,47 @@
   box-shadow: none;
   font-weight: 600;
 }
-.comic-platform .combined-game .btn:hover:not(:disabled),
-.combined-game .btn:hover:not(:disabled) {
+.comic-platform .game-skin .btn:hover:not(:disabled),
+.game-skin .btn:hover:not(:disabled) {
   border-color: var(--accent);
   box-shadow: none;
 }
 
 /* ---------- Történetfejezetek a könyv színeiben ---------- */
-.comic-platform .combined-game .scene-card,
-.combined-game .scene-card {
+.comic-platform .game-skin .scene-card,
+.game-skin .scene-card {
   color: var(--text);
   background: var(--surface-elevated);
   border: 1px solid var(--line);
   border-radius: 14px;
   padding: 0.4rem 0.4rem 0.6rem;
 }
-.comic-platform .combined-game .scene-card__title {
+.comic-platform .game-skin .scene-card__title {
   color: color-mix(in srgb, var(--accent) 55%, var(--text));
 }
-.comic-platform .combined-game .btn--choice,
-.combined-game .btn--choice {
+.comic-platform .game-skin .btn--choice,
+.game-skin .btn--choice {
   color: var(--text);
   background: var(--raised);
   border: 1px solid var(--line);
   box-shadow: none;
 }
-.comic-platform .combined-game .choice-row:first-child .btn--choice,
-.combined-game .choice-row:first-child .btn--choice {
+.comic-platform .game-skin .choice-row:first-child .btn--choice,
+.game-skin .choice-row:first-child .btn--choice {
   color: var(--game-bg);
   background: var(--accent);
   border-color: var(--accent);
 }
 
 /* ---------- A jelenet: keretezett kép rézcímkével ---------- */
-.combined-game .explore-player {
+.game-skin .explore-player {
   gap: 0.9rem;
   padding: 0.6rem 0 1.75rem;
 }
-.combined-game .explore-player > :not(.scene-viewport):not(.explore-header) {
+.game-skin .explore-player > :not(.scene-viewport):not(.explore-header) {
   margin-inline: 0.9rem;
 }
-.combined-game .explore-header {
+.game-skin .explore-header {
   flex-wrap: nowrap;
   align-items: center;
   gap: 0.6rem;
@@ -129,7 +169,7 @@
   border-bottom: none;
   border-radius: 12px 12px 0 0;
 }
-.combined-game .explore-header h2 {
+.game-skin .explore-header h2 {
   flex: 1 1 auto;
   min-width: 0;
   overflow: hidden;
@@ -140,21 +180,21 @@
   color: color-mix(in srgb, var(--accent) 62%, #fff);
   text-shadow: 0 1px 0 rgb(0 0 0 / 0.6);
 }
-.combined-game .explore-header [data-testid='clock'] {
+.game-skin .explore-header [data-testid='clock'] {
   padding-left: 0.6rem;
   border-left: 1px solid var(--line);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   color: var(--text);
 }
-.combined-game .explore-loop {
+.game-skin .explore-loop {
   flex: 0 0 auto;
   white-space: nowrap;
   padding: 0.05rem 0.5rem;
   font-size: 0.82rem;
   border: 1px solid var(--line);
 }
-.combined-game .explore-header .scene-flash {
+.game-skin .explore-header .scene-flash {
   display: grid;
   flex: 0 0 auto;
   place-items: center;
@@ -168,7 +208,7 @@
   border-radius: 999px;
   cursor: pointer;
 }
-.combined-game .scene-viewport {
+.game-skin .scene-viewport {
   position: relative;
   margin-inline: 0.6rem;
   overflow: hidden;
@@ -180,37 +220,37 @@
 }
 @media (max-width: 520px) {
   /* Telefonon a kép kifut a széléig: a jelenet a legnagyobb elem. */
-  .combined-game .explore-header {
+  .game-skin .explore-header {
     margin-inline: 0;
     border-inline: none;
     border-radius: 0;
   }
-  .combined-game .scene-viewport {
+  .game-skin .scene-viewport {
     margin-inline: 0;
     border-inline: none;
     border-radius: 0;
   }
 }
-.combined-game .explore-stage {
+.game-skin .explore-stage {
   border: none;
   border-radius: 0;
 }
 @media (orientation: landscape) and (max-height: 540px), (min-width: 840px) {
-  .combined-game .explore-player > .explore-header {
+  .game-skin .explore-player > .explore-header {
     margin: 0 0.6rem;
     border-bottom: 1px solid color-mix(in srgb, var(--accent) 55%, #000);
     border-radius: 12px;
   }
-  .combined-game .explore-player > .scene-viewport {
+  .game-skin .explore-player > .scene-viewport {
     border-radius: 12px;
   }
-  .combined-game .explore-player > :not(.scene-viewport):not(.explore-header) {
+  .game-skin .explore-player > :not(.scene-viewport):not(.explore-header) {
     margin-inline: 0 0.9rem;
   }
 }
 
 /* Kijárat-címkék: zománctábla-hatás a kép fölött. */
-.combined-game .scene-exit {
+.game-skin .scene-exit {
   color: #fff;
   background: rgb(10 8 6 / 0.72);
   border: 1px solid color-mix(in srgb, var(--accent) 75%, #fff);
@@ -218,7 +258,7 @@
 }
 
 /* A narrátor sora a kép alatt. */
-.combined-game .scene-caption {
+.game-skin .scene-caption {
   padding: 0.1rem 0 0.1rem 0.85rem;
   font-style: italic;
   line-height: 1.5;
@@ -228,17 +268,17 @@
 }
 
 /* ---------- Tárgy-buborék ---------- */
-.combined-game .scene-bubble {
+.game-skin .scene-bubble {
   padding: 0.85rem 0.9rem 1rem;
   background: color-mix(in srgb, var(--surface-elevated) 90%, var(--accent) 10%);
   border: 1px solid var(--line);
   border-radius: 14px;
   box-shadow: 0 10px 26px rgb(0 0 0 / 0.4);
 }
-.combined-game .scene-bubble::before {
+.game-skin .scene-bubble::before {
   border-color: var(--line);
 }
-.combined-game .scene-bubble h3 {
+.game-skin .scene-bubble h3 {
   margin: 0 2.6rem 0.3rem 0;
   font-size: 1.1rem;
   color: color-mix(in srgb, var(--accent) 55%, var(--text));
@@ -248,7 +288,7 @@
   color: var(--text-muted);
   line-height: 1.45;
 }
-.combined-game .scene-bubble .scene-bubble__close {
+.game-skin .scene-bubble .scene-bubble__close {
   position: absolute;
   top: 0.5rem;
   right: 0.5rem;
@@ -263,11 +303,11 @@
   border-radius: 50%;
   cursor: pointer;
 }
-.combined-game .scene-bubble .scene-bubble__close:hover {
+.game-skin .scene-bubble .scene-bubble__close:hover {
   color: var(--text);
   background: var(--raised);
 }
-.combined-game .scene-bubble button:not(.scene-bubble__close) {
+.game-skin .scene-bubble button:not(.scene-bubble__close) {
   min-height: 44px;
   padding: 0 1rem;
   color: var(--text);
@@ -278,14 +318,14 @@
   font-weight: 600;
   cursor: pointer;
 }
-.combined-game .scene-bubble__verbs li:first-child button {
+.game-skin .scene-bubble__verbs li:first-child button {
   color: var(--game-bg);
   background: var(--accent);
   border-color: var(--accent);
 }
 
 /* ---------- Tárgytálca ---------- */
-.combined-game .scene-inventory {
+.game-skin .scene-inventory {
   display: grid;
   gap: 0.5rem;
   padding: 0.7rem 0.8rem 0.8rem;
@@ -293,7 +333,7 @@
   border: 1px solid var(--line);
   border-radius: 14px;
 }
-.combined-game .scene-inventory h3 {
+.game-skin .scene-inventory h3 {
   margin: 0;
   font-size: 0.9rem;
   font-weight: 600;
@@ -308,7 +348,7 @@
   border: 1px dashed var(--line);
   border-radius: 10px;
 }
-.combined-game .scene-inventory .scene-item {
+.game-skin .scene-inventory .scene-item {
   min-height: 48px;
   padding: 0.3rem 0.9rem;
   color: var(--text);
@@ -319,20 +359,20 @@
   font-weight: 600;
   cursor: pointer;
 }
-.combined-game .scene-inventory .scene-item[aria-pressed='true'] {
+.game-skin .scene-inventory .scene-item[aria-pressed='true'] {
   color: var(--game-bg) !important;
   background: var(--accent) !important;
   outline: none;
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 40%, transparent);
 }
-.combined-game .scene-inventory .explore-hint {
+.game-skin .scene-inventory .explore-hint {
   margin: 0;
   font-size: 0.88rem;
   color: var(--text-muted);
 }
 
 /* Lista nézet: tartalék, halkan a lap alján. */
-.combined-game .explore-list-details > summary {
+.game-skin .explore-list-details > summary {
   padding-top: 0.4rem;
   font-size: 0.9rem;
   color: var(--text-muted);
@@ -340,29 +380,29 @@
 }
 
 /* ---------- Számzár, szimbólumzár ---------- */
-.combined-game .scene-dial input {
+.game-skin .scene-dial input {
   color: var(--text);
   background: rgb(0 0 0 / 0.45);
   border-color: var(--accent);
 }
 
 /* ---------- Időhurok: emberek, várakozás, napló, térkép ---------- */
-.combined-game .town-people,
-.combined-game .town-wait,
-.combined-game .town-journal,
-.combined-game .explore-map {
+.game-skin .town-people,
+.game-skin .town-wait,
+.game-skin .town-journal,
+.game-skin .explore-map {
   display: grid;
   gap: 0.6rem;
 }
-.combined-game .town-people > h3,
-.combined-game .town-wait h3,
-.combined-game .explore-map > h3 {
+.game-skin .town-people > h3,
+.game-skin .town-wait h3,
+.game-skin .explore-map > h3 {
   margin: 0;
   font-size: 0.95rem;
   font-weight: 600;
   color: var(--text-muted);
 }
-.combined-game .town-people article {
+.game-skin .town-people article {
   padding: 0.75rem 0.85rem 0.85rem;
   background: var(--surface-elevated);
   border: 1px solid var(--line);
@@ -383,7 +423,7 @@
   border: 2px solid var(--line);
   border-radius: 50%;
 }
-.combined-game .town-person h4 {
+.game-skin .town-person h4 {
   margin: 0;
   font-size: 1.05rem;
   color: color-mix(in srgb, var(--accent) 55%, var(--text));
@@ -398,13 +438,13 @@
   margin: 0.6rem 0 0;
   font-style: italic;
 }
-.combined-game .town-person__topics {
+.game-skin .town-person__topics {
   display: flex;
   flex-wrap: wrap;
   gap: 0.45rem;
   margin: 0.7rem 0 0;
 }
-.combined-game .town-person__topics button {
+.game-skin .town-person__topics button {
   min-height: 42px;
   padding: 0 0.9rem;
   color: var(--text);
@@ -414,10 +454,10 @@
   font: inherit;
   text-align: center;
 }
-.combined-game .town-heard {
+.game-skin .town-heard {
   margin: 0.7rem 0 0;
 }
-.combined-game .town-heard q {
+.game-skin .town-heard q {
   display: block;
   padding: 0.5rem 0.7rem;
   quotes: none;
@@ -425,20 +465,20 @@
   background: rgb(0 0 0 / 0.25);
   border-radius: 12px;
 }
-.combined-game .town-person[data-focus] {
+.game-skin .town-person[data-focus] {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
-.combined-game .town-wait {
+.game-skin .town-wait {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.4rem;
 }
-.combined-game .town-wait h3 {
+.game-skin .town-wait h3 {
   flex: 0 0 100%;
 }
-.combined-game .town-wait button {
+.game-skin .town-wait button {
   flex: 1 1 0;
   min-height: 42px;
   color: var(--text);
@@ -448,19 +488,19 @@
   font: inherit;
   text-align: center;
 }
-.combined-game .town-journal {
+.game-skin .town-journal {
   padding: 0.2rem 0.85rem;
   background: var(--surface-elevated);
   border: 1px solid var(--line);
   border-radius: 14px;
 }
-.combined-game .town-journal p,
-.combined-game .town-journal li {
+.game-skin .town-journal p,
+.game-skin .town-journal li {
   color: var(--text-muted);
 }
 
 /* Térkép: nagyobb, a feliratok címkeként, nem csúsznak egymásra olvashatatlanul. */
-.combined-game .explore-minimap {
+.game-skin .explore-minimap {
   max-width: none;
   aspect-ratio: 1;
   background: radial-gradient(
@@ -471,7 +511,7 @@
   border: 1px solid var(--line);
   border-radius: 14px;
 }
-.combined-game .explore-minimap__label {
+.game-skin .explore-minimap__label {
   padding: 0 0.3rem;
   font-size: 0.68rem;
   line-height: 1.3;
@@ -480,66 +520,66 @@
   background: rgb(0 0 0 / 0.45);
   border-radius: 4px;
 }
-.combined-game .explore-minimap__node[data-status='current'] .explore-minimap__label {
+.game-skin .explore-minimap__node[data-status='current'] .explore-minimap__label {
   color: var(--game-bg);
   background: var(--accent);
   font-weight: 700;
 }
 
 /* ---------- Nyomozás: a jegyzetfüzet a könyv színeiben ---------- */
-.combined-game .deduction__tabs {
+.game-skin .deduction__tabs {
   border-bottom: 1px solid var(--line);
 }
-.combined-game .deduction__tabs button {
+.game-skin .deduction__tabs button {
   color: var(--text-muted);
   border-radius: 10px 10px 0 0;
 }
-.combined-game .deduction__tabs button[aria-selected='true'] {
+.game-skin .deduction__tabs button[aria-selected='true'] {
   color: var(--text);
   border-color: var(--line);
   background: var(--surface-elevated);
 }
-.combined-game .deduction__panel button:not(.btn):not(.polaroid):not(.pinned):not([role='radio']) {
+.game-skin .deduction__panel button:not(.btn):not(.polaroid):not(.pinned):not([role='radio']) {
   color: var(--text);
   background: var(--raised);
   border: 1px solid var(--line);
   border-radius: 10px;
 }
-.combined-game .deduction__person h3 {
+.game-skin .deduction__person h3 {
   margin-bottom: 0.1rem;
   color: color-mix(in srgb, var(--accent) 55%, var(--text));
 }
-.combined-game .deduction__time {
+.game-skin .deduction__time {
   color: var(--text-muted);
 }
 
 @media (orientation: landscape) and (max-height: 540px) {
   /* Fekvő telefon: eszköztár + címke + kép egy képernyőn. */
-  .combined-game .combined-toolbar {
+  .game-skin .game-toolbar {
     padding-block: 0.25rem;
   }
-  .combined-game .explore-player {
+  .game-skin .explore-player {
     padding-top: 0.35rem;
   }
-  .combined-game .explore-player > .explore-header {
+  .game-skin .explore-player > .explore-header {
     padding-block: 0.15rem;
   }
-  .combined-game .scene-viewport > .explore-stage {
+  .game-skin .scene-viewport > .explore-stage {
     max-height: calc(100dvh - 7.5rem);
   }
-  .combined-game .scene-bubble::before {
+  .game-skin .scene-bubble::before {
     display: none;
   }
 }
 @media (min-width: 840px) {
-  .combined-game .scene-bubble::before {
+  .game-skin .scene-bubble::before {
     display: none;
   }
 }
 
 /* ================= V7: telefonra tervezett kezelés ================= */
 /* Dokk: a tárgyak és az eszközök mindig kéznél, a lap (tárgy, ember, térkép…) fölötte csúszik fel. */
-.combined-game .explore-player > .scene-dock.scene-dock {
+.game-skin .explore-player > .scene-dock.scene-dock {
   display: grid;
   gap: 0.5rem;
   margin-inline: 0 !important;
@@ -547,10 +587,10 @@
   background: color-mix(in srgb, var(--game-bg) 92%, #000);
   border-top: 1px solid var(--line);
 }
-.combined-game .scene-bubble::before {
+.game-skin .scene-bubble::before {
   display: none;
 }
-.combined-game .scene-sheet {
+.game-skin .scene-sheet {
   display: grid;
   gap: 0.6rem;
   padding: 0.35rem 0.9rem 0.9rem;
@@ -562,7 +602,7 @@
   box-shadow: 0 -10px 30px rgb(0 0 0 / 0.45);
 }
 @media (prefers-reduced-motion: no-preference) {
-  .combined-game .scene-sheet {
+  .game-skin .scene-sheet {
     animation: sheet-up 0.18s ease-out;
   }
   @keyframes sheet-up {
@@ -595,13 +635,13 @@
   background: var(--line);
   border-radius: 2px;
 }
-.combined-game .scene-sheet__head h3 {
+.game-skin .scene-sheet__head h3 {
   flex: 1 1 auto;
   margin: 0.2rem 0 0;
   font-size: 1.1rem;
   color: color-mix(in srgb, var(--accent) 55%, var(--text));
 }
-.combined-game .scene-sheet .scene-sheet__close {
+.game-skin .scene-sheet .scene-sheet__close {
   display: grid;
   flex: 0 0 auto;
   place-items: center;
@@ -614,21 +654,21 @@
   border-radius: 50%;
   cursor: pointer;
 }
-.combined-game .scene-sheet .town-people article {
+.game-skin .scene-sheet .town-people article {
   padding: 0;
   background: none;
   border: none;
 }
-.combined-game .scene-sheet .town-people {
+.game-skin .scene-sheet .town-people {
   gap: 1rem;
 }
-.combined-game .scene-sheet .explore-list h4 {
+.game-skin .scene-sheet .explore-list h4 {
   margin: 0.4rem 0 0.3rem;
   font-size: 0.9rem;
   color: var(--text-muted);
 }
-.combined-game .scene-sheet .explore-list button,
-.combined-game .scene-sheet .town-wait button {
+.game-skin .scene-sheet .explore-list button,
+.game-skin .scene-sheet .town-wait button {
   min-height: 44px;
   padding: 0 0.9rem;
   color: var(--text);
@@ -637,20 +677,20 @@
   border-radius: 10px;
   font: inherit;
 }
-.combined-game .scene-sheet .explore-log {
+.game-skin .scene-sheet .explore-log {
   padding-left: 0.7rem;
   border-left: 3px solid var(--line);
   color: var(--text-muted);
 }
-.combined-game .scene-sheet .explore-log p {
+.game-skin .scene-sheet .explore-log p {
   margin: 0 0 0.4rem;
 }
-.combined-game .scene-sheet .town-journal {
+.game-skin .scene-sheet .town-journal {
   background: var(--raised);
 }
 
 /* Tárgytálca a dokkban: egy sor, oldalra görgethető. */
-.combined-game .scene-dock .scene-inventory {
+.game-skin .scene-dock .scene-inventory {
   display: flex;
   align-items: center;
   gap: 0.6rem;
@@ -658,11 +698,11 @@
   background: none;
   border: none;
 }
-.combined-game .scene-dock .scene-inventory h3 {
+.game-skin .scene-dock .scene-inventory h3 {
   flex: 0 0 auto;
   font-size: 0.8rem;
 }
-.combined-game .scene-dock .scene-inventory ul {
+.game-skin .scene-dock .scene-inventory ul {
   display: flex;
   flex-wrap: nowrap;
   gap: 0.45rem;
@@ -670,23 +710,23 @@
   scrollbar-width: none;
   padding-block: 2px;
 }
-.combined-game .scene-dock .scene-inventory li {
+.game-skin .scene-dock .scene-inventory li {
   flex: 0 0 auto;
 }
-.combined-game .scene-dock .scene-inventory .scene-item {
+.game-skin .scene-dock .scene-inventory .scene-item {
   min-height: 44px;
   white-space: nowrap;
 }
-.combined-game .scene-dock .scene-inventory__empty {
+.game-skin .scene-dock .scene-inventory__empty {
   flex: 1 1 auto;
   padding: 0.6rem;
   font-size: 0.82rem;
   text-align: left;
 }
-.combined-game .scene-dock .scene-inventory .explore-hint {
+.game-skin .scene-dock .scene-inventory .explore-hint {
   display: none;
 }
-.combined-game .scene-dock[data-holding] .scene-inventory::after {
+.game-skin .scene-dock[data-holding] .scene-inventory::after {
   content: none;
 }
 
@@ -697,7 +737,7 @@
   grid-auto-flow: column;
   gap: 0.25rem;
 }
-.combined-game .scene-tools .scene-tool {
+.game-skin .scene-tools .scene-tool {
   position: relative;
   display: grid;
   justify-items: center;
@@ -713,7 +753,7 @@
   border-radius: 12px;
   cursor: pointer;
 }
-.combined-game .scene-tools .scene-tool[aria-pressed='true'] {
+.game-skin .scene-tools .scene-tool[aria-pressed='true'] {
   color: var(--accent);
   background: var(--raised);
   border-color: var(--line);
@@ -769,7 +809,7 @@
   stroke-width: 4;
   stroke-dasharray: none;
 }
-.combined-game .scene-map__node {
+.game-skin .scene-map__node {
   position: absolute;
   z-index: 2;
   display: grid;
@@ -834,7 +874,7 @@
 .scene-map__bar strong {
   color: var(--text);
 }
-.combined-game .scene-map__go {
+.game-skin .scene-map__go {
   flex: 0 0 auto;
   min-height: 48px;
   padding: 0 1.2rem;
@@ -853,7 +893,7 @@
  * húzható (mint a mobilos kalandjátékokban), így a tárgyak nagyok és jól eltalálhatók.
  */
 @media (max-width: 839px) and (orientation: portrait) {
-  .combined-game .explore-player--scene {
+  .game-skin .explore-player--scene {
     display: flex;
     flex-direction: column;
     gap: 0;
@@ -861,13 +901,13 @@
     padding: 0;
     overflow: hidden;
   }
-  .combined-game .explore-player--scene > .explore-header {
+  .game-skin .explore-player--scene > .explore-header {
     flex: 0 0 auto;
     margin: 0;
     border-inline: none;
     border-radius: 0;
   }
-  .combined-game .explore-player--scene > .scene-viewport {
+  .game-skin .explore-player--scene > .scene-viewport {
     display: flex;
     flex: 1 1 auto;
     min-height: 0;
@@ -881,10 +921,10 @@
     border-radius: 0;
     box-shadow: none;
   }
-  .combined-game .scene-viewport::-webkit-scrollbar {
+  .game-skin .scene-viewport::-webkit-scrollbar {
     display: none;
   }
-  .combined-game .scene-viewport > .explore-stage {
+  .game-skin .scene-viewport > .explore-stage {
     flex: 0 0 auto;
     height: 100%;
     width: auto;
@@ -892,20 +932,20 @@
     max-width: none;
     margin: 0 auto;
   }
-  .combined-game .explore-player--scene > .scene-caption {
+  .game-skin .explore-player--scene > .scene-caption {
     flex: 0 0 auto;
     max-height: 4.8em;
     margin: 0.55rem 0.9rem 0.35rem;
     overflow-y: auto;
     font-size: 0.95rem;
   }
-  .combined-game .explore-player--scene > .scene-dock {
+  .game-skin .explore-player--scene > .scene-dock {
     position: relative;
     flex: 0 0 auto;
     margin: 0;
     padding-bottom: 0.3rem;
   }
-  .combined-game .scene-dock .scene-sheet {
+  .game-skin .scene-dock .scene-sheet {
     /* A lap a dokk fölé csúszik, a jelenet mérete nem változik. */
     position: absolute;
     right: 0.5rem;
@@ -920,11 +960,11 @@
   display: none;
 }
 @media (max-width: 839px) and (orientation: portrait) {
-  .combined-game .scene-viewport[data-pan] > .scene-pan {
+  .game-skin .scene-viewport[data-pan] > .scene-pan {
     display: grid;
   }
 }
-.combined-game .scene-viewport[data-pan] > .scene-pan {
+.game-skin .scene-viewport[data-pan] > .scene-pan {
   position: sticky;
   z-index: 6;
   flex: 0 0 34px;
@@ -935,66 +975,66 @@
   opacity: 0;
   transition: opacity 0.2s;
 }
-.combined-game .scene-viewport > .scene-pan--left {
+.game-skin .scene-viewport > .scene-pan--left {
   left: 0;
   margin-right: -34px;
   background: linear-gradient(90deg, rgb(0 0 0 / 0.6), transparent);
 }
-.combined-game .scene-viewport > .scene-pan--right {
+.game-skin .scene-viewport > .scene-pan--right {
   right: 0;
   margin-left: -34px;
   background: linear-gradient(270deg, rgb(0 0 0 / 0.6), transparent);
 }
-.combined-game .scene-viewport:is([data-pan='left'], [data-pan='both']) > .scene-pan--left,
-.combined-game .scene-viewport:is([data-pan='right'], [data-pan='both']) > .scene-pan--right {
+.game-skin .scene-viewport:is([data-pan='left'], [data-pan='both']) > .scene-pan--left,
+.game-skin .scene-viewport:is([data-pan='right'], [data-pan='both']) > .scene-pan--right {
   opacity: 1;
 }
-.combined-game.app-shell {
+.game-skin.app-shell {
   max-width: none;
   padding-inline: 0;
 }
 /* Fekvő nézet és asztal: a dokk a jobb oszlopban, a lap fölötte. */
 @media (orientation: landscape) and (max-height: 540px), (min-width: 840px) {
-  .combined-game .explore-player > .scene-dock {
+  .game-skin .explore-player > .scene-dock {
     align-self: start;
     background: none;
     border-top: none;
     padding: 0;
   }
-  .combined-game .scene-dock .scene-sheet {
+  .game-skin .scene-dock .scene-sheet {
     max-height: none;
   }
   .scene-map__board {
     height: min(70dvh, 26rem);
   }
 }
-.combined-game .scene-caption p {
+.game-skin .scene-caption p {
   margin: 0 0 0.25rem;
 }
-.combined-game .scene-caption p:last-child {
+.game-skin .scene-caption p:last-child {
   margin-bottom: 0;
 }
 
-.combined-game .scene-sheet .town-person[data-focus] {
+.game-skin .scene-sheet .town-person[data-focus] {
   outline: none;
 }
-.combined-game .scene-sheet--person .scene-sheet__head {
+.game-skin .scene-sheet--person .scene-sheet__head {
   min-height: 1.4rem;
 }
 
-.platform:has(.combined-game),
-.platform.comic-platform:has(.combined-game) {
+.platform:has(.game-skin),
+.platform.comic-platform:has(.game-skin) {
   background: var(--game-page-bg, var(--bg));
 }
-.combined-game .scene-exit {
+.game-skin .scene-exit {
   max-width: 30%;
   font-size: 0.74rem;
 }
 @media (max-width: 420px) {
-  .combined-game .explore-header h2 {
+  .game-skin .explore-header h2 {
     font-size: 1rem;
   }
-  .combined-game .explore-loop {
+  .game-skin .explore-loop {
     font-size: 0.75rem;
   }
 }
@@ -1023,7 +1063,7 @@
 .scene-map__places li {
   flex: 0 0 auto;
 }
-.combined-game .scene-map__places button {
+.game-skin .scene-map__places button {
   min-height: 40px;
   padding: 0 0.8rem;
   white-space: nowrap;
@@ -1034,7 +1074,7 @@
   font: inherit;
   font-size: 0.85rem;
 }
-.combined-game .scene-map__places button[aria-pressed='true'] {
+.game-skin .scene-map__places button[aria-pressed='true'] {
   color: var(--game-bg);
   background: var(--accent);
   border-color: var(--accent);
@@ -1046,8 +1086,56 @@
   }
 }
 @media (max-width: 839px) and (orientation: portrait) {
-  .combined-game:has(.explore-player--scene) {
+  .game-skin:has(.explore-player--scene) {
     min-height: 0;
     padding-bottom: 0;
   }
+}
+
+/* ---------- Klasszikus (lapozós) könyvek a közös bőrben ---------- */
+.comic-platform .game-skin .btn--primary,
+.game-skin .btn--primary {
+  color: var(--game-bg);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.game-skin .comic-reader-size {
+  display: inline-flex;
+  gap: 0.25rem;
+}
+.comic-platform .game-skin .comic-icon-button {
+  color: var(--text);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  box-shadow: none;
+}
+.comic-platform .game-skin .menu-screen,
+.comic-platform .game-skin .hero-screen {
+  color: var(--text);
+  background: var(--surface-elevated);
+  border-color: var(--line);
+}
+.comic-platform .game-skin .hero-card {
+  color: var(--text);
+  background: var(--raised);
+  border-color: var(--line);
+}
+.comic-platform .game-skin .hero-card--selected {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+/* A felső sáv görgetéskor felül marad (minden könyvtípusnál), a könyv háttérszínével. */
+.game-skin .game-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 25;
+  box-sizing: border-box;
+  min-height: 3.5rem;
+  padding-top: max(0.4rem, env(safe-area-inset-top, 0px));
+  padding-bottom: 0.4rem;
+  background: color-mix(in srgb, var(--game-bg) 92%, transparent);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
 }

@@ -1,12 +1,19 @@
 import { expect, test, type Page } from '@playwright/test';
-import { dial, openKalandpolc, openSheet, openShelfBook, tapInList } from './openKalandpolc';
+import {
+  dial,
+  openKalandpolc,
+  openSheet,
+  openShelfBook,
+  tapInList,
+  startNewGame,
+} from './openKalandpolc';
 
 async function openTown(page: Page) {
   await page.addInitScript(() => localStorage.setItem('kalandjatek:dev-books', '1'));
   await openKalandpolc(page);
   await page.evaluate(() => localStorage.removeItem('kalandjatek:combined:proba-varos'));
   await openShelfBook(page, 'Próbaváros');
-  await page.getByRole('button', { name: /Rozs Dániel/ }).click();
+  await startNewGame(page, /Rozs Dániel/);
   await page.getByRole('button', { name: 'Kilépsz az állomásra' }).click();
   await expect(page.getByRole('heading', { name: 'Állomás' })).toBeVisible();
 }
@@ -77,7 +84,7 @@ test('Feketevíz: a vonatról indul, a toronyóra titka a „Amit tudok” napl�
   await openKalandpolc(page);
   await page.evaluate(() => localStorage.removeItem('kalandjatek:combined:feketeviz'));
   await openShelfBook(page, 'Feketevíz');
-  await page.getByRole('button', { name: /Rozs Dániel/ }).click();
+  await startNewGame(page, /Rozs Dániel/);
   await page.getByRole('button', { name: 'Leszállsz a vonatról' }).click();
   await expect(page.getByRole('heading', { name: 'Állomás és távírda' })).toBeVisible();
   await expect(page.getByTestId('clock')).toHaveText('06:10');

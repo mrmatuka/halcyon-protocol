@@ -527,6 +527,16 @@ export function Platform() {
                 storage={playerStorage}
                 portableHero={portableHero}
                 onLibrary={() => navigate('shelf')}
+                bookCover={
+                  activeEntry && (
+                    <BookArt
+                      key={activeEntry.version ?? activeEntry.manifest.id}
+                      entry={activeEntry}
+                      title={localizedLabel(activeEntry.manifest.title, locale)}
+                    />
+                  )
+                }
+                bookActions={activeEntry && <OfflineBook entry={activeEntry} />}
               />
             </Suspense>
           )}

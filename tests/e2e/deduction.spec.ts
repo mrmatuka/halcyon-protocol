@@ -1,12 +1,12 @@
 import { expect, test, type Page } from '@playwright/test';
-import { openKalandpolc, openShelfBook, tapInList } from './openKalandpolc';
+import { openKalandpolc, openShelfBook, tapInList, startNewGame } from './openKalandpolc';
 
 async function openCase(page: Page) {
   await page.addInitScript(() => localStorage.setItem('kalandjatek:dev-books', '1'));
   await openKalandpolc(page);
   await page.evaluate(() => localStorage.removeItem('kalandjatek:combined:proba-ugy'));
   await openShelfBook(page, 'Próbaügy');
-  await page.getByRole('button', { name: /Szalai Vera/ }).click();
+  await startNewGame(page, /Szalai Vera/);
   await page.getByRole('button', { name: 'Körülnézel a kazánházban' }).click();
   await expect(page.getByRole('heading', { name: 'Kazánház' })).toBeVisible();
 }

@@ -1,12 +1,12 @@
 import { expect, test } from '@playwright/test';
-import { openKalandpolc, openShelfBook, tapInList } from './openKalandpolc';
+import { openKalandpolc, openShelfBook, tapInList, startNewGame } from './openKalandpolc';
 
 test('Az üvegház: a polcról indul, a tetthelyről a kihallgatásra lehet menni', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('kalandjatek:dev-books', '1'));
   await openKalandpolc(page);
   await page.evaluate(() => localStorage.removeItem('kalandjatek:combined:uveghaz'));
   await openShelfBook(page, 'Az üvegház');
-  await page.getByRole('button', { name: /Kardos Bence/ }).click();
+  await startNewGame(page, /Kardos Bence/);
   for (const choice of [
     'Becsengetsz',
     'Figyeled, ki kire néz',

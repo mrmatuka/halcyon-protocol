@@ -1,6 +1,6 @@
 import { choose, continueLegacyRun } from './legacySave';
 import { test, expect } from '@playwright/test';
-import { openCharacterCreator, openKalandpolc, openShelfBook } from './openKalandpolc';
+import { openCharacterCreator, openKalandpolc, openShelfBook, gameMenu } from './openKalandpolc';
 
 test.describe('F9 – Teljes End-to-End tesztek', () => {
   test('F9.1 – Régi mentés betöltése és első döntés', async ({ page }) => {
@@ -39,7 +39,7 @@ test.describe('F9 – Teljes End-to-End tesztek', () => {
     await choose(page, /lakókörlet felé/i);
     await expect(page.getByRole('heading', { name: 'Lakókörlet' })).toBeVisible();
 
-    await page.getByRole('button', { name: 'Mentések', exact: true }).click();
+    await gameMenu(page, 'Mentések');
     await choose(page, /Mentés: 1\. mentés/i);
     await expect(page.getByText(/Mentve: 1\. mentés/i)).toBeVisible();
 
@@ -71,7 +71,7 @@ test.describe('F9 – Teljes End-to-End tesztek', () => {
     await expect(page.getByRole('heading', { name: 'Főzsilip' })).toBeVisible();
 
     // Slot 1: Főzsilip
-    await page.getByRole('button', { name: 'Mentések', exact: true }).click();
+    await gameMenu(page, 'Mentések');
     await choose(page, /Mentés: 1\. mentés/i);
     await page.getByRole('button', { name: 'Bezárás' }).click();
 
@@ -79,7 +79,7 @@ test.describe('F9 – Teljes End-to-End tesztek', () => {
     await choose(page, /laboratórium felé/i);
     await expect(page.getByRole('heading', { name: 'Laboratórium' })).toBeVisible();
 
-    await page.getByRole('button', { name: 'Mentések', exact: true }).click();
+    await gameMenu(page, 'Mentések');
     await choose(page, /Mentés: 2\. mentés/i);
 
     // Visszatöltés Slot 1-ből -> Főzsilip
@@ -87,7 +87,7 @@ test.describe('F9 – Teljes End-to-End tesztek', () => {
     await expect(page.getByRole('heading', { name: 'Főzsilip' })).toBeVisible();
 
     // Visszatöltés Slot 2-ből -> Laboratórium
-    await page.getByRole('button', { name: 'Mentések', exact: true }).click();
+    await gameMenu(page, 'Mentések');
     await choose(page, /Betöltés: 2\. mentés/i);
     await expect(page.getByRole('heading', { name: 'Laboratórium' })).toBeVisible();
   });
@@ -144,7 +144,7 @@ test.describe('F9 – Teljes End-to-End tesztek', () => {
     await choose(page, /Parancsnoki kártyát/i);
 
     // A tárgylistában megjelenik a Parancsnoki kártya
-    await page.getByRole('button', { name: 'Napló megnyitása' }).click();
+    await gameMenu(page, 'Napló megnyitása');
     await page.getByRole('button', { name: 'Felszerelés', exact: true }).click();
     await expect(page.getByText('Parancsnoki kártya', { exact: true })).toBeVisible();
     await page.getByRole('button', { name: 'Vissza', exact: true }).click();

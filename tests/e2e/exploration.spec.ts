@@ -6,6 +6,7 @@ import {
   openSheet,
   openShelfBook,
   tapInList,
+  startNewGame,
 } from './openKalandpolc';
 
 const panel = (page: Page, name: string) => page.getByRole('region', { name });
@@ -15,7 +16,7 @@ async function openRoom(page: Page) {
   await openKalandpolc(page);
   await page.evaluate(() => localStorage.removeItem('kalandjatek:combined:proba-szoba'));
   await openShelfBook(page, 'Próbaszoba');
-  await page.getByRole('button', { name: /Próba Hős/ }).click();
+  await startNewGame(page, /Próba Hős/);
   await page.getByRole('button', { name: 'Beljebb lépsz' }).click();
   await page.getByRole('button', { name: 'A dolgozószobába mész' }).click();
   await expect(page.getByRole('heading', { name: 'Dolgozószoba' })).toBeVisible();
@@ -115,9 +116,10 @@ test('a fejezetes könyvnek főmenüje, két kézi mentési helye és folytatás
   await openMenu(page);
   await page.getByRole('button', { name: 'Főmenü' }).click();
 
-  const resume = page.getByRole('region', { name: 'Folytatás' });
-  await expect(resume.getByRole('button', { name: /Betöltés 1/ })).toBeVisible();
-  await resume.getByRole('button', { name: /Betöltés 1/ }).click();
+  // A Főmenü ugyanaz a könyv-adatlap, mint a klasszikus könyveknél: Folytatás, Új játék, Betöltés.
+  await expect(page.getByRole('button', { name: /^Folytatás –/ })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Új játék', exact: true })).toBeVisible();
+  await page.getByRole('button', { name: /^Betöltés 1/ }).click();
   const items = page.getByRole('region', { name: 'Tárgyaim' });
   await expect(items.getByRole('button', { name: 'Zseblámpa', exact: true })).toBeVisible();
   await expect(items.getByRole('button', { name: 'Elem', exact: true })).toHaveCount(0);

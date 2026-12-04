@@ -14,9 +14,10 @@ test('a Folytatás kártya a hős nevét, életerejét és a bejárt jeleneteket
 test('a legutóbbi kártya a hős portréját és az utolsó választást mutatja', async ({ page }) => {
   await continueLegacyRun(page, 'vass_dora', 'e2e-resume-preview');
   await page.keyboard.press('1');
+  await page.locator('details.game-menu > summary').click();
   await page
+    .locator('.game-menu__panel')
     .getByRole('button', { name: /Mentések|Saves/ })
-    .first()
     .click();
   await page.keyboard.press('Escape');
   await page.reload();
