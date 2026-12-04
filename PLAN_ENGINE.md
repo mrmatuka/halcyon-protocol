@@ -221,7 +221,7 @@ Sorrend: E0 → E1 → E2 → E3 → (E4 ∥ E6 eleje) → E5 → E6 → E7 → 
 
 ### E6 – UI
 
-- [ ] **E6.1** `App.tsx` és `gameReducer` szétbontása: közös játékos-héj + `StoryView`. Viselkedésváltozás nélkül, a meglévő tesztekkel.
+- [ ] **E6.1** (**részben kész**: a karakterválasztó képernyő a `src/ui/screens/HeroSelectScreen.tsx`-be került, `App.tsx` 835 → 739 sor; hátra a játék közbeni nézet `StoryView`-ba és a reducer szétbontása) `App.tsx` és `gameReducer` szétbontása: közös játékos-héj + `StoryView`. Viselkedésváltozás nélkül, a meglévő tesztekkel.
 - [x] **E6.2** (`explorationView` nézetmodell + `src/ui/explore/ExplorationPlayer.tsx`, csak a fejlesztői `#/dev/proba` útvonalon bekötve; az `App.tsx` szétbontása (E6.1) még hátra) `ExplorationView`: kép hotspotokkal, felvillantás, „Mit látok itt?” lista.
 - [x] **E6.3** (alap: igepanel, használat, kombinálás a tárgylistában) Interakciós panel, tárgy kézbe vétele, kombinálás a tárgylistában.
 - [x] **E6.4** (szám/szöveg mező + súgó; a sorrend-típus és az Android vissza gomb hátra) Feladványpanel (szám, szöveg, sorrend), Android vissza gomb.
