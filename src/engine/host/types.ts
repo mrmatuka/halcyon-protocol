@@ -16,6 +16,7 @@ export type EngineEvent =
   | { type: 'unlocked'; target: string }
   | { type: 'message'; text: { hu: string; en?: string } }
   | { type: 'clock'; from: number; to: number }
+  | { type: 'deadline'; id: Id }
   | { type: 'puzzleAttempt'; puzzleId: Id; correct: boolean; attemptsLeft?: number };
 
 export type ChapterExit =

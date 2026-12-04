@@ -94,6 +94,8 @@ export function validateContent(
         return unsupported(`a(z) „${c.counter}" számláló`, path);
       case 'hasClue':
         return unsupported(`a(z) „${c.clueId}" nyom`, path);
+      case 'clockBefore':
+        return unsupported('az óra', path);
       default:
         return;
     }

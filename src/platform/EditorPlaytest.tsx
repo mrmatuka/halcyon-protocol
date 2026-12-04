@@ -29,6 +29,8 @@ function requirements(condition: Condition): string[] {
       return [condition.counter];
     case 'hasClue':
       return [condition.clueId];
+    case 'clockBefore':
+      return [];
   }
 }
 

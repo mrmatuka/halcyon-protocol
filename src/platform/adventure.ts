@@ -93,16 +93,14 @@ export function parseAdventure(
   const graph = validateStoryGraph(content);
   if (graph.length) throw new Error(graph.map(({ message }) => message).join('\n'));
   const illustrations = Object.fromEntries(
-    illustrationsSchema
-      .parse(files.illustrations ?? [])
-      .map((entry) => [
-        entry.nodeId,
-        {
-          path: imagePath.parse(`images/${entry.file}`),
-          alt: entry.alt,
-          ...(entry.focus ? { focus: entry.focus } : {}),
-        },
-      ]),
+    illustrationsSchema.parse(files.illustrations ?? []).map((entry) => [
+      entry.nodeId,
+      {
+        path: imagePath.parse(`images/${entry.file}`),
+        alt: entry.alt,
+        ...(entry.focus ? { focus: entry.focus } : {}),
+      },
+    ]),
   );
   for (const [id, image] of Object.entries(illustrations)) {
     if (!content.story.nodes.some((node) => node.id === id) || !Object.hasOwn(images, image.path)) {

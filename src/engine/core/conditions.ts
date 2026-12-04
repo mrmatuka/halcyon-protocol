@@ -8,6 +8,8 @@ export interface ConditionState {
   flags: Readonly<Record<string, boolean>>;
   counters?: Readonly<Record<string, number>>;
   clues?: readonly string[];
+  /** Az óra állása (abszolút percek); óra modul nélkül hiányzik. */
+  clock?: number;
 }
 
 /** Kiértékel egy feltételt a játékállapoton. Tiszta függvény. */
@@ -30,6 +32,8 @@ export function evaluateCondition(condition: Condition, state: ConditionState): 
       return (state.counters?.[condition.counter] ?? 0) < condition.value;
     case 'hasClue':
       return state.clues?.includes(condition.clueId) ?? false;
+    case 'clockBefore':
+      return state.clock !== undefined && state.clock < condition.time;
     case 'all':
       return condition.conditions.every((c) => evaluateCondition(c, state));
     case 'any':

@@ -45,7 +45,7 @@ function normalizeCore(core: CoreState) {
   return rest;
 }
 
-function keyOf(host: HostState): string {
+function keyOf(def: Book, host: HostState): string {
   const { book, core } = host.game;
   const chapters = Object.fromEntries(
     Object.entries(book.chapters)
@@ -70,6 +70,8 @@ function keyOf(host: HostState): string {
   );
   return JSON.stringify([
     normalizeCore(core),
+    // Az óra nyers értéke helyett a már átlépett határidők száma (véges állapottér).
+    (def.clock?.deadlines ?? []).filter((d) => (core.clock ?? 0) >= d.at).length,
     book.chapterId,
     chapters,
     [...book.visited].sort(),
@@ -81,7 +83,7 @@ export function solveBook(book: Book, core: CoreState, options: SolverOptions = 
   const maxStates = options.maxStates ?? 200_000;
   const samples = options.rollSamples ?? 48;
   const root = startBook(book, core, options.seed ?? 1);
-  const rootKey = keyOf(root);
+  const rootKey = keyOf(book, root);
 
   interface SearchNode {
     host: HostState;
@@ -118,7 +120,7 @@ export function solveBook(book: Book, core: CoreState, options: SolverOptions = 
             break;
           }
           if (result.events.some((e) => e.type === 'check')) sawCheck = true;
-          const k = keyOf(result.host);
+          const k = keyOf(book, result.host);
           if (!seen.has(k)) {
             seen.add(k);
             out.push({ action, next: { ...result.host, rng: host.rng } });
@@ -137,7 +139,7 @@ export function solveBook(book: Book, core: CoreState, options: SolverOptions = 
     edges.set(key, new Set());
     if (node.host.game.book.endingId !== null) continue;
     for (const { action, next } of successors(node.host)) {
-      const nk = keyOf(next);
+      const nk = keyOf(book, next);
       edges.get(key)!.add(nk);
       if (!nodes.has(nk)) {
         if (nodes.size >= maxStates) {

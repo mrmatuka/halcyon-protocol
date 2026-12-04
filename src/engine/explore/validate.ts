@@ -113,6 +113,8 @@ export function validateExploration(def: ExplorationDef, book: ExploreBookInfo):
         return void needCharacter('hero feltétel', path);
       case 'statAtLeast':
         return void needCharacter('statAtLeast feltétel', path);
+      case 'clockBefore':
+        return needClock('clockBefore feltétel', path);
       case 'all':
       case 'any':
         return c.conditions.forEach((s, i) => checkCondition(s, `${path}.conditions[${i}]`));

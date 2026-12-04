@@ -98,8 +98,8 @@ interface EvalContext {
 ### 3.3 Óra modul
 
 - Deklaráció a manifestben: `clock: { start: ClockTime, display: 'hhmm' | 'minutes' | 'turns', deadlines: Deadline[] }`.
-- Az óra állapota egyetlen nemnegatív egész (**percek** az `start`-hoz képest) a `CoreState`-ben. A megjelenítési forma csak kiírás, nem befolyásolja a számítást.
-- `Deadline { id, at: ClockTime, effects: Effect[], once: true }`: amikor az óra eléri vagy átlépi az `at` értéket, a gazda **pontosan egyszer** lefuttatja a hatásokat. A `goToChapter` és a befejezés-kiváltás itt is megengedett.
+- Az óra állapota egyetlen nemnegatív egész (**abszolút percek**, a játék elején `start`) a `CoreState.clock`-ban; a határidők `at` értéke ugyanebben az egységben van. A megjelenítési forma csak kiírás, nem befolyásolja a számítást.
+- `Deadline { id, at: ClockTime, effects: Effect[], exit?: goToChapter | ending, once: true }`: amikor az óra eléri vagy átlépi az `at` értéket, a gazda **pontosan egyszer** lefuttatja a hatásokat. A `goToChapter` és a befejezés-kiváltás itt is megengedett.
 - Határidő-kiértékelés sorrendje [D]: az akció hatásai → óra előreléptetése → határidők (növekvő `at` szerint, azonos `at` esetén a deklaráció sorrendjében) → halál-ellenőrzés. Ez a sorrend teszi determinisztikussá, ha egyetlen akció több határidőt is átlép.
 - Akcióköltség: a story választás és az exploration interakció opcionális `cost: { minutes }` mezőt kap. Alapértelmezés 0. [D] **A mozgás helyszínek között ne kerüljön automatikusan időbe**, csak ha a kijárat `cost`-ot ad meg.
 - Ha a manifestben nincs `clock`, az `advanceClock`, a `clockBefore` és a `cost` validátor-hiba.

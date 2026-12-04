@@ -32,6 +32,7 @@ export type Condition =
   | { type: 'counterAtLeast'; counter: string; value: number }
   | { type: 'counterBelow'; counter: string; value: number }
   | { type: 'hasClue'; clueId: string }
+  | { type: 'clockBefore'; time: number }
   | { type: 'all'; conditions: Condition[] }
   | { type: 'any'; conditions: Condition[] }
   | { type: 'not'; condition: Condition };
@@ -45,6 +46,7 @@ export const conditionSchema: z.ZodType<Condition> = z.lazy(() =>
     z.strictObject({ type: z.literal('counterAtLeast'), counter: idSchema, value: counterInt }),
     z.strictObject({ type: z.literal('counterBelow'), counter: idSchema, value: counterInt }),
     z.strictObject({ type: z.literal('hasClue'), clueId: idSchema }),
+    z.strictObject({ type: z.literal('clockBefore'), time: z.number().int().min(0) }),
     z.strictObject({ type: z.literal('all'), conditions: z.array(conditionSchema).min(1) }),
     z.strictObject({ type: z.literal('any'), conditions: z.array(conditionSchema).min(1) }),
     z.strictObject({ type: z.literal('not'), condition: conditionSchema }),
