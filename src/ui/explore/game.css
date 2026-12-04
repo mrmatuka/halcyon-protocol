@@ -1,0 +1,532 @@
+/*
+ * Játékbőr a fejezetes könyvekhez (szabadulószoba, nyomozás, időhurok).
+ * A színek a könyv saját arculatából jönnek (manifest.theme → CombinedGame themeStyle).
+ * Egyetlen hangsúlyos elem: a keretezett jelenet a rézcímkével; minden más visszafogott.
+ */
+.combined-game {
+  --bg: var(--game-bg);
+  --surface: var(--surface-elevated);
+  --text-muted: color-mix(in srgb, var(--text) 66%, var(--game-bg));
+  --raised: color-mix(in srgb, var(--surface-elevated) 84%, var(--text) 9%);
+  --line: color-mix(in srgb, var(--accent) 36%, transparent);
+  --plate-hi: color-mix(in srgb, var(--accent) 34%, #000);
+  --plate-lo: color-mix(in srgb, var(--accent) 14%, #000);
+  min-height: 100dvh;
+  background: var(--game-bg);
+  color: var(--text);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- Eszköztár: egy halk sor ---------- */
+.combined-game .combined-toolbar {
+  flex-wrap: nowrap;
+  gap: 0.6rem;
+  padding: 0.55rem 0.75rem;
+  border-bottom: 1px solid var(--line);
+}
+.combined-game .combined-toolbar h1 {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 1rem;
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--text-muted);
+}
+.combined-toolbar__icon,
+.combined-toolbar__menu {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  min-height: 40px;
+  color: var(--text);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.combined-toolbar__menu {
+  padding: 0 1rem;
+}
+.combined-menu[open] > .combined-toolbar__menu,
+.combined-toolbar__icon:hover,
+.combined-toolbar__menu:hover {
+  border-color: var(--accent);
+}
+.combined-game .combined-menu__panel {
+  background: var(--surface-elevated);
+  border-color: var(--line);
+}
+.comic-platform .combined-game .btn,
+.combined-game .btn {
+  color: var(--text);
+  background: var(--raised);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: none;
+  font-weight: 600;
+}
+.comic-platform .combined-game .btn:hover:not(:disabled),
+.combined-game .btn:hover:not(:disabled) {
+  border-color: var(--accent);
+  box-shadow: none;
+}
+
+/* ---------- Történetfejezetek a könyv színeiben ---------- */
+.comic-platform .combined-game .scene-card,
+.combined-game .scene-card {
+  color: var(--text);
+  background: var(--surface-elevated);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 0.4rem 0.4rem 0.6rem;
+}
+.comic-platform .combined-game .scene-card__title {
+  color: color-mix(in srgb, var(--accent) 55%, var(--text));
+}
+.comic-platform .combined-game .btn--choice,
+.combined-game .btn--choice {
+  color: var(--text);
+  background: var(--raised);
+  border: 1px solid var(--line);
+  box-shadow: none;
+}
+.comic-platform .combined-game .choice-row:first-child .btn--choice,
+.combined-game .choice-row:first-child .btn--choice {
+  color: var(--game-bg);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+/* ---------- A jelenet: keretezett kép rézcímkével ---------- */
+.combined-game .explore-player {
+  gap: 0.9rem;
+  padding: 0.6rem 0 1.75rem;
+}
+.combined-game .explore-player > :not(.explore-stage):not(.explore-header) {
+  margin-inline: 0.9rem;
+}
+.combined-game .explore-header {
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 0.6rem -0.9rem;
+  padding: 0.4rem 0.5rem 0.4rem 0.85rem;
+  background: linear-gradient(180deg, var(--plate-hi), var(--plate-lo));
+  border: 1px solid color-mix(in srgb, var(--accent) 55%, #000);
+  border-bottom: none;
+  border-radius: 12px 12px 0 0;
+}
+.combined-game .explore-header h2 {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  margin: 0;
+  font-size: 1.12rem;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: color-mix(in srgb, var(--accent) 62%, #fff);
+  text-shadow: 0 1px 0 rgb(0 0 0 / 0.6);
+}
+.combined-game .explore-header [data-testid='clock'] {
+  padding-left: 0.6rem;
+  border-left: 1px solid var(--line);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+.combined-game .explore-loop {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  padding: 0.05rem 0.5rem;
+  font-size: 0.82rem;
+  border: 1px solid var(--line);
+}
+.combined-game .explore-header .scene-flash {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  margin-left: 0;
+  padding: 0;
+  color: var(--text);
+  background: rgb(0 0 0 / 0.28);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.combined-game .explore-stage {
+  margin-inline: 0.6rem;
+  border: 1px solid color-mix(in srgb, var(--accent) 55%, #000);
+  border-radius: 0 0 12px 12px;
+  box-shadow:
+    0 14px 30px rgb(0 0 0 / 0.5),
+    inset 0 0 0 3px rgb(0 0 0 / 0.4);
+}
+@media (max-width: 520px) {
+  /* Telefonon a kép kifut a széléig: a jelenet a legnagyobb elem. */
+  .combined-game .explore-header {
+    margin-inline: 0;
+    border-inline: none;
+    border-radius: 0;
+  }
+  .combined-game .explore-stage {
+    margin-inline: 0;
+    border-inline: none;
+    border-radius: 0;
+  }
+}
+@media (orientation: landscape) and (max-height: 540px), (min-width: 840px) {
+  .combined-game .explore-player > .explore-header {
+    margin: 0 0.6rem;
+    border-bottom: 1px solid color-mix(in srgb, var(--accent) 55%, #000);
+    border-radius: 12px;
+  }
+  .combined-game .explore-player > .explore-stage {
+    border-radius: 12px;
+  }
+  .combined-game .explore-player > :not(.explore-stage):not(.explore-header) {
+    margin-inline: 0 0.9rem;
+  }
+}
+
+/* Kijárat-címkék: zománctábla-hatás a kép fölött. */
+.combined-game .scene-exit {
+  color: #fff;
+  background: rgb(10 8 6 / 0.72);
+  border: 1px solid color-mix(in srgb, var(--accent) 75%, #fff);
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.5);
+}
+
+/* A narrátor sora a kép alatt. */
+.combined-game .scene-caption {
+  padding: 0.1rem 0 0.1rem 0.85rem;
+  font-style: italic;
+  line-height: 1.5;
+  background: none;
+  border-left: 3px solid var(--accent);
+  border-radius: 0;
+}
+
+/* ---------- Tárgy-buborék ---------- */
+.combined-game .scene-bubble {
+  padding: 0.85rem 0.9rem 1rem;
+  background: color-mix(in srgb, var(--surface-elevated) 90%, var(--accent) 10%);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 10px 26px rgb(0 0 0 / 0.4);
+}
+.combined-game .scene-bubble::before {
+  border-color: var(--line);
+}
+.combined-game .scene-bubble h3 {
+  margin: 0 2.6rem 0.3rem 0;
+  font-size: 1.1rem;
+  color: color-mix(in srgb, var(--accent) 55%, var(--text));
+}
+.scene-bubble__state {
+  margin: 0 0 0.8rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+.combined-game .scene-bubble .scene-bubble__close {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  color: var(--text-muted);
+  background: transparent;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.combined-game .scene-bubble .scene-bubble__close:hover {
+  color: var(--text);
+  background: var(--raised);
+}
+.combined-game .scene-bubble button:not(.scene-bubble__close) {
+  min-height: 44px;
+  padding: 0 1rem;
+  color: var(--text);
+  background: var(--raised);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.combined-game .scene-bubble__verbs li:first-child button {
+  color: var(--game-bg);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+/* ---------- Tárgytálca ---------- */
+.combined-game .scene-inventory {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.7rem 0.8rem 0.8rem;
+  background: color-mix(in srgb, var(--surface-elevated) 70%, #000);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.combined-game .scene-inventory h3 {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+.scene-inventory__empty {
+  margin: 0;
+  padding: 0.75rem;
+  font-size: 0.9rem;
+  text-align: center;
+  color: var(--text-muted);
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+}
+.combined-game .scene-inventory .scene-item {
+  min-height: 48px;
+  padding: 0.3rem 0.9rem;
+  color: var(--text);
+  background: var(--raised);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.combined-game .scene-inventory .scene-item[aria-pressed='true'] {
+  color: var(--game-bg) !important;
+  background: var(--accent) !important;
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 40%, transparent);
+}
+.combined-game .scene-inventory .explore-hint {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+/* Lista nézet: tartalék, halkan a lap alján. */
+.combined-game .explore-list-details > summary {
+  padding-top: 0.4rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--line);
+}
+
+/* ---------- Számzár, szimbólumzár ---------- */
+.combined-game .scene-dial input {
+  color: var(--text);
+  background: rgb(0 0 0 / 0.45);
+  border-color: var(--accent);
+}
+
+/* ---------- Időhurok: emberek, várakozás, napló, térkép ---------- */
+.combined-game .town-people,
+.combined-game .town-wait,
+.combined-game .town-journal,
+.combined-game .explore-map {
+  display: grid;
+  gap: 0.6rem;
+}
+.combined-game .town-people > h3,
+.combined-game .town-wait h3,
+.combined-game .explore-map > h3 {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+.combined-game .town-people article {
+  padding: 0.75rem 0.85rem 0.85rem;
+  background: var(--surface-elevated);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.town-person__head {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+}
+.town-person__thumb {
+  flex: 0 0 auto;
+  width: 52px;
+  height: 52px;
+  object-fit: cover;
+  object-position: 50% 0;
+  background: color-mix(in srgb, var(--accent) 18%, #000);
+  border: 2px solid var(--line);
+  border-radius: 50%;
+}
+.combined-game .town-person h4 {
+  margin: 0;
+  font-size: 1.05rem;
+  color: color-mix(in srgb, var(--accent) 55%, var(--text));
+}
+.town-person__role,
+.town-person__activity {
+  margin: 0.1rem 0 0;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+.town-person__activity {
+  margin: 0.6rem 0 0;
+  font-style: italic;
+}
+.combined-game .town-person__topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0.7rem 0 0;
+}
+.combined-game .town-person__topics button {
+  min-height: 42px;
+  padding: 0 0.9rem;
+  color: var(--text);
+  background: var(--raised);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font: inherit;
+  text-align: center;
+}
+.combined-game .town-heard {
+  margin: 0.7rem 0 0;
+}
+.combined-game .town-heard q {
+  display: block;
+  padding: 0.5rem 0.7rem;
+  quotes: none;
+  line-height: 1.45;
+  background: rgb(0 0 0 / 0.25);
+  border-radius: 12px;
+}
+.combined-game .town-person[data-focus] {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.combined-game .town-wait {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+.combined-game .town-wait h3 {
+  flex: 0 0 100%;
+}
+.combined-game .town-wait button {
+  flex: 1 1 0;
+  min-height: 42px;
+  color: var(--text);
+  background: var(--raised);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font: inherit;
+  text-align: center;
+}
+.combined-game .town-journal {
+  padding: 0.2rem 0.85rem;
+  background: var(--surface-elevated);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.combined-game .town-journal p,
+.combined-game .town-journal li {
+  color: var(--text-muted);
+}
+
+/* Térkép: nagyobb, a feliratok címkeként, nem csúsznak egymásra olvashatatlanul. */
+.combined-game .explore-minimap {
+  max-width: none;
+  aspect-ratio: 1;
+  background: radial-gradient(
+    circle at 50% 40%,
+    color-mix(in srgb, var(--accent) 10%, var(--surface-elevated)),
+    var(--surface-elevated)
+  );
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.combined-game .explore-minimap__label {
+  padding: 0 0.3rem;
+  font-size: 0.68rem;
+  line-height: 1.3;
+  white-space: nowrap;
+  color: var(--text);
+  background: rgb(0 0 0 / 0.45);
+  border-radius: 4px;
+}
+.combined-game .explore-minimap__node[data-status='current'] .explore-minimap__label {
+  color: var(--game-bg);
+  background: var(--accent);
+  font-weight: 700;
+}
+
+/* ---------- Nyomozás: a jegyzetfüzet a könyv színeiben ---------- */
+.combined-game .deduction__tabs {
+  border-bottom: 1px solid var(--line);
+}
+.combined-game .deduction__tabs button {
+  color: var(--text-muted);
+  border-radius: 10px 10px 0 0;
+}
+.combined-game .deduction__tabs button[aria-selected='true'] {
+  color: var(--text);
+  border-color: var(--line);
+  background: var(--surface-elevated);
+}
+.combined-game .deduction__panel button:not(.btn):not(.polaroid):not(.pinned):not([role='radio']) {
+  color: var(--text);
+  background: var(--raised);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.combined-game .deduction__person h3 {
+  margin-bottom: 0.1rem;
+  color: color-mix(in srgb, var(--accent) 55%, var(--text));
+}
+.combined-game .deduction__time {
+  color: var(--text-muted);
+}
+
+@media (orientation: landscape) and (max-height: 540px) {
+  /* Fekvő telefon: eszköztár + címke + kép egy képernyőn. */
+  .combined-game .combined-toolbar {
+    padding-block: 0.25rem;
+  }
+  .combined-game .explore-player {
+    padding-top: 0.35rem;
+  }
+  .combined-game .explore-player > .explore-header {
+    padding-block: 0.15rem;
+  }
+  .combined-game .explore-player > .explore-stage {
+    max-height: calc(100dvh - 7.5rem);
+  }
+  .combined-game .scene-bubble::before {
+    display: none;
+  }
+}
+@media (min-width: 840px) {
+  .combined-game .scene-bubble::before {
+    display: none;
+  }
+}

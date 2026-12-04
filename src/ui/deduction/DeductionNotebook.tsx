@@ -242,9 +242,6 @@ export function DeductionNotebook({
           <article className="deduction__person" aria-label={p(person.name)}>
             <h3>{p(person.name)}</h3>
             {person.role && <p className="deduction__muted">{p(person.role)}</p>}
-            {person.portrait && resolveImage?.(person.portrait) && (
-              <img className="deduction__portrait" src={resolveImage(person.portrait)} alt="" />
-            )}
             <p className="deduction__muted">
               {p(T.trust)}: {'●'.repeat(Math.max(0, person.trust))}
             </p>

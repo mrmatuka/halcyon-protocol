@@ -60,7 +60,7 @@ const T = {
   list: { hu: 'Mit látok itt?', en: 'What do I see here?' },
   exits: { hu: 'Kijáratok', en: 'Exits' },
   inventory: { hu: 'Tárgyaim', en: 'Items' },
-  empty: { hu: 'Nincs nálad semmi.', en: 'You carry nothing.' },
+  empty: { hu: 'Üres. Amit felveszel, ide kerül.', en: 'Empty. Whatever you pick up goes here.' },
   combine: { hu: 'Összekapcsol', en: 'Combine' },
   hint: { hu: 'Súgó', en: 'Hint' },
   submit: { hu: 'Megad', en: 'Submit' },
@@ -404,7 +404,7 @@ export function ExplorationPlayer({
     <section aria-label={pick(T.inventory, locale)} className="explore-inventory scene-inventory">
       <h3>{pick(T.inventory, locale)}</h3>
       {game.core.items.length === 0 ? (
-        <p className="explore-hint">{pick(T.empty, locale)}</p>
+        <p className="scene-inventory__empty">{pick(T.empty, locale)}</p>
       ) : (
         <ul>
           {game.core.items.map((id) => (
@@ -461,12 +461,22 @@ export function ExplorationPlayer({
           type="button"
           className="scene-flash"
           aria-pressed={flash}
+          aria-label={pick(T.flash, locale)}
+          title={pick(T.flash, locale)}
           onClick={() => {
             setFlash(true);
             window.setTimeout(() => setFlash(false), 1500);
           }}
         >
-          {pick(T.flash, locale)}
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" strokeWidth="2.2" />
+            <path
+              d="M15 15l5.5 5.5"
+              stroke="currentColor"
+              strokeWidth="2.4"
+              strokeLinecap="round"
+            />
+          </svg>
         </button>
       </header>
 
@@ -574,9 +584,25 @@ export function ExplorationPlayer({
 
       {object && (
         <section aria-label={pick(object.name, locale)} className="explore-panel scene-bubble">
+          <button
+            type="button"
+            className="scene-bubble__close"
+            aria-label={pick(T.close, locale)}
+            title={pick(T.close, locale)}
+            data-android-back
+            onClick={() => {
+              setSelected(null);
+              setSequence([]);
+              setDigits([]);
+            }}
+          >
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+              <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="2.2" />
+            </svg>
+          </button>
           <h3>{pick(object.name, locale)}</h3>
-          <p>{pick(object.text, locale)}</p>
-          <ul>
+          <p className="scene-bubble__state">{pick(object.text, locale)}</p>
+          <ul className="scene-bubble__verbs">
             {object.verbs.map((verb) => (
               <li key={verb}>
                 <button
@@ -726,22 +752,19 @@ export function ExplorationPlayer({
               </button>
             </form>
           )}
-          <button
-            type="button"
-            data-android-back
-            onClick={() => {
-              setSelected(null);
-              setSequence([]);
-              setDigits([]);
-            }}
-          >
-            {pick(T.close, locale)}
-          </button>
         </section>
       )}
 
       {sceneInventory}
-      {town && <TownPanels view={town} locale={locale} act={act} focus={talkTo} />}
+      {town && (
+        <TownPanels
+          view={town}
+          locale={locale}
+          act={act}
+          focus={talkTo}
+          resolveImage={resolveImage}
+        />
+      )}
 
       <details className="explore-list-details">
         <summary>{pick(T.listSummary, locale)}</summary>
@@ -790,7 +813,7 @@ export function ExplorationPlayer({
               </span>
             ))}
           </div>
-          <ul>
+          <ul className="visually-hidden">
             {mapNodes.map((m) => (
               <li key={m.id} data-status={m.status}>
                 {pick(m.title, locale)}

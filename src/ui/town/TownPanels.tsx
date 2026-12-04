@@ -34,12 +34,14 @@ export function TownPanels({
   locale,
   act,
   focus,
+  resolveImage,
 }: {
   view: TownView;
   locale: Locale;
   act: (action: Record<string, unknown>) => void;
   /** A jeleneten megérintett szereplő: a beszélgetése a képernyőre gördül és kiemelt. */
   focus?: string | null;
+  resolveImage?: (path: string) => string | undefined;
 }) {
   const p = (t: Localized) => pick(t, locale);
   useEffect(() => {
@@ -63,12 +65,17 @@ export function TownPanels({
               className="town-person"
               data-focus={focus === person.id || undefined}
             >
-              <h4>
-                {p(person.name)}
-                {person.role ? ` · ${p(person.role)}` : ''}
-              </h4>
-              {person.activity && <p className="explore-hint">{p(person.activity)}</p>}
-              <ul>
+              <header className="town-person__head">
+                {person.portrait && resolveImage?.(person.portrait) && (
+                  <img className="town-person__thumb" src={resolveImage(person.portrait)} alt="" />
+                )}
+                <div>
+                  <h4>{p(person.name)}</h4>
+                  {person.role && <p className="town-person__role">{p(person.role)}</p>}
+                </div>
+              </header>
+              {person.activity && <p className="town-person__activity">{p(person.activity)}</p>}
+              <ul className="town-person__topics">
                 {person.topics.map((t) => (
                   <li key={t.id}>
                     <button
