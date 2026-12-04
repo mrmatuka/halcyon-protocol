@@ -3,8 +3,10 @@ import { readFileSync } from 'node:fs';
 import { contentJsonSchemas } from '../../src/engine/jsonSchema';
 
 describe('JSON Schema generálás', () => {
-  it('mindhárom fájlhoz készül séma', () => {
+  it('minden tartalomfájlhoz készül séma (story, fejezetlista, exploration)', () => {
     expect(Object.keys(contentJsonSchemas).sort()).toEqual([
+      'chapters.schema.json',
+      'exploration.schema.json',
       'heroes.schema.json',
       'items.schema.json',
       'nodes.schema.json',
