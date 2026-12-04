@@ -508,6 +508,19 @@ export function ExplorationPlayer({
       {view.map.length > 1 && (
         <section aria-label={pick(T.map, locale)} className="explore-map">
           <h3>{pick(T.map, locale)}</h3>
+          <div className="explore-minimap" aria-hidden="true" data-testid="minimap">
+            {view.map.map((m) => (
+              <span
+                key={m.id}
+                className="explore-minimap__node"
+                data-status={m.status}
+                style={{ left: `${m.x}%`, top: `${m.y}%` }}
+              >
+                <span className="explore-minimap__dot" />
+                <span className="explore-minimap__label">{pick(m.title, locale)}</span>
+              </span>
+            ))}
+          </div>
           <ul>
             {view.map.map((m) => (
               <li key={m.id} data-status={m.status}>
