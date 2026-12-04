@@ -1,4 +1,6 @@
+import type { ClockDeclaration } from '../chapters';
 import type { CounterBounds } from '../core/declarations';
+import { applyEffects } from '../core/effects';
 import { createRng, type RngState } from '../core/rng';
 import type { BookState, CoreState, GameStateV2, Snapshot } from '../state/gameStateV2';
 import { getEngine } from './registry';
@@ -18,6 +20,8 @@ export interface Book {
   chapters: Readonly<Record<Id, BookChapter>>;
   view: BookView;
   counters?: Readonly<Record<Id, CounterBounds>>;
+  /** Óra modul (manifest `clock`); az óra állása abszolút percekben a `core.clock`-ban. */
+  clock?: ClockDeclaration;
 }
 
 export interface HostState {
@@ -48,7 +52,13 @@ export function parseChapterTarget(target: string): { chapterId: Id; entry?: Id 
 export function startBook(book: Book, core: CoreState, seed: number | string): HostState {
   const chapter = chapterOf(book, book.start);
   const engine = getEngine(chapter.engine);
-  const entered = engine.enter(chapter.def, { core, entry: book.startEntry, view: book.view });
+  const startCore: CoreState =
+    book.clock && core.clock === undefined ? { ...core, clock: book.clock.start } : core;
+  const entered = engine.enter(chapter.def, {
+    core: startCore,
+    entry: book.startEntry,
+    view: book.view,
+  });
   const routeId = engine.routeId(entered.state);
   return {
     rng: createRng(seed),
@@ -124,6 +134,28 @@ export function dispatchHostAction(
 
   let core: CoreState = step.core;
   let exit = step.exit;
+  const events: EngineEvent[] = [...step.events];
+  // Határidők: az óra átlépte az `at` értéket (növekvő `at`, azonos értéknél deklarációs sorrend), pontosan egyszer.
+  const clockBefore = game.core.clock;
+  if (book.clock && clockBefore !== undefined && core.clock !== undefined) {
+    const crossed = book.clock.deadlines
+      .map((d, i) => ({ d, i }))
+      .filter(({ d }) => clockBefore < d.at && d.at <= core.clock!)
+      .sort((a, b) => a.d.at - b.d.at || a.i - b.i);
+    for (const { d } of crossed) {
+      core = applyEffects(core, d.effects) as CoreState;
+      events.push({ type: 'deadline', id: d.id });
+      if (d.exit && exit?.kind !== 'ending')
+        exit =
+          d.exit.type === 'ending'
+            ? { kind: 'ending', endingId: d.exit.endingId }
+            : {
+                kind: 'goToChapter',
+                chapterId: d.exit.chapterId,
+                ...(d.exit.entry ? { entry: d.exit.entry } : {}),
+              };
+    }
+  }
   // A halál mindig felülír mindent, beleértve a fejezetváltási kérést is.
   const deathId = book.view.deathEndingId;
   if (deathId !== undefined && core.stats !== undefined && core.stats.eletero <= 0) {
@@ -191,7 +223,7 @@ export function dispatchHostAction(
   }
 
   return {
-    events: step.events,
+    events,
     host: {
       rng: step.rng,
       game: {

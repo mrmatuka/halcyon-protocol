@@ -66,6 +66,7 @@ export const conditionSchema: z.ZodType<ExploreCondition> = z.lazy(() =>
     z.strictObject({ type: z.literal('counterAtLeast'), counter: idSchema, value: counterInt }),
     z.strictObject({ type: z.literal('counterBelow'), counter: idSchema, value: counterInt }),
     z.strictObject({ type: z.literal('hasClue'), clueId: idSchema }),
+    z.strictObject({ type: z.literal('clockBefore'), time: z.number().int().min(0) }),
     z.strictObject({ type: z.literal('objectState'), object: idSchema, state: idSchema }),
     z.strictObject({ type: z.literal('atLocation'), location: idSchema }),
     z.strictObject({ type: z.literal('visitedLocation'), location: idSchema }),

@@ -61,6 +61,7 @@ function findUnsatisfiableReasons(
     case 'counterAtLeast':
     case 'counterBelow':
     case 'hasClue':
+    case 'clockBefore':
       return [];
     case 'all':
       return cond.conditions.flatMap((c) =>

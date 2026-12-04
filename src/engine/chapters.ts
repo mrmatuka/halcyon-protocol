@@ -109,6 +109,17 @@ export const clockDeclarationSchema = z
         id: idSchema,
         at: clockTime,
         effects: z.array(effectSchema),
+        /** Opcionális kilépés: fejezetváltás vagy befejezés (az effektek után). */
+        exit: z
+          .union([
+            z.strictObject({
+              type: z.literal('goToChapter'),
+              chapterId: idSchema,
+              entry: idSchema.optional(),
+            }),
+            z.strictObject({ type: z.literal('ending'), endingId: idSchema }),
+          ])
+          .optional(),
         once: z.literal(true),
       }),
     ),

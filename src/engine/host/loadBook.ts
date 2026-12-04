@@ -43,7 +43,7 @@ export function loadBook(files: BookFiles): LoadedBook {
   const normalized = normalizeChapters(files.chapters);
   const hasCharacter = manifest.characterMode !== 'none';
   const hasClock = manifest.clock !== undefined;
-  if (hasClock) clockDeclarationSchema.parse(manifest.clock);
+  const clock = hasClock ? clockDeclarationSchema.parse(manifest.clock) : undefined;
 
   const heroes = hasCharacter ? heroesSchema.parse(files.heroes ?? []) : [];
   const items = itemsSchema.parse(files.items ?? []);
@@ -78,7 +78,7 @@ export function loadBook(files: BookFiles): LoadedBook {
   }
 
   return {
-    book: { start: normalized.start, chapters, view },
+    book: { start: normalized.start, chapters, view, ...(clock ? { clock } : {}) },
     normalized,
     hasClock,
     hasCharacter,

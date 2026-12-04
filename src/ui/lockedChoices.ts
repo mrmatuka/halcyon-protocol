@@ -50,6 +50,8 @@ export function describeCondition(condition: Condition, ctx: Context): string {
       return hu ? 'Egy korábbi felderítés kell hozzá' : 'Earlier progress is needed';
     case 'hasClue':
       return hu ? 'Egy nyom kell hozzá' : 'A clue is needed';
+    case 'clockBefore':
+      return hu ? 'Csak határidő előtt' : 'Only before the deadline';
     case 'all':
       return condition.conditions.map((entry) => describeCondition(entry, ctx)).join(' · ');
     case 'any':

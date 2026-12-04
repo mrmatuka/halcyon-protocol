@@ -3,6 +3,17 @@
   "clock": {
     "start": 1380,
     "display": "hhmm",
-    "deadlines": []
+    "deadlines": [
+      {
+        "id": "ejfel",
+        "at": 1440,
+        "effects": [],
+        "exit": {
+          "type": "ending",
+          "endingId": "idovege"
+        },
+        "once": true
+      }
+    ]
   }
 }

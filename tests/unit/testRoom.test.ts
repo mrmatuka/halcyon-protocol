@@ -59,3 +59,27 @@ describe('próbaszoba (E7.1)', () => {
     expect(solveBook(book, core, {}).status).toBe('unsolvable');
   }, 60_000);
 });
+
+describe('próbaszoba: éjféli határidő', () => {
+  beforeEach(() => {
+    resetEnginesForTest();
+    registerBuiltinEngines();
+  });
+
+  it('a manifest határidője betöltődik, a kezdő óra 23:00', () => {
+    const { book } = loadBook(files());
+    expect(book.clock?.start).toBe(1380);
+    expect(book.clock?.deadlines.map((d) => d.id)).toEqual(['ejfel']);
+  });
+
+  it('a hibás kódok időköltsége az éjfél elérésekor idovege befejezést okoz', () => {
+    const { book } = loadBook(files());
+    const intro = storySchema.parse(book.chapters.bevezeto.def);
+    const core = initialStoryCore(
+      { heroes: [...book.view.heroes], items: [...book.view.items], story: intro },
+      'proba_hos',
+    );
+    const r = solveBook(book, core, { answers: (id) => (id === 'szef_kod' ? '1927' : undefined) });
+    expect(r.endings).toContain('idovege');
+  }, 60_000);
+});
