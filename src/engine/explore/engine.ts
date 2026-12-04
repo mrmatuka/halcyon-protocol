@@ -17,6 +17,7 @@ import {
   type ExplorationDef,
   type Interaction,
   type Localized,
+  type Shape,
   type Verb,
 } from './schema';
 
@@ -249,6 +250,112 @@ function runEffects(
 }
 
 const message = (w: Working, text: Localized) => w.events.push({ type: 'message', text });
+
+// ---------- Nézetmodell (a UI-nak; tiszta) ----------
+
+export interface ExplorationView {
+  location: { id: string; title: Localized; image: string };
+  hotspots: Array<{ id: string; objectId: string; name: Localized; area: Shape }>;
+  exits: Array<{
+    id: string;
+    label: Localized;
+    area: Shape;
+    locked: boolean;
+    lockedText?: Localized;
+  }>;
+  /** Látható objektumok az aktuális állapotuk szövegével és az elérhető műveletekkel. */
+  objects: Array<{
+    id: string;
+    name: Localized;
+    text: Localized;
+    verbs: Verb[];
+    /** Használható tárgyak (a jelenlegi készletből). */
+    useItems: string[];
+    puzzleId?: string;
+    puzzleSolved?: boolean;
+  }>;
+  /** Térkép: ismert helyszínek (látogatott vagy feltárt) és az aktuális. */
+  map: Array<{
+    id: string;
+    title: Localized;
+    x: number;
+    y: number;
+    status: 'current' | 'visited' | 'known';
+  }>;
+  combinations: Array<{ a: string; b: string }>;
+}
+
+/** A jelenlegi helyszín megjeleníthető állapota. A UI csak ezt olvassa, szabályt nem ismétel. */
+export function explorationView(
+  def: ExplorationDef,
+  core: CoreState,
+  st: ExplorationState,
+  book: BookView,
+): ExplorationView {
+  const loc = locationOf(def, st.locationId);
+  const actions = explorationEngine.getActions(def, core, st, book);
+  const hotspots = loc.hotspots
+    .filter((h) => holds(def, core, st, h.visible))
+    .map((h) => ({
+      id: h.id,
+      objectId: h.object,
+      name: objectOf(def, h.object).name,
+      area: h.area,
+    }));
+  const exits = loc.exits
+    .filter((e) => holds(def, core, st, e.visible))
+    .map((e) => {
+      const locked = !holds(def, core, st, e.enabled);
+      return {
+        id: e.id,
+        label: e.label,
+        area: e.area,
+        locked,
+        ...(locked && e.lockedText ? { lockedText: e.lockedText } : {}),
+      };
+    });
+  const objects = visibleObjectIds(def, core, st).map((id) => {
+    const obj = objectOf(def, id);
+    const cur = objectState(def, st, id);
+    const input = actions.find((a) => a.type === 'input' && a.objectId === id);
+    return {
+      id,
+      name: obj.name,
+      text: obj.states.find((x) => x.id === cur)?.text ?? obj.name,
+      verbs: actions
+        .filter((a) => a.type === 'interact' && a.objectId === id && a.verb !== 'use')
+        .map((a) => (a as { verb: Verb }).verb),
+      useItems: actions
+        .filter((a) => a.type === 'interact' && a.objectId === id && a.verb === 'use')
+        .map((a) => (a as { itemId: string }).itemId),
+      ...(input && input.type === 'input' ? { puzzleId: input.puzzleId } : {}),
+    };
+  });
+  const known = new Set([...st.visited, ...st.revealed, st.locationId]);
+  const map = def.locations
+    .filter((l) => l.map && known.has(l.id))
+    .map((l) => ({
+      id: l.id,
+      title: l.title,
+      x: l.map!.x,
+      y: l.map!.y,
+      status: (l.id === st.locationId
+        ? 'current'
+        : st.visited.includes(l.id)
+          ? 'visited'
+          : 'known') as 'current' | 'visited' | 'known',
+    }));
+  return {
+    location: { id: loc.id, title: loc.title, image: loc.image },
+    hotspots,
+    exits,
+    objects,
+    map,
+    combinations: actions
+      .filter((a) => a.type === 'combine')
+      .map((a) => ({ a: (a as { a: string }).a, b: (a as { b: string }).b })),
+  };
+}
 
 // ---------- A motor ----------
 
