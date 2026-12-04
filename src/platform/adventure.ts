@@ -3,8 +3,7 @@ import { heroesSchema, idSchema, itemsSchema, storySchema } from '../engine/sche
 import { clockDeclarationSchema } from '../engine/chapters';
 import { validateStoryGraph } from '../../tools/lib/graphValidator';
 import { validateContent, type Content } from '../engine/story/validate';
-import { registerBuiltinEngines } from '../engine/host/engines';
-import { loadBook, type BookFiles } from '../engine/host/loadBook';
+import type { BookFiles } from '../engine/host/loadBook';
 
 export type Locale = 'hu' | 'en';
 const text = z.string().trim().min(1);
@@ -86,11 +85,16 @@ export interface CombinedAdventureFiles {
 }
 
 /** Fejezetes könyv betöltése: manifest + fejezetek validálása a motorokkal (E2.2 adapter). */
-export function parseCombinedAdventure(
+export async function parseCombinedAdventure(
   files: CombinedAdventureFiles,
   images: Record<string, string> = {},
-): Adventure {
+): Promise<Adventure> {
   const manifest = adventureManifestSchema.parse(files.manifest);
+  // A motorok csak fejezetes könyvnél töltődnek be (a belépő csomagot nem terheli).
+  const [{ registerBuiltinEngines }, { loadBook }] = await Promise.all([
+    import('../engine/host/engines'),
+    import('../engine/host/loadBook'),
+  ]);
   registerBuiltinEngines();
   const bookFiles: BookFiles = {
     manifest: { clock: manifest.clock, characterMode: manifest.characterMode },

@@ -14,7 +14,6 @@ import { BookArt } from './BookArt';
 import { readShelfLayout, shelfLayoutKey } from './shelfLayouts';
 import { OfflineBook } from './OfflineBook';
 import { App } from '../ui/App';
-import { CombinedGame } from '../ui/explore/CombinedGame';
 import { ComicIcon } from '../ui/components/ComicIcon';
 import { readDiscoveries } from './discoveries';
 import { useAndroidBack } from './useAndroidBack';
@@ -64,6 +63,9 @@ const SettingsPage = lazy(() =>
 );
 const AdventureEditor = lazy(() =>
   import('./AdventureEditor').then((m) => ({ default: m.AdventureEditor })),
+);
+const CombinedGame = lazy(() =>
+  import('../ui/explore/CombinedGame').then((m) => ({ default: m.CombinedGame })),
 );
 const HelpGuide = lazy(() => import('./HelpGuide').then((m) => ({ default: m.HelpGuide })));
 
@@ -517,13 +519,15 @@ export function Platform() {
         {/* Keep the current adventure or editor mounted while Settings is selected. */}
         <div hidden={settingsOpen}>
           {adventure && content && repo && adventure.combined && (
-            <CombinedGame
-              key={adventure.manifest.id}
-              adventure={adventure}
-              locale={locale}
-              storage={playerStorage}
-              onLibrary={() => navigate('shelf')}
-            />
+            <Suspense fallback={null}>
+              <CombinedGame
+                key={adventure.manifest.id}
+                adventure={adventure}
+                locale={locale}
+                storage={playerStorage}
+                onLibrary={() => navigate('shelf')}
+              />
+            </Suspense>
           )}
           {adventure && content && repo && !adventure.combined && (
             <App
