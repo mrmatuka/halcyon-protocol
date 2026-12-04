@@ -278,7 +278,7 @@
   padding-right: max(0.75rem, env(safe-area-inset-right));
 }
 @media (orientation: landscape) and (max-height: 540px), (min-width: 840px) {
-  .explore-player:has(> .explore-stage) {
+  .explore-player:has(> .scene-viewport) {
     max-width: none;
     grid-template-columns: minmax(0, 1.4fr) minmax(16rem, 1fr);
     align-items: start;
@@ -286,24 +286,24 @@
   .explore-player > .explore-header {
     grid-column: 1 / -1;
   }
-  .explore-player > .explore-stage {
+  .explore-player > .scene-viewport {
     grid-column: 1;
     grid-row: 2 / span 12;
     position: sticky;
     top: 0.5rem;
   }
-  .explore-player > :not(.explore-stage):not(.explore-header) {
+  .explore-player > :not(.scene-viewport):not(.explore-header) {
     grid-column: 2;
     min-width: 0;
   }
 }
 @media (orientation: landscape) and (max-height: 540px) {
-  .explore-player:has(> .explore-stage) {
+  .explore-player:has(> .scene-viewport) {
     gap: 0.4rem;
     padding-top: 0.25rem;
     padding-bottom: 0.25rem;
   }
-  .explore-player > .explore-stage {
+  .scene-viewport > .explore-stage {
     /* A kép teljes magasságban látszik: a fejléc alatt a képernyő maradéka. */
     max-height: calc(100dvh - 3rem);
     width: auto;

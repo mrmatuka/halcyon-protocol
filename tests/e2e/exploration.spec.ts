@@ -52,13 +52,16 @@ test('a próbaszoba a polcról indítva végigjátszható, v2 mentéssel folytat
   await panel(page, 'Fiók')
     .getByRole('button', { name: /Használ: Rézkulcs/ })
     .click();
+  await tapInList(page, 'Fiók');
   await panel(page, 'Fiók').getByRole('button', { name: 'Felvesz' }).click();
   await act(page, 'Tábla', 'Megvizsgál');
   await act(page, 'Könyvespolc', 'Megmozdít');
   await tapInList(page, 'Titkos ajtó');
   await expect(page.getByRole('heading', { name: 'Kamra' })).toBeVisible();
   await openSheet(page, 'Térkép');
-  await expect(page.getByTestId('minimap').locator('[data-status="current"]')).toHaveCount(1);
+  await expect(
+    page.getByTestId('minimap').locator('.scene-map__node[data-status="current"]'),
+  ).toHaveCount(1);
 
   await tapInList(page, 'Széf');
   await dial(page, '0000');
@@ -73,6 +76,7 @@ test('a próbaszoba a polcról indítva végigjátszható, v2 mentéssel folytat
     .click();
   for (let i = 0; i < 30; i++) {
     if (await page.getByTestId('ending-id').isVisible()) break;
+    await tapInList(page, 'Bejárati ajtó');
     await panel(page, 'Bejárati ajtó').getByRole('button', { name: 'Megmozdít' }).click();
   }
   await expect(page.getByTestId('ending-id')).toHaveText(/szabadulas|idovege/);

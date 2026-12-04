@@ -15,8 +15,6 @@ async function tap(page: Page, object: string, verb?: string) {
       .getByRole('button', { name: verb, exact: true })
       .click();
 }
-const verb = (page: Page, object: string, v: string) =>
-  page.getByRole('region', { name: object }).getByRole('button', { name: v, exact: true }).click();
 const go = (page: Page, exit: string) =>
   page
     .locator('.explore-stage')
@@ -46,7 +44,7 @@ test('A tizenharmadik szoba: végigjátszható csak a képre kattintva', async (
   // Kézbe vett tárgy + koppintás a tárgyra = használat.
   await hold(page, 'Rézkulcs');
   await tap(page, 'Íróasztal fiókja');
-  await verb(page, 'Íróasztal fiókja', 'Felvesz');
+  await tap(page, 'Íróasztal fiókja', 'Felvesz');
   await tap(page, 'Festmény', 'Megmozdít');
   await tap(page, 'Széf');
   await shot(page, '03-szef');

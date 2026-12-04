@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { checkTarget, type CheckResult } from '../../engine/core/checks';
 import { coreToLegacy } from '../../engine/core/legacyBridge';
 import { canUseCardOnChoice, getLockedChoices } from '../../engine/story/engine';
@@ -157,6 +157,37 @@ export function ExplorationPlayer({
   const [flash, setFlash] = useState(false);
   const [talkTo, setTalkTo] = useState<string | null>(null);
   const [sheet, setSheet] = useState<Sheet | null>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const viewportRef = useRef<HTMLDivElement>(null);
+  const [avail, setAvail] = useState<number | null>(null);
+  const [pan, setPan] = useState<'none' | 'left' | 'right' | 'both'>('none');
+  /** Jelzi, merre lehet még húzni a képet (a széleken halvány nyíl). */
+  const updatePan = () => {
+    const vp = viewportRef.current;
+    if (!vp) return;
+    const max = vp.scrollWidth - vp.clientWidth;
+    const left = vp.scrollLeft > 4;
+    const right = vp.scrollLeft < max - 4;
+    setPan(max <= 4 ? 'none' : left && right ? 'both' : left ? 'left' : 'right');
+  };
+  // Telefonon a játékterület pontosan kitölti a képernyőt (fent a jelenet tetejétől az alsó navigációig).
+  useLayoutEffect(() => {
+    const measure = () => {
+      const root = rootRef.current;
+      if (!root) return;
+      const nav = document.querySelector('.platform-nav');
+      const navH =
+        nav && getComputedStyle(nav).position === 'fixed' ? nav.getBoundingClientRect().height : 0;
+      const top = root.getBoundingClientRect().top + window.scrollY;
+      setAvail(Math.max(320, Math.floor(window.innerHeight - top - navH)));
+    };
+    if (window.matchMedia?.('(max-width: 839px) and (orientation: portrait)').matches)
+      window.scrollTo(0, 0);
+    measure();
+    window.addEventListener('resize', measure);
+    return () => window.removeEventListener('resize', measure);
+    // A jelenet csak felfedezős fejezetben van a lapon: fejezetváltáskor újramérünk.
+  }, [chapterId, chapter.engine]);
   const [ratio, setRatio] = useState('16 / 9');
   const [log, setLog] = useState<string[]>([]);
   /** Az utolsó művelet hány sort hozott: ezek látszanak a kép alatti feliratban. */
@@ -409,7 +440,7 @@ export function ExplorationPlayer({
       if (target.useItems.includes(picked)) {
         act({ type: 'interact', objectId, verb: 'use', itemId: picked });
         setPicked(null);
-        setSelected(objectId);
+        setSelected(null);
       } else {
         setLog((old) => [
           `${pick(T.noUse, locale)} (${itemName(picked)} → ${pick(target.name, locale)})`,
@@ -522,7 +553,12 @@ export function ExplorationPlayer({
     });
 
   return (
-    <div className="explore-player explore-player--scene" data-holding={picked ?? undefined}>
+    <div
+      className="explore-player explore-player--scene"
+      data-holding={picked ?? undefined}
+      ref={rootRef}
+      style={avail ? ({ '--scene-avail': `${avail}px` } as React.CSSProperties) : undefined}
+    >
       <header className="explore-header">
         <h2>{pick(view.location.title, locale)}</h2>
         {clockText && (
@@ -558,104 +594,122 @@ export function ExplorationPlayer({
         </button>
       </header>
 
-      <div
-        className="explore-stage"
-        style={{ aspectRatio: ratio }}
-        data-overlay={overlay || flash ? 'on' : 'off'}
-        data-has-image={image ? 'true' : 'false'}
-      >
-        {image && (
-          <img
-            className="explore-stage__bg"
-            src={image}
-            alt=""
-            draggable={false}
-            onLoad={(event) => {
-              const img = event.currentTarget;
-              if (img.naturalWidth && img.naturalHeight)
-                setRatio(`${img.naturalWidth} / ${img.naturalHeight}`);
-            }}
-          />
-        )}
-        {view.hotspots.map((h) => {
-          const b = boxOf(h.area);
-          const sprite = h.sprite ? resolveImage?.(h.sprite) : undefined;
-          return (
-            <div
-              key={h.id}
-              className="explore-hotspot-box"
-              data-selected={selected === h.objectId || undefined}
-              style={{
-                left: `${b.left}%`,
-                top: `${b.top}%`,
-                width: `${b.width}%`,
-                height: `${b.height}%`,
+      <div className="scene-viewport" ref={viewportRef} data-pan={pan} onScroll={updatePan}>
+        <span className="scene-pan scene-pan--left" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22">
+            <path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" strokeWidth="2.6" />
+          </svg>
+        </span>
+        <div
+          className="explore-stage"
+          style={{ aspectRatio: ratio }}
+          data-overlay={overlay || flash ? 'on' : 'off'}
+          data-has-image={image ? 'true' : 'false'}
+        >
+          {image && (
+            <img
+              className="explore-stage__bg"
+              src={image}
+              alt=""
+              draggable={false}
+              onLoad={(event) => {
+                const img = event.currentTarget;
+                if (img.naturalWidth && img.naturalHeight)
+                  setRatio(`${img.naturalWidth} / ${img.naturalHeight}`);
+                // Új helyszín: a kép közepéről indulunk, ha szélesebb a képernyőnél.
+                requestAnimationFrame(() => {
+                  const vp = viewportRef.current;
+                  if (vp) vp.scrollLeft = (vp.scrollWidth - vp.clientWidth) / 2;
+                  updatePan();
+                });
               }}
-            >
-              {sprite && <img className="explore-sprite" src={sprite} alt="" draggable={false} />}
-              <button
-                type="button"
-                className="explore-hotspot"
-                aria-label={pick(h.name, locale)}
-                data-state={h.state}
-                style={{ clipPath: b.clip }}
-                onClick={() => tapObject(h.objectId)}
+            />
+          )}
+          {view.hotspots.map((h) => {
+            const b = boxOf(h.area);
+            const sprite = h.sprite ? resolveImage?.(h.sprite) : undefined;
+            return (
+              <div
+                key={h.id}
+                className="explore-hotspot-box"
+                data-selected={selected === h.objectId || undefined}
+                style={{
+                  left: `${b.left}%`,
+                  top: `${b.top}%`,
+                  width: `${b.width}%`,
+                  height: `${b.height}%`,
+                }}
               >
-                {(overlay || flash) && <span>{pick(h.name, locale)}</span>}
+                {sprite && <img className="explore-sprite" src={sprite} alt="" draggable={false} />}
+                <button
+                  type="button"
+                  className="explore-hotspot"
+                  aria-label={pick(h.name, locale)}
+                  data-state={h.state}
+                  style={{ clipPath: b.clip }}
+                  onClick={() => tapObject(h.objectId)}
+                >
+                  {(overlay || flash) && <span>{pick(h.name, locale)}</span>}
+                </button>
+              </div>
+            );
+          })}
+          {view.exits.map((e) => {
+            const b = boxOf(e.area);
+            const cx = b.left + b.width / 2;
+            // A szélső ajtók címkéje az ajtó külső széléhez igazodik, hogy ne lógjon ki a képből.
+            const edge = cx > 75 ? 'right' : cx < 25 ? 'left' : 'center';
+            return (
+              <button
+                key={e.id}
+                type="button"
+                className="scene-exit"
+                data-locked={e.locked}
+                data-edge={edge}
+                aria-disabled={e.locked}
+                style={{
+                  ...(edge === 'right'
+                    ? { right: `${100 - (b.left + b.width)}%` }
+                    : { left: `${edge === 'left' ? b.left : cx}%` }),
+                  top: `${Math.min(92, Math.max(8, b.top + b.height / 2))}%`,
+                }}
+                onClick={() => act({ type: 'move', exitId: e.id })}
+              >
+                <span aria-hidden="true">➜</span> {pick(e.label, locale)}
               </button>
-            </div>
-          );
-        })}
-        {view.exits.map((e) => {
-          const b = boxOf(e.area);
-          const cx = b.left + b.width / 2;
-          // A szélső ajtók címkéje az ajtó külső széléhez igazodik, hogy ne lógjon ki a képből.
-          const edge = cx > 75 ? 'right' : cx < 25 ? 'left' : 'center';
-          return (
-            <button
-              key={e.id}
-              type="button"
-              className="scene-exit"
-              data-locked={e.locked}
-              data-edge={edge}
-              aria-disabled={e.locked}
-              style={{
-                ...(edge === 'right'
-                  ? { right: `${100 - (b.left + b.width)}%` }
-                  : { left: `${edge === 'left' ? b.left : cx}%` }),
-                top: `${Math.min(92, Math.max(8, b.top + b.height / 2))}%`,
-              }}
-              onClick={() => act({ type: 'move', exitId: e.id })}
-            >
-              <span aria-hidden="true">➜</span> {pick(e.label, locale)}
-            </button>
-          );
-        })}
-        {figures.map(({ id, box }) => {
-          const person = town!.people.find((x) => x.id === id)!;
-          return (
-            <button
-              key={id}
-              type="button"
-              className="scene-figure"
-              aria-label={`${pick(person.name, locale)} – ${pick(T.talkTo, locale)}`}
-              aria-pressed={talkTo === id}
-              style={{
-                left: `${box.left}%`,
-                top: `${box.top}%`,
-                width: `${box.width}%`,
-                height: `${box.height}%`,
-              }}
-              onClick={() => {
-                setSelected(null);
-                setSheet(null);
-                setTalkTo(talkTo === id ? null : id);
-              }}
-            >
-              <img src={resolveImage!(person.portrait!)} alt="" draggable={false} />
-            </button>
-          );
-        })}
+            );
+          })}
+          {figures.map(({ id, box }) => {
+            const person = town!.people.find((x) => x.id === id)!;
+            return (
+              <button
+                key={id}
+                type="button"
+                className="scene-figure"
+                aria-label={`${pick(person.name, locale)} – ${pick(T.talkTo, locale)}`}
+                aria-pressed={talkTo === id}
+                style={{
+                  left: `${box.left}%`,
+                  top: `${box.top}%`,
+                  width: `${box.width}%`,
+                  height: `${box.height}%`,
+                }}
+                onClick={() => {
+                  setSelected(null);
+                  setSheet(null);
+                  setTalkTo(talkTo === id ? null : id);
+                }}
+              >
+                <img src={resolveImage!(person.portrait!)} alt="" draggable={false} />
+              </button>
+            );
+          })}
+        </div>
+        <span className="scene-pan scene-pan--right" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22">
+            <path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" strokeWidth="2.6" />
+          </svg>
+        </span>
       </div>
 
       {lastLine && (
@@ -682,7 +736,11 @@ export function ExplorationPlayer({
                 <li key={verb}>
                   <button
                     type="button"
-                    onClick={() => act({ type: 'interact', objectId: object.id, verb })}
+                    onClick={() => {
+                      // A művelet után a lap bezárul: az eredmény a kép alatt olvasható, a jelenet szabad.
+                      act({ type: 'interact', objectId: object.id, verb });
+                      setSelected(null);
+                    }}
                   >
                     {VERB_LABEL[verb][locale]}
                   </button>
@@ -692,9 +750,10 @@ export function ExplorationPlayer({
                 <li key={itemId}>
                   <button
                     type="button"
-                    onClick={() =>
-                      act({ type: 'interact', objectId: object.id, verb: 'use', itemId })
-                    }
+                    onClick={() => {
+                      act({ type: 'interact', objectId: object.id, verb: 'use', itemId });
+                      setSelected(null);
+                    }}
                   >
                     {VERB_LABEL.use[locale]}: {itemName(itemId)}
                   </button>

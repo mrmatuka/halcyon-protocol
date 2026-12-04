@@ -68,6 +68,15 @@ export function CombinedGame({ adventure, locale, storage, onLibrary, portableHe
     setHost(startBook(loaded.book, initialBookCore(loaded, heroId, custom), newSeed()));
   const heroes = loaded.book.view.heroes;
   const menuRef = useRef<HTMLDetailsElement>(null);
+  // A lap háttere is a könyv színe (különben a platform alsó margója lila csíkként látszik).
+  const pageBg = adventure.manifest.theme?.background;
+  useEffect(() => {
+    if (!pageBg) return undefined;
+    document.documentElement.style.setProperty('--game-page-bg', pageBg);
+    return () => {
+      document.documentElement.style.removeProperty('--game-page-bg');
+    };
+  }, [pageBg]);
   // A nyitott Menü ne takarja a jelenetet: bármilyen koppintás a menün kívül becsukja.
   useEffect(() => {
     const close = (event: PointerEvent) => {
