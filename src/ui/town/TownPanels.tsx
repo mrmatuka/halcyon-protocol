@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import type { TownView } from '../../engine/town/engine';
 import type { Localized } from '../../engine/explore/schema';
 
@@ -32,12 +33,21 @@ export function TownPanels({
   view,
   locale,
   act,
+  focus,
 }: {
   view: TownView;
   locale: Locale;
   act: (action: Record<string, unknown>) => void;
+  /** A jeleneten megérintett szereplő: a beszélgetése a képernyőre gördül és kiemelt. */
+  focus?: string | null;
 }) {
   const p = (t: Localized) => pick(t, locale);
+  useEffect(() => {
+    if (!focus) return;
+    document
+      .getElementById(`town-person-${focus}`)
+      ?.scrollIntoView?.({ behavior: 'smooth', block: 'center' });
+  }, [focus]);
   return (
     <>
       <section aria-label={p(T.here)} className="town-people">
@@ -46,7 +56,13 @@ export function TownPanels({
           <p>{p(T.nobody)}</p>
         ) : (
           view.people.map((person) => (
-            <article key={person.id} aria-label={p(person.name)} className="town-person">
+            <article
+              key={person.id}
+              id={`town-person-${person.id}`}
+              aria-label={p(person.name)}
+              className="town-person"
+              data-focus={focus === person.id || undefined}
+            >
               <h4>
                 {p(person.name)}
                 {person.role ? ` · ${p(person.role)}` : ''}

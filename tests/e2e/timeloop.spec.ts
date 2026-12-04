@@ -79,6 +79,12 @@ test('Feketevíz: a vonatról indul, a toronyóra titka a „Amit tudok” napl�
   await expect(page.getByRole('heading', { name: 'Állomás és távírda' })).toBeVisible();
   await expect(page.getByTestId('clock')).toHaveText('06:10');
   await expect(page.getByRole('region', { name: 'Itt van' })).toContainText('Szabó Anna');
+  // A jelen lévő szereplő alakként áll a képen; rákoppintva a beszélgetése kiemelődik.
+  await page.getByRole('button', { name: 'Szabó Anna – beszélj vele' }).click();
+  await expect(page.getByRole('article', { name: 'Szabó Anna' })).toHaveAttribute(
+    'data-focus',
+    'true',
+  );
   await page.getByRole('button', { name: 'Főtér' }).click();
   await page.getByRole('button', { name: 'Toronyóra és órásműhely' }).click();
   await tapInList(page, 'A toronyóra szerkezete');

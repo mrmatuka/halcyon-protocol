@@ -513,6 +513,11 @@ notes = [
     {'id': 'n_osveny', 'title': t('A bányászösvény'), 'text': t('A torony mögül 30 perc a gát koronája – az országúton 55.')},
 ]
 
+# V4.2: kóddal rajzolt városjelenetek, tárgyképek és szereplőalakok (tools/content/feketeviz_scenes.py).
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import feketeviz_scenes  # noqa: E402
+feketeviz_scenes.apply(locations, objects, npcs, OUT)
+
 w('varos.json', {
     'start': 'allomas', 'map': True, 'highlight': 'button',
     'locations': locations, 'objects': objects, 'combinations': [], 'puzzles': puzzles,

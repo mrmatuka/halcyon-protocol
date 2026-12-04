@@ -15,6 +15,7 @@ import { DeductionNotebook } from '../deduction/DeductionNotebook';
 import { townView, type TownState } from '../../engine/town/engine';
 import type { TownDef } from '../../engine/town/schema';
 import { TownPanels } from '../town/TownPanels';
+import { placeFigures } from './placeFigures';
 import type { ExplorationDef, Localized, Shape, Verb } from '../../engine/explore/schema';
 import {
   dispatchHostAction,
@@ -86,6 +87,7 @@ const T = {
   digitUp: { hu: 'számjegy fel', en: 'digit up' },
   digitDown: { hu: 'számjegy le', en: 'digit down' },
   tryCode: { hu: 'Kipróbálom', en: 'Try it' },
+  talkTo: { hu: 'beszélj vele', en: 'talk to them' },
 };
 
 const pick = (t: Localized, locale: Locale) => (locale === 'en' && t.en ? t.en : t.hu);
@@ -136,6 +138,7 @@ export function ExplorationPlayer({
   const [sequence, setSequence] = useState<string[]>([]);
   const [digits, setDigits] = useState<number[]>([]);
   const [flash, setFlash] = useState(false);
+  const [talkTo, setTalkTo] = useState<string | null>(null);
   const [ratio, setRatio] = useState('16 / 9');
   const [log, setLog] = useState<string[]>([]);
   const [lastCheck, setLastCheck] = useState<CheckResult | null>(null);
@@ -355,6 +358,27 @@ export function ExplorationPlayer({
   const image = resolveImage?.(view.location.image);
   const heldName = picked ? itemName(picked) : undefined;
   const lastLine = log[0];
+  const figures = town
+    ? placeFigures(
+        town.people.filter((x) => x.portrait && resolveImage?.(x.portrait)).map((x) => x.id),
+        [
+          ...view.hotspots.map((h) => boxOf(h.area)),
+          ...view.exits.flatMap((e) => {
+            const b = boxOf(e.area);
+            // A kijárat-címke helye (a terület közepén, kb. 30% × 12%).
+            return [
+              b,
+              {
+                left: b.left + b.width / 2 - 15,
+                top: b.top + b.height / 2 - 6,
+                width: 30,
+                height: 12,
+              },
+            ];
+          }),
+        ],
+      )
+    : [];
 
   const tapObject = (objectId: string) => {
     const target = view.objects.find((o) => o.id === objectId);
@@ -508,12 +532,35 @@ export function ExplorationPlayer({
               data-edge={edge}
               aria-disabled={e.locked}
               style={{
-                left: `${edge === 'right' ? b.left + b.width : edge === 'left' ? b.left : cx}%`,
+                ...(edge === 'right'
+                  ? { right: `${100 - (b.left + b.width)}%` }
+                  : { left: `${edge === 'left' ? b.left : cx}%` }),
                 top: `${Math.min(92, Math.max(8, b.top + b.height / 2))}%`,
               }}
               onClick={() => act({ type: 'move', exitId: e.id })}
             >
               <span aria-hidden="true">➜</span> {pick(e.label, locale)}
+            </button>
+          );
+        })}
+        {figures.map(({ id, box }) => {
+          const person = town!.people.find((x) => x.id === id)!;
+          return (
+            <button
+              key={id}
+              type="button"
+              className="scene-figure"
+              aria-label={`${pick(person.name, locale)} – ${pick(T.talkTo, locale)}`}
+              aria-pressed={talkTo === id}
+              style={{
+                left: `${box.left}%`,
+                top: `${box.top}%`,
+                width: `${box.width}%`,
+                height: `${box.height}%`,
+              }}
+              onClick={() => setTalkTo(id)}
+            >
+              <img src={resolveImage!(person.portrait!)} alt="" draggable={false} />
             </button>
           );
         })}
@@ -694,7 +741,7 @@ export function ExplorationPlayer({
       )}
 
       {sceneInventory}
-      {town && <TownPanels view={town} locale={locale} act={act} />}
+      {town && <TownPanels view={town} locale={locale} act={act} focus={talkTo} />}
 
       <details className="explore-list-details">
         <summary>{pick(T.listSummary, locale)}</summary>

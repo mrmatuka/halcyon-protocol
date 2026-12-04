@@ -37,9 +37,9 @@ Döntések (projektgazda, 2026-12-04):
 
 ### V4 – A két könyv átdolgozása
 
-- [ ] **V4.1** Az üvegház: rajzolt villajelenetek, a tárgyak a képen; a nyomozás a táblán.
-- [ ] **V4.2** Feketevíz: rajzolt városjelenetek, a személyek alakként a képen (menetrend szerint), a térkép mint navigáció.
+- [x] **V4.1** Az üvegház: rajzolt villajelenetek, a tárgyak a képen; a nyomozás a táblán.
+- [x] **V4.2** Feketevíz: rajzolt városjelenetek, a személyek alakként a képen (menetrend szerint), a térkép mint navigáció.
 
 ### V5 – Súgó, regresszió
 
-- [ ] **V5.1** Súgó (HU + EN) a képre kattintós vezérléshez; e2e és arany tesztek.
+- [x] **V5.1** Súgó (HU + EN) a képre kattintós vezérléshez; e2e és arany tesztek.

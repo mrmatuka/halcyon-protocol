@@ -273,12 +273,7 @@ def uveghaz():
         snow(d, w, h, (255, 255, 255, 110), n=220)
     cover(os.path.join(out, 'cover.jpg'), 'Az üvegház', 'Nyomozás · 1937, Svábhegy', 'Hat ember. Egy halott. Három nap.',
           '#0f1f1c', '#06100e', '#8fb996', draw)
-    locs = [('uveghaz', 'Az üvegház', 'panes'), ('kazanhaz', 'A kazánház', 'boiler'), ('kert', 'A hátsó kert', 'garden'),
-            ('folyoso', 'Az emeleti folyosó', 'corridor'), ('haloszoba', 'Ilona hálószobája', 'bed'),
-            ('dolgozoszoba', 'Gáspár dolgozószobája', 'desk'), ('konyvtar', 'A könyvtár', 'books'),
-            ('muterem', 'Lenke műterme', 'easel'), ('vendegszarny', 'A vendégszárny', 'suitcase'), ('konyha', 'A konyha', 'hearth')]
-    for lid, title, motif in locs:
-        location(os.path.join(out, f'{lid}.jpg'), title, 'Az üvegház', motif, '#1d2f2b', '#0a1412', '#8fb996')
+    # A helyszínképek V4.1 óta kóddal rajzolt SVG-k: tools/content/uveghaz_scenes.py.
 
 
 def feketeviz():
@@ -289,12 +284,7 @@ def feketeviz():
         clockface(d, w, h, c, cx=w * 0.5, cy=h * 0.3, r=w * 0.2)
     cover(os.path.join(out, 'cover.jpg'), 'Feketevíz', 'Időhurok · 1911. október 9.', 'Ugyanaz a nap. Újra és újra.',
           '#1a1d22', '#07080a', '#d9a441', draw)
-    locs = [('allomas', 'Állomás és távírda', 'rails'), ('ter', 'Főtér', 'square'), ('torony', 'Toronyóra és órásműhely', 'tower'),
-            ('fogado', 'Hollós fogadó', 'tankard'), ('templom', 'Szent Borbála-templom', 'church'),
-            ('igazgatosag', 'Bányaigazgatóság', 'office'), ('kolonia', 'Bányászkolónia', 'cottages'),
-            ('gatorhaz', 'Gátőrház', 'hut'), ('gat', 'A gát koronája', 'dam')]
-    for lid, title, motif in locs:
-        location(os.path.join(out, f'{lid}.jpg'), title, 'Feketevíz', motif, '#262a31', '#0c0e11', '#d9a441')
+    # A helyszínképek V4.2 óta kóddal rajzolt SVG-k: tools/content/feketeviz_scenes.py.
 
 
 uveghaz()

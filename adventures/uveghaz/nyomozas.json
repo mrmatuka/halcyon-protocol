@@ -186,7 +186,7 @@
           ]
         }
       ],
-      "portrait": "images/arc_gaspar.jpg",
+      "portrait": "images/arc_gaspar.svg",
       "present": {
         "type": "all",
         "conditions": [
@@ -394,7 +394,7 @@
           }
         }
       ],
-      "portrait": "images/arc_fekete.jpg",
+      "portrait": "images/arc_fekete.svg",
       "present": {
         "type": "clockBefore",
         "time": 4200
@@ -485,7 +485,7 @@
           }
         }
       ],
-      "portrait": "images/arc_lenke.jpg",
+      "portrait": "images/arc_lenke.svg",
       "present": {
         "type": "all",
         "conditions": [
@@ -621,7 +621,7 @@
           ]
         }
       ],
-      "portrait": "images/arc_marosi.jpg",
+      "portrait": "images/arc_marosi.svg",
       "present": {
         "type": "all",
         "conditions": [
@@ -908,7 +908,7 @@
           }
         }
       ],
-      "portrait": "images/arc_hanna.jpg",
+      "portrait": "images/arc_hanna.svg",
       "present": {
         "type": "clockBefore",
         "time": 4200
@@ -1016,7 +1016,7 @@
           ]
         }
       ],
-      "portrait": "images/arc_borbely.jpg",
+      "portrait": "images/arc_borbely.svg",
       "present": {
         "type": "all",
         "conditions": [

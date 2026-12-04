@@ -135,8 +135,8 @@ export const helpTopics: readonly GuideTopic[] = [
       {
         title: ['Emberek és menetrend', 'People and schedules'],
         text: [
-          'Mindenki a maga napirendjét éli: adott időben adott helyen van. Az „Itt van” részben látod, ki van veled egy helyen, és miről kérdezheted; az „új” téma még mond valamit. Akivel találkozol, annak a helye és ideje a Menetrend naplóba kerül, és a hurkokon át megmarad. A Várakozás gombokkal telik az idő, ha valakit meg akarsz várni.',
-          'Everyone follows their own routine: they are at a given place at a given time. The “Here” section shows who is with you and what you can ask about; a “new” topic still has something to say. Whoever you meet is noted in the Schedule journal with place and time, and it stays across loops. Use the Wait buttons to let time pass when you want to wait for someone.',
+          'Mindenki a maga napirendjét éli: adott időben adott helyen van. Aki veled egy helyen van, alakként a képen is áll: rákoppintva a beszélgetéséhez ugrasz. Az „Itt van” részben látod, ki van itt, és miről kérdezheted; az „új” téma még mond valamit. Akivel találkozol, annak a helye és ideje a Menetrend naplóba kerül, és a hurkokon át megmarad. A Várakozás gombokkal telik az idő, ha valakit meg akarsz várni.',
+          'Everyone follows their own routine: they are at a given place at a given time. Anyone at the same place also stands in the picture: tap them to jump to their conversation. The “Here” section shows who is here and what you can ask about; a “new” topic still has something to say. Whoever you meet is noted in the Schedule journal with place and time, and it stays across loops. Use the Wait buttons to let time pass when you want to wait for someone.',
         ],
       },
       {
