@@ -40,7 +40,12 @@ const click = async (name: string | RegExp, within_?: HTMLElement) => {
   const scope = within_ ? within(within_) : screen;
   await userEvent.click(scope.getByRole('button', { name }));
 };
-const list = () => screen.getByRole('region', { name: 'Mit látok itt?' });
+/** A lista nézet a dokk „Lista” gombjával nyíló alsó lapon van. */
+const list = async () => {
+  if (!screen.queryByRole('region', { name: 'Mit látok itt?' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Lista' }));
+  return screen.getByRole('region', { name: 'Mit látok itt?' });
+};
 const panel = (name: string) => screen.getByRole('region', { name });
 
 describe('ExplorationPlayer', () => {
@@ -53,27 +58,27 @@ describe('ExplorationPlayer', () => {
     expect(screen.getByRole('heading', { name: 'Dolgozószoba' })).toBeTruthy();
     expect(screen.getByTestId('clock').textContent).toBe('23:00');
 
-    await click('Fogas', list());
+    await click('Fogas', await list());
     await click('Felvesz', panel('Fogas'));
-    await click('Fali óra', list());
+    await click('Fali óra', await list());
     await click('Felvesz', panel('Fali óra'));
     await click('Zseblámpa', screen.getByRole('region', { name: 'Tárgyaim' }));
     await click('Elem', screen.getByRole('region', { name: 'Tárgyaim' }));
     expect(s.host.game.core.items).toContain('zseblampa_mukodo');
 
-    await click('Váza', list());
+    await click('Váza', await list());
     await click('Felvesz', panel('Váza'));
-    await click('Fiók', list());
+    await click('Fiók', await list());
     await click(/Használ: Rézkulcs/, panel('Fiók'));
     await click('Felvesz', panel('Fiók'));
-    await click('Tábla', list());
+    await click('Tábla', await list());
     await click('Megvizsgál', panel('Tábla'));
-    await click('Könyvespolc', list());
+    await click('Könyvespolc', await list());
     await click('Megmozdít', panel('Könyvespolc'));
 
-    await click('Titkos ajtó', list());
+    await click('Titkos ajtó', await list());
     expect(screen.getByRole('heading', { name: 'Kamra' })).toBeTruthy();
-    await click('Széf', list());
+    await click('Széf', await list());
     const dial = async (code: string) => {
       for (const [i, d] of [...code].entries()) {
         const input = within(panel('Széf')).getByLabelText(`${i + 1}. számjegy`);
@@ -87,8 +92,8 @@ describe('ExplorationPlayer', () => {
     await dial('1927');
     expect(s.host.game.core.items).toContain('kijarat_kulcs');
 
-    await click('Vissza', list());
-    await click('Bejárati ajtó', list());
+    await click('Vissza', await list());
+    await click('Bejárati ajtó', await list());
     await click(/Használ: Kijárati kulcs/, panel('Bejárati ajtó'));
     for (let i = 0; i < 20 && s.host.game.book.endingId === null; i++)
       await click('Megmozdít', panel('Bejárati ajtó'));
@@ -100,9 +105,9 @@ describe('ExplorationPlayer', () => {
     setup();
     await click('Beljebb lépsz');
     await click('A dolgozószobába mész');
-    await click('Könyvespolc', list());
+    await click('Könyvespolc', await list());
     await click('Megmozdít', panel('Könyvespolc'));
-    await click('Titkos ajtó', list());
+    await click('Titkos ajtó', await list());
     expect(screen.getByRole('heading', { name: 'Dolgozószoba' })).toBeTruthy();
     expect(screen.getAllByText('Túl sötét van, nem látsz be.').length).toBeGreaterThan(0);
   }, 30_000);
@@ -152,7 +157,7 @@ describe('ExplorationPlayer: sorrend-feladvány', () => {
       );
     }
     render(<Harness />);
-    await click('Széf', list());
+    await click('Széf', await list());
     const submit = () => screen.getByRole('button', { name: 'Megad' }) as HTMLButtonElement;
     expect(submit().disabled).toBe(true);
 

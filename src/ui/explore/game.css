@@ -530,3 +530,358 @@
     display: none;
   }
 }
+
+/* ================= V7: telefonra tervezett kezelés ================= */
+/* Dokk: a tárgyak és az eszközök mindig kéznél, a lap (tárgy, ember, térkép…) fölötte csúszik fel. */
+.combined-game .explore-player > .scene-dock {
+  display: grid;
+  gap: 0.5rem;
+  margin-inline: 0;
+  padding: 0.5rem 0.75rem 0.4rem;
+  background: color-mix(in srgb, var(--game-bg) 92%, #000);
+  border-top: 1px solid var(--line);
+}
+.combined-game .scene-bubble::before {
+  display: none;
+}
+.combined-game .scene-sheet {
+  display: grid;
+  gap: 0.6rem;
+  padding: 0.35rem 0.9rem 0.9rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--surface-elevated);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 -10px 30px rgb(0 0 0 / 0.45);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .combined-game .scene-sheet {
+    animation: sheet-up 0.18s ease-out;
+  }
+  @keyframes sheet-up {
+    from {
+      transform: translateY(14px);
+      opacity: 0.4;
+    }
+  }
+}
+.scene-sheet__head {
+  position: sticky;
+  top: -0.35rem;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 -0.9rem;
+  padding: 0.55rem 0.4rem 0.4rem 0.9rem;
+  background: var(--surface-elevated);
+}
+.scene-sheet__head::before {
+  /* fogantyú */
+  position: absolute;
+  top: 0.2rem;
+  left: 50%;
+  width: 36px;
+  height: 4px;
+  margin-left: -18px;
+  content: '';
+  background: var(--line);
+  border-radius: 2px;
+}
+.combined-game .scene-sheet__head h3 {
+  flex: 1 1 auto;
+  margin: 0.2rem 0 0;
+  font-size: 1.1rem;
+  color: color-mix(in srgb, var(--accent) 55%, var(--text));
+}
+.combined-game .scene-sheet .scene-sheet__close {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  color: var(--text-muted);
+  background: transparent;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.combined-game .scene-sheet .town-people article {
+  padding: 0;
+  background: none;
+  border: none;
+}
+.combined-game .scene-sheet .town-people {
+  gap: 1rem;
+}
+.combined-game .scene-sheet .explore-list h4 {
+  margin: 0.4rem 0 0.3rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+.combined-game .scene-sheet .explore-list button,
+.combined-game .scene-sheet .town-wait button {
+  min-height: 44px;
+  padding: 0 0.9rem;
+  color: var(--text);
+  background: var(--raised);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font: inherit;
+}
+.combined-game .scene-sheet .explore-log {
+  padding-left: 0.7rem;
+  border-left: 3px solid var(--line);
+  color: var(--text-muted);
+}
+.combined-game .scene-sheet .explore-log p {
+  margin: 0 0 0.4rem;
+}
+.combined-game .scene-sheet .town-journal {
+  background: var(--raised);
+}
+
+/* Tárgytálca a dokkban: egy sor, oldalra görgethető. */
+.combined-game .scene-dock .scene-inventory {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0;
+  background: none;
+  border: none;
+}
+.combined-game .scene-dock .scene-inventory h3 {
+  flex: 0 0 auto;
+  font-size: 0.8rem;
+}
+.combined-game .scene-dock .scene-inventory ul {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0.45rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-block: 2px;
+}
+.combined-game .scene-dock .scene-inventory li {
+  flex: 0 0 auto;
+}
+.combined-game .scene-dock .scene-inventory .scene-item {
+  min-height: 44px;
+  white-space: nowrap;
+}
+.combined-game .scene-dock .scene-inventory__empty {
+  flex: 1 1 auto;
+  padding: 0.6rem;
+  font-size: 0.82rem;
+  text-align: left;
+}
+.combined-game .scene-dock .scene-inventory .explore-hint {
+  display: none;
+}
+.combined-game .scene-dock[data-holding] .scene-inventory::after {
+  content: none;
+}
+
+/* Eszközsor: ikon + rövid felirat, egyforma szélességű gombok. */
+.scene-tools {
+  display: grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  gap: 0.25rem;
+}
+.combined-game .scene-tools .scene-tool {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 0.15rem;
+  min-height: 52px;
+  padding: 0.35rem 0.2rem;
+  font: inherit;
+  font-size: 0.74rem;
+  line-height: 1.1;
+  color: var(--text-muted);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  cursor: pointer;
+}
+.combined-game .scene-tools .scene-tool[aria-pressed='true'] {
+  color: var(--accent);
+  background: var(--raised);
+  border-color: var(--line);
+}
+.scene-tool__badge {
+  position: absolute;
+  top: 0.35rem;
+  right: calc(50% - 18px);
+  width: 9px;
+  height: 9px;
+  background: var(--accent);
+  border: 2px solid var(--game-bg);
+  border-radius: 50%;
+}
+
+/* Térkép: koppintható helyek és utak. */
+.scene-map {
+  display: grid;
+  gap: 0.6rem;
+}
+.scene-map__board {
+  position: relative;
+  width: 100%;
+  height: min(44dvh, 88vw);
+  background:
+    radial-gradient(
+      circle at 50% 45%,
+      color-mix(in srgb, var(--accent) 10%, transparent),
+      transparent 70%
+    ),
+    color-mix(in srgb, var(--surface-elevated) 70%, #000);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.scene-map__field {
+  position: absolute;
+  inset: 9% 15% 15%;
+}
+.scene-map__roads {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.scene-map__roads line {
+  stroke: color-mix(in srgb, var(--text) 30%, transparent);
+  stroke-width: 2;
+  stroke-dasharray: 5 5;
+}
+.scene-map__roads line[data-route] {
+  stroke: var(--accent);
+  stroke-width: 4;
+  stroke-dasharray: none;
+}
+.combined-game .scene-map__node {
+  position: absolute;
+  display: grid;
+  justify-items: center;
+  gap: 0.15rem;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.2rem;
+  color: var(--text);
+  background: none;
+  border: none;
+  font: inherit;
+  transform: translate(-50%, -14px);
+  cursor: pointer;
+}
+.scene-map__dot {
+  width: 18px;
+  height: 18px;
+  background: var(--surface-elevated);
+  border: 3px solid var(--text-muted);
+  border-radius: 50%;
+}
+.scene-map__label {
+  max-width: 7.5rem;
+  padding: 0.05rem 0.35rem;
+  font-size: 0.72rem;
+  line-height: 1.2;
+  text-align: center;
+  background: rgb(0 0 0 / 0.55);
+  border-radius: 6px;
+}
+.scene-map__node[data-status='current'] .scene-map__dot {
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 30%, transparent);
+}
+.scene-map__node[data-status='current'] .scene-map__label {
+  color: var(--game-bg);
+  background: var(--accent);
+  font-weight: 700;
+}
+.scene-map__node[aria-pressed='true'] .scene-map__dot {
+  border-color: var(--accent);
+}
+.scene-map__node[aria-pressed='true'] .scene-map__label {
+  outline: 2px solid var(--accent);
+}
+.scene-map__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  min-height: 48px;
+}
+.scene-map__bar p {
+  margin: 0;
+  color: var(--text-muted);
+}
+.scene-map__bar strong {
+  color: var(--text);
+}
+.combined-game .scene-map__go {
+  flex: 0 0 auto;
+  min-height: 48px;
+  padding: 0 1.2rem;
+  color: var(--game-bg);
+  background: var(--accent);
+  border: none;
+  border-radius: 12px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Álló telefon: görgetés nélküli képernyő, a dokk alul rögzítve. */
+@media (max-width: 839px) and (orientation: portrait) {
+  .combined-game .explore-player--scene {
+    display: flex;
+    flex-direction: column;
+    min-height: calc(
+      100dvh - var(--comic-nav-height, 0px) - env(safe-area-inset-bottom) - 1rem - 3.7rem
+    );
+    padding-bottom: 0;
+  }
+  .combined-game .explore-player > .scene-dock {
+    position: sticky;
+    bottom: calc(var(--comic-nav-height, 0px) + env(safe-area-inset-bottom));
+    z-index: 30;
+    margin-top: auto;
+  }
+  .combined-game .scene-dock .scene-sheet {
+    max-height: 56dvh;
+  }
+}
+/* Fekvő nézet és asztal: a dokk a jobb oszlopban, a lap fölötte. */
+@media (orientation: landscape) and (max-height: 540px), (min-width: 840px) {
+  .combined-game .explore-player > .scene-dock {
+    align-self: start;
+    background: none;
+    border-top: none;
+    padding: 0;
+  }
+  .combined-game .scene-dock .scene-sheet {
+    max-height: none;
+  }
+  .scene-map__board {
+    height: min(70dvh, 26rem);
+  }
+}
+.combined-game .scene-caption p {
+  margin: 0 0 0.25rem;
+}
+.combined-game .scene-caption p:last-child {
+  margin-bottom: 0;
+}
+
+.combined-game .scene-sheet .town-person[data-focus] {
+  outline: none;
+}
+.combined-game .scene-sheet--person .scene-sheet__head {
+  min-height: 1.4rem;
+}
