@@ -196,10 +196,10 @@ Városi térkép (az E6.5 minitérképe nagyobban): helyszínek, utazási idők,
 
 ### N8 – „Feketevíz” (tartalom, ívenként külön PR)
 
-- [ ] **N8.1** Prológus, a város (8 helyszín), 10 NPC menetrenddel, az első hurok.
-- [ ] **N8.2** Ívek: a gátőr, a bányaigazgató, a három összeesküvő, a templomtorony órája, a postai távírda, a kolónia.
-- [ ] **N8.3** A végső hurok és a 6 befejezés (köztük a „hurok megtörése a város megmentése nélkül” rossz vég).
-- [ ] **N8.4** Megoldókulcs, arany végigjátszások (gyors / átlagos), nehézségi riport, finomhangolás.
+- [x] **N8.1** (`adventures/_feketeviz`, generátor: `tools/content/feketeviz.py`; 9 helyszín, 10 személy menetrenddel) Prológus, a város (8 helyszín), 10 NPC menetrenddel, az első hurok.
+- [x] **N8.2** Ívek: a gátőr, a bányaigazgató, a három összeesküvő, a templomtorony órája, a postai távírda, a kolónia.
+- [x] **N8.3** (a toronyóránál feltételes döntés; 7 befejezés, köztük a rejtett „Örök október”) A végső hurok és a 6 befejezés (köztük a „hurok megtörése a város megmentése nélkül” rossz vég).
+- [x] **N8.4** (`walkthrough.json` + `tests/unit/feketeviz.test.ts`: a mindent tudó végső hurok 23:00 után végez; minden befejezés és csapda tesztelve) Megoldókulcs, arany végigjátszások (gyors / átlagos), nehézségi riport, finomhangolás.
 
 ### N9 – Kiadás
 

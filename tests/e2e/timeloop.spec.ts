@@ -70,3 +70,30 @@ for (const size of [
     expect(width).toBeLessThanOrEqual(size.width);
   });
 }
+
+test('Feketevíz: a vonatról indul, a toronyóra titka a „Amit tudok” naplóba kerül', async ({
+  page,
+}) => {
+  await page.addInitScript(() => localStorage.setItem('kalandjatek:dev-books', '1'));
+  await openKalandpolc(page);
+  await page.evaluate(() => localStorage.removeItem('kalandjatek:combined:feketeviz'));
+  await openShelfBook(page, 'Feketevíz');
+  await page.getByRole('button', { name: /Rozs Dániel/ }).click();
+  await page.getByRole('button', { name: 'Leszállsz a vonatról' }).click();
+  await expect(page.getByRole('heading', { name: 'Állomás és távírda' })).toBeVisible();
+  await expect(page.getByTestId('clock')).toHaveText('06:10');
+  await expect(page.getByRole('region', { name: 'Itt van' })).toContainText('Szabó Anna');
+  await page.getByRole('button', { name: 'Főtér' }).click();
+  await page.getByRole('button', { name: 'Toronyóra és órásműhely' }).click();
+  await page
+    .getByRole('region', { name: 'Mit látok itt?' })
+    .getByRole('button', { name: 'A toronyóra szerkezete', exact: true })
+    .click();
+  await page
+    .getByRole('region', { name: 'A toronyóra szerkezete' })
+    .getByRole('button', { name: 'Megvizsgál' })
+    .click();
+  await expect(page.getByRole('list', { name: 'Amit tudok' })).toContainText(
+    'Az óra hozza vissza a napot',
+  );
+});

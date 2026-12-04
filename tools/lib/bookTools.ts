@@ -42,9 +42,67 @@ export function readAnswers(dir: string): (id: string) => string | string[] | un
   return (id) => map[id];
 }
 
+/** Szerzői végigjátszás (`walkthrough.json`, nem kerül a csomagba): lépések és a várt befejezés. */
+export interface Walkthrough {
+  ending: string;
+  steps: Array<Record<string, unknown> & { type: string }>;
+}
+
+export function readWalkthrough(dir: string): Walkthrough | undefined {
+  const file = join(dir, 'walkthrough.json');
+  return existsSync(file) ? (readJson(dir, 'walkthrough.json') as Walkthrough) : undefined;
+}
+
+/**
+ * Végigjátszás lejátszása a gazdán. A `waitUntil` álakció a város `wait` akcióival telíti az időt a megadott
+ * percig (a legkisebb felkínált várakozással, hogy pontos legyen).
+ */
+export function replayWalkthrough(loaded: LoadedBook, walkthrough: Walkthrough, seed = 1) {
+  let host = startBook(loaded.book, initialBookCore(loaded), seed);
+  const log: string[] = [];
+  for (const [i, step] of walkthrough.steps.entries()) {
+    if (step.type === 'waitUntil') {
+      const target = Number(step.time);
+      for (let guard = 0; (host.game.core.clock ?? 0) < target && guard < 500; guard++) {
+        const left = target - (host.game.core.clock ?? 0);
+        const waits = hostActions(loaded.book, host)
+          .map((a) => a.action)
+          .filter((a) => a.type === 'wait')
+          .map((a) => Number(a.minutes))
+          .sort((a, b) => a - b);
+        if (!waits.length) throw new Error(`${i}. lépés: itt nem lehet várni.`);
+        const minutes = [...waits].reverse().find((m) => m <= left) ?? waits[0];
+        const before = host.game.core.counters;
+        host = dispatchHostAction(loaded.book, host, {
+          chapterId: host.game.book.chapterId,
+          action: { type: 'wait', minutes },
+        }).host;
+        // Hurok-újraindulás közben az óra visszaáll: ilyenkor a várakozás véget ér.
+        if (JSON.stringify(before) !== JSON.stringify(host.game.core.counters)) break;
+      }
+      continue;
+    }
+    try {
+      host = dispatchHostAction(loaded.book, host, {
+        chapterId: host.game.book.chapterId,
+        action: step,
+      }).host;
+    } catch (error) {
+      throw new Error(
+        `${i}. lépés (${JSON.stringify(step)}) sikertelen: ${error instanceof Error ? error.message : error}`,
+        { cause: error },
+      );
+    }
+    log.push(`${i}: ${host.game.core.clock ?? '-'}`);
+  }
+  return { host, log };
+}
+
 export interface BookReport {
   loaded: LoadedBook;
   solver: SolverResult | null;
+  /** A végigjátszás eredménye (ha van `walkthrough.json`). */
+  walkthrough?: { ending: string | null; expected: string };
   /** A story fejezetekben deklarált, de a megoldó által el nem ért befejezések. */
   unreachedEndings: string[];
   problems: string[];
@@ -53,6 +111,7 @@ export interface BookReport {
 export function checkBook(
   files: BookFiles,
   answers: (id: string) => string | string[] | undefined,
+  walkthrough?: Walkthrough,
 ): BookReport {
   resetEnginesForTest();
   registerBuiltinEngines();
@@ -71,14 +130,27 @@ export function checkBook(
   const unreachedEndings = [...new Set(declared)]
     .filter((id) => !solver.endings.includes(id))
     .sort();
+  let walked: BookReport['walkthrough'];
+  if (walkthrough) {
+    try {
+      const { host } = replayWalkthrough(loaded, walkthrough);
+      walked = { ending: host.game.book.endingId, expected: walkthrough.ending };
+    } catch (error) {
+      problems.push(`Végigjátszás: ${error instanceof Error ? error.message : error}`);
+      walked = { ending: null, expected: walkthrough.ending };
+    }
+    if (walked.ending !== walked.expected)
+      problems.push(`A végigjátszás befejezése „${walked.ending}", a várt „${walked.expected}".`);
+  }
   if (solver.status === 'unsolvable') problems.push('A megoldó szerint a könyv nem megoldható.');
-  if (solver.status === 'inconclusive')
+  // Nagy állapottérnél a sikeres végigjátszás a megoldhatóság bizonyítéka.
+  if (solver.status === 'inconclusive' && !(walked && walked.ending === walked.expected))
     problems.push('A megoldó állapotkerete kevés: az eredmény nem megbízható.');
   for (const s of solver.stuck)
     problems.push(
       `Elakadási állapot (${s.path.length} lépés után): ${s.path.map((p) => JSON.stringify(p.action)).join(' → ')}`,
     );
-  return { loaded, solver, unreachedEndings, problems };
+  return { loaded, solver, unreachedEndings, problems, ...(walked ? { walkthrough: walked } : {}) };
 }
 
 export interface BookSimReport {

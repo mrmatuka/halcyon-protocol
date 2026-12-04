@@ -1,0 +1,2881 @@
+{
+  "start": "allomas",
+  "map": true,
+  "highlight": "button",
+  "locations": [
+    {
+      "id": "allomas",
+      "title": {
+        "hu": "Állomás és távírda",
+        "en": "Station and telegraph office"
+      },
+      "image": "images/allomas.jpg",
+      "map": {
+        "x": 12,
+        "y": 78
+      },
+      "exits": [
+        {
+          "id": "a_ter",
+          "label": {
+            "hu": "Főtér",
+            "en": "Main square"
+          },
+          "to": "ter",
+          "area": {
+            "type": "rect",
+            "x": 80,
+            "y": 70,
+            "w": 18,
+            "h": 25
+          },
+          "cost": {
+            "minutes": 15
+          }
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "h_tavirogep",
+          "object": "tavirogep",
+          "area": {
+            "type": "rect",
+            "x": 30,
+            "y": 35,
+            "w": 20,
+            "h": 25
+          }
+        },
+        {
+          "id": "h_valaszlap",
+          "object": "valaszlap",
+          "area": {
+            "type": "rect",
+            "x": 55,
+            "y": 35,
+            "w": 12,
+            "h": 15
+          },
+          "visible": {
+            "type": "all",
+            "conditions": [
+              {
+                "type": "flag",
+                "flag": "tavirat_elkuldve"
+              },
+              {
+                "type": "not",
+                "condition": {
+                  "type": "clockBefore",
+                  "time": 1260
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "h_menetrend",
+          "object": "menetrend",
+          "area": {
+            "type": "rect",
+            "x": 5,
+            "y": 10,
+            "w": 15,
+            "h": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "ter",
+      "title": {
+        "hu": "Főtér",
+        "en": "Main square"
+      },
+      "image": "images/ter.jpg",
+      "map": {
+        "x": 42,
+        "y": 62
+      },
+      "exits": [
+        {
+          "id": "t_allomas",
+          "label": {
+            "hu": "Állomás és távírda",
+            "en": "Station and telegraph office"
+          },
+          "to": "allomas",
+          "area": {
+            "type": "rect",
+            "x": 2,
+            "y": 30,
+            "w": 15,
+            "h": 30
+          },
+          "cost": {
+            "minutes": 15
+          }
+        },
+        {
+          "id": "t_fogado",
+          "label": {
+            "hu": "Hollós fogadó",
+            "en": "The Raven inn"
+          },
+          "to": "fogado",
+          "area": {
+            "type": "rect",
+            "x": 20,
+            "y": 70,
+            "w": 15,
+            "h": 25
+          },
+          "cost": {
+            "minutes": 5
+          }
+        },
+        {
+          "id": "t_templom",
+          "label": {
+            "hu": "Szent Borbála-templom",
+            "en": "St Barbara church"
+          },
+          "to": "templom",
+          "area": {
+            "type": "rect",
+            "x": 40,
+            "y": 70,
+            "w": 15,
+            "h": 25
+          },
+          "cost": {
+            "minutes": 5
+          }
+        },
+        {
+          "id": "t_torony",
+          "label": {
+            "hu": "Toronyóra és órásműhely",
+            "en": "Clock tower and workshop"
+          },
+          "to": "torony",
+          "area": {
+            "type": "rect",
+            "x": 45,
+            "y": 5,
+            "w": 15,
+            "h": 25
+          },
+          "cost": {
+            "minutes": 5
+          }
+        },
+        {
+          "id": "t_igazg",
+          "label": {
+            "hu": "Bányaigazgatóság",
+            "en": "Mine office"
+          },
+          "to": "igazgatosag",
+          "area": {
+            "type": "rect",
+            "x": 80,
+            "y": 70,
+            "w": 18,
+            "h": 25
+          },
+          "cost": {
+            "minutes": 15
+          }
+        },
+        {
+          "id": "t_gator",
+          "label": {
+            "hu": "Az országúton a gátőrházhoz"
+          },
+          "to": "gatorhaz",
+          "area": {
+            "type": "rect",
+            "x": 80,
+            "y": 5,
+            "w": 18,
+            "h": 25
+          },
+          "cost": {
+            "minutes": 45
+          }
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "h_hirdetotabla",
+          "object": "hirdetotabla",
+          "area": {
+            "type": "rect",
+            "x": 20,
+            "y": 30,
+            "w": 15,
+            "h": 25
+          }
+        }
+      ]
+    },
+    {
+      "id": "torony",
+      "title": {
+        "hu": "Toronyóra és órásműhely",
+        "en": "Clock tower and workshop"
+      },
+      "image": "images/torony.jpg",
+      "map": {
+        "x": 48,
+        "y": 45
+      },
+      "exits": [
+        {
+          "id": "to_ter",
+          "label": {
+            "hu": "Főtér",
+            "en": "Main square"
+          },
+          "to": "ter",
+          "area": {
+            "type": "rect",
+            "x": 2,
+            "y": 30,
+            "w": 15,
+            "h": 30
+          },
+          "cost": {
+            "minutes": 5
+          }
+        },
+        {
+          "id": "to_gat",
+          "label": {
+            "hu": "A régi bányászösvényen a gáthoz"
+          },
+          "to": "gat",
+          "area": {
+            "type": "rect",
+            "x": 80,
+            "y": 5,
+            "w": 18,
+            "h": 25
+          },
+          "cost": {
+            "minutes": 30
+          },
+          "visible": {
+            "type": "flag",
+            "flag": "tudja_osvenyt"
+          }
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "h_oraszerkezet",
+          "object": "oraszerkezet",
+          "area": {
+            "type": "rect",
+            "x": 35,
+            "y": 10,
+            "w": 30,
+            "h": 35
+          }
+        },
+        {
+          "id": "h_rajzasztal",
+          "object": "rajzasztal",
+          "area": {
+            "type": "rect",
+            "x": 10,
+            "y": 55,
+            "w": 25,
+            "h": 25
+          },
+          "visible": {
+            "type": "all",
+            "conditions": [
+              {
+                "type": "not",
+                "condition": {
+                  "type": "clockBefore",
+                  "time": 720
+                }
+              },
+              {
+                "type": "clockBefore",
+                "time": 780
+              }
+            ]
+          }
+        },
+        {
+          "id": "h_rajzasztal_zart",
+          "object": "rajzasztal_zart",
+          "area": {
+            "type": "rect",
+            "x": 10,
+            "y": 55,
+            "w": 25,
+            "h": 25
+          },
+          "visible": {
+            "type": "not",
+            "condition": {
+              "type": "all",
+              "conditions": [
+                {
+                  "type": "not",
+                  "condition": {
+                    "type": "clockBefore",
+                    "time": 720
+                  }
+                },
+                {
+                  "type": "clockBefore",
+                  "time": 780
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "fogado",
+      "title": {
+        "hu": "Hollós fogadó",
+        "en": "The Raven inn"
+      },
+      "image": "images/fogado.jpg",
+      "map": {
+        "x": 32,
+        "y": 52
+      },
+      "exits": [
+        {
+          "id": "f_ter",
+          "label": {
+            "hu": "Főtér",
+            "en": "Main square"
+          },
+          "to": "ter",
+          "area": {
+            "type": "rect",
+            "x": 2,
+            "y": 30,
+            "w": 15,
+            "h": 30
+          },
+          "cost": {
+            "minutes": 5
+          }
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "h_pinceajto",
+          "object": "pinceajto",
+          "area": {
+            "type": "rect",
+            "x": 60,
+            "y": 50,
+            "w": 15,
+            "h": 30
+          }
+        },
+        {
+          "id": "h_dinamit",
+          "object": "dinamit",
+          "area": {
+            "type": "rect",
+            "x": 80,
+            "y": 60,
+            "w": 15,
+            "h": 20
+          },
+          "visible": {
+            "type": "objectState",
+            "object": "pinceajto",
+            "state": "nyitva"
+          }
+        }
+      ]
+    },
+    {
+      "id": "templom",
+      "title": {
+        "hu": "Szent Borbála-templom",
+        "en": "St Barbara church"
+      },
+      "image": "images/templom.jpg",
+      "map": {
+        "x": 55,
+        "y": 70
+      },
+      "exits": [
+        {
+          "id": "te_ter",
+          "label": {
+            "hu": "Főtér",
+            "en": "Main square"
+          },
+          "to": "ter",
+          "area": {
+            "type": "rect",
+            "x": 2,
+            "y": 30,
+            "w": 15,
+            "h": 30
+          },
+          "cost": {
+            "minutes": 5
+          }
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "h_emlektabla",
+          "object": "emlektabla",
+          "area": {
+            "type": "rect",
+            "x": 20,
+            "y": 25,
+            "w": 20,
+            "h": 25
+          }
+        },
+        {
+          "id": "h_korus",
+          "object": "korus",
+          "area": {
+            "type": "rect",
+            "x": 60,
+            "y": 5,
+            "w": 25,
+            "h": 20
+          }
+        },
+        {
+          "id": "h_terkep",
+          "object": "terkep",
+          "area": {
+            "type": "rect",
+            "x": 75,
+            "y": 40,
+            "w": 15,
+            "h": 25
+          }
+        }
+      ]
+    },
+    {
+      "id": "igazgatosag",
+      "title": {
+        "hu": "Bányaigazgatóság",
+        "en": "Mine office"
+      },
+      "image": "images/igazgatosag.jpg",
+      "map": {
+        "x": 70,
+        "y": 60
+      },
+      "exits": [
+        {
+          "id": "i_ter",
+          "label": {
+            "hu": "Főtér",
+            "en": "Main square"
+          },
+          "to": "ter",
+          "area": {
+            "type": "rect",
+            "x": 2,
+            "y": 30,
+            "w": 15,
+            "h": 30
+          },
+          "cost": {
+            "minutes": 15
+          }
+        },
+        {
+          "id": "i_kolonia",
+          "label": {
+            "hu": "Bányászkolónia",
+            "en": "Miners’ colony"
+          },
+          "to": "kolonia",
+          "area": {
+            "type": "rect",
+            "x": 80,
+            "y": 70,
+            "w": 18,
+            "h": 25
+          },
+          "cost": {
+            "minutes": 15
+          }
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "h_szef",
+          "object": "szef",
+          "area": {
+            "type": "rect",
+            "x": 60,
+            "y": 30,
+            "w": 20,
+            "h": 30
+          }
+        }
+      ]
+    },
+    {
+      "id": "kolonia",
+      "title": {
+        "hu": "Bányászkolónia",
+        "en": "Miners’ colony"
+      },
+      "image": "images/kolonia.jpg",
+      "map": {
+        "x": 82,
+        "y": 75
+      },
+      "exits": [
+        {
+          "id": "k_igazg",
+          "label": {
+            "hu": "Bányaigazgatóság",
+            "en": "Mine office"
+          },
+          "to": "igazgatosag",
+          "area": {
+            "type": "rect",
+            "x": 2,
+            "y": 30,
+            "w": 15,
+            "h": 30
+          },
+          "cost": {
+            "minutes": 15
+          }
+        },
+        {
+          "id": "k_gator",
+          "label": {
+            "hu": "A patak mentén a gátőrházhoz"
+          },
+          "to": "gatorhaz",
+          "area": {
+            "type": "rect",
+            "x": 80,
+            "y": 5,
+            "w": 18,
+            "h": 25
+          },
+          "cost": {
+            "minutes": 30
+          }
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "h_kut",
+          "object": "kut",
+          "area": {
+            "type": "rect",
+            "x": 40,
+            "y": 50,
+            "w": 15,
+            "h": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "gatorhaz",
+      "title": {
+        "hu": "Gátőrház",
+        "en": "Dam keeper’s house"
+      },
+      "image": "images/gatorhaz.jpg",
+      "map": {
+        "x": 72,
+        "y": 25
+      },
+      "exits": [
+        {
+          "id": "g_ter",
+          "label": {
+            "hu": "Az országúton a főtérre"
+          },
+          "to": "ter",
+          "area": {
+            "type": "rect",
+            "x": 2,
+            "y": 30,
+            "w": 15,
+            "h": 30
+          },
+          "cost": {
+            "minutes": 45
+          }
+        },
+        {
+          "id": "g_kolonia",
+          "label": {
+            "hu": "Bányászkolónia",
+            "en": "Miners’ colony"
+          },
+          "to": "kolonia",
+          "area": {
+            "type": "rect",
+            "x": 20,
+            "y": 70,
+            "w": 15,
+            "h": 25
+          },
+          "cost": {
+            "minutes": 30
+          }
+        },
+        {
+          "id": "g_gat",
+          "label": {
+            "hu": "A gát koronája",
+            "en": "The dam crest"
+          },
+          "to": "gat",
+          "area": {
+            "type": "rect",
+            "x": 80,
+            "y": 5,
+            "w": 18,
+            "h": 25
+          },
+          "cost": {
+            "minutes": 10
+          }
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "h_palack",
+          "object": "palack",
+          "area": {
+            "type": "rect",
+            "x": 50,
+            "y": 55,
+            "w": 10,
+            "h": 15
+          }
+        },
+        {
+          "id": "h_gatnaplo",
+          "object": "gatnaplo",
+          "area": {
+            "type": "rect",
+            "x": 25,
+            "y": 40,
+            "w": 15,
+            "h": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "gat",
+      "title": {
+        "hu": "A gát koronája",
+        "en": "The dam crest"
+      },
+      "image": "images/gat.jpg",
+      "map": {
+        "x": 58,
+        "y": 10
+      },
+      "exits": [
+        {
+          "id": "ga_gator",
+          "label": {
+            "hu": "Gátőrház",
+            "en": "Dam keeper’s house"
+          },
+          "to": "gatorhaz",
+          "area": {
+            "type": "rect",
+            "x": 20,
+            "y": 70,
+            "w": 15,
+            "h": 25
+          },
+          "cost": {
+            "minutes": 10
+          }
+        },
+        {
+          "id": "ga_torony",
+          "label": {
+            "hu": "A régi bányászösvényen a toronyhoz"
+          },
+          "to": "torony",
+          "area": {
+            "type": "rect",
+            "x": 2,
+            "y": 30,
+            "w": 15,
+            "h": 30
+          },
+          "cost": {
+            "minutes": 30
+          },
+          "visible": {
+            "type": "flag",
+            "flag": "tudja_osvenyt"
+          }
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "h_zsilip",
+          "object": "zsilip",
+          "area": {
+            "type": "rect",
+            "x": 40,
+            "y": 40,
+            "w": 25,
+            "h": 30
+          }
+        },
+        {
+          "id": "h_piller",
+          "object": "piller",
+          "area": {
+            "type": "rect",
+            "x": 70,
+            "y": 30,
+            "w": 15,
+            "h": 50
+          }
+        }
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "id": "tavirogep",
+      "name": {
+        "hu": "A távírógép",
+        "en": "The telegraph"
+      },
+      "initial": "alap",
+      "states": [
+        {
+          "id": "alap",
+          "text": {
+            "hu": "Morse-billentyű, papírszalag, a falon a hívókódok táblája – a megyei hivatalé hiányzik."
+          }
+        }
+      ],
+      "interactions": [
+        {
+          "id": "kuld",
+          "verb": "input",
+          "puzzle": "hivokod",
+          "when": {
+            "type": "clockBefore",
+            "time": 720
+          }
+        },
+        {
+          "id": "nez_delutan",
+          "verb": "examine",
+          "text": {
+            "hu": "Délután a megyei hivatal már nem veszi a táviratokat: holnap reggelig senki nem olvassa el."
+          },
+          "cost": {
+            "minutes": 10
+          },
+          "effects": [],
+          "when": {
+            "type": "not",
+            "condition": {
+              "type": "clockBefore",
+              "time": 720
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "valaszlap",
+      "name": {
+        "hu": "Válaszlap a szalagon",
+        "en": "Reply on the tape"
+      },
+      "initial": "alap",
+      "states": [
+        {
+          "id": "alap",
+          "text": {
+            "hu": "A papírszalag kattog: válasz jött."
+          }
+        }
+      ],
+      "interactions": [
+        {
+          "id": "elvesz",
+          "verb": "take",
+          "cost": {
+            "minutes": 5
+          },
+          "once": true,
+          "text": {
+            "hu": "„MEGYEI MERNOKI HIVATAL. ZSILIP 22 ORAKOR NYITANDO. GATOR KOVACS HAJTSA VEGRE.” Letéped, és zsebre teszed."
+          },
+          "effects": [
+            {
+              "type": "addItem",
+              "itemId": "zsilipparancs"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "menetrend",
+      "name": {
+        "hu": "Menetrendtábla",
+        "en": "Timetable"
+      },
+      "initial": "alap",
+      "states": [
+        {
+          "id": "alap",
+          "text": {
+            "hu": "6:10 érkezés Pest felől. 19:00 indulás Pest felé. Más vonat nincs."
+          }
+        }
+      ],
+      "interactions": []
+    },
+    {
+      "id": "hirdetotabla",
+      "name": {
+        "hu": "Hirdetőtábla",
+        "en": "Notice board"
+      },
+      "initial": "alap",
+      "states": [
+        {
+          "id": "alap",
+          "text": {
+            "hu": "„Ma este bányabál a Hollósban!” Alatta: „A Szent Borbála-gát a haladás diadala. – Szendrey Viktor igazgató.”"
+          }
+        }
+      ],
+      "interactions": []
+    },
+    {
+      "id": "oraszerkezet",
+      "name": {
+        "hu": "A toronyóra szerkezete",
+        "en": "The clockwork"
+      },
+      "initial": "alap",
+      "states": [
+        {
+          "id": "alap",
+          "text": {
+            "hu": "Óriási fogaskerekek. Középen egy idegen, csillogó szerkezet forog, amely nem illik a régi gépezetbe."
+          }
+        }
+      ],
+      "interactions": [
+        {
+          "id": "nez",
+          "verb": "examine",
+          "text": {
+            "hu": "Közelebb hajolsz. A csillogó szerkezet tengelye nem a mutatókat hajtja, hanem önmagába fut vissza – mint egy kígyó, amely a farkába harap. Egy rézlapon gravírozás: „1909. IX. 14. – vissza”. Az óra csinálja. Ez tartja a napot."
+          },
+          "cost": {
+            "minutes": 15
+          },
+          "effects": [
+            {
+              "type": "addClue",
+              "clueId": "n_ora_szerkezet"
+            }
+          ]
+        },
+        {
+          "id": "leallit_gyors",
+          "verb": "push",
+          "when": {
+            "type": "all",
+            "conditions": [
+              {
+                "type": "hasClue",
+                "clueId": "n_ora_szerkezet"
+              },
+              {
+                "type": "counterBelow",
+                "counter": "hurok",
+                "value": 20
+              }
+            ]
+          },
+          "cost": {
+            "minutes": 15
+          },
+          "text": {
+            "hu": "Megfogod a csillogó kereket."
+          },
+          "effects": [
+            {
+              "type": "setFlag",
+              "flag": "gyors"
+            },
+            {
+              "type": "goToChapter",
+              "chapterId": "epilogus",
+              "entry": "dontes"
+            }
+          ]
+        },
+        {
+          "id": "leallit",
+          "verb": "push",
+          "when": {
+            "type": "hasClue",
+            "clueId": "n_ora_szerkezet"
+          },
+          "cost": {
+            "minutes": 15
+          },
+          "text": {
+            "hu": "Megfogod a csillogó kereket."
+          },
+          "effects": [
+            {
+              "type": "goToChapter",
+              "chapterId": "epilogus",
+              "entry": "dontes"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rajzasztal",
+      "name": {
+        "hu": "Arató rajzasztala",
+        "en": "Arató's drafting table"
+      },
+      "initial": "alap",
+      "states": [
+        {
+          "id": "alap",
+          "text": {
+            "hu": "Tervrajzok, fogaskerék-vázlatok, egy kislány fényképe."
+          }
+        }
+      ],
+      "interactions": [
+        {
+          "id": "nez",
+          "verb": "examine",
+          "text": {
+            "hu": "Arató ebédel – a műhely üres. A legfelső rajz egy „örökmozgó visszaszerkezet”; a margón: „Hogy Rozika ne menjen le aznap a tárnába. Még egyszer. Még egyszer.” A fénykép hátán: Rozália, 1909."
+          },
+          "cost": {
+            "minutes": 15
+          },
+          "effects": [
+            {
+              "type": "addClue",
+              "clueId": "n_arato_rajz"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rajzasztal_zart",
+      "name": {
+        "hu": "Arató rajzasztala",
+        "en": "Arató's drafting table"
+      },
+      "initial": "alap",
+      "states": [
+        {
+          "id": "alap",
+          "text": {
+            "hu": "Arató az asztala mellett dolgozik, és a válla mögé sem enged nézni."
+          }
+        }
+      ],
+      "interactions": []
+    },
+    {
+      "id": "pinceajto",
+      "name": {
+        "hu": "A pince ajtaja",
+        "en": "The cellar door"
+      },
+      "initial": "zarva",
+      "states": [
+        {
+          "id": "zarva",
+          "text": {
+            "hu": "Vaspántos pinceajtó, lakattal."
+          }
+        },
+        {
+          "id": "nyitva",
+          "text": {
+            "hu": "A pince nyitva."
+          }
+        }
+      ],
+      "interactions": [
+        {
+          "id": "szimat",
+          "verb": "examine",
+          "text": {
+            "hu": "A résen kénes, keserű szag szivárog ki. A félhomályban ládák: az egyiken stencilbetűk – „DINAMIT. BÁNYAI HASZNÁLATRA.” Ez nem krumpli."
+          },
+          "cost": {
+            "minutes": 10
+          },
+          "effects": [
+            {
+              "type": "addClue",
+              "clueId": "n_dinamit"
+            }
+          ],
+          "state": "zarva"
+        },
+        {
+          "id": "nyit",
+          "verb": "use",
+          "item": "pincekulcs",
+          "state": "zarva",
+          "setState": "nyitva",
+          "cost": {
+            "minutes": 10
+          },
+          "text": {
+            "hu": "A kulcs nyikorogva fordul. Lent tizenkét láda dinamit."
+          }
+        }
+      ]
+    },
+    {
+      "id": "dinamit",
+      "name": {
+        "hu": "Dinamitos ládák",
+        "en": "Crates of dynamite"
+      },
+      "initial": "alap",
+      "states": [
+        {
+          "id": "alap",
+          "text": {
+            "hu": "Tizenkét láda, gyutacsokkal."
+          }
+        }
+      ],
+      "interactions": [
+        {
+          "id": "elvisz",
+          "verb": "take",
+          "cost": {
+            "minutes": 20
+          },
+          "once": true,
+          "text": {
+            "hu": "A gyutacsokat egyenként kiszeded, és a fogadó mögötti patakba szórod. Ma éjjel itt senki nem robbant."
+          },
+          "effects": [
+            {
+              "type": "setFlag",
+              "flag": "robbantas_meghiusitva"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "emlektabla",
+      "name": {
+        "hu": "Emléktábla",
+        "en": "Memorial plaque"
+      },
+      "initial": "alap",
+      "states": [
+        {
+          "id": "alap",
+          "text": {
+            "hu": "Márványtábla a mellékhajóban."
+          }
+        }
+      ],
+      "interactions": [
+        {
+          "id": "nez",
+          "verb": "examine",
+          "text": {
+            "hu": "„Az 1909. szeptember 14-i tárnaomlás áldozatai” – tizenegy név. A hatodik: „Arató Rozália, élt 18 évet”. Alatta friss virág."
+          },
+          "cost": {
+            "minutes": 10
+          },
+          "effects": [
+            {
+              "type": "addClue",
+              "clueId": "n_rozika"
+            },
+            {
+              "type": "addClue",
+              "clueId": "n_szefkod"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "korus",
+      "name": {
+        "hu": "A kórus",
+        "en": "The choir loft"
+      },
+      "initial": "alap",
+      "states": [
+        {
+          "id": "alap",
+          "text": {
+            "hu": "Poros kórus, régi kottákkal."
+          }
+        }
+      ],
+      "interactions": [
+        {
+          "id": "nez",
+          "verb": "examine",
+          "text": {
+            "hu": "Egy kottakötegben Szabó Anna régi kódkönyvének kitépett lapja: „Megyei Mérnöki Hivatal – hívókód: 3618”."
+          },
+          "cost": {
+            "minutes": 20
+          },
+          "effects": [
+            {
+              "type": "addClue",
+              "clueId": "n_hivokod"
+            }
+          ],
+          "when": {
+            "type": "hasClue",
+            "clueId": "n_hivatal"
+          }
+        },
+        {
+          "id": "nez_ures",
+          "verb": "examine",
+          "text": {
+            "hu": "Kották, gyertyacsonkok. Nem tudod, mit keresel."
+          },
+          "cost": {
+            "minutes": 10
+          },
+          "effects": [],
+          "when": {
+            "type": "not",
+            "condition": {
+              "type": "hasClue",
+              "clueId": "n_hivatal"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "terkep",
+      "name": {
+        "hu": "Régi bányatérkép",
+        "en": "Old mine map"
+      },
+      "initial": "alap",
+      "states": [
+        {
+          "id": "alap",
+          "text": {
+            "hu": "Bekeretezett, sárgult térkép a sekrestye ajtaja mellett."
+          }
+        }
+      ],
+      "interactions": [
+        {
+          "id": "nez",
+          "verb": "examine",
+          "text": {
+            "hu": "A térképen szaggatott vonal: régi bányászösvény a templomtorony mögül egyenesen a gát koronájáig – feleannyi út, mint az országút."
+          },
+          "cost": {
+            "minutes": 15
+          },
+          "effects": [
+            {
+              "type": "setFlag",
+              "flag": "tudja_osvenyt"
+            },
+            {
+              "type": "addClue",
+              "clueId": "n_osveny"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "szef",
+      "name": {
+        "hu": "Szendrey páncélszekrénye",
+        "en": "Szendrey's safe"
+      },
+      "initial": "zarva",
+      "states": [
+        {
+          "id": "zarva",
+          "text": {
+            "hu": "Négyjegyű számzáras páncélszekrény az igazgatói irodában."
+          }
+        },
+        {
+          "id": "nyitva",
+          "text": {
+            "hu": "A szekrény nyitva."
+          }
+        }
+      ],
+      "interactions": [
+        {
+          "id": "kod",
+          "verb": "input",
+          "puzzle": "szefkod",
+          "state": "zarva",
+          "when": {
+            "type": "not",
+            "condition": {
+              "type": "any",
+              "conditions": [
+                {
+                  "type": "all",
+                  "conditions": [
+                    {
+                      "type": "not",
+                      "condition": {
+                        "type": "clockBefore",
+                        "time": 420
+                      }
+                    },
+                    {
+                      "type": "clockBefore",
+                      "time": 720
+                    }
+                  ]
+                },
+                {
+                  "type": "all",
+                  "conditions": [
+                    {
+                      "type": "not",
+                      "condition": {
+                        "type": "clockBefore",
+                        "time": 840
+                      }
+                    },
+                    {
+                      "type": "clockBefore",
+                      "time": 1080
+                    }
+                  ]
+                },
+                {
+                  "type": "not",
+                  "condition": {
+                    "type": "clockBefore",
+                    "time": 1260
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "ott_van",
+          "verb": "examine",
+          "text": {
+            "hu": "Szendrey az íróasztalánál ül. Most nem nyúlhatsz a szekrényhez."
+          },
+          "cost": {
+            "minutes": 5
+          },
+          "effects": [],
+          "when": {
+            "type": "any",
+            "conditions": [
+              {
+                "type": "all",
+                "conditions": [
+                  {
+                    "type": "not",
+                    "condition": {
+                      "type": "clockBefore",
+                      "time": 420
+                    }
+                  },
+                  {
+                    "type": "clockBefore",
+                    "time": 720
+                  }
+                ]
+              },
+              {
+                "type": "all",
+                "conditions": [
+                  {
+                    "type": "not",
+                    "condition": {
+                      "type": "clockBefore",
+                      "time": 840
+                    }
+                  },
+                  {
+                    "type": "clockBefore",
+                    "time": 1080
+                  }
+                ]
+              },
+              {
+                "type": "not",
+                "condition": {
+                  "type": "clockBefore",
+                  "time": 1260
+                }
+              }
+            ]
+          },
+          "state": "zarva"
+        },
+        {
+          "id": "konyv",
+          "verb": "take",
+          "state": "nyitva",
+          "cost": {
+            "minutes": 10
+          },
+          "text": {
+            "hu": "A szekrényben a valódi pénztárkönyv: a gát betonjára kiírt cement fele soha nem érkezett meg. A különbség Szendrey és Hollósi őrmester között oszlik meg, rendszeres havi tételekben."
+          },
+          "effects": [
+            {
+              "type": "addItem",
+              "itemId": "penztarkonyv"
+            },
+            {
+              "type": "addClue",
+              "clueId": "n_sikkasztas"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kut",
+      "name": {
+        "hu": "A kolónia kútja",
+        "en": "The colony well"
+      },
+      "initial": "alap",
+      "states": [
+        {
+          "id": "alap",
+          "text": {
+            "hu": "Kőkút, körülötte asszonyok mosnak. Mindenki a bányabálról beszél."
+          }
+        }
+      ],
+      "interactions": []
+    },
+    {
+      "id": "palack",
+      "name": {
+        "hu": "Pálinkásüveg",
+        "en": "Bottle of brandy"
+      },
+      "initial": "alap",
+      "states": [
+        {
+          "id": "alap",
+          "text": {
+            "hu": "Félig üres üveg Kovács asztalán."
+          }
+        },
+        {
+          "id": "ures",
+          "text": {
+            "hu": "Az üveg üres."
+          }
+        }
+      ],
+      "interactions": [
+        {
+          "id": "kiont",
+          "verb": "take",
+          "state": "alap",
+          "setState": "ures",
+          "cost": {
+            "minutes": 5
+          },
+          "when": {
+            "type": "clockBefore",
+            "time": 1290
+          },
+          "text": {
+            "hu": "Kiöntöd az ablakon. Kovács ma este józan marad – akár akarja, akár nem."
+          },
+          "effects": [
+            {
+              "type": "setFlag",
+              "flag": "kovacs_jozan"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gatnaplo",
+      "name": {
+        "hu": "Gátőri napló",
+        "en": "Keeper's log"
+      },
+      "initial": "alap",
+      "states": [
+        {
+          "id": "alap",
+          "text": {
+            "hu": "Kovács gondos, ferde betűi."
+          }
+        }
+      ],
+      "interactions": [
+        {
+          "id": "nez",
+          "verb": "examine",
+          "text": {
+            "hu": "Hetek óta ugyanaz: „Repedés a zsilipoldali pilléren, nő.” Mellette áthúzva: „Jelentés a megyei mérnöki hivatalnak – NEM KÜLDVE.”"
+          },
+          "cost": {
+            "minutes": 15
+          },
+          "effects": [
+            {
+              "type": "addClue",
+              "clueId": "n_kovacs_repedes"
+            },
+            {
+              "type": "addClue",
+              "clueId": "n_hivatal"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zsilip",
+      "name": {
+        "hu": "A zsilip",
+        "en": "The sluice"
+      },
+      "initial": "alap",
+      "states": [
+        {
+          "id": "alap",
+          "text": {
+            "hu": "A zsilipkerék lakatolva, a vízszint magasan."
+          }
+        }
+      ],
+      "interactions": []
+    },
+    {
+      "id": "piller",
+      "name": {
+        "hu": "A zsilipoldali pillér",
+        "en": "The sluice-side pier"
+      },
+      "initial": "alap",
+      "states": [
+        {
+          "id": "alap",
+          "text": {
+            "hu": "A pillér betonjában hajszálrepedések futnak."
+          }
+        }
+      ],
+      "interactions": [
+        {
+          "id": "nez",
+          "verb": "examine",
+          "text": {
+            "hu": "A repedésekből víz szivárog. Megkopogtatod: a beton porlik, mint a kréta. Ha itt valaki robbant, az egész fal leomlik."
+          },
+          "cost": {
+            "minutes": 15
+          },
+          "effects": [
+            {
+              "type": "addClue",
+              "clueId": "n_kovacs_repedes"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "combinations": [],
+  "puzzles": [
+    {
+      "id": "hivokod",
+      "kind": "digits",
+      "length": 4,
+      "title": {
+        "hu": "Hívókód",
+        "en": "Call code"
+      },
+      "prompt": {
+        "hu": "A megyei mérnöki hivatal hívókódja. Ezzel adható fel a távirat (csak délig).",
+        "en": "The county engineering office call code (before noon only)."
+      },
+      "salt": "1d3f5a7c9e0b2d4f6a8c0e2a4c6e8a0b",
+      "hashes": [
+        "60aab325cd3520be724f5f3b0fbfacd2b51171bdc0a8c1739b030bf7602da107"
+      ],
+      "hints": [
+        {
+          "hu": "Ki tud a megyei hivatalról? Ki tartja a kódkönyvet, és hol felejtett el egy lapot?"
+        },
+        {
+          "hu": "Anna régi kódkönyvének lapja a templom kórusán van."
+        }
+      ],
+      "hintCost": {
+        "minutes": 60
+      },
+      "onSolve": {
+        "text": {
+          "hu": "Leadod: „GAT ZSILIPOLDALI PILLER REPEDT. AZONNALI LEERESZTES SZUKSEGES. ROZS TAVIRASZ FEKETEVIZ.” A gép visszakopogja: vették. Választ estére ígérnek."
+        },
+        "effects": [
+          {
+            "type": "setFlag",
+            "flag": "tavirat_elkuldve"
+          }
+        ]
+      },
+      "onFail": {
+        "text": {
+          "hu": "A vonal túloldaláról zavaros kopogás: ismeretlen állomás."
+        }
+      }
+    },
+    {
+      "id": "szefkod",
+      "kind": "digits",
+      "length": 4,
+      "title": {
+        "hu": "Számzár",
+        "en": "Combination"
+      },
+      "prompt": {
+        "hu": "Négyjegyű számzár. Szendreynek mi lehet fontos? Hónap és nap.",
+        "en": "A four-digit lock. Month and day."
+      },
+      "salt": "7a9c1e3b5d7f9a1c3e5b7d9f1a3c5e7b",
+      "hashes": [
+        "f8329f70203b3d88f525301b53aa584f942ec6cedf140dbc822c5250f23a74ca"
+      ],
+      "hints": [
+        {
+          "hu": "Szendrey egyetlen napot nem felejt el: amikor a tárna beomlott."
+        },
+        {
+          "hu": "A templom emléktáblája: szeptember tizennegyedike."
+        }
+      ],
+      "hintCost": {
+        "minutes": 60
+      },
+      "onSolve": {
+        "text": {
+          "hu": "Kattan a zár."
+        },
+        "setState": "nyitva"
+      },
+      "onFail": {
+        "text": {
+          "hu": "A zár nem enged."
+        }
+      }
+    }
+  ],
+  "npcs": [
+    {
+      "id": "anna",
+      "name": {
+        "hu": "Szabó Anna"
+      },
+      "role": {
+        "hu": "Postamesternő"
+      },
+      "portrait": "images/arc_anna.jpg",
+      "schedule": [
+        {
+          "from": 360,
+          "to": 1080,
+          "at": "allomas",
+          "activity": {
+            "hu": "A postapultnál válogatja a leveleket."
+          }
+        },
+        {
+          "from": 1080,
+          "to": 1200,
+          "at": "templom",
+          "activity": {
+            "hu": "A kórussal énekel."
+          }
+        }
+      ],
+      "topics": [
+        {
+          "id": "munka",
+          "label": {
+            "hu": "A távírda"
+          },
+          "statements": [
+            {
+              "id": "an_munka",
+              "text": {
+                "hu": "Én kezelem a távírót, de csak hivatalos táviratot adok fel, hívókóddal. A kódkönyvem… valahol elkallódott egy lapja."
+              }
+            }
+          ]
+        },
+        {
+          "id": "hivatal",
+          "label": {
+            "hu": "A megyei mérnöki hivatal"
+          },
+          "statements": [
+            {
+              "id": "an_hivatal_nem",
+              "text": {
+                "hu": "Ahhoz külön kód kell, fiam, és az nincs a kezemben."
+              },
+              "lie": true
+            },
+            {
+              "id": "an_hivatal",
+              "text": {
+                "hu": "…Ha a gát tényleg ilyen, akkor nem a szabályzat a fontos. A hívókód: három-hat-egy-nyolc. Délig adja fel, délután már senki nem olvassa."
+              },
+              "visible": {
+                "type": "any",
+                "conditions": [
+                  {
+                    "type": "hasClue",
+                    "clueId": "n_tervrajz"
+                  },
+                  {
+                    "type": "hasClue",
+                    "clueId": "n_sikkasztas"
+                  }
+                ]
+              },
+              "effects": [
+                {
+                  "type": "addClue",
+                  "clueId": "n_hivokod"
+                }
+              ]
+            }
+          ],
+          "visible": {
+            "type": "hasClue",
+            "clueId": "n_hivatal"
+          }
+        },
+        {
+          "id": "ismeros",
+          "label": {
+            "hu": "Láttuk már egymást?"
+          },
+          "statements": [
+            {
+              "id": "an_ismeros",
+              "text": {
+                "hu": "Furcsa… mintha tegnap is ezt kérdezte volna. Pedig ma jött."
+              }
+            }
+          ],
+          "visible": {
+            "type": "counterAtLeast",
+            "counter": "hurok",
+            "value": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "arato",
+      "name": {
+        "hu": "Arató Lőrinc"
+      },
+      "role": {
+        "hu": "Órásmester"
+      },
+      "portrait": "images/arc_arato.jpg",
+      "schedule": [
+        {
+          "from": 360,
+          "to": 720,
+          "at": "torony",
+          "activity": {
+            "hu": "A toronyban dolgozik."
+          }
+        },
+        {
+          "from": 720,
+          "to": 780,
+          "at": "fogado",
+          "activity": {
+            "hu": "Egyedül ebédel a sarokasztalnál."
+          }
+        },
+        {
+          "from": 780,
+          "to": 1439,
+          "at": "torony",
+          "activity": {
+            "hu": "A toronyban dolgozik; este a nagymutatót nézi."
+          }
+        }
+      ],
+      "topics": [
+        {
+          "id": "ora",
+          "label": {
+            "hu": "A toronyóra"
+          },
+          "statements": [
+            {
+              "id": "ar_ora",
+              "text": {
+                "hu": "Pontosabb, mint valaha. Tavaly javítottam meg. Senki nem nyúlhat hozzá rajtam kívül."
+              }
+            }
+          ]
+        },
+        {
+          "id": "nap",
+          "label": {
+            "hu": "Ismerős ez a nap?"
+          },
+          "statements": [
+            {
+              "id": "ar_nap_nem",
+              "text": {
+                "hu": "Nem tudom, miről beszél. Menjen innen, dolgom van."
+              },
+              "lie": true
+            },
+            {
+              "id": "ar_emlekszik",
+              "text": {
+                "hu": "…Ön is emlékszik. Hányadszor? Én a háromszázadiknál abbahagytam a számolást. Rozika miatt csináltam. Hogy még egyszer odaérjek a tárnához, mielőtt lemegy. Sosem érek oda. Az óra csak a napot hozza vissza, a szeptembert nem."
+              },
+              "visible": {
+                "type": "hasClue",
+                "clueId": "n_arato_rajz"
+              },
+              "effects": [
+                {
+                  "type": "addClue",
+                  "clueId": "n_arato_emlekszik"
+                }
+              ]
+            }
+          ],
+          "visible": {
+            "type": "counterAtLeast",
+            "counter": "hurok",
+            "value": 1
+          }
+        },
+        {
+          "id": "gat",
+          "label": {
+            "hu": "A gát"
+          },
+          "statements": [
+            {
+              "id": "ar_gat",
+              "text": {
+                "hu": "A gát minden éjjel leszakad. Én nem tudom megállítani – csak az időt. A torony mögül régi ösvény visz fel a gátra, Rozika járt rajta, ha fát vitt az apámnak."
+              },
+              "effects": [
+                {
+                  "type": "setFlag",
+                  "flag": "tudja_osvenyt"
+                },
+                {
+                  "type": "addClue",
+                  "clueId": "n_osveny"
+                }
+              ]
+            }
+          ],
+          "visible": {
+            "type": "hasClue",
+            "clueId": "n_arato_emlekszik"
+          }
+        },
+        {
+          "id": "rozika",
+          "label": {
+            "hu": "Rozika levele"
+          },
+          "statements": [
+            {
+              "id": "ar_level",
+              "text": {
+                "hu": "(Sokáig olvassa. Aztán összehajtja.) „Ne haragudj, apa, hogy nem várlak meg. Holnap jövök haza.” …Két éve olvasom ugyanazt a napot. Elég. Állítsa meg az órát. Én nem tudom."
+              },
+              "effects": [
+                {
+                  "type": "setFlag",
+                  "flag": "arato_elengedi"
+                }
+              ]
+            }
+          ],
+          "visible": {
+            "type": "all",
+            "conditions": [
+              {
+                "type": "hasClue",
+                "clueId": "n_arato_emlekszik"
+              },
+              {
+                "type": "hasItem",
+                "itemId": "rozika_level"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "szendrey",
+      "name": {
+        "hu": "Szendrey Viktor"
+      },
+      "role": {
+        "hu": "Bányaigazgató"
+      },
+      "portrait": "images/arc_szendrey.jpg",
+      "schedule": [
+        {
+          "from": 420,
+          "to": 720,
+          "at": "igazgatosag",
+          "activity": {
+            "hu": "Az irodájában telefonál."
+          }
+        },
+        {
+          "from": 720,
+          "to": 840,
+          "at": "fogado",
+          "activity": {
+            "hu": "Ebédel, bort iszik."
+          }
+        },
+        {
+          "from": 840,
+          "to": 1080,
+          "at": "igazgatosag",
+          "activity": {
+            "hu": "Az irodájában."
+          }
+        },
+        {
+          "from": 1080,
+          "to": 1260,
+          "at": "fogado",
+          "activity": {
+            "hu": "A bányabálon szónokol."
+          }
+        },
+        {
+          "from": 1260,
+          "to": 1439,
+          "at": "igazgatosag",
+          "activity": {
+            "hu": "Az irodában iratokat rendez – egyedül."
+          }
+        }
+      ],
+      "topics": [
+        {
+          "id": "gat",
+          "label": {
+            "hu": "A gát"
+          },
+          "statements": [
+            {
+              "id": "sz_gat",
+              "text": {
+                "hu": "A Szent Borbála-gát a haladás diadala. Biztonságosabb, mint a bankom. Kérdése van még?"
+              },
+              "lie": true
+            }
+          ]
+        },
+        {
+          "id": "konyv",
+          "label": {
+            "hu": "A pénztárkönyv"
+          },
+          "statements": [
+            {
+              "id": "sz_hollosi",
+              "text": {
+                "hu": "Őrmester! Ez az ember lopott tőlem! – Hollósi megragad, és a csendőrlaktanya fogdájába zár. Négy órába telik, mire elenged."
+              },
+              "visible": {
+                "type": "not",
+                "condition": {
+                  "type": "flag",
+                  "flag": "hollosi_semleges"
+                }
+              },
+              "effects": [
+                {
+                  "type": "advanceClock",
+                  "minutes": 240
+                }
+              ]
+            },
+            {
+              "id": "sz_beismer",
+              "text": {
+                "hu": "(Elsápad, körülnéz; Hollósi nem mozdul.) …Mit akar? Rendben. A kolóniát kiürítem, a bányát leállítom. Holnap reggel a megyére megyek. Csak ne itt, ne most."
+              },
+              "visible": {
+                "type": "flag",
+                "flag": "hollosi_semleges"
+              },
+              "effects": [
+                {
+                  "type": "setFlag",
+                  "flag": "szendrey_leleplezve"
+                }
+              ]
+            }
+          ],
+          "visible": {
+            "type": "hasItem",
+            "itemId": "penztarkonyv"
+          }
+        }
+      ]
+    },
+    {
+      "id": "kovacs",
+      "name": {
+        "hu": "Kovács Imre"
+      },
+      "role": {
+        "hu": "Gátőr"
+      },
+      "portrait": "images/arc_kovacs.jpg",
+      "schedule": [
+        {
+          "from": 360,
+          "to": 600,
+          "at": "fogado",
+          "activity": {
+            "hu": "Reggeli pálinkát iszik."
+          }
+        },
+        {
+          "from": 600,
+          "to": 1439,
+          "at": "gatorhaz",
+          "activity": {
+            "hu": "A gátőrházban ül, a vízmércét nézi."
+          }
+        }
+      ],
+      "topics": [
+        {
+          "id": "gat",
+          "label": {
+            "hu": "A gát"
+          },
+          "statements": [
+            {
+              "id": "ko_gat",
+              "text": {
+                "hu": "Repedések vannak a zsilipoldali pillérben. Hetek óta nőnek. Szóltam Szendreynek, azt mondta, ha még egyszer szólok, mehetek."
+              },
+              "effects": [
+                {
+                  "type": "addClue",
+                  "clueId": "n_kovacs_repedes"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hivatal",
+          "label": {
+            "hu": "Kinek kellene jelenteni?"
+          },
+          "statements": [
+            {
+              "id": "ko_hivatal",
+              "text": {
+                "hu": "A megyei mérnöki hivatalnak. Csak távírón lehet, és csak Anna tudja a kódot. Én meg… én nem merem."
+              },
+              "effects": [
+                {
+                  "type": "addClue",
+                  "clueId": "n_hivatal"
+                }
+              ]
+            }
+          ],
+          "visible": {
+            "type": "hasClue",
+            "clueId": "n_kovacs_repedes"
+          }
+        },
+        {
+          "id": "parancs",
+          "label": {
+            "hu": "A zsilipnyitási parancs"
+          },
+          "statements": [
+            {
+              "id": "ko_parancs",
+              "text": {
+                "hu": "Hivatalos parancs? Akkor kinyitom, Szendrey ide vagy oda. (Kimegy a zsilipházba; fél óra, mire a kerék enged. A víz zúgva indul a mederbe.)"
+              },
+              "effects": [
+                {
+                  "type": "advanceClock",
+                  "minutes": 30
+                },
+                {
+                  "type": "setFlag",
+                  "flag": "zsilip_nyitva"
+                }
+              ]
+            }
+          ],
+          "visible": {
+            "type": "hasItem",
+            "itemId": "zsilipparancs"
+          }
+        }
+      ],
+      "present": {
+        "type": "any",
+        "conditions": [
+          {
+            "type": "clockBefore",
+            "time": 1290
+          },
+          {
+            "type": "flag",
+            "flag": "kovacs_jozan"
+          }
+        ]
+      }
+    },
+    {
+      "id": "balla",
+      "name": {
+        "hu": "Balla Péter"
+      },
+      "role": {
+        "hu": "Bányász, szakszervezeti szervező"
+      },
+      "portrait": "images/arc_balla.jpg",
+      "schedule": [
+        {
+          "from": 870,
+          "to": 1080,
+          "at": "kolonia",
+          "activity": {
+            "hu": "A barakk előtt a többiekkel suttog."
+          }
+        },
+        {
+          "from": 1080,
+          "to": 1200,
+          "at": "fogado",
+          "activity": {
+            "hu": "A bálon, a fal mellett, nem táncol."
+          }
+        },
+        {
+          "from": 1200,
+          "to": 1320,
+          "at": "kolonia",
+          "activity": {
+            "hu": "Egy zsákot pakol."
+          }
+        },
+        {
+          "from": 1320,
+          "to": 1430,
+          "at": "gat",
+          "activity": {
+            "hu": "A zsilip mellett guggol, kanóccal."
+          }
+        }
+      ],
+      "topics": [
+        {
+          "id": "banya",
+          "label": {
+            "hu": "A bánya"
+          },
+          "statements": [
+            {
+              "id": "ba_banya",
+              "text": {
+                "hu": "Tizennégy óra a föld alatt, éhbérért, Szendrey zsebébe. Két éve tizenegy embert temettünk el, mert spórolt a dúcfán."
+              }
+            }
+          ]
+        },
+        {
+          "id": "ejjel",
+          "label": {
+            "hu": "Mit csinálsz itt éjjel?"
+          },
+          "statements": [
+            {
+              "id": "ba_robbant",
+              "text": {
+                "hu": "Tűnj el innen, távírász. Tíz perccel éjfél előtt repül a zsilip. Hadd lássák végre, mit épített Szendrey."
+              },
+              "effects": [
+                {
+                  "type": "addClue",
+                  "clueId": "n_robbantas"
+                }
+              ]
+            }
+          ],
+          "visible": {
+            "type": "atLocation",
+            "location": "gat"
+          }
+        },
+        {
+          "id": "terv",
+          "label": {
+            "hu": "A robbantás"
+          },
+          "statements": [
+            {
+              "id": "ba_tagad",
+              "text": {
+                "hu": "Miféle robbantás? Mi csak bálozni jöttünk."
+              },
+              "lie": true
+            },
+            {
+              "id": "ba_meggyozve",
+              "text": {
+                "hu": "A zsilipoldali pillér… az tartja az egészet? Akkor nem a zsilip repül, hanem az egész fal. És a kolónia van alatta. (Leteszi a zsákot.) Nem robbantunk. Szólok a többieknek."
+              },
+              "visible": {
+                "type": "any",
+                "conditions": [
+                  {
+                    "type": "hasClue",
+                    "clueId": "n_tervrajz"
+                  },
+                  {
+                    "type": "all",
+                    "conditions": [
+                      {
+                        "type": "hasClue",
+                        "clueId": "n_kovacs_repedes"
+                      },
+                      {
+                        "type": "hasClue",
+                        "clueId": "n_sikkasztas"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "effects": [
+                {
+                  "type": "setFlag",
+                  "flag": "robbantas_meghiusitva"
+                }
+              ]
+            }
+          ],
+          "visible": {
+            "type": "any",
+            "conditions": [
+              {
+                "type": "hasClue",
+                "clueId": "n_robbantas"
+              },
+              {
+                "type": "hasClue",
+                "clueId": "n_dinamit"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "terez",
+      "name": {
+        "hu": "Mészáros Teréz"
+      },
+      "role": {
+        "hu": "Fogadósné"
+      },
+      "portrait": "images/arc_terez.jpg",
+      "schedule": [
+        {
+          "from": 360,
+          "to": 1439,
+          "at": "fogado",
+          "activity": {
+            "hu": "A pult mögött."
+          }
+        }
+      ],
+      "topics": [
+        {
+          "id": "fogado",
+          "label": {
+            "hu": "A fogadó"
+          },
+          "statements": [
+            {
+              "id": "te_fogado",
+              "text": {
+                "hu": "Ma bál van, kedves, nincs szabad szoba. Ha éhes, van gulyás."
+              }
+            }
+          ]
+        },
+        {
+          "id": "pince",
+          "label": {
+            "hu": "A pince"
+          },
+          "statements": [
+            {
+              "id": "te_tagad",
+              "text": {
+                "hu": "Krumpli van a pincében, meg bor. Mit keresne ott?"
+              },
+              "lie": true
+            },
+            {
+              "id": "te_kulcs",
+              "text": {
+                "hu": "…Péter kérte, hogy rejtsem el. Azt mondta, csak a zsilipet viszi el. Ha az egész gát… Itt a kulcs. Vigye, mielőtt meggondolom."
+              },
+              "visible": {
+                "type": "any",
+                "conditions": [
+                  {
+                    "type": "hasClue",
+                    "clueId": "n_tervrajz"
+                  },
+                  {
+                    "type": "hasClue",
+                    "clueId": "n_kovacs_repedes"
+                  }
+                ]
+              },
+              "effects": [
+                {
+                  "type": "addItem",
+                  "itemId": "pincekulcs"
+                }
+              ]
+            }
+          ],
+          "visible": {
+            "type": "any",
+            "conditions": [
+              {
+                "type": "hasClue",
+                "clueId": "n_dinamit"
+              },
+              {
+                "type": "hasClue",
+                "clueId": "n_robbantas"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "hollosi",
+      "name": {
+        "hu": "Hollósi Gyula"
+      },
+      "role": {
+        "hu": "Csendőr őrmester"
+      },
+      "portrait": "images/arc_hollosi.jpg",
+      "schedule": [
+        {
+          "from": 360,
+          "to": 540,
+          "at": "allomas",
+          "activity": {
+            "hu": "A peronon áll, mindenkit végigmér."
+          }
+        },
+        {
+          "from": 540,
+          "to": 720,
+          "at": "ter",
+          "activity": {
+            "hu": "A kút mellett pödri a bajszát."
+          }
+        },
+        {
+          "from": 720,
+          "to": 840,
+          "at": "igazgatosag",
+          "activity": {
+            "hu": "Szendrey irodája előtt vár – borítékra."
+          }
+        },
+        {
+          "from": 840,
+          "to": 1200,
+          "at": "ter",
+          "activity": {
+            "hu": "Járőrözik."
+          }
+        },
+        {
+          "from": 1200,
+          "to": 1439,
+          "at": "fogado",
+          "activity": {
+            "hu": "A bálon iszik."
+          }
+        }
+      ],
+      "topics": [
+        {
+          "id": "rend",
+          "label": {
+            "hu": "A rend"
+          },
+          "statements": [
+            {
+              "id": "ho_rend",
+              "text": {
+                "hu": "Feketevízen rend van. Én gondoskodom róla. Maga ne gondoskodjon semmiről, távírász."
+              }
+            }
+          ]
+        },
+        {
+          "id": "penz",
+          "label": {
+            "hu": "A pénztárkönyv tételei"
+          },
+          "statements": [
+            {
+              "id": "ho_semleges",
+              "text": {
+                "hu": "(Belenéz, és elvörösödik.) Honnan van ez? …Jó. Én nem láttam semmit, maga sem. Ma este nem tartóztatok le senkit."
+              },
+              "effects": [
+                {
+                  "type": "setFlag",
+                  "flag": "hollosi_semleges"
+                }
+              ]
+            }
+          ],
+          "visible": {
+            "type": "hasItem",
+            "itemId": "penztarkonyv"
+          }
+        }
+      ]
+    },
+    {
+      "id": "vida",
+      "name": {
+        "hu": "Vida Antal"
+      },
+      "role": {
+        "hu": "Plébános"
+      },
+      "portrait": "images/arc_vida.jpg",
+      "schedule": [
+        {
+          "from": 360,
+          "to": 720,
+          "at": "templom",
+          "activity": {
+            "hu": "Misére készül."
+          }
+        },
+        {
+          "from": 720,
+          "to": 840,
+          "at": "kolonia",
+          "activity": {
+            "hu": "A betegeket látogatja."
+          }
+        },
+        {
+          "from": 840,
+          "to": 1439,
+          "at": "templom",
+          "activity": {
+            "hu": "A templomban imádkozik."
+          }
+        }
+      ],
+      "topics": [
+        {
+          "id": "harang",
+          "label": {
+            "hu": "Félreverni a harangot"
+          },
+          "statements": [
+            {
+              "id": "vi_nem",
+              "text": {
+                "hu": "Nem verhetem félre a harangot egy rossz álom miatt, fiam. Fél várost a hegyre küldenék a bál éjszakáján."
+              },
+              "visible": {
+                "type": "all",
+                "conditions": [
+                  {
+                    "type": "clockBefore",
+                    "time": 1320
+                  },
+                  {
+                    "type": "not",
+                    "condition": {
+                      "type": "hasClue",
+                      "clueId": "n_arato_emlekszik"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "id": "vi_igen",
+              "text": {
+                "hu": "Hallja? A gát nyög… Félreverem. (Kötélhez lép; a harang zúgása betölti a völgyet. Az emberek kitódulnak az utcára, és a hegyoldal felé indulnak.)"
+              },
+              "visible": {
+                "type": "any",
+                "conditions": [
+                  {
+                    "type": "not",
+                    "condition": {
+                      "type": "clockBefore",
+                      "time": 1320
+                    }
+                  },
+                  {
+                    "type": "hasClue",
+                    "clueId": "n_arato_emlekszik"
+                  }
+                ]
+              },
+              "effects": [
+                {
+                  "type": "setFlag",
+                  "flag": "kiurites"
+                }
+              ]
+            }
+          ],
+          "visible": {
+            "type": "hasClue",
+            "clueId": "n_gatszakadas"
+          }
+        },
+        {
+          "id": "arato",
+          "label": {
+            "hu": "Arató Lőrinc"
+          },
+          "statements": [
+            {
+              "id": "vi_arato",
+              "text": {
+                "hu": "Szegény Lőrinc. Két éve minden nap gyónni jön, és mindig ugyanazt mondja: „Atyám, ma is elkéstem.” Mintha minden nap aznap lenne."
+              }
+            }
+          ],
+          "visible": {
+            "type": "counterAtLeast",
+            "counter": "hurok",
+            "value": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "jolan",
+      "name": {
+        "hu": "Nagy Jolán"
+      },
+      "role": {
+        "hu": "Varrónő"
+      },
+      "portrait": "images/arc_jolan.jpg",
+      "schedule": [
+        {
+          "from": 480,
+          "to": 600,
+          "at": "templom",
+          "activity": {
+            "hu": "Gyertyát gyújt az emléktáblánál."
+          }
+        },
+        {
+          "from": 600,
+          "to": 1020,
+          "at": "kolonia",
+          "activity": {
+            "hu": "Az ablakban varr."
+          }
+        },
+        {
+          "from": 1020,
+          "to": 1140,
+          "at": "ter",
+          "activity": {
+            "hu": "Bevásárol."
+          }
+        },
+        {
+          "from": 1140,
+          "to": 1439,
+          "at": "kolonia",
+          "activity": {
+            "hu": "Otthon."
+          }
+        }
+      ],
+      "topics": [
+        {
+          "id": "rozika",
+          "label": {
+            "hu": "Arató Rozália"
+          },
+          "statements": [
+            {
+              "id": "jo_rozika",
+              "text": {
+                "hu": "Rozika a legjobb barátnőm volt. Az utolsó levelét nekem adta, hogy adjam oda az apjának, ha… Sosem mertem. Két éve hordom. Vigye el maga. Maga idegen, magától talán elfogadja."
+              },
+              "effects": [
+                {
+                  "type": "addItem",
+                  "itemId": "rozika_level"
+                }
+              ]
+            }
+          ],
+          "visible": {
+            "type": "hasClue",
+            "clueId": "n_rozika"
+          }
+        },
+        {
+          "id": "osveny",
+          "label": {
+            "hu": "A torony és a gát"
+          },
+          "statements": [
+            {
+              "id": "jo_osveny",
+              "text": {
+                "hu": "Rozikával a torony mögötti régi bányászösvényen jártunk fel a gátra. Feleannyi, mint az országút, csak sötétben ne menjen."
+              },
+              "effects": [
+                {
+                  "type": "setFlag",
+                  "flag": "tudja_osvenyt"
+                },
+                {
+                  "type": "addClue",
+                  "clueId": "n_osveny"
+                }
+              ]
+            }
+          ],
+          "visible": {
+            "type": "hasClue",
+            "clueId": "n_rozika"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fodor",
+      "name": {
+        "hu": "Fodor Márk"
+      },
+      "role": {
+        "hu": "Mérnök-segéd"
+      },
+      "portrait": "images/arc_fodor.jpg",
+      "schedule": [
+        {
+          "from": 360,
+          "to": 720,
+          "at": "gat",
+          "activity": {
+            "hu": "Méricskél a gát koronáján."
+          }
+        },
+        {
+          "from": 720,
+          "to": 960,
+          "at": "fogado",
+          "activity": {
+            "hu": "Iratokat pakol a szobájában."
+          }
+        },
+        {
+          "from": 960,
+          "to": 1140,
+          "at": "allomas",
+          "activity": {
+            "hu": "A peronon várja az esti vonatot."
+          }
+        }
+      ],
+      "topics": [
+        {
+          "id": "gat",
+          "label": {
+            "hu": "A gát"
+          },
+          "statements": [
+            {
+              "id": "fo_gat",
+              "text": {
+                "hu": "Kiváló mű, a terveknek megfelelően épült. Én csak a méréseket végzem."
+              },
+              "lie": true
+            }
+          ]
+        },
+        {
+          "id": "terv",
+          "label": {
+            "hu": "A repedések"
+          },
+          "statements": [
+            {
+              "id": "fo_terv",
+              "text": {
+                "hu": "(Körülnéz.) Igaza van. A tervrajz szerint a zsilipoldali pillér hordja a terhet, és a betonba feleannyi cement került, mint kellett volna. Itt a másolat. Ma este elutazom, és nem jövök vissza."
+              },
+              "effects": [
+                {
+                  "type": "addClue",
+                  "clueId": "n_tervrajz"
+                }
+              ]
+            }
+          ],
+          "visible": {
+            "type": "hasClue",
+            "clueId": "n_kovacs_repedes"
+          }
+        }
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "id": "n_gatszakadas",
+      "title": {
+        "hu": "A gát átszakad"
+      },
+      "text": {
+        "hu": "Éjfél előtt egy perccel a gát átszakad, és a víz elönti a várost. Aztán reggel hat óra tíz van, és a vonaton ülsz."
+      }
+    },
+    {
+      "id": "n_ora_szerkezet",
+      "title": {
+        "hu": "Az óra hozza vissza a napot"
+      },
+      "text": {
+        "hu": "A toronyóra csillogó szerkezete tartja a hurkot. Meg lehet állítani – de ami utána jön, már nem ismétlődik."
+      }
+    },
+    {
+      "id": "n_arato_rajz",
+      "title": {
+        "hu": "Arató rajza"
+      },
+      "text": {
+        "hu": "„Hogy Rozika ne menjen le aznap a tárnába. Még egyszer.” Arató építette a szerkezetet. (A műhely csak 12 és 13 között üres.)"
+      }
+    },
+    {
+      "id": "n_arato_emlekszik",
+      "title": {
+        "hu": "Arató is emlékszik"
+      },
+      "text": {
+        "hu": "Arató is átéli a hurkokat – háromszáznál is többet. Rozika, a lánya miatt csinálta."
+      }
+    },
+    {
+      "id": "n_rozika",
+      "title": {
+        "hu": "Arató Rozália"
+      },
+      "text": {
+        "hu": "1909. szeptember 14-én halt meg a tárnaomlásban, tizennyolc évesen."
+      }
+    },
+    {
+      "id": "n_szefkod",
+      "title": {
+        "hu": "A tárnaomlás napja"
+      },
+      "text": {
+        "hu": "1909. szeptember 14. – Szendrey ezt a napot nem felejti."
+      }
+    },
+    {
+      "id": "n_kovacs_repedes",
+      "title": {
+        "hu": "Repedt pillér"
+      },
+      "text": {
+        "hu": "A zsilipoldali pillér betonja porlik és reped. Kovács hetek óta jelzi."
+      }
+    },
+    {
+      "id": "n_hivatal",
+      "title": {
+        "hu": "A megyei mérnöki hivatal"
+      },
+      "text": {
+        "hu": "Ők rendelhetik el a zsilip nyitását. Csak távírón érhetők el, hívókóddal."
+      }
+    },
+    {
+      "id": "n_hivokod",
+      "title": {
+        "hu": "A hivatal hívókódja"
+      },
+      "text": {
+        "hu": "3618 – a távírón délig adható fel; a válasz este kilenckor érkezik."
+      }
+    },
+    {
+      "id": "n_tervrajz",
+      "title": {
+        "hu": "Fodor tervrajza"
+      },
+      "text": {
+        "hu": "A pillér hordja a gátat, és feleannyi cement került bele. Ha ott robbantanak, az egész fal leomlik."
+      }
+    },
+    {
+      "id": "n_sikkasztas",
+      "title": {
+        "hu": "Szendrey pénztárkönyve"
+      },
+      "text": {
+        "hu": "A cement fele soha nem érkezett meg; a különbség Szendrey és Hollósi zsebébe vándorolt."
+      }
+    },
+    {
+      "id": "n_robbantas",
+      "title": {
+        "hu": "Robbantás 23:50-kor"
+      },
+      "text": {
+        "hu": "Balla Péter és a bányászok tíz perccel éjfél előtt felrobbantják a zsilipet."
+      }
+    },
+    {
+      "id": "n_dinamit",
+      "title": {
+        "hu": "Dinamit a Hollós pincéjében"
+      },
+      "text": {
+        "hu": "Tizenkét láda dinamit Teréz pincéjében."
+      }
+    },
+    {
+      "id": "n_osveny",
+      "title": {
+        "hu": "A bányászösvény"
+      },
+      "text": {
+        "hu": "A torony mögül 30 perc a gát koronája – az országúton 55."
+      }
+    }
+  ],
+  "waits": [
+    10,
+    30,
+    60
+  ]
+}

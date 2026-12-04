@@ -1,0 +1,82 @@
+{
+  "start": "prologus",
+  "deathEndingId": "utolso_ejszaka",
+  "chapters": [
+    {
+      "id": "prologus",
+      "engine": "story",
+      "file": "prologus.json",
+      "title": {
+        "hu": "Érkezés",
+        "en": "Arrival"
+      }
+    },
+    {
+      "id": "varos",
+      "engine": "town",
+      "file": "varos.json",
+      "title": {
+        "hu": "Feketevíz",
+        "en": "Blackwater"
+      }
+    },
+    {
+      "id": "epilogus",
+      "engine": "story",
+      "file": "epilogus.json",
+      "title": {
+        "hu": "Éjfél",
+        "en": "Midnight"
+      }
+    }
+  ],
+  "counters": [
+    {
+      "id": "hurok",
+      "scope": "knowledge"
+    }
+  ],
+  "flags": [
+    {
+      "id": "tudja_osvenyt",
+      "scope": "knowledge"
+    },
+    {
+      "id": "tavirat_elkuldve"
+    },
+    {
+      "id": "kovacs_jozan"
+    },
+    {
+      "id": "hollosi_semleges"
+    },
+    {
+      "id": "szendrey_leleplezve"
+    },
+    {
+      "id": "robbantas_meghiusitva"
+    },
+    {
+      "id": "zsilip_nyitva"
+    },
+    {
+      "id": "kiurites"
+    },
+    {
+      "id": "arato_elengedi"
+    },
+    {
+      "id": "gyors"
+    }
+  ],
+  "loop": {
+    "resetAt": 1439,
+    "restart": {
+      "chapterId": "varos",
+      "entry": "allomas"
+    },
+    "counter": "hurok",
+    "keepClues": true,
+    "onDeath": "reset"
+  }
+}

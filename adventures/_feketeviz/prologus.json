@@ -1,0 +1,26 @@
+{
+  "startNodeId": "vonat",
+  "deathEndingId": "utolso_ejszaka",
+  "nodes": [
+    {
+      "kind": "scene",
+      "id": "vonat",
+      "title": "A 6:10-es vonat",
+      "text": "Október 9., hétfő. A szerelvény nagyot zökken, és megáll a völgy alján. Az ablakból látod a gátat: szürke betonfal a hegyek közt, alatta a város füstölgő kéményei, a templomtorony órája, a bányatelep. Az állomásfőnök kezet ráz, és azt mondja, Szabó Anna postamesternő már vár a távírdában. Valahol a hátad mögött egy óra ketyeg – túl hangosan.",
+      "choices": [
+        {
+          "id": "leszall",
+          "text": "Leszállsz a vonatról",
+          "target": "chapter:varos#allomas"
+        }
+      ]
+    },
+    {
+      "kind": "ending",
+      "id": "utolso_ejszaka",
+      "title": "Az utolsó éjszaka",
+      "text": "A toronyóra megáll. A hurok megszakad – és a gát éjfél előtt egy perccel átszakad, utoljára, végérvényesen. Nincs több reggel, nincs több vonat. Feketevíz a víz alatt marad, és te vele.",
+      "endingType": "death"
+    }
+  ]
+}
