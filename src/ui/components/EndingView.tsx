@@ -70,23 +70,25 @@ export function EndingView({
         {node.title}
       </h1>
 
-      {(showImage || imageUrl) && <figure className="scene-card__illustration" data-testid="scene-illustration">
-        {showImage ? (
-          <img
-            src={imageUrl}
-            alt={imageAlt ?? node.title}
-            loading="lazy"
-            style={imageFocus ? { objectPosition: imageFocus } : undefined}
-            onError={() => setFailedUrl(imageUrl ?? null)}
-          />
-        ) : (
-          <div className="scene-card__placeholder" role="img" aria-label={imageAlt ?? node.title}>
-            <span>
-              {t('Illusztráció nem elérhető', 'Illustration unavailable')} · {node.title}
-            </span>
-          </div>
-        )}
-      </figure>}
+      {(showImage || imageUrl) && (
+        <figure className="scene-card__illustration" data-testid="scene-illustration">
+          {showImage ? (
+            <img
+              src={imageUrl}
+              alt={imageAlt ?? node.title}
+              loading="lazy"
+              style={imageFocus ? { objectPosition: imageFocus } : undefined}
+              onError={() => setFailedUrl(imageUrl ?? null)}
+            />
+          ) : (
+            <div className="scene-card__placeholder" role="img" aria-label={imageAlt ?? node.title}>
+              <span>
+                {t('Illusztráció nem elérhető', 'Illustration unavailable')} · {node.title}
+              </span>
+            </div>
+          )}
+        </figure>
+      )}
 
       {lastCheck && <DiceRollPanel result={lastCheck} statLabels={statLabels} reroll={onReroll} />}
 
@@ -101,26 +103,41 @@ export function EndingView({
           <dl className="ending-summary__stats">
             <div>
               <dt>{t('Jelenetek', 'Scenes')}</dt>
-              <dd>{summary.scenes.visited} / {summary.scenes.total}</dd>
+              <dd>
+                {summary.scenes.visited} / {summary.scenes.total}
+              </dd>
             </div>
             <div>
               <dt>{t('Életerő', 'Health')}</dt>
-              <dd>{summary.hp.current} / {summary.hp.max}</dd>
+              <dd>
+                {summary.hp.current} / {summary.hp.max}
+              </dd>
             </div>
             {summary.checks.total > 0 && (
               <div>
                 <dt>{t('Sikeres próbák', 'Checks passed')}</dt>
-                <dd>{summary.checks.passed} / {summary.checks.total}</dd>
+                <dd>
+                  {summary.checks.passed} / {summary.checks.total}
+                </dd>
               </div>
             )}
           </dl>
           <h2 className="ending-summary__title">
-            {t('Megtalált befejezések', 'Endings found')} · {summary.endings.filter((ending) => ending.found).length} / {summary.endings.length}
+            {t('Megtalált befejezések', 'Endings found')} ·{' '}
+            {summary.endings.filter((ending) => ending.found).length} / {summary.endings.length}
           </h2>
           <ul className="ending-summary__grid">
             {summary.endings.map((ending) => (
-              <li key={ending.id} data-found={ending.found} aria-current={ending.current ? 'true' : undefined}>
-                {ending.found ? ending.title : <span aria-label={t('Még nem találtad meg', 'Not found yet')}>?</span>}
+              <li
+                key={ending.id}
+                data-found={ending.found}
+                aria-current={ending.current ? 'true' : undefined}
+              >
+                {ending.found ? (
+                  ending.title
+                ) : (
+                  <span aria-label={t('Még nem találtad meg', 'Not found yet')}>?</span>
+                )}
               </li>
             ))}
           </ul>

@@ -1,5 +1,10 @@
 import type { CheckResult } from '../engine/core/checks';
-import { applyChoice, canUseCardOnChoice, createInitialState, useHealCard as applyHealCard } from '../engine/story/engine';
+import {
+  applyChoice,
+  canUseCardOnChoice,
+  createInitialState,
+  useHealCard as applyHealCard,
+} from '../engine/story/engine';
 import { createRng, type RngState } from '../engine/core/rng';
 import type { GameState } from '../engine/schema';
 import type { Content } from '../engine/story/validate';
@@ -129,7 +134,12 @@ export function gameReducer(state: UiState, action: UiAction): UiState {
       };
       if (!canUseCardOnChoice(action.content, base, step.choiceId)) return state;
       const loaded = gameReducer(state, { type: 'LOAD_GAME', gameState: base, rng: step.rng });
-      return gameReducer(loaded, { type: 'CHOOSE', content: action.content, choiceId: step.choiceId, useCard: true });
+      return gameReducer(loaded, {
+        type: 'CHOOSE',
+        content: action.content,
+        choiceId: step.choiceId,
+        useCard: true,
+      });
     }
     case 'LOAD_GAME':
       return {

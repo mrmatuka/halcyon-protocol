@@ -100,14 +100,18 @@ export const helpTopics: readonly GuideTopic[] = [
           'Tap the question mark at the top right of Adventure Shelf, Continue, or Settings. Close returns you to the same screen. While playing, open Settings and tap the question mark at the top right.',
         ],
       },
-      ...(androidBuild ? [{
-        icon: 'settings' as const,
-        title: ['Visszalépés és frissítés Androidon', 'Going back and updating on Android'],
-        text: [
-          'Böngészőben és telepített PWA-ként a böngésző Vissza gombja ugyanígy lép egy réteget vissza (adatlap, beállítások, kaland), nem hagyja el az appot. A rendszer Vissza gombja vagy gesztusa először a nyitott párbeszédablakot vagy az Indítási nézet választóját zárja be. A Polc elrendezése előnézetéből mentés nélkül tér vissza a Beállításokhoz. A Beállításokból az előző képernyőre visz. A játékból a könyv adatlapjára, onnan a polcra vagy a Folytatás fülre lép vissza. A GitHubról kiadott Android-app frissítéseit és a frissítési értesítéseket a Beállítások alján, az Alkalmazásfrissítés résznél találod.',
-          'In the browser and as an installed PWA, the browser Back button steps back one layer the same way (book page, settings, adventure) instead of leaving the app. The Android Back button or gesture closes an open dialog or the Startup view chooser first. From the Shelf layout preview, it returns to Settings without saving. From Settings, it returns to the previous screen. From a game, it returns to the book details, then to the shelf or Continue. For the Android build distributed on GitHub, find updates and update notifications under App updates at the bottom of Settings.',
-        ] as const,
-      }] as const : []),
+      ...(androidBuild
+        ? ([
+            {
+              icon: 'settings' as const,
+              title: ['Visszalépés és frissítés Androidon', 'Going back and updating on Android'],
+              text: [
+                'Böngészőben és telepített PWA-ként a böngésző Vissza gombja ugyanígy lép egy réteget vissza (adatlap, beállítások, kaland), nem hagyja el az appot. A rendszer Vissza gombja vagy gesztusa először a nyitott párbeszédablakot vagy az Indítási nézet választóját zárja be. A Polc elrendezése előnézetéből mentés nélkül tér vissza a Beállításokhoz. A Beállításokból az előző képernyőre visz. A játékból a könyv adatlapjára, onnan a polcra vagy a Folytatás fülre lép vissza. A GitHubról kiadott Android-app frissítéseit és a frissítési értesítéseket a Beállítások alján, az Alkalmazásfrissítés résznél találod.',
+                'In the browser and as an installed PWA, the browser Back button steps back one layer the same way (book page, settings, adventure) instead of leaving the app. The Android Back button or gesture closes an open dialog or the Startup view chooser first. From the Shelf layout preview, it returns to Settings without saving. From Settings, it returns to the previous screen. From a game, it returns to the book details, then to the shelf or Continue. For the Android build distributed on GitHub, find updates and update notifications under App updates at the bottom of Settings.',
+              ] as const,
+            },
+          ] as const)
+        : []),
       {
         webOnly: true,
         title: ['Történetszerkesztő és játékosmentés', 'Story editor and player data'],
@@ -124,13 +128,15 @@ export const helpTopics: readonly GuideTopic[] = [
       {
         title: ['Offline könyvek', 'Offline books'],
         icon: androidBuild ? 'download' : undefined,
-        text: androidBuild ? [
-          'A Csendes Jel az alkalmazás része, és az első indításkor is játszható internet nélkül. A polcon a borító alján a Letölthető sáv (a csomag méretével, halványabb borítóval) jelzi, ha a könyv a katalógusból tölthető le; a félbehagyott játékú könyv borítóján a Folyamatban sáv látszik. A bal felső Új címke olyan könyvet jelöl, amelynek még nincs befejezése és nincs folyamatban lévő játéka. Nyisd meg a könyv adatlapját, és internetkapcsolat mellett koppints a Letöltés gombra. Letöltés előtt az adatlap kiírja a csomag méretét, letöltés közben pedig mutatja a haladást. Utána a sáv eltűnik, és a borító internet nélkül is látszik. Az adatlapon és a megkezdett könyv Folytatás kártyáján az Offline elérhető jelzés mutatja, hogy a könyv az alkalmazás újraindítása után is játszható internet nélkül.',
-          'Silent Signal is included in the app and is available offline from the first launch. On the shelf, the Downloadable strip at the bottom of a cover (with the package size, on a dimmed cover) marks a book available to download from the catalog; a book with an unfinished game shows an In progress strip. The New tag in the top left marks a book with no recorded ending and no game in progress. Open the book details and select Download while connected to the internet. The details page shows the download size and progress. Once the book is downloaded, the strip disappears and the cover is available offline. Available offline on the book details page and on its Continue card means you can play without internet access after restarting the app.',
-        ] : [
-          'A beépített könyv adatlapján a Letöltés offline játékhoz gomb elmenti a könyvet a képeivel együtt, ha a böngésző támogatja. Ha a könyv folyamatban van, a Folytatás fül kártyáján is megjelenik az Offline letöltve jelzés. A letöltést a könyv adatlapján az Offline példány törlése gombbal távolíthatod el.',
-          'On a built-in book’s details page, Download for offline play stores the book and its images when the browser supports it. If the book is in progress, its card in Continue also shows Downloaded for offline play. To remove the download, select Remove offline copy on the book’s details page.',
-        ],
+        text: androidBuild
+          ? [
+              'A Csendes Jel az alkalmazás része, és az első indításkor is játszható internet nélkül. A polcon a borító alján a Letölthető sáv (a csomag méretével, halványabb borítóval) jelzi, ha a könyv a katalógusból tölthető le; a félbehagyott játékú könyv borítóján a Folyamatban sáv látszik. A bal felső Új címke olyan könyvet jelöl, amelynek még nincs befejezése és nincs folyamatban lévő játéka. Nyisd meg a könyv adatlapját, és internetkapcsolat mellett koppints a Letöltés gombra. Letöltés előtt az adatlap kiírja a csomag méretét, letöltés közben pedig mutatja a haladást. Utána a sáv eltűnik, és a borító internet nélkül is látszik. Az adatlapon és a megkezdett könyv Folytatás kártyáján az Offline elérhető jelzés mutatja, hogy a könyv az alkalmazás újraindítása után is játszható internet nélkül.',
+              'Silent Signal is included in the app and is available offline from the first launch. On the shelf, the Downloadable strip at the bottom of a cover (with the package size, on a dimmed cover) marks a book available to download from the catalog; a book with an unfinished game shows an In progress strip. The New tag in the top left marks a book with no recorded ending and no game in progress. Open the book details and select Download while connected to the internet. The details page shows the download size and progress. Once the book is downloaded, the strip disappears and the cover is available offline. Available offline on the book details page and on its Continue card means you can play without internet access after restarting the app.',
+            ]
+          : [
+              'A beépített könyv adatlapján a Letöltés offline játékhoz gomb elmenti a könyvet a képeivel együtt, ha a böngésző támogatja. Ha a könyv folyamatban van, a Folytatás fül kártyáján is megjelenik az Offline letöltve jelzés. A letöltést a könyv adatlapján az Offline példány törlése gombbal távolíthatod el.',
+              'On a built-in book’s details page, Download for offline play stores the book and its images when the browser supports it. If the book is in progress, its card in Continue also shows Downloaded for offline play. To remove the download, select Remove offline copy on the book’s details page.',
+            ],
       },
       {
         icon: 'search',
@@ -235,7 +241,10 @@ export const helpTopics: readonly GuideTopic[] = [
     title: ['Térkép és haladás', 'Map and progress'],
     steps: [
       {
-        title: ['Felvonások, korábbi menetek és helyszínek', 'Chapters, earlier runs and locations'],
+        title: [
+          'Felvonások, korábbi menetek és helyszínek',
+          'Chapters, earlier runs and locations',
+        ],
         text: [
           'Az Útvonallistát felvonásonként is csoportosíthatod. A Korábbi menetek felfedezései kapcsoló összevonja a rögzített útvonalakat a gráfon. A Csendes Jel Helyszíntérképe csak a bejárt állomásrészeket mutatja.',
           'You can group Route list by chapter. Discoveries from earlier runs combines your recorded routes on the graph. The Location map in Silent Signal shows only station areas you have visited.',

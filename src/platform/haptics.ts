@@ -6,6 +6,8 @@ import { readHaptics } from './settingsPreferences';
 export function rollHaptic(success: boolean) {
   if (!androidBuild || !Capacitor.isNativePlatform() || !readHaptics()) return;
   void import('@capacitor/haptics')
-    .then(({ Haptics, ImpactStyle }) => Haptics.impact({ style: success ? ImpactStyle.Light : ImpactStyle.Medium }))
+    .then(({ Haptics, ImpactStyle }) =>
+      Haptics.impact({ style: success ? ImpactStyle.Light : ImpactStyle.Medium }),
+    )
     .catch(() => undefined);
 }

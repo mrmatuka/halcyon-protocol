@@ -46,7 +46,9 @@ export interface AppProps {
   onJournalChange?: (open: boolean) => void;
   readingSize?: 'default' | 'large' | 'largest';
   onReadingSize?: (size: 'default' | 'large' | 'largest') => void;
-  resolveIllustration?: (nodeId: string) => { url: string; alt: string; focus?: string } | undefined;
+  resolveIllustration?: (
+    nodeId: string,
+  ) => { url: string; alt: string; focus?: string } | undefined;
 }
 
 export function App({
@@ -84,12 +86,16 @@ export function App({
   const repo = useMemo(() => saveRepository ?? new LocalStorageSaveRepository(), [saveRepository]);
   const [ui, dispatch] = useReducer(gameReducer, initialRun, (run) => {
     const initial = createInitialUiState();
-    return run ? gameReducer(initial, { type: 'LOAD_GAME', gameState: run.state, rng: run.rng }) : initial;
+    return run
+      ? gameReducer(initial, { type: 'LOAD_GAME', gameState: run.state, rng: run.rng })
+      : initial;
   });
   const [recapOpen, setRecapOpen] = useState(Boolean(initialSlot));
   const [forkMessage, setForkMessage] = useState('');
   const [forking, setForking] = useState(false);
-  const [discoveries, setDiscoveries] = useState(() => manifest && !initialRun ? readDiscoveries(manifest.id) : []);
+  const [discoveries, setDiscoveries] = useState(() =>
+    manifest && !initialRun ? readDiscoveries(manifest.id) : [],
+  );
   const [modalOpen, setModalOpen] = useState(false);
   const [localJournalOpen, setLocalJournalOpen] = useState(false);
   const [journalTab, setJournalTab] = useState<'people' | 'bag' | 'book' | 'map'>('people');
@@ -99,8 +105,9 @@ export function App({
   const [slots, setSlots] = useState<SaveSlotSummary[]>([]);
   const bookMenuOpen = Boolean(onLibrary) && ui.screen === 'menu';
   const latestSlot = bookMenuOpen
-    ? slots.filter((slot) => slot.status === 'ok')
-      .sort((a, b) => b.metadata.savedAt.localeCompare(a.metadata.savedAt))[0]?.slotId
+    ? slots
+        .filter((slot) => slot.status === 'ok')
+        .sort((a, b) => b.metadata.savedAt.localeCompare(a.metadata.savedAt))[0]?.slotId
     : undefined;
   const [initialContent] = useState(content);
   const [loadError, setLoadError] = useState(false);
@@ -141,14 +148,17 @@ export function App({
   useEffect(() => {
     if (!bookMenuOpen || modalOpen) return;
     let active = true;
-    void repo.listSlots()
+    void repo
+      .listSlots()
       .then((available) => {
         if (active) setSlots(available);
       })
       .catch(() => {
         if (active) setSlots([]);
       });
-    return () => { active = false; };
+    return () => {
+      active = false;
+    };
   }, [bookMenuOpen, modalOpen, repo]);
 
   const currentHero =
@@ -191,17 +201,32 @@ export function App({
     setForkMessage('');
     try {
       const slots = await repo.listSlots();
-      const empty = MANUAL_SLOT_IDS.find((id) => slots.some((slot) => slot.slotId === id && slot.status === 'empty'));
+      const empty = MANUAL_SLOT_IDS.find((id) =>
+        slots.some((slot) => slot.slotId === id && slot.status === 'empty'),
+      );
       if (!empty) {
-        setForkMessage(t('Az új ághoz kell egy szabad kézi mentéshely.', 'A free manual save slot is needed to fork.'));
+        setForkMessage(
+          t(
+            'Az új ághoz kell egy szabad kézi mentéshely.',
+            'A free manual save slot is needed to fork.',
+          ),
+        );
         return;
       }
-      await repo.save(empty, ui.gameState, ui.rng, { nodeTitle: currentNode.title, heroName: currentHero.name });
+      await repo.save(empty, ui.gameState, ui.rng, {
+        nodeTitle: currentNode.title,
+        heroName: currentHero.name,
+      });
       rememberRun();
       dispatch({ type: 'LOAD_GAME', gameState: fork.state, rng: fork.rng });
       setJournalOpen(false);
     } catch {
-      setForkMessage(t('A mentés nem sikerült, a jelenlegi menet folytatható.', 'The save failed. You can continue the current run.'));
+      setForkMessage(
+        t(
+          'A mentés nem sikerült, a jelenlegi menet folytatható.',
+          'The save failed. You can continue the current run.',
+        ),
+      );
     } finally {
       setForking(false);
     }
@@ -213,8 +238,11 @@ export function App({
     recordDiscovery(manifest.id, ui.gameState, currentHero.name);
   }, [manifest, initialRun, ui.gameState, currentHero]);
 
-  const knownEndings = content.story.nodes.filter((node) => node.kind === 'ending' &&
-    (node.id === ui.gameState?.endingId || discoveries.some((run) => run.ending === node.id)));
+  const knownEndings = content.story.nodes.filter(
+    (node) =>
+      node.kind === 'ending' &&
+      (node.id === ui.gameState?.endingId || discoveries.some((run) => run.ending === node.id)),
+  );
 
   const endingNodes = content.story.nodes.filter((node) => node.kind === 'ending');
   const endingSummary: EndingSummary | undefined = ui.gameState?.endingId
@@ -222,7 +250,8 @@ export function App({
         endings: endingNodes.map((node) => ({
           id: node.id,
           title: node.title,
-          found: node.id === ui.gameState?.endingId || discoveries.some((run) => run.ending === node.id),
+          found:
+            node.id === ui.gameState?.endingId || discoveries.some((run) => run.ending === node.id),
           current: node.id === ui.gameState?.endingId,
         })),
         scenes: {
@@ -254,7 +283,8 @@ export function App({
     if (!gameState || ui.lastCheck?.success !== false || timeline.length === 0) return undefined;
     let index = timeline.length - 1;
     while (index >= 0 && timeline[index].outcome === 'chosen') index--;
-    if (index < 0 || timeline.length - 1 - index > 1 || timeline[index].outcome !== 'failure') return undefined;
+    if (index < 0 || timeline.length - 1 - index > 1 || timeline[index].outcome !== 'failure')
+      return undefined;
     const step = timeline[index];
     const route = gameState.route ?? { nodeIds: [step.before.nodeId], partial: true };
     const base: GameState = {
@@ -319,13 +349,25 @@ export function App({
           )}
           {knownEndings.length > 0 && (
             <details className="journey-panel">
-              <summary>{t('Befejezésalbum', 'Ending album')} · {knownEndings.length} / {content.story.nodes.filter((node) => node.kind === 'ending').length}</summary>
-              {knownEndings.map((node) => <details key={node.id}><summary>{node.title}</summary><p>{node.text}</p></details>)}
+              <summary>
+                {t('Befejezésalbum', 'Ending album')} · {knownEndings.length} /{' '}
+                {content.story.nodes.filter((node) => node.kind === 'ending').length}
+              </summary>
+              {knownEndings.map((node) => (
+                <details key={node.id}>
+                  <summary>{node.title}</summary>
+                  <p>{node.text}</p>
+                </details>
+              ))}
             </details>
           )}
           <div className="menu-screen__actions">
             {latestSlot && (
-              <button type="button" className="btn btn--primary" onClick={() => void handleLoad(latestSlot)}>
+              <button
+                type="button"
+                className="btn btn--primary"
+                onClick={() => void handleLoad(latestSlot)}
+              >
                 {t('Folytatás', 'Continue')}
               </button>
             )}
@@ -379,19 +421,23 @@ export function App({
                   </span>
                   {selected ? (
                     <>
-                    <span className="hero-card__stats hero-stats">
-                      {Object.entries(hero.stats).map(([stat, value]) => (
-                        <span key={stat} className="hero-stat">
-                          <span>
-                            {statLabels?.[stat] ?? fallbackStatLabel(stat, locale)} {value}
+                      <span className="hero-card__stats hero-stats">
+                        {Object.entries(hero.stats).map(([stat, value]) => (
+                          <span key={stat} className="hero-stat">
+                            <span>
+                              {statLabels?.[stat] ?? fallbackStatLabel(stat, locale)} {value}
+                            </span>
+                            <span className="hero-stat__bar" aria-hidden="true">
+                              <span
+                                style={{
+                                  width: `${Math.min(100, Math.round((value / 12) * 100))}%`,
+                                }}
+                              />
+                            </span>
                           </span>
-                          <span className="hero-stat__bar" aria-hidden="true">
-                            <span style={{ width: `${Math.min(100, Math.round((value / 12) * 100))}%` }} />
-                          </span>
-                        </span>
-                      ))}
-                    </span>
-                    <span className="hero-card__stats">{hero.card.description}</span>
+                        ))}
+                      </span>
+                      <span className="hero-card__stats">{hero.card.description}</span>
                     </>
                   ) : (
                     <span className="hero-card__top">
@@ -399,7 +445,10 @@ export function App({
                       {Object.entries(hero.stats)
                         .sort((a, b) => b[1] - a[1])
                         .slice(0, 2)
-                        .map(([stat, value]) => `${statLabels?.[stat] ?? fallbackStatLabel(stat, locale)} ${value}`)
+                        .map(
+                          ([stat, value]) =>
+                            `${statLabels?.[stat] ?? fallbackStatLabel(stat, locale)} ${value}`,
+                        )
                         .join(', ')}
                     </span>
                   )}
@@ -451,7 +500,9 @@ export function App({
                 });
               }}
             >
-              {selectedHero ? `${t('Kaland indítása', 'Start adventure')} – ${selectedHero.name}` : t('Kaland indítása', 'Start adventure')}
+              {selectedHero
+                ? `${t('Kaland indítása', 'Start adventure')} – ${selectedHero.name}`
+                : t('Kaland indítása', 'Start adventure')}
             </button>
             <button
               type="button"
@@ -485,7 +536,11 @@ export function App({
             </button>
             <span>{showJournal ? t('Napló', 'Journal') : title}</span>
             {showJournal && readingSize && onReadingSize && (
-              <span className="comic-reader-size" role="group" aria-label={t('Betűméret', 'Text size')}>
+              <span
+                className="comic-reader-size"
+                role="group"
+                aria-label={t('Betűméret', 'Text size')}
+              >
                 <button
                   type="button"
                   className="comic-icon-button"
@@ -538,14 +593,25 @@ export function App({
 
           {showJournal ? (
             <main className="comic-journal" aria-label={t('Napló', 'Journal')}>
-              <div className="comic-journal-tabs" role="group" aria-label={t('Naplónézet', 'Journal view')}>
-                {([
-                  ['people', 'Karakter', 'Character'],
-                  ['bag', 'Felszerelés', 'Equipment'],
-                  ['book', 'Jegyzetek', 'Notes'],
-                  ['map', 'Térkép', 'Map'],
-                ] as const).map(([tab, hu, en]) => (
-                  <button key={tab} type="button" aria-pressed={journalTab === tab} onClick={() => setJournalTab(tab)}>
+              <div
+                className="comic-journal-tabs"
+                role="group"
+                aria-label={t('Naplónézet', 'Journal view')}
+              >
+                {(
+                  [
+                    ['people', 'Karakter', 'Character'],
+                    ['bag', 'Felszerelés', 'Equipment'],
+                    ['book', 'Jegyzetek', 'Notes'],
+                    ['map', 'Térkép', 'Map'],
+                  ] as const
+                ).map(([tab, hu, en]) => (
+                  <button
+                    key={tab}
+                    type="button"
+                    aria-pressed={journalTab === tab}
+                    onClick={() => setJournalTab(tab)}
+                  >
                     <ComicIcon name={tab} />
                     {t(hu, en)}
                   </button>
@@ -565,18 +631,34 @@ export function App({
                 <InventoryPanel itemIds={ui.gameState.items} allItems={content.items} />
               )}
               {journalTab === 'map' && (
-                <AdventureProgress state={ui.gameState} nodes={content.story.nodes} runs={discoveries} />
+                <AdventureProgress
+                  state={ui.gameState}
+                  nodes={content.story.nodes}
+                  runs={discoveries}
+                />
               )}
-              <section className="comic-journal-location" aria-label={t('Kaland állapota', 'Adventure status')}>
+              <section
+                className="comic-journal-location"
+                aria-label={t('Kaland állapota', 'Adventure status')}
+              >
                 {image && <img src={image.url} alt="" />}
                 <div>
                   <strong>{title}</strong>
-                  <p>{t('Jelenlegi helyszín', 'Current location')} · {currentNode.title}</p>
+                  <p>
+                    {t('Jelenlegi helyszín', 'Current location')} · {currentNode.title}
+                  </p>
                 </div>
               </section>
               {journalTab === 'book' && (
                 <>
-                  <RunJournal key={ui.gameState.runId} state={ui.gameState} content={content} adventureId={initialRun ? undefined : manifest?.id} imageAt={resolveIllustration} onFork={initialRun || forking ? undefined : (index) => void handleFork(index)} />
+                  <RunJournal
+                    key={ui.gameState.runId}
+                    state={ui.gameState}
+                    content={content}
+                    adventureId={initialRun ? undefined : manifest?.id}
+                    imageAt={resolveIllustration}
+                    onFork={initialRun || forking ? undefined : (index) => void handleFork(index)}
+                  />
                   {forkMessage && <p role="status">{forkMessage}</p>}
                   <button type="button" className="btn btn--secondary" onClick={openModal}>
                     {t('Mentések', 'Saves')}
@@ -585,36 +667,47 @@ export function App({
               )}
             </main>
           ) : (
-            <main className={sidePanel && currentNode.kind === 'scene' ? 'reading-column reading-column--with-side' : 'reading-column'}>
-                {sidePanel && currentNode.kind === 'scene' && (
-                  <aside className="side-panel" data-testid="side-panel" aria-label={t('Karakter és felszerelés', 'Character and gear')}>
-                    <CharacterSheet
-                      hero={currentHero}
-                      statLabels={statLabels}
-                      state={ui.gameState}
-                      onUseHealCard={() => dispatch({ type: 'USE_HEAL_CARD', content })}
-                    />
-                    <InventoryPanel itemIds={ui.gameState.items} allItems={content.items} />
-                  </aside>
-                )}
-                {recapOpen && <RunRecap state={ui.gameState} content={content} open />}
-                <AdventureProgress
-                  state={ui.gameState}
-                  nodes={content.story.nodes}
-                  onOpenMap={() => {
-                    setJournalTab('map');
-                    setJournalOpen(true);
-                  }}
-                />
-                {currentNode.kind === 'scene' ? (
-                  <SceneView
-                    node={currentNode}
-                    choices={getAvailableChoices(content, ui.gameState)}
-                    lockedChoices={
-                      manifest?.showLockedChoices
-                        ? getLockedChoices(content, ui.gameState).flatMap((choice) =>
-                            choice.condition
-                              ? [{
+            <main
+              className={
+                sidePanel && currentNode.kind === 'scene'
+                  ? 'reading-column reading-column--with-side'
+                  : 'reading-column'
+              }
+            >
+              {sidePanel && currentNode.kind === 'scene' && (
+                <aside
+                  className="side-panel"
+                  data-testid="side-panel"
+                  aria-label={t('Karakter és felszerelés', 'Character and gear')}
+                >
+                  <CharacterSheet
+                    hero={currentHero}
+                    statLabels={statLabels}
+                    state={ui.gameState}
+                    onUseHealCard={() => dispatch({ type: 'USE_HEAL_CARD', content })}
+                  />
+                  <InventoryPanel itemIds={ui.gameState.items} allItems={content.items} />
+                </aside>
+              )}
+              {recapOpen && <RunRecap state={ui.gameState} content={content} open />}
+              <AdventureProgress
+                state={ui.gameState}
+                nodes={content.story.nodes}
+                onOpenMap={() => {
+                  setJournalTab('map');
+                  setJournalOpen(true);
+                }}
+              />
+              {currentNode.kind === 'scene' ? (
+                <SceneView
+                  node={currentNode}
+                  choices={getAvailableChoices(content, ui.gameState)}
+                  lockedChoices={
+                    manifest?.showLockedChoices
+                      ? getLockedChoices(content, ui.gameState).flatMap((choice) =>
+                          choice.condition
+                            ? [
+                                {
                                   id: choice.id,
                                   text: choice.text,
                                   reason: describeCondition(choice.condition, {
@@ -623,74 +716,89 @@ export function App({
                                     statLabels,
                                     locale,
                                   }),
-                                }]
-                              : [])
-                        : undefined
-                    }
-                    onReroll={rerollIndex === undefined ? undefined : () => dispatch({ type: 'REROLL_WITH_CARD', content, index: rerollIndex })}
-                    canUseCard={(choiceId) => canUseCardOnChoice(content, ui.gameState!, choiceId)}
-                    cardName={currentHero.card.name}
-                    checkTarget={(stat) => checkTarget(ui.gameState!, content.items, stat)}
-                    statLabels={statLabels}
-                    lastCheck={ui.lastCheck}
-                    imageUrl={image?.url}
-                    imageAlt={image?.alt}
-                    imageFocus={image?.focus}
-                    passage={passage}
-                    extras={<SceneEvidence node={currentNode} image={image} />}
-                    hud={
-                      <GameHud
-                        hero={currentHero}
-                        state={ui.gameState}
-                        statLabels={statLabels}
-                        onOpen={() => {
-                          setJournalTab('people');
-                          setJournalOpen(true);
-                        }}
-                      />
-                    }
-                    onChoose={(choiceId, useCard) => {
-                      setRecapOpen(false);
-                      dispatch({ type: 'CHOOSE', content, choiceId, useCard });
-                    }}
-                  />
-                ) : (
-                  <EndingView
-                    summary={endingSummary}
-                    node={currentNode}
-                    statLabels={statLabels}
-                    lastCheck={ui.lastCheck}
-                    imageUrl={image?.url}
-                    imageAlt={image?.alt}
-                    imageFocus={image?.focus}
-                    onRestart={() => {
-                      rememberRun();
-                      dispatch({ type: 'GO_HERO_SELECT' });
-                    }}
-                    onReroll={rerollIndex === undefined ? undefined : {
-                      label: `${t('Kártya:', 'Card:')} ${currentHero.card.name} – ${t('újradobás', 'reroll')}`,
-                      onReroll: () => dispatch({ type: 'REROLL_WITH_CARD', content, index: rerollIndex }),
-                    }}
-                    onRestartSameHero={() => {
-                      if (!ui.gameState) return;
-                      rememberRun();
-                      dispatch({
-                        type: 'START_GAME',
-                        content,
-                        fallbackSeed: Date.now(),
-                        heroId: ui.gameState.heroId,
-                        customHero: ui.gameState.customHero,
-                        difficultyModifier: ui.gameState.difficultyModifier,
-                      });
-                    }}
-                    onBranch={branchIndex === undefined || initialRun || forking ? undefined : () => void handleFork(branchIndex)}
-                    branchMessage={forkMessage}
-                    onMenu={() => {
-                      rememberRun();
-                      dispatch({ type: 'GO_MENU' });
-                    }}
-                  />
-                )}
+                                },
+                              ]
+                            : [],
+                        )
+                      : undefined
+                  }
+                  onReroll={
+                    rerollIndex === undefined
+                      ? undefined
+                      : () => dispatch({ type: 'REROLL_WITH_CARD', content, index: rerollIndex })
+                  }
+                  canUseCard={(choiceId) => canUseCardOnChoice(content, ui.gameState!, choiceId)}
+                  cardName={currentHero.card.name}
+                  checkTarget={(stat) => checkTarget(ui.gameState!, content.items, stat)}
+                  statLabels={statLabels}
+                  lastCheck={ui.lastCheck}
+                  imageUrl={image?.url}
+                  imageAlt={image?.alt}
+                  imageFocus={image?.focus}
+                  passage={passage}
+                  extras={<SceneEvidence node={currentNode} image={image} />}
+                  hud={
+                    <GameHud
+                      hero={currentHero}
+                      state={ui.gameState}
+                      statLabels={statLabels}
+                      onOpen={() => {
+                        setJournalTab('people');
+                        setJournalOpen(true);
+                      }}
+                    />
+                  }
+                  onChoose={(choiceId, useCard) => {
+                    setRecapOpen(false);
+                    dispatch({ type: 'CHOOSE', content, choiceId, useCard });
+                  }}
+                />
+              ) : (
+                <EndingView
+                  summary={endingSummary}
+                  node={currentNode}
+                  statLabels={statLabels}
+                  lastCheck={ui.lastCheck}
+                  imageUrl={image?.url}
+                  imageAlt={image?.alt}
+                  imageFocus={image?.focus}
+                  onRestart={() => {
+                    rememberRun();
+                    dispatch({ type: 'GO_HERO_SELECT' });
+                  }}
+                  onReroll={
+                    rerollIndex === undefined
+                      ? undefined
+                      : {
+                          label: `${t('Kártya:', 'Card:')} ${currentHero.card.name} – ${t('újradobás', 'reroll')}`,
+                          onReroll: () =>
+                            dispatch({ type: 'REROLL_WITH_CARD', content, index: rerollIndex }),
+                        }
+                  }
+                  onRestartSameHero={() => {
+                    if (!ui.gameState) return;
+                    rememberRun();
+                    dispatch({
+                      type: 'START_GAME',
+                      content,
+                      fallbackSeed: Date.now(),
+                      heroId: ui.gameState.heroId,
+                      customHero: ui.gameState.customHero,
+                      difficultyModifier: ui.gameState.difficultyModifier,
+                    });
+                  }}
+                  onBranch={
+                    branchIndex === undefined || initialRun || forking
+                      ? undefined
+                      : () => void handleFork(branchIndex)
+                  }
+                  branchMessage={forkMessage}
+                  onMenu={() => {
+                    rememberRun();
+                    dispatch({ type: 'GO_MENU' });
+                  }}
+                />
+              )}
             </main>
           )}
         </>

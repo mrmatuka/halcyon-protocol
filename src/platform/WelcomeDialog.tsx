@@ -29,20 +29,27 @@ export function WelcomeDialog({ onClose, onHelp }: { onClose: () => void; onHelp
             'Adventure Shelf is a collection of interactive gamebooks. Pick a story and shape what happens next with your choices.',
           )}
         </p>
-        {!androidBuild && <p>
-          {t(
-            'A legjobb olvasási élményhez telepítsd PWA-ként, és indítsd a saját ikonjáról, böngészősáv nélkül.',
-            'For the best reading experience, install it as a web app (PWA) and launch it from its own icon without the browser toolbar.',
-          )}
-        </p>}
+        {!androidBuild && (
+          <p>
+            {t(
+              'A legjobb olvasási élményhez telepítsd PWA-ként, és indítsd a saját ikonjáról, böngészősáv nélkül.',
+              'For the best reading experience, install it as a web app (PWA) and launch it from its own icon without the browser toolbar.',
+            )}
+          </p>
+        )}
       </div>
       <footer className="welcome-dialog__actions">
-        {!androidBuild && <a href="#pwa-install" onClick={(event) => {
-          event.preventDefault();
-          onHelp();
-        }}>
-          {t('Telepítési útmutató a Súgóban', 'Installation guide in Help')}
-        </a>}
+        {!androidBuild && (
+          <a
+            href="#pwa-install"
+            onClick={(event) => {
+              event.preventDefault();
+              onHelp();
+            }}
+          >
+            {t('Telepítési útmutató a Súgóban', 'Installation guide in Help')}
+          </a>
+        )}
         <button type="button" className="btn btn--primary" onClick={() => dialog.current?.close()}>
           {t('Irány a Kalandpolc', 'Browse Adventure Shelf')}
         </button>

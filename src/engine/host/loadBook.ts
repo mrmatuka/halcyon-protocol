@@ -3,6 +3,8 @@ import { normalizeChapters, type NormalizedChapters } from '../chapters';
 import { clockDeclarationSchema } from '../chapters';
 import { heroesSchema, itemsSchema, storySchema } from '../schema';
 import type { Book } from './host';
+import { initialStoryCore } from '../story/chapterEngine';
+import type { CoreState } from '../state/gameStateV2';
 import { getEngine } from './registry';
 import type { ContentError } from './types';
 
@@ -82,4 +84,24 @@ export function loadBook(files: BookFiles): LoadedBook {
     hasCharacter,
     errors,
   };
+}
+
+/** A könyv kezdő magja a megadott (vagy az első) hőssel; a kezdőfejezettől függetlenül az első story fejezetből. */
+export function initialBookCore(loaded: LoadedBook, heroId?: string): CoreState {
+  const heroes = loaded.book.view.heroes;
+  const hero = heroId ?? heroes[0]?.id;
+  if (hero === undefined)
+    throw new Error(
+      'A könyvnek karakter nélküli (characterMode: none) indítása még nem támogatott.',
+    );
+  const story = Object.values(loaded.book.chapters).find((c) => c.engine === 'story');
+  if (!story) throw new Error('A könyvben nincs story fejezet, amelyből a kezdő mag levezethető.');
+  return initialStoryCore(
+    {
+      heroes: [...heroes],
+      items: [...loaded.book.view.items],
+      story: storySchema.parse(story.def),
+    },
+    hero,
+  );
 }

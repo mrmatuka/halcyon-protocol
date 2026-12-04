@@ -62,7 +62,8 @@ export function SceneView({
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey) return;
       const target = event.target as HTMLElement | null;
-      if (target?.closest('input, textarea, select, [contenteditable="true"], dialog[open]')) return;
+      if (target?.closest('input, textarea, select, [contenteditable="true"], dialog[open]'))
+        return;
       if (document.querySelector('dialog[open]')) return;
       if (!headingRef.current?.offsetParent) return;
       const list = choices;
@@ -72,7 +73,11 @@ export function SceneView({
           event.preventDefault();
           onChoose(choice.id, false);
         }
-      } else if (event.key === 'Enter' && list.length === 1 && !target?.closest('button, a, summary')) {
+      } else if (
+        event.key === 'Enter' &&
+        list.length === 1 &&
+        !target?.closest('button, a, summary')
+      ) {
         event.preventDefault();
         onChoose(list[0].id, false);
       }
@@ -86,24 +91,30 @@ export function SceneView({
   return (
     <article className="scene-card" aria-labelledby="scene-heading">
       <div className="scene-card__media">
-      {(showImage || imageUrl) && <figure className="scene-card__illustration" data-testid="scene-illustration">
-        {showImage ? (
-          <img
-            src={imageUrl}
-            alt={imageAlt ?? node.title}
-            loading="lazy"
-            style={imageFocus ? { objectPosition: imageFocus } : undefined}
-            onError={() => setFailedUrl(imageUrl ?? null)}
-          />
-        ) : (
-          <div className="scene-card__placeholder" role="img" aria-label={imageAlt ?? node.title}>
-            <span>
-              {t('Illusztráció nem elérhető', 'Illustration unavailable')} · {node.title}
-            </span>
-          </div>
+        {(showImage || imageUrl) && (
+          <figure className="scene-card__illustration" data-testid="scene-illustration">
+            {showImage ? (
+              <img
+                src={imageUrl}
+                alt={imageAlt ?? node.title}
+                loading="lazy"
+                style={imageFocus ? { objectPosition: imageFocus } : undefined}
+                onError={() => setFailedUrl(imageUrl ?? null)}
+              />
+            ) : (
+              <div
+                className="scene-card__placeholder"
+                role="img"
+                aria-label={imageAlt ?? node.title}
+              >
+                <span>
+                  {t('Illusztráció nem elérhető', 'Illustration unavailable')} · {node.title}
+                </span>
+              </div>
+            )}
+          </figure>
         )}
-      </figure>}
-      {hud}
+        {hud}
       </div>
 
       <h1 id="scene-heading" ref={headingRef} tabIndex={-1} className="scene-card__title">
@@ -114,7 +125,14 @@ export function SceneView({
         <DiceRollPanel
           result={lastCheck}
           statLabels={statLabels}
-          reroll={onReroll ? { label: `${t('Kártya:', 'Card:')} ${cardName ?? t('Képesség', 'Ability')} – ${t('újradobás', 'reroll')}`, onReroll } : undefined}
+          reroll={
+            onReroll
+              ? {
+                  label: `${t('Kártya:', 'Card:')} ${cardName ?? t('Képesség', 'Ability')} – ${t('újradobás', 'reroll')}`,
+                  onReroll,
+                }
+              : undefined
+          }
         />
       )}
 
@@ -130,7 +148,11 @@ export function SceneView({
           <summary>{t('Rejtvénysúgó', 'Puzzle hints')}</summary>
           {node.hints.map((hint, index, hints) => (
             <details key={index}>
-              <summary>{index === hints.length - 1 ? t('Megoldás', 'Solution') : t(`Súgás ${index + 1}`, `Hint ${index + 1}`)}</summary>
+              <summary>
+                {index === hints.length - 1
+                  ? t('Megoldás', 'Solution')
+                  : t(`Súgás ${index + 1}`, `Hint ${index + 1}`)}
+              </summary>
               <p>{localizedLabel(hint, locale)}</p>
             </details>
           ))}
@@ -148,7 +170,15 @@ export function SceneView({
                 className="btn btn--choice"
                 onClick={() => onChoose(choice.id, false)}
               >
-                <ComicIcon name={choice.id === 'toronyba' ? 'steps' : /vissza|return/.test(choice.id) ? 'turn' : 'next'} />
+                <ComicIcon
+                  name={
+                    choice.id === 'toronyba'
+                      ? 'steps'
+                      : /vissza|return/.test(choice.id)
+                        ? 'turn'
+                        : 'next'
+                  }
+                />
                 <span className="comic-choice-label">{choice.text}</span>
                 {isCheck && (
                   <span className="badge badge--check">
@@ -161,7 +191,9 @@ export function SceneView({
               </button>
               {isCheck && checkTarget && (
                 <OddsLabel
-                  stat={statLabels?.[choice.check.stat] ?? fallbackStatLabel(choice.check.stat, locale)}
+                  stat={
+                    statLabels?.[choice.check.stat] ?? fallbackStatLabel(choice.check.stat, locale)
+                  }
                   target={checkTarget(choice.check.stat)}
                 />
               )}
@@ -182,7 +214,9 @@ export function SceneView({
             <button type="button" className="btn btn--choice btn--locked" disabled>
               <span className="comic-choice-label">{choice.text}</span>
             </button>
-            <p className="choice-locked-reason">{t('Zárolt', 'Locked')} · {choice.reason}</p>
+            <p className="choice-locked-reason">
+              {t('Zárolt', 'Locked')} · {choice.reason}
+            </p>
           </div>
         ))}
       </section>
@@ -195,7 +229,8 @@ function OddsLabel({ stat, target }: { stat: string; target: number }) {
   const percent = Math.round(successProbability(target) * 100);
   return (
     <p className="choice-odds" data-testid="choice-odds">
-      {t(`${stat}-próba`, `${stat} check`)} · 2d6 ≤ {target} · {t(`kb. ${percent}% esély`, `about ${percent}% chance`)}
+      {t(`${stat}-próba`, `${stat} check`)} · 2d6 ≤ {target} ·{' '}
+      {t(`kb. ${percent}% esély`, `about ${percent}% chance`)}
     </p>
   );
 }

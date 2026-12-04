@@ -1,0 +1,131 @@
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { registerBuiltinEngines } from '../../src/engine/host/engines';
+import { dispatchHostAction, hostActions, startBook } from '../../src/engine/host/host';
+import {
+  initialBookCore,
+  loadBook,
+  type BookFiles,
+  type LoadedBook,
+} from '../../src/engine/host/loadBook';
+import { solveBook, type SolverResult } from '../../src/engine/host/solver';
+import { storySchema } from '../../src/engine/schema';
+import { resetEnginesForTest } from '../../src/engine/host/registry';
+
+const readJson = (dir: string, name: string): unknown =>
+  JSON.parse(readFileSync(join(dir, name), 'utf8').replace(/^\uFEFF/, ''));
+
+export const isCombinedBook = (dir: string): boolean => existsSync(join(dir, 'chapters.json'));
+
+/** Fejezetes könyv beolvasása könyvtárból (a fejezetfájlok a chapters.json alapján). */
+export function readBookFiles(dir: string): BookFiles {
+  const chapters = readJson(dir, 'chapters.json') as { chapters: Array<{ file: string }> };
+  return {
+    manifest: readJson(dir, 'manifest.json') as BookFiles['manifest'],
+    heroes: existsSync(join(dir, 'heroes.json')) ? readJson(dir, 'heroes.json') : [],
+    items: existsSync(join(dir, 'items.json')) ? readJson(dir, 'items.json') : [],
+    chapters,
+    files: Object.fromEntries(chapters.chapters.map((c) => [c.file, readJson(dir, c.file)])),
+  };
+}
+
+/**
+ * A feladványok válaszai: opcionális `answers.json` (`{ "<puzzleId>": "válasz" }`), amely NEM kerül
+ * a kiadott tartalomba. Nélküle a megoldó a feladványokat megoldhatatlannak tekinti.
+ */
+export function readAnswers(dir: string): (id: string) => string | string[] | undefined {
+  const file = join(dir, 'answers.json');
+  const map = existsSync(file)
+    ? (readJson(dir, 'answers.json') as Record<string, string | string[]>)
+    : {};
+  return (id) => map[id];
+}
+
+export interface BookReport {
+  loaded: LoadedBook;
+  solver: SolverResult | null;
+  /** A story fejezetekben deklarált, de a megoldó által el nem ért befejezések. */
+  unreachedEndings: string[];
+  problems: string[];
+}
+
+export function checkBook(
+  files: BookFiles,
+  answers: (id: string) => string | string[] | undefined,
+): BookReport {
+  resetEnginesForTest();
+  registerBuiltinEngines();
+  const loaded = loadBook(files);
+  const problems = loaded.errors.map((e) => `${e.path}: ${e.message}`);
+  if (problems.length) return { loaded, solver: null, unreachedEndings: [], problems };
+  const solver = solveBook(loaded.book, initialBookCore(loaded), { answers });
+  const declared = Object.values(loaded.book.chapters)
+    .filter((c) => c.engine === 'story')
+    .flatMap((c) =>
+      storySchema
+        .parse(c.def)
+        .nodes.filter((n) => n.kind === 'ending')
+        .map((n) => n.id),
+    );
+  const unreachedEndings = [...new Set(declared)]
+    .filter((id) => !solver.endings.includes(id))
+    .sort();
+  if (solver.status === 'unsolvable') problems.push('A megoldó szerint a könyv nem megoldható.');
+  if (solver.status === 'inconclusive')
+    problems.push('A megoldó állapotkerete kevés: az eredmény nem megbízható.');
+  for (const s of solver.stuck)
+    problems.push(
+      `Elakadási állapot (${s.path.length} lépés után): ${s.path.map((p) => JSON.stringify(p.action)).join(' → ')}`,
+    );
+  return { loaded, solver, unreachedEndings, problems };
+}
+
+export interface BookSimReport {
+  runs: number;
+  endings: Record<string, number>;
+  deadlocks: number;
+  averageSteps: number;
+}
+
+/** Véletlen botos szimuláció a gazdán át (determinisztikus mag). Feladványt a megadott válasszal próbál. */
+export function simulateBook(
+  loaded: LoadedBook,
+  answers: (id: string) => string | string[] | undefined,
+  runs: number,
+  baseSeed = 2026,
+  maxSteps = 400,
+): BookSimReport {
+  const endings: Record<string, number> = {};
+  let deadlocks = 0;
+  let steps = 0;
+  for (let r = 0; r < runs; r++) {
+    let host = startBook(loaded.book, initialBookCore(loaded), baseSeed + r);
+    let n = 0;
+    let pick = (baseSeed + r) >>> 0;
+    for (; n < maxSteps; n++) {
+      const actions = hostActions(loaded.book, host);
+      if (!actions.length) break;
+      pick = (Math.imul(pick, 1664525) + 1013904223) >>> 0;
+      const listed = actions[pick % actions.length];
+      const a = listed.action as { type: string; puzzleId?: string };
+      const action =
+        a.type === 'input'
+          ? {
+              ...listed,
+              action: { ...a, value: pick % 2 === 0 ? (answers(a.puzzleId!) ?? '0') : '0' },
+            }
+          : listed;
+      try {
+        host = dispatchHostAction(loaded.book, host, action as never).host;
+      } catch {
+        continue;
+      }
+      if (host.game.book.endingId !== null) break;
+    }
+    steps += n;
+    const end = host.game.book.endingId;
+    if (end === null) deadlocks++;
+    else endings[end] = (endings[end] ?? 0) + 1;
+  }
+  return { runs, endings, deadlocks, averageSteps: Math.round(steps / runs) };
+}

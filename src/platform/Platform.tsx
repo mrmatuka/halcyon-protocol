@@ -1,6 +1,15 @@
 import { androidBuild } from './environment';
 import { playerStorage } from '../persistence/playerStorage';
-import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
+import {
+  lazy,
+  Suspense,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from 'react';
 import { BookArt } from './BookArt';
 import { readShelfLayout, shelfLayoutKey } from './shelfLayouts';
 import { OfflineBook } from './OfflineBook';
@@ -9,7 +18,12 @@ import { ComicIcon } from '../ui/components/ComicIcon';
 import { readDiscoveries } from './discoveries';
 import { useAndroidBack } from './useAndroidBack';
 import { useBrowserBack } from './useBrowserBack';
-import { readReadingSize, readReadingStyle, readStartupView, readingSizeKey } from './settingsPreferences';
+import {
+  readReadingSize,
+  readReadingStyle,
+  readStartupView,
+  readingSizeKey,
+} from './settingsPreferences';
 import {
   adaptProfile,
   assignedProfile,
@@ -37,11 +51,19 @@ import comicShore from './comic-shore.webp';
 import './platform.css';
 import './comic.css';
 
-const AndroidUpdates = lazy(() => import('./AndroidUpdates').then((m) => ({ default: m.AndroidUpdates })));
+const AndroidUpdates = lazy(() =>
+  import('./AndroidUpdates').then((m) => ({ default: m.AndroidUpdates })),
+);
 const BackupPanel = lazy(() => import('./BackupPanel').then((m) => ({ default: m.BackupPanel })));
-const ProfileLibrary = lazy(() => import('./ProfileLibrary').then((m) => ({ default: m.ProfileLibrary })));
-const SettingsPage = lazy(() => import('./SettingsPage').then((m) => ({ default: m.SettingsPage })));
-const AdventureEditor = lazy(() => import('./AdventureEditor').then((m) => ({ default: m.AdventureEditor })));
+const ProfileLibrary = lazy(() =>
+  import('./ProfileLibrary').then((m) => ({ default: m.ProfileLibrary })),
+);
+const SettingsPage = lazy(() =>
+  import('./SettingsPage').then((m) => ({ default: m.SettingsPage })),
+);
+const AdventureEditor = lazy(() =>
+  import('./AdventureEditor').then((m) => ({ default: m.AdventureEditor })),
+);
 const HelpGuide = lazy(() => import('./HelpGuide').then((m) => ({ default: m.HelpGuide })));
 
 type ActiveAdventure = { adventure: Adventure; slot?: SlotId; entry?: CatalogEntry };
@@ -49,7 +71,10 @@ const localeKey = 'kalandjatek:locale';
 
 type Section = 'shelf' | 'resume' | 'characters' | 'studio';
 
-async function loadResumePreview(entry: CatalogEntry, save: ResumeSave): Promise<ResumePreview | undefined> {
+async function loadResumePreview(
+  entry: CatalogEntry,
+  save: ResumeSave,
+): Promise<ResumePreview | undefined> {
   // Only books already on the device: opening the Continue tab must never start a download.
   if (!entry.builtIn && !(await entry.offlineAvailable?.().catch(() => false))) return undefined;
   const book = await entry.load();
@@ -59,11 +84,14 @@ async function loadResumePreview(entry: CatalogEntry, save: ResumeSave): Promise
   const portrait = save.customPortrait ?? hero?.portrait;
   const step = save.lastStep;
   const choice = step
-    ? book.content.story.nodes.find((node) => node.id === step.before.nodeId && node.kind === 'scene')
+    ? book.content.story.nodes.find(
+        (node) => node.id === step.before.nodeId && node.kind === 'scene',
+      )
     : undefined;
-  const choiceText = choice && choice.kind === 'scene'
-    ? choice.choices.find((candidate) => candidate.id === step?.choiceId)?.text
-    : undefined;
+  const choiceText =
+    choice && choice.kind === 'scene'
+      ? choice.choices.find((candidate) => candidate.id === step?.choiceId)?.text
+      : undefined;
   return {
     imageUrl: image ? book.images[image.path] : undefined,
     imageAlt: image?.alt,
@@ -72,14 +100,15 @@ async function loadResumePreview(entry: CatalogEntry, save: ResumeSave): Promise
   };
 }
 
-
 export function Platform() {
   const [locale, setLocale] = useState<Locale>(() =>
     playerStorage.getItem(localeKey) === 'en' ? 'en' : 'hu',
   );
   const [section, setSection] = useState<Section>();
   const [startupView, setStartupView] = useState(readStartupView);
-  const [shelfLayout, setShelfLayout] = useState(() => readShelfLayout(playerStorage.getItem(shelfLayoutKey)));
+  const [shelfLayout, setShelfLayout] = useState(() =>
+    readShelfLayout(playerStorage.getItem(shelfLayoutKey)),
+  );
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [shelfLayoutPickerOpen, setShelfLayoutPickerOpen] = useState(false);
   const previousScroll = useRef(0);
@@ -92,8 +121,10 @@ export function Platform() {
   const [search, setSearch] = useState('');
   const [genre, setGenre] = useState('');
   const [backupRevision, setBackupRevision] = useState(0);
-  const [readingStyle, setReadingStyle] = useState<ReturnType<typeof readReadingStyle>>(readReadingStyle);
-  const [readingSize, setReadingSize] = useState<ReturnType<typeof readReadingSize>>(readReadingSize);
+  const [readingStyle, setReadingStyle] =
+    useState<ReturnType<typeof readReadingStyle>>(readReadingStyle);
+  const [readingSize, setReadingSize] =
+    useState<ReturnType<typeof readReadingSize>>(readReadingSize);
   const [library, setLibrary] = useState<Profiles>(() => {
     try {
       return readProfiles();
@@ -112,45 +143,69 @@ export function Platform() {
   const { adventures, progressEntries, ready, editorStorageError, setImported } = useCatalog();
   const onProgressLoaded = useCallback(
     (progress: AdventureProgress[]) =>
-      setSection((selected) =>
-        selected ?? (startupView === 'automatic'
-          ? (progress.some(({ unfinished }) => unfinished) ? 'resume' : 'shelf')
-          : startupView),
+      setSection(
+        (selected) =>
+          selected ??
+          (startupView === 'automatic'
+            ? progress.some(({ unfinished }) => unfinished)
+              ? 'resume'
+              : 'shelf'
+            : startupView),
       ),
     [startupView],
   );
-  const saved = useAdventureProgress(!active && ready, progressEntries, backupRevision, onProgressLoaded);
+  const saved = useAdventureProgress(
+    !active && ready,
+    progressEntries,
+    backupRevision,
+    onProgressLoaded,
+  );
   const adventure = active?.adventure;
-  const activeEntry = active?.entry ?? (adventure && adventures.find(({ manifest }) => manifest.id === adventure.manifest.id));
+  const activeEntry =
+    active?.entry ??
+    (adventure && adventures.find(({ manifest }) => manifest.id === adventure.manifest.id));
   const content = useMemo(
     () => adventure && localizedContent(adventure, locale),
     [adventure, locale],
   );
-  const repo = useMemo(() => active && adventureSaves(active.adventure.manifest.id, playerStorage, active.entry?.version), [active]);
+  const repo = useMemo(
+    () =>
+      active && adventureSaves(active.adventure.manifest.id, playerStorage, active.entry?.version),
+    [active],
+  );
   const isHu = locale === 'hu';
-  const genres = [...new Map(adventures.map(({ manifest }) => [manifest.genre.hu, manifest.genre])).values()];
-  const spotlight = adventures.find(({ manifest }) => manifest.id === 'lantern-keeper')
-    ?? adventures[0];
+  const genres = [
+    ...new Map(adventures.map(({ manifest }) => [manifest.genre.hu, manifest.genre])).values(),
+  ];
+  const spotlight =
+    adventures.find(({ manifest }) => manifest.id === 'lantern-keeper') ?? adventures[0];
   const ongoing = saved
-    .flatMap(({ entry, unfinished }) => unfinished ? [{ entry, save: unfinished }] : [])
+    .flatMap(({ entry, unfinished }) => (unfinished ? [{ entry, save: unfinished }] : []))
     .sort((a, b) => b.save.savedAt.localeCompare(a.save.savedAt));
   const ongoingIds = new Set(ongoing.map(({ entry }) => entry.manifest.id));
   // For an empty Continue tab: the shortest built-in book that has not been started or finished.
   const suggestion = adventures
-    .filter((entry) => entry.builtIn && !ongoingIds.has(entry.manifest.id) && readDiscoveries(entry.manifest.id).length === 0)
+    .filter(
+      (entry) =>
+        entry.builtIn &&
+        !ongoingIds.has(entry.manifest.id) &&
+        readDiscoveries(entry.manifest.id).length === 0,
+    )
     .sort((a, b) => a.manifest.minutes - b.manifest.minutes)[0];
   const shelfLabel = brandName[locale];
   const resumeLabel = isHu ? 'Folytatás' : 'Continue';
   const settingsLabel = isHu ? 'Beállítások' : 'Settings';
   const normalizedSearch = search.trim().toLocaleLowerCase(locale);
-  const visibleAdventures = [...adventures].sort((a, b) =>
-    Number(b === spotlight) - Number(a === spotlight),
-  ).filter(({ manifest }) =>
-    (!genre || manifest.genre.hu === genre) &&
-    (!normalizedSearch || [manifest.title, manifest.genre].some((label) =>
-      localizedLabel(label, locale).toLocaleLowerCase(locale).includes(normalizedSearch),
-    )),
-  );
+  const visibleAdventures = [...adventures]
+    .sort((a, b) => Number(b === spotlight) - Number(a === spotlight))
+    .filter(
+      ({ manifest }) =>
+        (!genre || manifest.genre.hu === genre) &&
+        (!normalizedSearch ||
+          [manifest.title, manifest.genre].some((label) =>
+            localizedLabel(label, locale).toLocaleLowerCase(locale).includes(normalizedSearch),
+          )),
+    );
   const temporaryStorage = useSyncExternalStore(playerStorage.subscribe, playerStorage.isTemporary);
   const profile = adventure && assignedProfile(library, adventure.manifest.id);
   const portableHero = useMemo(
@@ -189,7 +244,10 @@ export function Platform() {
     setError('');
   }
   useBrowserBack(
-    Number(Boolean(adventure)) + Number(Boolean(bookDetails)) + Number(settingsOpen) + Number(section !== undefined && section !== 'shelf'),
+    Number(Boolean(adventure)) +
+      Number(Boolean(bookDetails)) +
+      Number(settingsOpen) +
+      Number(section !== undefined && section !== 'shelf'),
   );
   useAndroidBack({
     adventure: Boolean(adventure),
@@ -259,7 +317,11 @@ export function Platform() {
   async function preserveBundledSaves() {
     for (const entry of builtIn) {
       if (!entry.version) continue;
-      const slots = await adventureSaves(entry.manifest.id, playerStorage, entry.version).listSlots();
+      const slots = await adventureSaves(
+        entry.manifest.id,
+        playerStorage,
+        entry.version,
+      ).listSlots();
       if (slots.some(({ status }) => status !== 'empty')) {
         await archiveBundledBook(entry, await entry.load());
       }
@@ -284,9 +346,7 @@ export function Platform() {
         );
       await storeAdventure(entry);
       setNotice(
-        isHu
-          ? 'A kaland bekerült a helyi könyvtárba.'
-          : 'Adventure added to your local library.',
+        isHu ? 'A kaland bekerült a helyi könyvtárba.' : 'Adventure added to your local library.',
       );
     } catch (err) {
       setError(String(err));
@@ -299,8 +359,15 @@ export function Platform() {
     setBusy(true);
     setError('');
     try {
-      if (androidBuild && action === 'play' && !slot && !bookDetails && !entry.builtIn
-        && entry.offlineAvailable && !(await entry.offlineAvailable().catch(() => false))) {
+      if (
+        androidBuild &&
+        action === 'play' &&
+        !slot &&
+        !bookDetails &&
+        !entry.builtIn &&
+        entry.offlineAvailable &&
+        !(await entry.offlineAvailable().catch(() => false))
+      ) {
         setBookDetails(entry);
         return;
       }
@@ -319,9 +386,13 @@ export function Platform() {
         setActive({ adventure, slot, entry });
       } else setEditing({ adventure, builtIn: entry.builtIn });
     } catch (err) {
-      setError(bookDetails
-        ? (isHu ? 'A könyv letöltése nem sikerült. Próbáld újra.' : 'The book could not be downloaded. Try again.')
-        : String(err));
+      setError(
+        bookDetails
+          ? isHu
+            ? 'A könyv letöltése nem sikerült. Próbáld újra.'
+            : 'The book could not be downloaded. Try again.'
+          : String(err),
+      );
     } finally {
       setBusy(false);
     }
@@ -329,12 +400,18 @@ export function Platform() {
 
   return (
     <Language.Provider value={locale}>
-      <div className="platform comic-platform" data-reading-style={readingStyle} data-reading-size={readingSize}>
+      <div
+        className="platform comic-platform"
+        data-reading-style={readingStyle}
+        data-reading-size={readingSize}
+      >
         <nav className="platform-nav" aria-label={isHu ? 'Fő navigáció' : 'Main navigation'}>
-          {([
-            ['shelf', 'book', shelfLabel],
-            ['resume', 'play', resumeLabel],
-          ] as const).map(([key, icon, label]) => (
+          {(
+            [
+              ['shelf', 'book', shelfLabel],
+              ['resume', 'play', resumeLabel],
+            ] as const
+          ).map(([key, icon, label]) => (
             <button
               key={key}
               type="button"
@@ -370,7 +447,9 @@ export function Platform() {
           </span>
         )}
         {section === undefined && (
-          <p className="app-shell" role="status">{isHu ? 'Kalandpolc betöltése…' : 'Loading Adventure Shelf…'}</p>
+          <p className="app-shell" role="status">
+            {isHu ? 'Kalandpolc betöltése…' : 'Loading Adventure Shelf…'}
+          </p>
         )}
         <Suspense fallback={null}>
           <SettingsPage
@@ -392,10 +471,15 @@ export function Platform() {
             onReturn={adventure || bookDetails ? closeSettings : undefined}
             returningToBook={!!bookDetails}
             onHelp={showHelp}
-            backup={<BackupPanel ids={adventures.map(({ manifest }) => manifest.id)} onRestore={(profiles) => {
-              setLibrary(profiles);
-              setBackupRevision((revision) => revision + 1);
-            }} />}
+            backup={
+              <BackupPanel
+                ids={adventures.map(({ manifest }) => manifest.id)}
+                onRestore={(profiles) => {
+                  setLibrary(profiles);
+                  setBackupRevision((revision) => revision + 1);
+                }}
+              />
+            }
             updates={<AndroidUpdates visible={settingsOpen} preserveSaves={preserveBundledSaves} />}
           />
         </Suspense>
@@ -410,7 +494,10 @@ export function Platform() {
         )}
         {helpView && (
           <Suspense fallback={null}>
-            <HelpGuide showInstallation={helpView === 'install'} onClose={() => setHelpView(undefined)} />
+            <HelpGuide
+              showInstallation={helpView === 'install'}
+              onClose={() => setHelpView(undefined)}
+            />
           </Suspense>
         )}
         {temporaryStorage && (
@@ -431,7 +518,15 @@ export function Platform() {
               initialSlot={active?.slot}
               portableHero={portableHero}
               onLibrary={() => navigate('shelf')}
-              bookCover={activeEntry && <BookArt key={activeEntry.version ?? activeEntry.manifest.id} entry={activeEntry} title={localizedLabel(activeEntry.manifest.title, locale)} />}
+              bookCover={
+                activeEntry && (
+                  <BookArt
+                    key={activeEntry.version ?? activeEntry.manifest.id}
+                    entry={activeEntry}
+                    title={localizedLabel(activeEntry.manifest.title, locale)}
+                  />
+                )
+              }
               bookActions={activeEntry && <OfflineBook entry={activeEntry} />}
               journalOpen={journalOpen}
               onJournalChange={setJournalOpen}
@@ -442,10 +537,16 @@ export function Platform() {
               }}
               resolveIllustration={(nodeId) => {
                 const image = adventure.illustrations[nodeId];
-                if (!image && adventure.manifest.id === 'lantern-keeper' && nodeId === content.story.startNodeId) {
+                if (
+                  !image &&
+                  adventure.manifest.id === 'lantern-keeper' &&
+                  nodeId === content.story.startNodeId
+                ) {
                   return {
                     url: comicShore,
-                    alt: isHu ? 'Lámpás a ködös mólón, a távolban világítótoronnyal.' : 'A lantern on the misty pier with a lighthouse in the distance.',
+                    alt: isHu
+                      ? 'Lámpás a ködös mólón, a távolban világítótoronnyal.'
+                      : 'A lantern on the misty pier with a lighthouse in the distance.',
                   };
                 }
                 return (

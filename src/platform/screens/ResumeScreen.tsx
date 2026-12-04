@@ -22,7 +22,12 @@ export type ResumeSave = {
   lastStep?: { choiceId: string; before: { nodeId: string } };
 };
 
-export type ResumePreview = { imageUrl?: string; imageAlt?: string; portraitUrl?: string; lastChoice?: string };
+export type ResumePreview = {
+  imageUrl?: string;
+  imageAlt?: string;
+  portraitUrl?: string;
+  lastChoice?: string;
+};
 
 function usePreview(
   entry: CatalogEntry,
@@ -34,7 +39,9 @@ function usePreview(
   useEffect(() => {
     if (!enabled || !load) return;
     let current = true;
-    void load(entry, save).then((value) => current && setPreview(value)).catch(() => undefined);
+    void load(entry, save)
+      .then((value) => current && setPreview(value))
+      .catch(() => undefined);
     return () => {
       current = false;
     };
@@ -42,7 +49,13 @@ function usePreview(
   return preview;
 }
 
-function ResumeCard({ entry, save, loadPreview, latest, children }: {
+function ResumeCard({
+  entry,
+  save,
+  loadPreview,
+  latest,
+  children,
+}: {
   entry: CatalogEntry;
   save: ResumeSave;
   loadPreview: ResumeScreenProps['loadPreview'];
@@ -74,14 +87,29 @@ function relativeTime(iso: string, locale: string): string | undefined {
   if (Number.isNaN(then)) return undefined;
   const seconds = Math.round((then - Date.now()) / 1000);
   const formatter = new Intl.RelativeTimeFormat(locale, { numeric: 'auto' });
-  for (const [unit, size] of [['day', 86400], ['hour', 3600], ['minute', 60]] as const) {
+  for (const [unit, size] of [
+    ['day', 86400],
+    ['hour', 3600],
+    ['minute', 60],
+  ] as const) {
     if (Math.abs(seconds) >= size) return formatter.format(Math.round(seconds / size), unit);
   }
   return formatter.format(0, 'minute');
 }
 
 export function ResumeScreen(p: ResumeScreenProps) {
-  const { locale, ongoing, busy, error, onHelp, onContinue, onBrowse, suggestion, onStart, loadPreview } = p;
+  const {
+    locale,
+    ongoing,
+    busy,
+    error,
+    onHelp,
+    onContinue,
+    onBrowse,
+    suggestion,
+    onStart,
+    loadPreview,
+  } = p;
   const isHu = locale === 'hu';
   const resumeLabel = isHu ? 'Folytatás' : 'Continue';
   return (
@@ -99,63 +127,80 @@ export function ResumeScreen(p: ResumeScreenProps) {
             {ongoing.map(({ entry, save }, index) => {
               const title = localizedLabel(entry.manifest.title, locale);
               return (
-                <ResumeCard key={entry.version ?? entry.manifest.id} entry={entry} save={save} loadPreview={loadPreview} latest={index === 0}>
-                {(preview) => (
-                <article
-                  className="comic-resume__cover"
-                  data-latest={index === 0 ? '' : undefined}
+                <ResumeCard
+                  key={entry.version ?? entry.manifest.id}
+                  entry={entry}
+                  save={save}
+                  loadPreview={loadPreview}
+                  latest={index === 0}
                 >
-                  {index === 0 && ongoing.length > 1 && (
-                    <p className="comic-resume__badge">{isHu ? 'Legutóbbi' : 'Latest'}</p>
-                  )}
-                  {preview?.imageUrl ? (
-                    <img className="comic-resume__scene" src={preview.imageUrl} alt={preview.imageAlt ?? ''} />
-                  ) : (
-                    <BookArt entry={entry} title={title} />
-                  )}
-                  <div className="comic-resume__caption">
-                    <h2>{title}</h2>
-                    {save.heroName && (
-                      <p className="comic-resume__hero">
-                        {preview?.portraitUrl && <img className="comic-resume__portrait" src={preview.portraitUrl} alt="" />}
-                        {save.heroName}
-                        {save.hp !== undefined && save.maxHp !== undefined && (
-                          <>
-                            {' · '}
-                            {isHu ? 'Életerő' : 'Health'} {save.hp} / {save.maxHp}
-                          </>
-                        )}
-                        {save.scenes !== undefined && (
-                          <>
-                            {' · '}
-                            {save.scenes} {isHu ? 'jelenet' : save.scenes === 1 ? 'scene' : 'scenes'}
-                          </>
-                        )}
-                      </p>
-                    )}
-                    <p className="comic-resume__last">
-                      {save.nodeTitle} · {slotLabel(save.slotId, locale)} ·{' '}
-                      <time dateTime={save.savedAt}>{relativeTime(save.savedAt, locale)}</time>
-                    </p>
-                    {preview?.lastChoice && (
-                      <p className="comic-resume__choice">
-                        {isHu ? 'Legutóbb:' : 'Last choice:'} {preview.lastChoice}
-                      </p>
-                    )}
-                    <OfflineBook entry={entry} statusOnly />
-                    <button
-                      type="button"
-                      className="btn btn--primary"
-                      aria-label={isHu ? `Folytatás – ${title}` : `Continue – ${title}`}
-                      disabled={busy}
-                      onClick={() => onContinue(entry, save.slotId)}
+                  {(preview) => (
+                    <article
+                      className="comic-resume__cover"
+                      data-latest={index === 0 ? '' : undefined}
                     >
-                      <ComicIcon name="play" />
-                      {resumeLabel}
-                    </button>
-                  </div>
-                </article>
-                )}
+                      {index === 0 && ongoing.length > 1 && (
+                        <p className="comic-resume__badge">{isHu ? 'Legutóbbi' : 'Latest'}</p>
+                      )}
+                      {preview?.imageUrl ? (
+                        <img
+                          className="comic-resume__scene"
+                          src={preview.imageUrl}
+                          alt={preview.imageAlt ?? ''}
+                        />
+                      ) : (
+                        <BookArt entry={entry} title={title} />
+                      )}
+                      <div className="comic-resume__caption">
+                        <h2>{title}</h2>
+                        {save.heroName && (
+                          <p className="comic-resume__hero">
+                            {preview?.portraitUrl && (
+                              <img
+                                className="comic-resume__portrait"
+                                src={preview.portraitUrl}
+                                alt=""
+                              />
+                            )}
+                            {save.heroName}
+                            {save.hp !== undefined && save.maxHp !== undefined && (
+                              <>
+                                {' · '}
+                                {isHu ? 'Életerő' : 'Health'} {save.hp} / {save.maxHp}
+                              </>
+                            )}
+                            {save.scenes !== undefined && (
+                              <>
+                                {' · '}
+                                {save.scenes}{' '}
+                                {isHu ? 'jelenet' : save.scenes === 1 ? 'scene' : 'scenes'}
+                              </>
+                            )}
+                          </p>
+                        )}
+                        <p className="comic-resume__last">
+                          {save.nodeTitle} · {slotLabel(save.slotId, locale)} ·{' '}
+                          <time dateTime={save.savedAt}>{relativeTime(save.savedAt, locale)}</time>
+                        </p>
+                        {preview?.lastChoice && (
+                          <p className="comic-resume__choice">
+                            {isHu ? 'Legutóbb:' : 'Last choice:'} {preview.lastChoice}
+                          </p>
+                        )}
+                        <OfflineBook entry={entry} statusOnly />
+                        <button
+                          type="button"
+                          className="btn btn--primary"
+                          aria-label={isHu ? `Folytatás – ${title}` : `Continue – ${title}`}
+                          disabled={busy}
+                          onClick={() => onContinue(entry, save.slotId)}
+                        >
+                          <ComicIcon name="play" />
+                          {resumeLabel}
+                        </button>
+                      </div>
+                    </article>
+                  )}
                 </ResumeCard>
               );
             })}
@@ -167,16 +212,24 @@ export function ResumeScreen(p: ResumeScreenProps) {
             </p>
             {suggestion && onStart && (
               <article className="comic-resume__cover comic-resume__suggestion">
-                <BookArt entry={suggestion} title={localizedLabel(suggestion.manifest.title, locale)} />
+                <BookArt
+                  entry={suggestion}
+                  title={localizedLabel(suggestion.manifest.title, locale)}
+                />
                 <div className="comic-resume__caption">
                   <h2>{localizedLabel(suggestion.manifest.title, locale)}</h2>
                   <p className="comic-resume__last">
-                    {isHu ? 'Ajánlott kezdés' : 'Suggested start'} · {suggestion.manifest.minutes} {isHu ? 'perc' : 'min'}
+                    {isHu ? 'Ajánlott kezdés' : 'Suggested start'} · {suggestion.manifest.minutes}{' '}
+                    {isHu ? 'perc' : 'min'}
                   </p>
                   <button
                     type="button"
                     className="btn btn--primary"
-                    aria-label={isHu ? `Kezdés – ${localizedLabel(suggestion.manifest.title, locale)}` : `Start – ${localizedLabel(suggestion.manifest.title, locale)}`}
+                    aria-label={
+                      isHu
+                        ? `Kezdés – ${localizedLabel(suggestion.manifest.title, locale)}`
+                        : `Start – ${localizedLabel(suggestion.manifest.title, locale)}`
+                    }
                     disabled={busy}
                     onClick={() => onStart(suggestion)}
                   >
