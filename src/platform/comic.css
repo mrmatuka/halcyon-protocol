@@ -884,6 +884,11 @@ button.book-cover {
   font-weight: 700;
 }
 
+.book-card__type {
+  font-weight: 700;
+  font-size: 0.85em;
+}
+
 /* Catalog rows leave more room for long titles without enlarging the covers. */
 [data-shelf-layout='index'] .book-card {
   display: grid;

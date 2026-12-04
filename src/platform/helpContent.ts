@@ -123,6 +123,32 @@ export const helpTopics: readonly GuideTopic[] = [
     ],
   },
   {
+    title: ['Felfedezős kalandok', 'Exploration adventures'],
+    steps: [
+      {
+        title: ['Mi ez?', 'What is it?'],
+        text: [
+          'A „Felfedezős kaland” címkés könyvekben a történet fejezetekből áll, és egyes fejezetekben szabadon járhatod be a helyszíneket. Nem döntések közül választasz, hanem körülnézel, tárgyakat veszel fel, kinyitsz, használsz és kódot adsz meg.',
+          'Books tagged “Exploration adventure” are made of chapters, and in some of them you move freely between places. Instead of picking from choices, you look around, pick things up, open, use and enter codes.',
+        ],
+      },
+      {
+        title: ['Hogyan játszom?', 'How do I play?'],
+        text: [
+          'Koppints egy kiemelt területre a képen, vagy válaszd ki a tárgyat a „Mit látok itt?” listából, majd válassz műveletet. A Kijáratok közül lépsz tovább a következő helyszínre. A Tárgyaim között két tárgyat egymás után kijelölve összekapcsolhatod őket. A feladványoknál a Súgó gomb segít, de nem lövi le a megoldást.',
+          'Tap a highlighted area in the picture, or pick an object from the “What do I see here?” list, then choose an action. Use Exits to move to the next place. In Items, select two items in a row to combine them. On puzzles, the Hint button helps without giving the answer away.',
+        ],
+      },
+      {
+        title: ['Idő, mentés, folytatás', 'Time, saving and resuming'],
+        text: [
+          'Egyes könyvekben óra látszik, és a határidők lejárhatnak: a cselekedeteid idővel járnak. A játék minden lépés után magától ment; a Mentés 1 és Mentés 2 gombbal két saját mentési helyet is használhatsz. A Főmenüből a Folytatás listában tölthetsz be mentést.',
+          'Some books show a clock, and deadlines can pass: your actions take time. The game saves itself after every step; Save 1 and Save 2 give you two extra slots of your own. Load a save from the Continue list in the main menu.',
+        ],
+      },
+    ],
+  },
+  {
     title: ['Kaland keresése és indítása', 'Finding and starting an adventure'],
     steps: [
       {
