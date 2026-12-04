@@ -227,7 +227,7 @@ Sorrend: E0 → E1 → E2 → E3 → (E4 ∥ E6 eleje) → E5 → E6 → E7 → 
 - [x] **E6.4** (szám/szöveg mező + súgó; a sorrend-típus szimbólum-gombokkal, Töröl/Újra/Megad; az Android Vissza az objektumpanelt zárja be először) Feladványpanel (szám, szöveg, sorrend), Android vissza gomb.
 - [x] **E6.5** (vizuális minitérkép a `map` koordinátákból + állapotlista) Minitérkép és óra a HUD-ban.
 - [x] **E6.6** (`#/dev/proba?overlay`) Fejlesztői hotspot-fedvény.
-- [ ] **E6.7** Álló telefon, fekvő telefon és tablet ([PLAN_UI.md](PLAN_UI.md) F5 szerint).
+- [x] **E6.7** (a felfedezős nézet: álló egy oszlop, fekvő telefon és tablet két oszlop, safe-area; e2e 844×390 és 1194×834) Álló telefon, fekvő telefon és tablet ([PLAN_UI.md](PLAN_UI.md) F5 szerint).
 
 ### E7 – Próbaszoba
 
