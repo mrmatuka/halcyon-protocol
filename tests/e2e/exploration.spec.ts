@@ -90,3 +90,20 @@ test('az éjféli határidő idovege befejezést ad', async ({ page }) => {
   }
   await expect(page.getByTestId('ending-id')).toHaveText('idovege');
 });
+
+test('a fejezetes könyvnek főmenüje, két kézi mentési helye és folytatás-listája van', async ({
+  page,
+}) => {
+  await openRoom(page);
+  await act(page, 'Fogas', 'Felvesz');
+  await page.getByRole('button', { name: 'Mentés 1' }).click();
+  await act(page, 'Fali óra', 'Felvesz');
+  await page.getByRole('button', { name: 'Főmenü' }).click();
+
+  const resume = page.getByRole('region', { name: 'Folytatás' });
+  await expect(resume.getByRole('button', { name: /Betöltés 1/ })).toBeVisible();
+  await resume.getByRole('button', { name: /Betöltés 1/ }).click();
+  const items = page.getByRole('region', { name: 'Tárgyaim' });
+  await expect(items.getByRole('button', { name: 'Zseblámpa', exact: true })).toBeVisible();
+  await expect(items.getByRole('button', { name: 'Elem', exact: true })).toHaveCount(0);
+});
