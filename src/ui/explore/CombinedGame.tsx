@@ -1,5 +1,4 @@
 import { useMemo, useState } from 'react';
-import { deserializeGameToV2, serializeGameV2 } from '../../engine/serialization';
 import { registerBuiltinEngines } from '../../engine/host/engines';
 import { startBook, type HostState } from '../../engine/host/host';
 import { initialBookCore, loadBook } from '../../engine/host/loadBook';
@@ -7,8 +6,13 @@ import type { Adventure } from '../../platform/adventure';
 import { localizedLabel } from '../../platform/adventure';
 import type { KeyValueStorage } from '../../persistence/playerStorage';
 import { ExplorationPlayer } from './ExplorationPlayer';
-
-const combinedSaveKey = (bookId: string) => `kalandjatek:combined:${bookId}`;
+import {
+  COMBINED_SLOTS,
+  combinedSaveKey,
+  describeCombinedSave,
+  readCombinedSave,
+  writeCombinedSave,
+} from './combinedSaves';
 
 const newSeed = (): number => crypto.getRandomValues(new Uint32Array(1))[0];
 
@@ -28,17 +32,20 @@ export function CombinedGame({ adventure, locale, storage, onLibrary }: Props) {
     registerBuiltinEngines();
     return loadBook(adventure.combined!);
   }, [adventure]);
-  const key = combinedSaveKey(adventure.manifest.id);
-  const [host, setHost] = useState<HostState | null>(() => {
-    try {
-      const raw = storage.getItem(key);
-      if (!raw) return null;
-      const { state, rng } = deserializeGameToV2(raw);
-      return { game: state, rng };
-    } catch {
-      return null;
-    }
-  });
+  const bookId = adventure.manifest.id;
+  const [host, setHost] = useState<HostState | null>(() =>
+    readCombinedSave(storage, adventure.manifest.id, 'auto'),
+  );
+  const [version, setVersion] = useState(0);
+  const saves = useMemo(
+    () =>
+      COMBINED_SLOTS.flatMap((slot) => {
+        const h = readCombinedSave(storage, bookId, slot);
+        return h ? [{ slot, host: h, info: describeCombinedSave(loaded.book, h, slot) }] : [];
+      }),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [storage, bookId, loaded, version, host],
+  );
   const hu = locale === 'hu';
   const begin = (heroId: string) =>
     setHost(startBook(loaded.book, initialBookCore(loaded, heroId), newSeed()));
@@ -56,12 +63,32 @@ export function CombinedGame({ adventure, locale, storage, onLibrary }: Props) {
             type="button"
             className="btn btn--secondary"
             onClick={() => {
-              storage.removeItem(key);
+              storage.removeItem(combinedSaveKey(bookId, 'auto'));
               setHost(null);
             }}
           >
             {hu ? 'Újrakezdés' : 'Restart'}
           </button>
+        )}
+        {host && (
+          <>
+            {(['slot1', 'slot2'] as const).map((slot, i) => (
+              <button
+                key={slot}
+                type="button"
+                className="btn btn--secondary"
+                onClick={() => {
+                  writeCombinedSave(storage, bookId, slot, host);
+                  setVersion((v) => v + 1);
+                }}
+              >
+                {hu ? `Mentés ${i + 1}` : `Save ${i + 1}`}
+              </button>
+            ))}
+            <button type="button" className="btn btn--secondary" onClick={() => setHost(null)}>
+              {hu ? 'Főmenü' : 'Menu'}
+            </button>
+          </>
         )}
       </div>
       {host ? (
@@ -83,29 +110,49 @@ export function CombinedGame({ adventure, locale, storage, onLibrary }: Props) {
           )}
           showLockedChoices={adventure.manifest.showLockedChoices}
           onHost={(next) => {
-            try {
-              storage.setItem(key, serializeGameV2(next.game, next.rng));
-            } catch {
-              /* a mentés hibája nem állíthatja meg a játékot */
-            }
+            writeCombinedSave(storage, bookId, 'auto', next);
             setHost(next);
           }}
         />
       ) : heroes.length === 0 ? (
         <p>{hu ? 'Ehhez a könyvhöz nincs hős.' : 'This book has no hero.'}</p>
       ) : (
-        <section aria-label={hu ? 'Hős választása' : 'Choose a hero'}>
-          <h2>{hu ? 'Válassz hőst' : 'Choose a hero'}</h2>
-          <ul>
-            {heroes.map((hero) => (
-              <li key={hero.id}>
-                <button type="button" className="btn" onClick={() => begin(hero.id)}>
-                  {hero.name} – {hero.role}
-                </button>
-              </li>
-            ))}
-          </ul>
-        </section>
+        <>
+          {saves.length > 0 && (
+            <section aria-label={hu ? 'Folytatás' : 'Continue'}>
+              <h2>{hu ? 'Folytatás' : 'Continue'}</h2>
+              <ul>
+                {saves.map(({ slot, host: h, info }) => (
+                  <li key={slot}>
+                    <button type="button" className="btn" onClick={() => setHost(h)}>
+                      {slot === 'auto'
+                        ? hu
+                          ? 'Folytatás'
+                          : 'Continue'
+                        : hu
+                          ? `Betöltés ${slot.slice(-1)}`
+                          : `Load ${slot.slice(-1)}`}
+                      {info.title ? ` – ${info.title}` : ''}
+                      {info.ended ? (hu ? ' (befejezett)' : ' (finished)') : ''}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+          <section aria-label={hu ? 'Hős választása' : 'Choose a hero'}>
+            <h2>{hu ? 'Válassz hőst' : 'Choose a hero'}</h2>
+            <ul>
+              {heroes.map((hero) => (
+                <li key={hero.id}>
+                  <button type="button" className="btn" onClick={() => begin(hero.id)}>
+                    {hero.name} – {hero.role}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </section>
+        </>
       )}
     </main>
   );
