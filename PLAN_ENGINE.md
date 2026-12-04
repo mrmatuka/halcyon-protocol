@@ -225,7 +225,7 @@ Sorrend: E0 → E1 → E2 → E3 → (E4 ∥ E6 eleje) → E5 → E6 → E7 → 
 - [x] **E6.2** (`explorationView` nézetmodell + `src/ui/explore/ExplorationPlayer.tsx`, csak a fejlesztői `#/dev/proba` útvonalon bekötve; az `App.tsx` szétbontása (E6.1) még hátra) `ExplorationView`: kép hotspotokkal, felvillantás, „Mit látok itt?” lista.
 - [x] **E6.3** (alap: igepanel, használat, kombinálás a tárgylistában) Interakciós panel, tárgy kézbe vétele, kombinálás a tárgylistában.
 - [x] **E6.4** (szám/szöveg mező + súgó; a sorrend-típus szimbólum-gombokkal, Töröl/Újra/Megad; az Android Vissza az objektumpanelt zárja be először) Feladványpanel (szám, szöveg, sorrend), Android vissza gomb.
-- [x] **E6.5** (állapotlista; vizuális térkép hátra) Minitérkép és óra a HUD-ban.
+- [x] **E6.5** (vizuális minitérkép a `map` koordinátákból + állapotlista) Minitérkép és óra a HUD-ban.
 - [x] **E6.6** (`#/dev/proba?overlay`) Fejlesztői hotspot-fedvény.
 - [ ] **E6.7** Álló telefon, fekvő telefon és tablet ([PLAN_UI.md](PLAN_UI.md) F5 szerint).
 

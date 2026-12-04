@@ -51,6 +51,7 @@ test('a próbaszoba a polcról indítva végigjátszható, v2 mentéssel folytat
   await act(page, 'Könyvespolc', 'Megmozdít');
   await list(page).getByRole('button', { name: 'Titkos ajtó' }).click();
   await expect(page.getByRole('heading', { name: 'Kamra' })).toBeVisible();
+  await expect(page.getByTestId('minimap').locator('[data-status="current"]')).toHaveCount(1);
 
   await list(page).getByRole('button', { name: 'Széf' }).click();
   const safe = panel(page, 'Széf');
