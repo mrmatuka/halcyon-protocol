@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { chaptersFileSchema } from './chapters';
+import { deductionSchema } from './deduction/schema';
 import { explorationSchema } from './explore/schema';
 import { heroesSchema, itemsSchema, storySchema } from './schema';
 
@@ -10,4 +11,5 @@ export const contentJsonSchemas: Record<string, object> = {
   'nodes.schema.json': z.toJSONSchema(storySchema),
   'chapters.schema.json': z.toJSONSchema(chaptersFileSchema),
   'exploration.schema.json': z.toJSONSchema(explorationSchema),
+  'deduction.schema.json': z.toJSONSchema(deductionSchema),
 };

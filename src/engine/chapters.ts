@@ -3,7 +3,7 @@ import { counterDeclarationSchema, flagDeclarationSchema } from './core/declarat
 import { effectSchema, idSchema } from './schema';
 
 /** A nyilvántartott fejezetmotorok. Ismeretlen motor betöltési hiba, nem csendes kihagyás. */
-export const KNOWN_ENGINES = ['story', 'exploration'] as const;
+export const KNOWN_ENGINES = ['story', 'exploration', 'deduction'] as const;
 export type EngineId = (typeof KNOWN_ENGINES)[number];
 
 /** A fejezet belépési pontját a `chapters.json` fájlból a gazda adja a motornak. */

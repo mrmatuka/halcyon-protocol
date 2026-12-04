@@ -317,6 +317,15 @@ describe('deklarációk és hatókör (scope)', () => {
     expect(parsed).toMatchObject({ max: 10, start: 3 });
   });
 
+  it('a knowledge hatókör elfogadott (Időhurok)', () => {
+    expect(counterDeclarationSchema.parse({ id: 'hurok', scope: 'knowledge' }).scope).toBe(
+      'knowledge',
+    );
+    expect(flagDeclarationSchema.parse({ id: 'tudom', scope: 'knowledge' }).scope).toBe(
+      'knowledge',
+    );
+  });
+
   it('a persistent hatókör fenntartott: elutasítja', () => {
     const r = counterDeclarationSchema.safeParse({ id: 'tudas', scope: 'persistent' });
     expect(r.success).toBe(false);

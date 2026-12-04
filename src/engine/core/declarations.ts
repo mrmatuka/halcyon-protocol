@@ -1,11 +1,15 @@
 import { z } from 'zod';
 import { idSchema } from '../schema';
 
-/** Hatókör: `run` = egy futásra érvényes; `persistent` fenntartott (később, könyvszintű mentéshez). */
+/**
+ * Hatókör: `run` = egy futásra érvényes; `knowledge` = a hurok-újraindítást túléli (Időhurok, `loop` modul);
+ * `persistent` fenntartott (később, könyvszintű mentéshez).
+ */
 const scopeSchema = z
-  .enum(['run', 'persistent'])
+  .enum(['run', 'knowledge', 'persistent'])
   .default('run')
-  .refine((s) => s === 'run', 'A „persistent” hatókör fenntartott, még nem használható');
+  .refine((s) => s !== 'persistent', 'A „persistent” hatókör fenntartott, még nem használható');
+export type Scope = 'run' | 'knowledge';
 
 export const flagDeclarationSchema = z.strictObject({
   id: idSchema,

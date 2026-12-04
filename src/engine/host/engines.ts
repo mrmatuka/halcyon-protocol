@@ -1,3 +1,4 @@
+import { deductionEngine } from '../deduction/engine';
 import { explorationEngine } from '../explore/engine';
 import { storyEngine } from '../story/chapterEngine';
 import { hasEngine, registerEngine } from './registry';
@@ -6,4 +7,5 @@ import { hasEngine, registerEngine } from './registry';
 export function registerBuiltinEngines(): void {
   if (!hasEngine(storyEngine.id)) registerEngine(storyEngine);
   if (!hasEngine(explorationEngine.id)) registerEngine(explorationEngine);
+  if (!hasEngine(deductionEngine.id)) registerEngine(deductionEngine);
 }

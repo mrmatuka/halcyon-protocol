@@ -6,6 +6,7 @@ describe('JSON Schema generálás', () => {
   it('minden tartalomfájlhoz készül séma (story, fejezetlista, exploration)', () => {
     expect(Object.keys(contentJsonSchemas).sort()).toEqual([
       'chapters.schema.json',
+      'deduction.schema.json',
       'exploration.schema.json',
       'heroes.schema.json',
       'items.schema.json',
