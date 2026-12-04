@@ -4,7 +4,9 @@ import { coreToLegacy } from '../../engine/core/legacyBridge';
 import { canUseCardOnChoice, getLockedChoices } from '../../engine/story/engine';
 import { Language } from '../../platform/language';
 import { describeCondition } from '../lockedChoices';
+import { CharacterSheet } from '../components/CharacterSheet';
 import { GameHud } from '../components/GameHud';
+import { InventoryPanel } from '../components/InventoryPanel';
 import { SceneView } from '../components/SceneView';
 import { explorationView, type ExplorationState } from '../../engine/explore/engine';
 import type { ExplorationDef, Localized, Shape, Verb } from '../../engine/explore/schema';
@@ -303,6 +305,20 @@ export function ExplorationPlayer({
             <button type="button" onClick={() => act({ type: 'useHealCard' })}>
               {hero.card.name}
             </button>
+          )}
+          {legacy && hero && (
+            <details className="explore-sheet">
+              <summary>
+                {locale === 'en' ? 'Character and gear' : 'Karakter és felszerelés'}
+              </summary>
+              <CharacterSheet
+                hero={hero}
+                statLabels={statLabels}
+                state={legacy}
+                onUseHealCard={() => act({ type: 'useHealCard' })}
+              />
+              <InventoryPanel itemIds={legacy.items} allItems={[...book.view.items]} />
+            </details>
           )}
           {logView}
         </div>

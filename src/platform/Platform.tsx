@@ -525,6 +525,7 @@ export function Platform() {
                 adventure={adventure}
                 locale={locale}
                 storage={playerStorage}
+                portableHero={portableHero}
                 onLibrary={() => navigate('shelf')}
               />
             </Suspense>
