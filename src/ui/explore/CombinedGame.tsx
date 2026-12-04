@@ -70,6 +70,18 @@ export function CombinedGame({ adventure, locale, storage, onLibrary }: Props) {
           host={host}
           locale={locale}
           resolveImage={(path) => adventure.images[path]}
+          resolveIllustration={(nodeId) => {
+            const image = adventure.illustrations[nodeId];
+            const url = image && adventure.images[image.path];
+            return image && url ? { url, alt: image.alt, focus: image.focus } : undefined;
+          }}
+          statLabels={Object.fromEntries(
+            Object.entries(adventure.manifest.statLabels).map(([id, label]) => [
+              id,
+              localizedLabel(label, locale),
+            ]),
+          )}
+          showLockedChoices={adventure.manifest.showLockedChoices}
           onHost={(next) => {
             try {
               storage.setItem(key, serializeGameV2(next.game, next.rng));
