@@ -10,9 +10,12 @@ export async function openKalandpolc(page: Page) {
  * Menüjéből, a hősválasztóról vagy a könyv adatlapjáról.
  */
 export async function leaveGame(page: Page) {
-  // Egy épp megnyitott könyv betöltése (dinamikus import) még folyhat; megvárjuk, különben a
+  // Egy épp megnyitott könyv betöltése még folyhat (data-busy); megvárjuk, különben a
   // játékmód csak a kilépés-ellenőrzés után kapcsolna be.
-  await page.waitForLoadState('networkidle', { timeout: 5000 }).catch(() => undefined);
+  await page
+    .locator('.platform[data-busy]')
+    .waitFor({ state: 'detached', timeout: 10000 })
+    .catch(() => undefined);
   for (let i = 0; i < 4; i++) {
     if ((await page.locator('.platform[data-immersive]').count()) === 0) return;
     const shelf =
@@ -32,7 +35,7 @@ export async function leaveGame(page: Page) {
     // egy már eltűnt gombra várjon.
     await page
       .locator('.platform[data-immersive]')
-      .waitFor({ state: 'detached', timeout: 3000 })
+      .waitFor({ state: 'detached', timeout: 800 })
       .catch(() => undefined);
   }
 }

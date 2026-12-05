@@ -420,6 +420,7 @@ export function Platform() {
         <div
           className="platform comic-platform"
           data-immersive={immersive || undefined}
+          data-busy={busy || undefined}
           data-reading-style={readingStyle}
           data-reading-size={readingSize}
         >
