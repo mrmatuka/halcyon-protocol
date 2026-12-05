@@ -727,7 +727,14 @@ input {
 
 .slot-item__actions {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.4rem;
+}
+/* Keskeny kijelzőn a gombok nem törnek szó közben: inkább új sorba kerülnek. */
+.slot-item__actions .btn {
+  flex: 1 1 auto;
+  min-width: max-content;
+  white-space: nowrap;
 }
 
 .slot-item__confirm {

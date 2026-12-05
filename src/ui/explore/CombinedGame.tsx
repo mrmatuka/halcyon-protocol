@@ -1,5 +1,7 @@
 import { useMemo, useState, type ReactNode } from 'react';
 import { GameToolbar } from '../components/GameToolbar';
+import { SaveLoadModal } from '../components/SaveLoadModal';
+import { slotLabel } from '../labels';
 import { HeroSelectScreen, type HeroOption } from '../screens/HeroSelectScreen';
 import { BookDetails } from '../../platform/BookDetails';
 import { registerBuiltinEngines } from '../../engine/host/engines';
@@ -15,7 +17,10 @@ import '../game-skin.css';
 import { themeStyle, useGamePageBackground } from '../gameTheme';
 import {
   COMBINED_SLOTS,
-  combinedSaveKey,
+  deleteCombinedSave,
+  fromSlotId,
+  heroNameOf,
+  listCombinedSlots,
   describeCombinedSave,
   readCombinedSave,
   writeCombinedSave,
@@ -71,6 +76,19 @@ export function CombinedGame({
   const heroes = loaded.book.view.heroes;
   useGamePageBackground(adventure.manifest.theme?.background);
   const [screen, setScreen] = useState<'menu' | 'hero'>('menu');
+  const [savesOpen, setSavesOpen] = useState(false);
+  const [saveMessage, setSaveMessage] = useState<string | null>(null);
+  const openSaves = () => {
+    setSaveMessage(null);
+    setSavesOpen(true);
+  };
+  const slotSummaries = useMemo(
+    () => listCombinedSlots(storage, loaded.book, bookId),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [storage, loaded, bookId, version, host, savesOpen],
+  );
+  const currentTitle = host ? describeCombinedSave(loaded.book, host, 'auto').title : undefined;
+  const hasManualSave = slotSummaries.some((x) => x.slotId !== 'autosave' && x.status === 'ok');
   const [pickedHero, setPickedHero] = useState<string | undefined>(heroes[0]?.id);
   const [pickedCustom, setPickedCustom] = useState(false);
   const heroOptions: HeroOption[] = [
@@ -105,13 +123,7 @@ export function CombinedGame({
             }}
             menuLabel={hu ? 'Menü' : 'Menu'}
             menu={[
-              ...(['slot1', 'slot2'] as const).map((slot, i) => ({
-                label: hu ? `Mentés ${i + 1}` : `Save ${i + 1}`,
-                onClick: () => {
-                  writeCombinedSave(storage, bookId, slot, host);
-                  setVersion((v) => v + 1);
-                },
-              })),
+              { label: hu ? 'Mentések' : 'Saves', onClick: openSaves },
               {
                 label: hu ? 'Főmenü' : 'Main menu',
                 onClick: () => {
@@ -122,7 +134,7 @@ export function CombinedGame({
               {
                 label: hu ? 'Újrakezdés' : 'Restart',
                 onClick: () => {
-                  storage.removeItem(combinedSaveKey(bookId, 'auto'));
+                  deleteCombinedSave(storage, bookId, 'auto');
                   setHost(null);
                   setScreen('hero');
                 },
@@ -143,7 +155,10 @@ export function CombinedGame({
             statLabels={statLabels}
             showLockedChoices={adventure.manifest.showLockedChoices}
             onHost={(next) => {
-              writeCombinedSave(storage, bookId, 'auto', next);
+              writeCombinedSave(storage, bookId, 'auto', next, {
+                heroName: heroNameOf(loaded.book, next),
+                title: describeCombinedSave(loaded.book, next, 'auto').title ?? '',
+              });
               setHost(next);
             }}
           />
@@ -188,25 +203,52 @@ export function CombinedGame({
             >
               {hu ? 'Új játék' : 'New game'}
             </button>
-            {saves
-              .filter((x) => x.slot !== 'auto')
-              .map(({ slot, host: h, info }) => (
-                <button
-                  key={slot}
-                  type="button"
-                  className="btn btn--secondary"
-                  onClick={() => setHost(h)}
-                >
-                  {hu ? `Betöltés ${slot.slice(-1)}` : `Load ${slot.slice(-1)}`}
-                  {info.title ? ` – ${info.title}` : ''}
-                </button>
-              ))}
+            {hasManualSave && (
+              <button type="button" className="btn btn--secondary" onClick={openSaves}>
+                {hu ? 'Betöltés' : 'Load'}
+              </button>
+            )}
             <button type="button" className="btn btn--secondary" onClick={onLibrary}>
               {hu ? 'Vissza a Kalandpolcra' : 'Back to Adventure Shelf'}
             </button>
           </div>
           {bookActions}
         </BookDetails>
+      )}
+      {savesOpen && (
+        <SaveLoadModal
+          slots={slotSummaries}
+          canSave={host !== null}
+          message={saveMessage}
+          currentTitle={currentTitle}
+          onSave={(slotId) => {
+            if (!host) return;
+            const slot = fromSlotId(slotId);
+            const ok = writeCombinedSave(storage, bookId, slot, host, {
+              heroName: heroNameOf(loaded.book, host),
+              title: currentTitle ?? '',
+            });
+            setSaveMessage(
+              ok
+                ? `${hu ? 'Mentve' : 'Saved'}: ${slotLabel(slotId, locale)}`
+                : hu
+                  ? 'A mentés nem sikerült: nincs elég hely.'
+                  : 'Saving failed: not enough space.',
+            );
+            setVersion((v) => v + 1);
+          }}
+          onLoad={(slotId) => {
+            const loadedHost = readCombinedSave(storage, bookId, fromSlotId(slotId));
+            if (!loadedHost) return;
+            setSavesOpen(false);
+            setHost(loadedHost);
+          }}
+          onDelete={(slotId) => {
+            deleteCombinedSave(storage, bookId, fromSlotId(slotId));
+            setVersion((v) => v + 1);
+          }}
+          onClose={() => setSavesOpen(false)}
+        />
       )}
     </main>
   );
