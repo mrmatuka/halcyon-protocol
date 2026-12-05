@@ -7,6 +7,7 @@ import {
   openShelfBook,
   tapInList,
   startNewGame,
+  gameMenu,
 } from './openKalandpolc';
 
 const panel = (page: Page, name: string) => page.getByRole('region', { name });
@@ -100,7 +101,7 @@ test('az éjféli határidő idovege befejezést ad', async ({ page }) => {
   await expect(page.getByTestId('ending-id')).toHaveText('idovege');
 });
 
-test('a fejezetes könyvnek főmenüje, két kézi mentési helye és folytatás-listája van', async ({
+test('a fejezetes könyv ugyanazt a Mentések ablakot és főmenüt kapja, mint a klasszikus', async ({
   page,
 }) => {
   await openRoom(page);
@@ -108,18 +109,27 @@ test('a fejezetes könyvnek főmenüje, két kézi mentési helye és folytatás
   await expect(page.getByText(/Haladás · 2 \/ 3 fejezet/)).toBeVisible();
   // Koppintás a menün kívül: becsukódik.
   await page.getByRole('heading', { name: 'Dolgozószoba' }).click();
-  await expect(page.getByRole('button', { name: 'Mentés 1' })).toBeHidden();
+  await expect(page.locator('.game-menu__panel')).toBeHidden();
   await act(page, 'Fogas', 'Felvesz');
-  await openMenu(page);
-  await page.getByRole('button', { name: 'Mentés 1' }).click();
+  // Menü → Mentések: egy automatikus és három kézi hely, mint a klasszikus könyveknél.
+  await gameMenu(page, 'Mentések');
+  const dialog = page.getByRole('dialog', { name: 'Mentések' });
+  await expect(dialog.getByText('3. mentés')).toBeVisible();
+  await dialog.getByRole('button', { name: /Mentés: 1\. mentés/ }).click();
+  await expect(dialog.getByText(/Mentve: 1\. mentés/)).toBeVisible();
+  await expect(dialog).toContainText('Próba Hős');
+  await dialog.getByRole('button', { name: 'Bezárás' }).click();
   await act(page, 'Fali óra', 'Felvesz');
-  await openMenu(page);
-  await page.getByRole('button', { name: 'Főmenü' }).click();
+  await gameMenu(page, 'Főmenü');
 
   // A Főmenü ugyanaz a könyv-adatlap, mint a klasszikus könyveknél: Folytatás, Új játék, Betöltés.
   await expect(page.getByRole('button', { name: /^Folytatás –/ })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Új játék', exact: true })).toBeVisible();
-  await page.getByRole('button', { name: /^Betöltés 1/ }).click();
+  await page.getByRole('button', { name: 'Betöltés', exact: true }).click();
+  await page
+    .getByRole('dialog', { name: 'Mentések' })
+    .getByRole('button', { name: /Betöltés: 1\. mentés/ })
+    .click();
   const items = page.getByRole('region', { name: 'Tárgyaim' });
   await expect(items.getByRole('button', { name: 'Zseblámpa', exact: true })).toBeVisible();
   await expect(items.getByRole('button', { name: 'Elem', exact: true })).toHaveCount(0);

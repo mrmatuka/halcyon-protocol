@@ -215,8 +215,8 @@ export const helpTopics: readonly GuideTopic[] = [
       {
         title: ['Idő, mentés, folytatás', 'Time, saving and resuming'],
         text: [
-          'Egyes könyvekben óra látszik, és a határidők lejárhatnak: a cselekedeteid idővel járnak. A játék minden lépés után magától ment; a felső sáv Menü gombja alatt a Mentés 1 és Mentés 2 gombbal két saját mentési helyet is használhatsz, itt találod a Haladást, a Főmenüt és az Újrakezdést is. A Főmenüből a Folytatás listában tölthetsz be mentést.',
-          'Some books show a clock, and deadlines can pass: your actions take time. The game saves itself after every step; under the Menu button in the top bar, Save 1 and Save 2 give you two extra slots of your own, together with Progress, Main menu and Restart. Load a save from the Continue list in the main menu.',
+          'Egyes könyvekben óra látszik, és a határidők lejárhatnak: a cselekedeteid idővel járnak. A játék minden lépés után magától ment; a felső sáv Menü gombja alatti Mentések ablakban – ugyanúgy, mint a klasszikus könyveknél – három kézi mentési helyed van (Mentés, Betöltés, Törlés). A Menüben találod a Haladást, a Főmenüt és az Újrakezdést is; a könyv adatlapján a Betöltés gomb ugyanezt az ablakot nyitja. A Főmenüből a Folytatás listában tölthetsz be mentést.',
+          'Some books show a clock, and deadlines can pass: your actions take time. The game saves itself after every step; the Saves dialog under the Menu button in the top bar gives you three manual slots (Save, Load, Delete), just like the classic books. The Menu also holds Progress, Main menu and Restart; Load on the adventure page opens the same dialog. Load a save from the Continue list in the main menu.',
         ],
       },
     ],
