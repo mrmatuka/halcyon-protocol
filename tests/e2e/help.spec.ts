@@ -53,8 +53,8 @@ test('a Súgó mobilon, magyarul és angolul is megnyitható játék közben', a
   await expect(help.getByText(/Korábbi menetek felfedezései kapcsoló/)).toBeVisible();
   await help.getByText('Karakter létrehozása és hozzárendelése', { exact: true }).click();
   await expect(help.getByText('Összes kaland és mentés', { exact: true })).toBeVisible();
-  await help.getByText('Kaland szerkesztése, importálása és megosztása', { exact: true }).click();
-  await expect(help.getByText('Ellenőrzés, mentés és ZIP', { exact: true })).toBeVisible();
+  // A történetszerkesztő és a mentés-export kikerült az appból, a Súgóban sem szerepel.
+  await expect(help.getByText('Kaland szerkesztése, importálása és megosztása')).toHaveCount(0);
   await help.getByRole('button', { name: 'Bezárás' }).click();
   await expect(help).toHaveCount(0);
   await expect(helpButton).toBeFocused();

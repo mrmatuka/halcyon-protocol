@@ -48,7 +48,7 @@ export async function downloadOfflineBook(entry: CatalogEntry) {
     chunk.css?.forEach(add);
     chunk.assets?.filter((path) => !/\.(png|jpe?g|webp)$/i.test(path)).forEach(add);
     chunk.imports?.forEach(visit);
-    // Lazy app screens (Settings, Help, Editor, ...) must work offline too.
+    // Lazy app screens (Settings, Help, ...) must work offline too.
     if (key === 'index.html') {
       chunk.dynamicImports
         ?.filter((child) => manifest[child]?.src?.startsWith('src/'))

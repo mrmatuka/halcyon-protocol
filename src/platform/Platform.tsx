@@ -45,10 +45,8 @@ import { BookDetailsScreen } from './screens/BookDetailsScreen';
 import { portraitUrl } from './portraits';
 import { ResumeScreen, type ResumePreview, type ResumeSave } from './screens/ResumeScreen';
 import { ShelfScreen } from './screens/ShelfScreen';
-import { StudioScreen } from './screens/StudioScreen';
 import { brandName } from './brand';
 import { Language } from './language';
-import { importAdventure, saveImportedAdventure } from './packages';
 import { adventureSaves } from './saves';
 import comicShore from './comic-shore.webp';
 import './platform.css';
@@ -58,15 +56,11 @@ import { GamePaletteContext } from '../ui/gameTheme';
 const AndroidUpdates = lazy(() =>
   import('./AndroidUpdates').then((m) => ({ default: m.AndroidUpdates })),
 );
-const BackupPanel = lazy(() => import('./BackupPanel').then((m) => ({ default: m.BackupPanel })));
 const ProfileLibrary = lazy(() =>
   import('./ProfileLibrary').then((m) => ({ default: m.ProfileLibrary })),
 );
 const SettingsPage = lazy(() =>
   import('./SettingsPage').then((m) => ({ default: m.SettingsPage })),
-);
-const AdventureEditor = lazy(() =>
-  import('./AdventureEditor').then((m) => ({ default: m.AdventureEditor })),
 );
 const CombinedGame = lazy(() =>
   import('../ui/explore/CombinedGame').then((m) => ({ default: m.CombinedGame })),
@@ -76,7 +70,7 @@ const HelpGuide = lazy(() => import('./HelpGuide').then((m) => ({ default: m.Hel
 type ActiveAdventure = { adventure: Adventure; slot?: SlotId; entry?: CatalogEntry };
 const localeKey = 'kalandjatek:locale';
 
-type Section = 'shelf' | 'resume' | 'characters' | 'studio';
+type Section = 'shelf' | 'resume' | 'characters';
 
 async function loadResumePreview(
   entry: CatalogEntry,
@@ -141,7 +135,6 @@ export function Platform() {
   const [search, setSearch] = useState('');
   const [genre, setGenre] = useState('');
   const [bookType, setBookType] = useState<BookType | ''>('');
-  const [backupRevision, setBackupRevision] = useState(0);
   const [readingStyle, setReadingStyle] =
     useState<ReturnType<typeof readReadingStyle>>(readReadingStyle);
   const [readingSize, setReadingSize] =
@@ -157,11 +150,9 @@ export function Platform() {
   const [bookDetails, setBookDetails] = useState<CatalogEntry>();
   const [downloadedBytes, setDownloadedBytes] = useState(0);
   const searchInput = useRef<HTMLInputElement>(null);
-  const [editing, setEditing] = useState<{ adventure: Adventure; builtIn: boolean } | 'new'>();
-  const [notice, setNotice] = useState('');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
-  const { adventures, progressEntries, ready, editorStorageError, setImported } = useCatalog();
+  const { adventures, progressEntries, ready } = useCatalog();
   const onProgressLoaded = useCallback(
     (progress: AdventureProgress[]) =>
       setSection(
@@ -175,12 +166,7 @@ export function Platform() {
       ),
     [startupView],
   );
-  const saved = useAdventureProgress(
-    !active && ready,
-    progressEntries,
-    backupRevision,
-    onProgressLoaded,
-  );
+  const saved = useAdventureProgress(!active && ready, progressEntries, onProgressLoaded);
   const adventure = active?.adventure;
   const activeEntry =
     active?.entry ??
@@ -242,7 +228,7 @@ export function Platform() {
   );
 
   // Játékmód: nyitott könyv közben az alsó navigáció lecsúszik, a könyv kitölti a képernyőt.
-  const immersive = Boolean(active) && !settingsOpen && !editing;
+  const immersive = Boolean(active) && !settingsOpen;
 
   function openSettings() {
     if (settingsOpen) return;
@@ -267,8 +253,6 @@ export function Platform() {
     setJournalOpen(false);
     setActive(undefined);
     setBookDetails(undefined);
-    setEditing(undefined);
-    setNotice('');
     setError('');
   }
   useBrowserBack(
@@ -328,20 +312,6 @@ export function Platform() {
       );
   }, [locale]);
 
-  async function storeAdventure(entry: Adventure) {
-    if (builtIn.some((existing) => existing.manifest.id === entry.manifest.id))
-      throw new Error(
-        isHu
-          ? 'Ez egy beépített kaland azonosítója. A másolathoz válassz másik azonosítót.'
-          : 'This ID belongs to a built-in adventure. Choose another ID for your copy.',
-      );
-    await saveImportedAdventure(entry);
-    setImported((current) => [
-      ...current.filter((existing) => existing.manifest.id !== entry.manifest.id),
-      entry,
-    ]);
-  }
-
   async function preserveBundledSaves() {
     for (const entry of builtIn) {
       if (!entry.version) continue;
@@ -360,36 +330,12 @@ export function Platform() {
     if (searchOpen) searchInput.current?.focus();
   }, [searchOpen]);
 
-  async function importZip(file: File) {
-    setBusy(true);
-    setError('');
-    setNotice('');
-    try {
-      const entry = await importAdventure(file);
-      if (adventures.some(({ manifest }) => manifest.id === entry.manifest.id))
-        throw new Error(
-          isHu
-            ? 'Már van ilyen azonosítójú kaland. A szerkesztőben adj új azonosítót a csomagnak.'
-            : 'An adventure with this ID already exists. Give the package a new ID in the editor.',
-        );
-      await storeAdventure(entry);
-      setNotice(
-        isHu ? 'A kaland bekerült a helyi könyvtárba.' : 'Adventure added to your local library.',
-      );
-    } catch (err) {
-      setError(String(err));
-    } finally {
-      setBusy(false);
-    }
-  }
-
-  async function openAdventure(entry: CatalogEntry, action: 'play' | 'edit', slot?: SlotId) {
+  async function openAdventure(entry: CatalogEntry, slot?: SlotId) {
     setBusy(true);
     setError('');
     try {
       if (
         androidBuild &&
-        action === 'play' &&
         !slot &&
         !bookDetails &&
         !entry.builtIn &&
@@ -403,22 +349,14 @@ export function Platform() {
       const adventure = await (bookDetails === entry && entry.download
         ? entry.download(setDownloadedBytes)
         : entry.load());
-      if (action === 'play') {
-        if (androidBuild && entry.builtIn) {
-          // A storage error must not prevent playing the copy already inside the APK.
-          await archiveBundledBook(entry, adventure).catch(() => undefined);
-        }
-        setSettingsOpen(false);
-        setJournalOpen(false);
-        setBookDetails(undefined);
-        setActive({ adventure, slot, entry });
-      } else if (adventure.combined) {
-        setError(
-          isHu
-            ? 'A fejezetes könyvet a Stúdió még nem tudja szerkeszteni.'
-            : 'The Studio cannot edit multi-chapter books yet.',
-        );
-      } else setEditing({ adventure, builtIn: entry.builtIn });
+      if (androidBuild && entry.builtIn) {
+        // A storage error must not prevent playing the copy already inside the APK.
+        await archiveBundledBook(entry, adventure).catch(() => undefined);
+      }
+      setSettingsOpen(false);
+      setJournalOpen(false);
+      setBookDetails(undefined);
+      setActive({ adventure, slot, entry });
     } catch (err) {
       setError(
         bookDetails
@@ -521,19 +459,9 @@ export function Platform() {
               readingSize={readingSize}
               onReadingSize={setReadingSize}
               onCharacters={() => navigate('characters')}
-              onStudio={() => navigate('studio')}
               onReturn={adventure || bookDetails ? closeSettings : undefined}
               returningToBook={!!bookDetails}
               onHelp={showHelp}
-              backup={
-                <BackupPanel
-                  ids={adventures.map(({ manifest }) => manifest.id)}
-                  onRestore={(profiles) => {
-                    setLibrary(profiles);
-                    setBackupRevision((revision) => revision + 1);
-                  }}
-                />
-              }
               updates={
                 <AndroidUpdates visible={settingsOpen} preserveSaves={preserveBundledSaves} />
               }
@@ -563,7 +491,7 @@ export function Platform() {
                 : 'The browser cannot persist all player data. Temporary data may be lost when you close or reload the page.'}
             </p>
           )}
-          {/* Keep the current adventure or editor mounted while Settings is selected. */}
+          {/* Keep the current adventure mounted while Settings is selected. */}
           <div hidden={settingsOpen}>
             {adventure && content && repo && adventure.combined && (
               <Suspense fallback={null}>
@@ -642,17 +570,6 @@ export function Platform() {
                 }}
               />
             )}
-            {!adventure && !androidBuild && section === 'studio' && editing && (
-              <Suspense fallback={null}>
-                <AdventureEditor
-                  key={editing === 'new' ? 'new' : editing.adventure.manifest.id}
-                  adventure={editing === 'new' ? undefined : editing.adventure}
-                  isBuiltIn={editing !== 'new' && editing.builtIn}
-                  onSave={storeAdventure}
-                  onClose={() => setEditing(undefined)}
-                />
-              </Suspense>
-            )}
             {!adventure && section === 'characters' && (
               <div className="comic-library-journal">
                 <Suspense fallback={null}>
@@ -675,10 +592,10 @@ export function Platform() {
                 error={error}
                 onHelp={showHelp}
                 loadPreview={loadResumePreview}
-                onContinue={(entry, slot) => void openAdventure(entry, 'play', slot)}
+                onContinue={(entry, slot) => void openAdventure(entry, slot)}
                 onBrowse={() => navigate('shelf')}
                 suggestion={suggestion}
-                onStart={(entry) => void openAdventure(entry, 'play')}
+                onStart={(entry) => void openAdventure(entry)}
               />
             )}
             {bookDetails && (
@@ -688,7 +605,7 @@ export function Platform() {
                 busy={busy}
                 error={error}
                 downloadedBytes={downloadedBytes}
-                onDownload={() => void openAdventure(bookDetails, 'play')}
+                onDownload={() => void openAdventure(bookDetails)}
                 onBack={() => navigate('shelf')}
               />
             )}
@@ -715,21 +632,7 @@ export function Platform() {
                 shelfLayout={shelfLayout}
                 onHelp={showHelp}
                 ongoingIds={ongoingIds}
-                onPlay={(entry) => void openAdventure(entry, 'play')}
-              />
-            )}
-            {!adventure && !androidBuild && section === 'studio' && !editing && (
-              <StudioScreen
-                locale={locale}
-                adventures={adventures}
-                ready={ready}
-                busy={busy}
-                notice={notice}
-                error={error}
-                editorStorageError={editorStorageError}
-                onCreate={() => setEditing('new')}
-                onEdit={(entry) => void openAdventure(entry, 'edit')}
-                onImportZip={(file) => void importZip(file)}
+                onPlay={(entry) => void openAdventure(entry)}
               />
             )}
           </div>

@@ -50,8 +50,7 @@
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
-.platform-fields,
-.editor-details {
+.platform-fields {
   display: grid;
   align-content: start;
   gap: 0.85rem;
@@ -61,80 +60,13 @@
   border-radius: 0.5rem;
   min-width: 0;
 }
-.editor-details {
-  margin-block: 1rem;
-}
-.editor-details summary {
-  cursor: pointer;
-  font-weight: 700;
-}
-.editor-settings,
-.editor-grid {
-  display: grid;
-  gap: 1rem;
-}
-.editor-settings {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
-  margin-top: 1rem;
-}
-.editor-grid {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-}
-.editor-field,
-.editor-pair {
+.editor-field {
   display: grid;
   gap: 0.3rem;
   min-width: 0;
 }
 .editor-field textarea {
   resize: vertical;
-}
-.graph-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 0.5rem;
-}
-.graph-list ul {
-  list-style: none;
-  padding-left: 0.85rem;
-}
-.graph-list button {
-  color: var(--text);
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: 0.3rem;
-  cursor: pointer;
-}
-.graph-node {
-  width: 100%;
-  text-align: left;
-  padding: 0.4rem;
-}
-.graph-node[aria-pressed='true'] {
-  border-color: var(--accent);
-  color: var(--accent);
-}
-.graph-node small {
-  display: block;
-  opacity: 0.7;
-}
-.editor-error {
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-  color: var(--danger);
-}
-@media (max-width: 740px) {
-  .editor-grid {
-    grid-template-columns: 1fr;
-  }
-}
-.editor-image {
-  max-width: 100%;
-  max-height: 14rem;
-  object-fit: contain;
-  justify-self: start;
 }
 
 /* The library chrome is shared. Adventure themes are applied inside their books and game views. */
@@ -173,35 +105,25 @@
   padding-top: clamp(1.75rem, 5vw, 3.5rem);
   padding-bottom: 4rem;
 }
-.studio-row h2,
 .profile-title h2 {
   margin: 0;
   font-size: 1.05rem;
 }
-.studio-row p,
 .profile-title p {
   color: #aaa4a5;
   margin: 0.25rem 0;
   font-size: 0.86rem;
 }
-.studio-list,
 .profile-grid {
   display: grid;
   gap: 0.75rem;
   margin-block: 1rem;
 }
-.studio-row,
 .assignment-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-}
-.studio-row {
-  padding: 1rem;
-  border-radius: 0.65rem;
-  border: 1px solid var(--border);
-  background: var(--surface);
 }
 .profile-grid {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));

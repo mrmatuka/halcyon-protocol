@@ -78,11 +78,9 @@ export function SettingsPage({
   readingSize,
   onReadingSize,
   onCharacters,
-  onStudio,
   onReturn,
   returningToBook,
   onHelp,
-  backup,
   updates,
 }: {
   visible: boolean;
@@ -99,11 +97,9 @@ export function SettingsPage({
   readingSize: ReturnType<typeof readReadingSize>;
   onReadingSize: (value: ReturnType<typeof readReadingSize>) => void;
   onCharacters: () => void;
-  onStudio: () => void;
   onReturn?: () => void;
   returningToBook: boolean;
   onHelp: () => void;
-  backup: ReactNode;
   updates: ReactNode;
 }) {
   const { locale, t } = useLanguage();
@@ -270,12 +266,6 @@ export function SettingsPage({
               )}
               <SettingsLink label={t('Karakterek', 'Characters')} onClick={onCharacters} />
             </SettingsGroup>
-            {!androidBuild && (
-              <SettingsGroup title={t('Eszközök', 'Tools')}>
-                <SettingsLink label={t('Történetszerkesztő', 'Story editor')} onClick={onStudio} />
-                {backup}
-              </SettingsGroup>
-            )}
           </>
         )}
         {updates}

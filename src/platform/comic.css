@@ -106,9 +106,11 @@
 .comic-platform .comic-settings {
   max-width: 68rem;
   padding: 0;
+  /* A platform alsó, 1rem-es térközét is kitölti, hogy rövid oldalnál ne látsszon sötét csík a sáv fölött. */
   min-height: calc(
-    100svh - var(--comic-nav-height) - env(safe-area-inset-bottom) - env(safe-area-inset-top)
+    100svh - var(--comic-nav-height) - env(safe-area-inset-bottom) - env(safe-area-inset-top) + 1rem
   );
+  margin-bottom: -1rem;
   color: var(--comic-ink);
   color-scheme: light;
   background: linear-gradient(160deg, var(--p-paper-top), var(--p-paper-bottom));

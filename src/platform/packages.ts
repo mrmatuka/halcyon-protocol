@@ -1,12 +1,6 @@
-import { strFromU8, strToU8, unzipSync, zipSync } from 'fflate';
+import { strFromU8, unzipSync } from 'fflate';
 import { chaptersFileSchema, KNOWN_ENGINES } from '../engine/chapters';
-import {
-  adventureFiles,
-  imagePath,
-  parseAdventure,
-  parseCombinedAdventure,
-  type Adventure,
-} from './adventure';
+import { imagePath, parseAdventure, parseCombinedAdventure, type Adventure } from './adventure';
 
 const jsonPaths = {
   manifest: 'manifest.json',
@@ -130,22 +124,6 @@ export async function encodeImage(blob: Blob): Promise<string> {
   });
 }
 
-export async function exportAdventure(adventure: Adventure): Promise<Blob> {
-  const files = adventureFiles(adventure);
-  const entries = Object.fromEntries(
-    Object.entries(jsonPaths).map(([key, path]) => [
-      path,
-      strToU8(JSON.stringify(files[key as keyof typeof jsonPaths], null, 2) + '\n'),
-    ]),
-  );
-  for (const [path, url] of Object.entries(adventure.images)) {
-    const response = await fetch(url);
-    if (!response.ok) throw new Error(`Unable to read image: ${path}`);
-    entries[path] = new Uint8Array(await response.arrayBuffer());
-  }
-  return new Blob([Uint8Array.from(zipSync(entries))], { type: 'application/zip' });
-}
-
 function openDatabase(): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {
     const request = indexedDB.open('kalandjatek-platform', 1);
@@ -164,22 +142,6 @@ export async function listImportedAdventures(): Promise<Adventure[]> {
     transaction.oncomplete = () => {
       db.close();
       resolve(request.result);
-    };
-    transaction.onabort = () => {
-      db.close();
-      reject(transaction.error);
-    };
-  });
-}
-
-export async function saveImportedAdventure(adventure: Adventure): Promise<void> {
-  const db = await openDatabase();
-  return new Promise((resolve, reject) => {
-    const transaction = db.transaction('adventures', 'readwrite');
-    transaction.objectStore('adventures').put(adventure);
-    transaction.oncomplete = () => {
-      db.close();
-      resolve();
     };
     transaction.onabort = () => {
       db.close();

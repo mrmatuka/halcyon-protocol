@@ -43,7 +43,6 @@ export type AdventureProgress = Awaited<ReturnType<typeof adventureProgress>>;
 export function useAdventureProgress(
   enabled: boolean,
   entries: CatalogEntry[],
-  revision: number,
   onLoaded: (progress: AdventureProgress[]) => void,
 ) {
   const [saved, setSaved] = useState<AdventureProgress[]>([]);
@@ -58,6 +57,6 @@ export function useAdventureProgress(
     return () => {
       current = false;
     };
-  }, [enabled, entries, revision, onLoaded]);
+  }, [enabled, entries, onLoaded]);
   return saved;
 }
