@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { continueLegacyRun } from './legacySave';
 
-test('görgetéskor az olvasó fejléce és a haladássáv felül marad, nem fedik egymást', async ({
+test('görgetéskor a játéksáv alul, a haladássáv felül marad, nem fedik egymást', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 500 });
@@ -11,6 +11,11 @@ test('görgetéskor az olvasó fejléce és a haladássáv felül marad, nem fed
   const header = await page.locator('.game-toolbar').boundingBox();
   const progress = await page.locator('.reading-column > .adventure-progress').boundingBox();
   expect(header).not.toBeNull();
-  expect(header!.y).toBeLessThanOrEqual(1);
-  if (progress) expect(progress.y).toBeGreaterThanOrEqual(header!.y + header!.height - 2);
+  // Álló telefonon a játéksáv (vissza, cím, Menü) a képernyő alján, a hüvelykujj alatt van.
+  expect(Math.abs(header!.y + header!.height - 500)).toBeLessThanOrEqual(1);
+  if (progress) {
+    expect(progress.y).toBeGreaterThanOrEqual(-1);
+    expect(progress.y).toBeLessThan(8);
+    expect(progress.y + progress.height).toBeLessThanOrEqual(header!.y);
+  }
 });

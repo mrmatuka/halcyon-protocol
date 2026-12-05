@@ -8,7 +8,7 @@ export interface GameMenuItem {
 }
 
 /**
- * Egységes felső sáv minden könyvtípushoz: ‹ Vissza (egy szinttel feljebb), a könyv címe, Menü.
+ * Egységes játéksáv minden könyvtípushoz (álló telefonon alul, a hüvelykujj alatt, máshol felül): ‹ Vissza (egy szinttel feljebb), a könyv címe, Menü.
  * A Menü lenyíló panel; egy menüpont után, vagy a menün kívüli koppintásra becsukódik.
  */
 export function GameToolbar({
@@ -58,6 +58,14 @@ export function GameToolbar({
       {menu && menu.length > 0 && (
         <details className="game-menu" ref={menuRef}>
           <summary className="game-toolbar__menu">{menuLabel}</summary>
+          {/* Telefonon a nyitott menü mögötti elsötétítés; koppintásra bezárja a menüt. */}
+          <div
+            className="game-menu__scrim"
+            aria-hidden="true"
+            onClick={() => {
+              if (menuRef.current) menuRef.current.open = false;
+            }}
+          />
           <div className="game-menu__panel">
             {menu.map((item) => (
               <button
