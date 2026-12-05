@@ -25,6 +25,15 @@ export const engineVersionFor: Readonly<Record<string, number>> = {
 /** A könyv típusa a polc címkéjéhez. */
 export type BookType = 'story' | 'exploration' | 'deduction' | 'timeloop';
 
+/** A típusok polcsorrendje és felirata (polccímke és típusszűrő). */
+export const bookTypes: readonly BookType[] = ['story', 'exploration', 'deduction', 'timeloop'];
+export const bookTypeLabels: Record<BookType, { hu: string; en: string }> = {
+  story: { hu: 'Lapozós', en: 'Gamebook' },
+  exploration: { hu: 'Felfedezős kaland', en: 'Exploration adventure' },
+  deduction: { hu: 'Nyomozás', en: 'Detective case' },
+  timeloop: { hu: 'Időhurok', en: 'Time loop' },
+};
+
 export function bookTypeForEngineVersion(minEngineVersion: number): BookType {
   if (minEngineVersion >= townBookEngineVersion) return 'timeloop';
   if (minEngineVersion >= deductionBookEngineVersion) return 'deduction';

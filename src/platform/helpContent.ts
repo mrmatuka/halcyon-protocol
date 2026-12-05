@@ -241,8 +241,8 @@ export const helpTopics: readonly GuideTopic[] = [
         icon: 'search',
         title: ['Keresés a polcon', 'Search the bookshelf'],
         text: [
-          'A Kalandpolc címe mellett koppints a Műfaj szűrőikonjára. A Mind törli a műfajszűrőt. A nagyító megnyitja és kijelöli a cím vagy műfaj szerinti keresőmezőt. Újabb koppintás törli a keresést.',
-          'Select the Genre filter icon next to the Adventure Shelf heading. All clears the genre filter. The magnifier opens and focuses the search field for titles and genres. Select it again to clear the search.',
+          'A Kalandpolc címe mellett koppints a Szűrés ikonra. A Játéktípus sorban lapozós, felfedezős, nyomozós vagy időhurkos könyvekre szűkíthetsz, a Műfaj sorban műfajra; a Minden típus és a Minden műfaj törli az adott szűrőt. Bezárt panelnél a polc fölött a Szűrve sor mutatja az aktív szűrést, a Szűrés törlése gomb mindkettőt törli. A nagyító megnyitja és kijelöli a cím vagy műfaj szerinti keresőmezőt. Újabb koppintás törli a keresést.',
+          'Select the Filter icon next to the Adventure Shelf heading. Game type narrows the shelf to gamebooks, exploration adventures, detective cases or time loops, and Genre narrows it by genre; All types and All genres clear that filter. With the panel closed, the Filtered line above the shelf shows the active filter, and Clear filter removes both. The magnifier opens and focuses the search field for titles and genres. Select it again to clear the search.',
         ],
       },
       {

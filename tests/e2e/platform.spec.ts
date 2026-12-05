@@ -413,10 +413,18 @@ test('a mobil polc és olvasó elfér, a karakterlap nyitható, és az arculat n
   await navTo(page, 'Kalandpolc');
 
   await expect(page.getByRole('button', { name: 'Sci-fi horror', exact: true })).toHaveCount(0);
-  await page.getByRole('button', { name: 'Műfaj', exact: true }).click();
+  await page.getByRole('button', { name: 'Szűrés', exact: true }).click();
   await page.getByRole('button', { name: 'Sci-fi horror', exact: true }).click();
   await expect(books).toHaveCount(1);
-  await page.getByRole('button', { name: 'Mind', exact: true }).click();
+  await page.getByRole('button', { name: 'Minden műfaj', exact: true }).click();
+  // Játéktípus-szűrő: csak az időhurkos könyv marad; a bezárt panel helyén a szűrés látszik.
+  await page.getByRole('button', { name: 'Időhurok', exact: true }).click();
+  await expect(books).toHaveCount(1);
+  await expect(books.first()).toContainText('Feketevíz');
+  await page.getByRole('button', { name: 'Szűrés', exact: true }).click();
+  await expect(page.getByText('Szűrve: Időhurok')).toBeVisible();
+  await page.getByRole('button', { name: 'Szűrés törlése', exact: true }).click();
+  await expect(books).toHaveCount(7);
   await page.getByRole('button', { name: 'Keresés', exact: true }).click();
   const search = page.getByRole('searchbox');
   await search.fill('ködlámpás');

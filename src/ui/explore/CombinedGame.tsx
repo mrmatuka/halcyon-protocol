@@ -173,26 +173,43 @@ export function CombinedGame({
       ) : heroes.length === 0 && !portableHero ? (
         <p>{hu ? 'Ehhez a könyvhöz nincs hős.' : 'This book has no hero.'}</p>
       ) : screen === 'hero' ? (
-        <HeroSelectScreen
-          heroOptions={heroOptions}
-          selectedHero={selected}
-          customSelected={pickedCustom}
-          statLabels={statLabels}
-          showDifficulty={false}
-          difficulty={0}
-          seedInput=""
-          onSelect={(id) => {
-            setPickedCustom(id === undefined);
-            if (id) setPickedHero(id);
-          }}
-          onDifficulty={() => undefined}
-          onSeedInput={() => undefined}
-          onStart={() => {
-            if (!selected) return;
-            begin(selected.id, pickedCustom ? portableHero : undefined);
-          }}
-          onBack={() => setScreen('menu')}
-        />
+        <>
+          <GameToolbar
+            title={title}
+            backLabel={hu ? 'Vissza a könyvhöz' : 'Back to the book'}
+            onBack={() => setScreen('menu')}
+            menuLabel={hu ? 'Menü' : 'Menu'}
+            menu={[
+              ...(onSettings
+                ? [{ label: hu ? 'Beállítások' : 'Settings', onClick: onSettings }]
+                : []),
+              {
+                label: hu ? 'Vissza a Kalandpolcra' : 'Back to Adventure Shelf',
+                onClick: onLibrary,
+              },
+            ]}
+          />
+          <HeroSelectScreen
+            heroOptions={heroOptions}
+            selectedHero={selected}
+            customSelected={pickedCustom}
+            statLabels={statLabels}
+            showDifficulty={false}
+            difficulty={0}
+            seedInput=""
+            onSelect={(id) => {
+              setPickedCustom(id === undefined);
+              if (id) setPickedHero(id);
+            }}
+            onDifficulty={() => undefined}
+            onSeedInput={() => undefined}
+            onStart={() => {
+              if (!selected) return;
+              begin(selected.id, pickedCustom ? portableHero : undefined);
+            }}
+            onBack={() => setScreen('menu')}
+          />
+        </>
       ) : (
         <>
           <GameToolbar
