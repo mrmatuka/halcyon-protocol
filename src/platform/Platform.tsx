@@ -9,6 +9,7 @@ import {
   useRef,
   useState,
   useSyncExternalStore,
+  type CSSProperties,
 } from 'react';
 import { BookArt } from './BookArt';
 import { readShelfLayout, shelfLayoutKey } from './shelfLayouts';
@@ -103,6 +104,19 @@ async function loadResumePreview(
     portraitUrl: portraitUrl(portrait),
     lastChoice: choiceText,
   };
+}
+
+/** Az akcentusszínű gombok felirata: világos akcentusra a sötét, sötétre a világos palettaszín. */
+function onColor(accent: string, palette: { background: string; text: string }) {
+  const luminance = (hex: string) => {
+    const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  };
+  const [dark, light] =
+    luminance(palette.background) < luminance(palette.text)
+      ? [palette.background, palette.text]
+      : [palette.text, palette.background];
+  return luminance(accent) > 0.45 ? dark : light;
 }
 
 export function Platform() {
@@ -412,17 +426,30 @@ export function Platform() {
     }
   }
 
+  // Közös arculatnál a főmenü (polc, Folytatás, Beállítások, alsó sáv) is ezt a palettát kapja.
+  const sharedPalette = readingStyle === 'standard' ? undefined : bookPalettes[readingStyle].theme;
+
   return (
     <Language.Provider value={locale}>
-      <GamePaletteContext.Provider
-        value={readingStyle === 'standard' ? undefined : bookPalettes[readingStyle].theme}
-      >
+      <GamePaletteContext.Provider value={sharedPalette}>
         <div
           className="platform comic-platform"
           data-immersive={immersive || undefined}
           data-busy={busy || undefined}
           data-reading-style={readingStyle}
           data-reading-size={readingSize}
+          data-shared-palette={sharedPalette ? '' : undefined}
+          style={
+            sharedPalette
+              ? ({
+                  '--pal-bg': sharedPalette.background,
+                  '--pal-surface': sharedPalette.surface,
+                  '--pal-accent': sharedPalette.accent,
+                  '--pal-text': sharedPalette.text,
+                  '--pal-on-accent': onColor(sharedPalette.accent, sharedPalette),
+                } as CSSProperties)
+              : undefined
+          }
         >
           <nav className="platform-nav" aria-label={isHu ? 'Fő navigáció' : 'Main navigation'}>
             {(
