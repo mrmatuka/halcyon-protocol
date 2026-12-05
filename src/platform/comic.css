@@ -1675,15 +1675,7 @@ button.book-cover {
   outline: 1px solid var(--accent);
 }
 
-[data-reading-style='muted'] .reading-column {
-  --surface: #292724;
-  --surface-elevated: #38352f;
-  --text: #dbd2c4;
-  --text-muted: #b7ad9e;
-  --accent: #c3aa87;
-  --border: #63584b;
-  color: var(--text);
-}
+/* A Meleg szürke (és a többi közös paletta) a Könyvek arculata beállításból jön: src/ui/gameTheme.ts. */
 
 [data-reading-size='large'] .scene-card__text {
   font-size: 1.18em;
@@ -2116,4 +2108,60 @@ button.book-cover {
   margin: 0;
   font-size: 0.9rem;
   font-style: italic;
+}
+
+/*
+ * Játékmód: ha egy könyv nyitva van, az alsó navigáció lecsúszik (fekvő nézetben az oldalsó sáv balra),
+ * a lap háttere a könyv színére olvad át, és a könyv kitölti a képernyőt.
+ */
+.comic-platform {
+  transition:
+    background-color 0.6s ease,
+    padding 0.45s cubic-bezier(0.22, 0.9, 0.3, 1);
+}
+.comic-platform .platform-nav {
+  transition:
+    transform 0.5s cubic-bezier(0.22, 0.9, 0.3, 1),
+    opacity 0.35s ease,
+    visibility 0s linear 0s;
+}
+.comic-platform.platform[data-immersive] {
+  --comic-nav-height: 0rem;
+  padding-bottom: env(safe-area-inset-bottom);
+  padding-left: env(safe-area-inset-left);
+}
+.comic-platform.platform[data-immersive] .platform-nav {
+  transform: translateY(calc(100% + 12px));
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    transform 0.45s cubic-bezier(0.55, 0, 0.75, 0.3),
+    opacity 0.3s ease 0.12s,
+    visibility 0s linear 0.45s;
+}
+@media (orientation: landscape) and (max-height: 540px),
+  (orientation: landscape) and (min-width: 840px) and (min-height: 541px) {
+  .comic-platform.platform[data-immersive] .platform-nav {
+    transform: translateX(calc(-100% - 12px));
+  }
+}
+/* A könyv belépéskor finoman előtűnik, miközben az alsó sáv lecsúszik (egy összehangolt pillanat). */
+@media (prefers-reduced-motion: no-preference) {
+  .comic-platform[data-immersive] .game-skin {
+    animation: game-enter 0.5s cubic-bezier(0.22, 0.9, 0.3, 1) both;
+  }
+  @keyframes game-enter {
+    /* Csak áttűnés: a transform elrontaná a ragadós fejlécet és a jelenet méréseit. */
+    from {
+      opacity: 0;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .comic-platform,
+  .comic-platform .platform-nav,
+  .comic-platform.platform[data-immersive] .platform-nav {
+    transition: none;
+  }
 }

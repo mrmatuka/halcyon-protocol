@@ -53,7 +53,7 @@ export function GameToolbar({
           <path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" strokeWidth="2.2" />
         </svg>
       </button>
-      <h1 className="game-toolbar__title">{title}</h1>
+      <p className="game-toolbar__title">{title}</p>
       {children}
       {menu && menu.length > 0 && (
         <details className="game-menu" ref={menuRef}>

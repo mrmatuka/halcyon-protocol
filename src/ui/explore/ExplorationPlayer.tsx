@@ -176,8 +176,11 @@ export function ExplorationPlayer({
       const root = rootRef.current;
       if (!root) return;
       const nav = document.querySelector('.platform-nav');
+      // Játékmódban a navigáció lecsúszik: nem foglal helyet.
       const navH =
-        nav && getComputedStyle(nav).position === 'fixed' ? nav.getBoundingClientRect().height : 0;
+        nav && !nav.closest('[data-immersive]') && getComputedStyle(nav).position === 'fixed'
+          ? nav.getBoundingClientRect().height
+          : 0;
       const top = root.getBoundingClientRect().top + window.scrollY;
       setAvail(Math.max(320, Math.floor(window.innerHeight - top - navH)));
     };

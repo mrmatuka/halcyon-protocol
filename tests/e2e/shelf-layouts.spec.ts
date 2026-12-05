@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { openKalandpolc } from './openKalandpolc';
+import { navTo, openKalandpolc } from './openKalandpolc';
 
 test('mind a hat polcelrendezés választható, szűrhető és elfér mobilon és asztali nézetben', async ({
   page,
@@ -127,7 +127,8 @@ test('mind a hat polcelrendezés választható, szűrhető és elfér mobilon é
     .click();
   await expect(page.getByRole('heading', { name: 'Csendes Jel', exact: true })).toBeVisible();
 
-  await settings.click();
+  // Könyvben (játékmód) az alsó sáv rejtve van: a Beállítások a polcra visszatérve érhető el.
+  await navTo(page, 'Beállítások');
   await page.getByLabel('Nyelv').selectOption('en');
   await page.getByRole('button', { name: /Shelf layout.*Swipeable shelf/ }).click();
   await expect(page.getByRole('radio', { name: 'Swipeable shelf', exact: true })).toBeChecked();

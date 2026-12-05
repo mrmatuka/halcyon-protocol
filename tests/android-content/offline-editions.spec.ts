@@ -1,3 +1,4 @@
+import { navTo } from '../e2e/openKalandpolc';
 import { cp, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
@@ -67,10 +68,7 @@ test('downloads a published book and continues its earlier edition while the cat
     await page.getByRole('button', { name: /^Kaland indítása/ }).click();
     await page.getByRole('button', { name: /Felfutsz a toronyba/ }).click();
     await expect(page.locator('#scene-heading')).toHaveText('A hideg lámpa');
-    await page
-      .getByRole('navigation')
-      .getByRole('button', { name: 'Folytatás', exact: true })
-      .click();
+    await navTo(page, 'Folytatás');
     await expect(
       page
         .getByRole('article')
@@ -80,10 +78,7 @@ test('downloads a published book and continues its earlier edition while the cat
 
     editions = [second.release, first.release];
     await page.reload();
-    await page
-      .getByRole('navigation')
-      .getByRole('button', { name: 'Kalandpolc', exact: true })
-      .click();
+    await navTo(page, 'Kalandpolc');
     await expect(page.getByRole('heading', { name: secondTitle, exact: true })).toBeVisible();
     await expect(page.getByRole('heading', { name: firstTitle, exact: true })).toHaveCount(0);
     offline = true;
@@ -162,10 +157,7 @@ test('ships only Silent Signal and downloads the other starter books from the ca
   await page.getByRole('button', { name: 'Kaland megnyitása', exact: true }).click();
   await expect(page.getByText('Offline elérhető', { exact: true })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Letöltés', exact: true })).toHaveCount(0);
-  await page
-    .getByRole('navigation')
-    .getByRole('button', { name: 'Kalandpolc', exact: true })
-    .click();
+  await navTo(page, 'Kalandpolc');
 
   online = true;
   await page.reload();
@@ -188,10 +180,7 @@ test('ships only Silent Signal and downloads the other starter books from the ca
     await expect(page.getByText('Offline elérhető', { exact: true })).toBeVisible({
       timeout: 15_000,
     });
-    await page
-      .getByRole('navigation')
-      .getByRole('button', { name: 'Kalandpolc', exact: true })
-      .click();
+    await navTo(page, 'Kalandpolc');
     await expect(card).toBeVisible();
     await expect(card.locator(downloadable)).toHaveCount(0);
   }
@@ -214,10 +203,7 @@ test('ships only Silent Signal and downloads the other starter books from the ca
   await expect
     .poll(() => resumeCover.evaluate((img: HTMLImageElement) => img.naturalWidth))
     .toBeGreaterThan(0);
-  await page
-    .getByRole('navigation')
-    .getByRole('button', { name: 'Kalandpolc', exact: true })
-    .click();
+  await navTo(page, 'Kalandpolc');
   await expect
     .poll(() =>
       lantern.locator('.book-cover img').evaluate((img: HTMLImageElement) => img.naturalWidth),
@@ -231,7 +217,10 @@ test('ships only Silent Signal and downloads the other starter books from the ca
     .click();
   await expect(page.getByText('Offline elérhető', { exact: true })).toBeVisible();
 
-  const settings = page.getByRole('button', { name: 'Beállítások', exact: true });
+  // A könyv adatlapján (játékmód) a Beállítások a felső sáv Menüjéből nyílik.
+  const settings = {
+    click: () => navTo(page, 'Beállítások'),
+  };
   const androidBack = () =>
     page.evaluate(() => {
       window.dispatchEvent(new Event('kalandpolc:android-back'));

@@ -1,3 +1,4 @@
+import { navTo } from './openKalandpolc';
 import { test, expect } from '@playwright/test';
 
 test('az üdvözlő csak első megnyitáskor jelenik meg, és megnyitja a PWA-súgót', async ({
@@ -24,7 +25,7 @@ test('az üdvözlő csak első megnyitáskor jelenik meg, és megnyitja a PWA-s�
 
   await page.reload();
   await expect(welcome).toHaveCount(0);
-  await page.getByRole('button', { name: 'Beállítások', exact: true }).click();
+  await navTo(page, 'Beállítások');
   await page.getByLabel('Nyelv').selectOption('en');
   await page.getByRole('button', { name: 'Help', exact: true }).click();
   const englishHelp = page.getByRole('dialog', { name: 'Help' });

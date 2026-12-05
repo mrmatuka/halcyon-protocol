@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { openKalandpolc } from './openKalandpolc';
+import { openKalandpolc, navTo } from './openKalandpolc';
 
 test('az alkalmazás betölt és megjeleníti a címet', async ({ page }) => {
   await openKalandpolc(page);
@@ -63,7 +63,7 @@ test('az automatikus indítás csak a folyamatban lévő könyveket mutatja, a l
   await covers.last().getByRole('button', { name: 'Folytatás – Csendes Jel' }).click();
   await expect(page.locator('#scene-heading')).toHaveText('Leszállás az Ébenholdon');
 
-  await page.getByRole('button', { name: 'Beállítások', exact: true }).click();
+  await navTo(page, 'Beállítások');
   await page.locator('summary').filter({ hasText: 'Indítási nézet' }).click();
   await page.getByRole('radio', { name: 'Mindig Kalandpolc' }).check();
   await page.reload();

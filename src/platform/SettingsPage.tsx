@@ -12,6 +12,7 @@ import {
   readingSizeKey,
   hapticsKey,
   readHaptics,
+  bookPalettes,
   readingStyleKey,
   readReadingSize,
   readReadingStyle,
@@ -214,15 +215,21 @@ export function SettingsPage({
             </SettingsGroup>
             <SettingsGroup title={t('Olvasás', 'Reading')}>
               <SettingsSelect
-                label={t('Olvasási téma', 'Reading theme')}
+                label={t('Könyvek arculata', 'Books’ look')}
                 value={readingStyle}
                 onChange={(value) => {
                   playerStorage.setItem(readingStyleKey, value);
                   onReadingStyle(readReadingStyle());
                 }}
               >
-                <option value="standard">{t('Könyv témája', 'Book theme')}</option>
-                <option value="muted">{t('Meleg szürke', 'Warm grey')}</option>
+                <option value="standard">
+                  {t('Minden könyv a saját színeiben', 'Every book in its own colours')}
+                </option>
+                {Object.entries(bookPalettes).map(([id, palette]) => (
+                  <option key={id} value={id}>
+                    {t(`Közös: ${palette.hu}`, `Shared: ${palette.en}`)}
+                  </option>
+                ))}
               </SettingsSelect>
               <SettingsSelect
                 label={t('Betűméret', 'Text size')}

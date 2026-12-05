@@ -30,13 +30,15 @@ import { useLanguage } from '../platform/language';
 import { LANDSCAPE_TABLET_QUERY, useMediaQuery } from '../platform/useMediaQuery';
 import './game-skin.css';
 import { GameToolbar } from './components/GameToolbar';
-import { themeStyle, useGamePageBackground } from './gameTheme';
+import { themeStyle, useBookTheme, useGamePageBackground } from './gameTheme';
 
 export interface AppProps {
   content: Content;
   saveRepository?: SaveRepository;
   manifest?: AdventureManifest;
   onLibrary?: () => void;
+  /** A platform Beállításai (játékmódban az alsó sáv nem látszik, ezért a Menüből érhetők el). */
+  onSettings?: () => void;
   initialSlot?: SlotId;
   initialRun?: { state: GameState; rng: RngState };
   bookCover?: ReactNode;
@@ -56,6 +58,7 @@ export function App({
   saveRepository,
   manifest,
   onLibrary,
+  onSettings,
   initialSlot,
   initialRun,
   bookCover,
@@ -173,7 +176,8 @@ export function App({
   const passage = previousNode && previousNode.compact ? previousNode.text : undefined;
   const image = currentNode ? resolveIllustration?.(currentNode.id) : undefined;
   const playing = ui.screen === 'playing';
-  useGamePageBackground(manifest?.theme?.background);
+  const bookTheme = useBookTheme(manifest?.theme);
+  useGamePageBackground(bookTheme?.background);
 
   // Automentés minden állapotváltozás után játék közben
   useEffect(() => {
@@ -341,9 +345,18 @@ export function App({
 
   return (
     <div
-      className={`${playing ? 'app-shell comic-reader' : 'app-shell comic-adventure'}${manifest?.theme ? ' game-skin' : ''}`}
-      style={themeStyle(manifest?.theme)}
+      className={`${playing ? 'app-shell comic-reader' : 'app-shell comic-adventure'}${bookTheme ? ' game-skin' : ''}`}
+      style={themeStyle(bookTheme)}
     >
+      {ui.screen === 'menu' && onLibrary && (
+        <GameToolbar
+          title={title}
+          backLabel={t('Vissza a polcra', 'Back to the shelf')}
+          onBack={onLibrary}
+          menuLabel={t('Menü', 'Menu')}
+          menu={onSettings ? [{ label: t('Beállítások', 'Settings'), onClick: onSettings }] : []}
+        />
+      )}
       {ui.screen === 'menu' && (
         <BookDetails manifest={manifest} title={title} cover={bookCover}>
           {loadError && (
@@ -454,6 +467,20 @@ export function App({
                         dispatch({ type: 'GO_MENU' });
                       },
                     },
+                    ...(onSettings
+                      ? [{ label: t('Beállítások', 'Settings'), onClick: onSettings }]
+                      : []),
+                    ...(onLibrary
+                      ? [
+                          {
+                            label: t('Vissza a Kalandpolcra', 'Back to Adventure Shelf'),
+                            onClick: () => {
+                              if (ui.gameState?.endingId) rememberRun();
+                              onLibrary();
+                            },
+                          },
+                        ]
+                      : []),
                   ]
             }
           >

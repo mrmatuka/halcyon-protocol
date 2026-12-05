@@ -5,7 +5,44 @@ export async function openKalandpolc(page: Page) {
   await page.getByRole('button', { name: 'Irány a Kalandpolc', exact: true }).click();
 }
 
+/**
+ * Játékmódból (nyitott könyv, rejtett alsó sáv) vissza a polcra – ahogy a játékos tenné: a játék
+ * Menüjéből, a hősválasztóról vagy a könyv adatlapjáról.
+ */
+export async function leaveGame(page: Page) {
+  for (let i = 0; i < 4; i++) {
+    if ((await page.locator('.platform[data-immersive]').count()) === 0) return;
+    const shelf =
+      /^(Vissza a Kalandpolcra|Back to Adventure Shelf|Vissza a polcra|Back to the shelf)$/;
+    const direct = page.getByRole('button', { name: shelf });
+    const menu = page.locator('details.game-menu > summary');
+    if (await direct.first().isVisible()) await direct.first().click();
+    else if (await menu.isVisible()) {
+      await openMenu(page);
+      await page.locator('.game-menu__panel').getByRole('button', { name: shelf }).click();
+    } else
+      await page
+        .getByRole('button', { name: /^(Vissza|Back)$/ })
+        .first()
+        .click();
+  }
+}
+
+/** Az alsó sáv egy pontja (Kalandpolc, Folytatás, Beállítások); könyvből előbb kilép a polcra. */
+export async function navTo(page: Page, name: string) {
+  const menu = page.locator('details.game-menu > summary');
+  if (/^(Beállítások|Settings)$/.test(name) && (await menu.isVisible())) {
+    // Játék közben a Beállítások a játék Menüjéből nyílik; bezárva visszatér a játékhoz.
+    await openMenu(page);
+    await page.locator('.game-menu__panel').getByRole('button', { name, exact: true }).click();
+    return;
+  }
+  await leaveGame(page);
+  await page.getByRole('navigation').getByRole('button', { name, exact: true }).click();
+}
+
 export async function openShelfBook(page: Page, title: string, english = false) {
+  await leaveGame(page);
   await page
     .getByRole('navigation')
     .getByRole('button', {
@@ -23,6 +60,7 @@ export async function openShelfBook(page: Page, title: string, english = false) 
 }
 
 export async function openCharacterCreator(page: Page, english = false) {
+  await leaveGame(page);
   await page
     .getByRole('button', { name: english ? 'Settings' : 'Beállítások', exact: true })
     .click();
