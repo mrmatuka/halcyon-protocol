@@ -17,6 +17,7 @@ async function layout(page: Page) {
       viewport: box('.scene-viewport'),
       dock: box('.scene-dock'),
       nav: box('.platform-nav'),
+      bar: box('.game-toolbar'),
       screen: window.innerHeight,
       immersive: document.querySelector('.platform[data-immersive]') !== null,
       navVisible:
@@ -29,11 +30,14 @@ async function layout(page: Page) {
 
 async function expectPhoneFit(page: Page) {
   const l = await layout(page);
-  // Játékmód: az alsó navigáció lecsúszott, a játék pontosan a képernyő aljáig tart.
+  // Játékmód: az alsó navigáció lecsúszott; alul a hüvelykujjal elérhető játéksáv (vissza, cím,
+  // Menü), közvetlenül fölötte ér véget a játék a dokkal.
   expect(l.immersive).toBe(true);
   expect(l.navVisible).toBe(false);
-  expect(Math.abs(l.player.bottom - l.screen)).toBeLessThanOrEqual(2);
-  expect(l.dock.bottom).toBeLessThanOrEqual(l.screen + 1);
+  expect(Math.abs(l.bar.bottom - l.screen)).toBeLessThanOrEqual(1);
+  expect(l.bar.height).toBeGreaterThanOrEqual(48);
+  expect(Math.abs(l.player.bottom - l.bar.top)).toBeLessThanOrEqual(2);
+  expect(l.dock.bottom).toBeLessThanOrEqual(l.bar.top + 1);
   // A jelenet a képernyő nagyobbik része, teljes szélességben, oldalra nem lóg ki semmi.
   expect(l.viewport.height).toBeGreaterThan(300);
   expect(l.viewport.width).toBeGreaterThanOrEqual(359);

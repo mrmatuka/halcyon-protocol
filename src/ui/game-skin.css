@@ -65,6 +65,9 @@
 .game-menu__panel .combined-progress {
   padding: 0;
 }
+.game-menu__scrim {
+  display: none;
+}
 /* ---------- Eszköztár: egy halk sor ---------- */
 .game-skin .game-toolbar {
   flex-wrap: nowrap;
@@ -1147,4 +1150,108 @@
     min-height: 2.9rem;
     padding-block: 0.2rem;
   }
+}
+
+/* ---------- Hüvelykujj-navigáció (álló telefon) ----------
+   A vissza gomb, a cím és a Menü a képernyő aljára kerül, ahol egy kézzel is elérhető.
+   A Menü alulról felcsúszó lapként nyílik, nagy, egymás alatti gombokkal; a háttér elsötétül. */
+@media (max-width: 839px) and (orientation: portrait) {
+  .game-skin {
+    --game-bar-h: 3.75rem;
+  }
+  /* Az alsó sáv alatt semmi ne maradjon takarva: a lap ennyivel tovább görgethető. */
+  .comic-platform.platform.platform[data-immersive] {
+    padding-bottom: calc(3.75rem + env(safe-area-inset-bottom, 0px));
+  }
+  /* Fókuszáláskor és görgetéskor a böngésző se tegyen semmit a sáv alá. */
+  html:has(.platform[data-immersive]) {
+    scroll-padding-bottom: calc(4.25rem + env(safe-area-inset-bottom, 0px));
+  }
+  .game-skin .game-toolbar {
+    position: fixed;
+    inset: auto 0 0 0;
+    top: auto;
+    z-index: 120;
+    min-height: calc(var(--game-bar-h) + env(safe-area-inset-bottom, 0px));
+    padding: 0.45rem max(0.75rem, env(safe-area-inset-right, 0px))
+      max(0.45rem, env(safe-area-inset-bottom, 0px)) max(0.75rem, env(safe-area-inset-left, 0px));
+    border-top: 1px solid var(--line);
+    border-bottom: none;
+    background: color-mix(in srgb, var(--game-bg) 94%, #000);
+    box-shadow: 0 -6px 18px rgb(0 0 0 / 0.25);
+    /* A backdrop-filter a fix pozíciójú menülap és elsötétítés tartalmazó blokkja lenne: kikapcsoljuk. */
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .game-skin .game-toolbar__icon,
+  .game-skin .game-toolbar__menu {
+    min-width: 48px;
+    min-height: 48px;
+  }
+  .game-skin .game-toolbar__menu {
+    padding: 0 1.25rem;
+    color: var(--game-bg);
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+  .game-skin .game-toolbar .game-toolbar__title {
+    text-align: center;
+  }
+  /* Menü: alsó lap a sáv fölött, elsötétített háttérrel. */
+  .game-skin .game-menu__scrim {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: rgb(0 0 0 / 0.5);
+  }
+  .game-skin .game-menu {
+    position: static;
+  }
+  .game-skin .game-menu__panel {
+    position: fixed;
+    inset: auto 0 calc(var(--game-bar-h) + env(safe-area-inset-bottom, 0px)) 0;
+    min-width: 0;
+    max-height: 70dvh;
+    margin: 0;
+    padding: 0.5rem 0.9rem 0.9rem;
+    overflow-y: auto;
+    border-width: 1px 0 0;
+    border-radius: 18px 18px 0 0;
+    box-shadow: 0 -12px 32px rgb(0 0 0 / 0.4);
+  }
+  .game-skin .game-menu__panel::before {
+    justify-self: center;
+    width: 2.6rem;
+    height: 0.3rem;
+    margin-bottom: 0.2rem;
+    content: '';
+    background: var(--line);
+    border-radius: 999px;
+  }
+  .game-skin .game-menu__panel > .btn {
+    min-height: 52px;
+    font-size: 1.05rem;
+  }
+}
+@media (max-width: 839px) and (orientation: portrait) and (prefers-reduced-motion: no-preference) {
+  .game-skin .game-menu[open] > .game-menu__panel {
+    animation: game-sheet-in 0.22s cubic-bezier(0.22, 0.9, 0.3, 1);
+  }
+  @keyframes game-sheet-in {
+    from {
+      transform: translateY(24px);
+      opacity: 0;
+    }
+  }
+}
+@media (max-width: 839px) and (orientation: portrait) {
+  /* A játéksáv alul van, így a haladássáv a képernyő tetejéhez tapad. */
+  .comic-platform .reading-column > .adventure-progress {
+    top: env(safe-area-inset-top, 0px);
+  }
+}
+/* Játékmódban a polc háttérszíne ne csíkozzon a könyv fölött: a teljes lap a könyv színét kapja. */
+html:has(.platform[data-immersive]) {
+  background: var(--game-page-bg, #2d1831);
 }

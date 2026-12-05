@@ -181,8 +181,12 @@ export function ExplorationPlayer({
         nav && !nav.closest('[data-immersive]') && getComputedStyle(nav).position === 'fixed'
           ? nav.getBoundingClientRect().height
           : 0;
+      // Telefonon a játék sávja (vissza, cím, Menü) alul, a hüvelykujj alatt van: azt is kihagyjuk.
+      const bar = root.closest('.game-skin')?.querySelector('.game-toolbar');
+      const barH =
+        bar && getComputedStyle(bar).position === 'fixed' ? bar.getBoundingClientRect().height : 0;
       const top = root.getBoundingClientRect().top + window.scrollY;
-      setAvail(Math.max(320, Math.floor(window.innerHeight - top - navH)));
+      setAvail(Math.max(320, Math.floor(window.innerHeight - top - navH - barH)));
     };
     if (window.matchMedia?.('(max-width: 839px) and (orientation: portrait)').matches)
       window.scrollTo(0, 0);
