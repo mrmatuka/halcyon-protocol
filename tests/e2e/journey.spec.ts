@@ -1,9 +1,9 @@
 import { expect, test, type Page } from '@playwright/test';
-import { openKalandpolc, gameMenu } from './openKalandpolc';
+import { openKalandpolc, gameMenu, navTo } from './openKalandpolc';
 
 async function openBook(page: Page, name: string) {
   await openKalandpolc(page);
-  await page.getByRole('button', { name: 'Kalandpolc', exact: true }).click();
+  await navTo(page, 'Kalandpolc');
   await page
     .getByRole('article')
     .filter({ hasText: name })
@@ -41,7 +41,7 @@ test('a helyszíntérkép csak a bejárt űrállomásrészeket mutatja', async (
 
 test('a szerkesztő a kijelölt jelenetet külön próbamenetben nyitja meg', async ({ page }) => {
   await openKalandpolc(page);
-  await page.getByRole('button', { name: 'Beállítások', exact: true }).click();
+  await navTo(page, 'Beállítások');
   await page.getByRole('button', { name: 'Történetszerkesztő', exact: true }).click();
   await page
     .getByRole('article')
@@ -55,7 +55,7 @@ test('a szerkesztő a kijelölt jelenetet külön próbamenetben nyitja meg', as
   await expect(page.getByRole('heading', { name: 'A kagyló', exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Próbajáték bezárása' }).click();
   await expect(page.getByRole('searchbox', { name: 'Jelenetek keresése' })).toHaveValue('j01_a');
-  await page.getByRole('button', { name: 'Folytatás', exact: true }).click();
+  await navTo(page, 'Folytatás');
   await expect(page.getByText('Nincs folyamatban lévő kalandod.')).toBeVisible();
 });
 
@@ -66,7 +66,7 @@ test('a játékosmentés fájlban átvihető egy tiszta böngészőprofilba', as
 }) => {
   await openBook(page, 'A ködlámpás őre');
   await page.getByRole('button', { name: /Felfutsz a toronyba/ }).click();
-  await page.getByRole('button', { name: 'Beállítások', exact: true }).click();
+  await navTo(page, 'Beállítások');
   await page.getByText('Játékosmentés exportálása és importálása', { exact: true }).click();
   const [download] = await Promise.all([
     page.waitForEvent('download'),

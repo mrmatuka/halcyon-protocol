@@ -20,6 +20,7 @@ import { useAndroidBack } from './useAndroidBack';
 import { useBrowserBack } from './useBrowserBack';
 import {
   readReadingSize,
+  bookPalettes,
   readReadingStyle,
   readStartupView,
   readingSizeKey,
@@ -50,6 +51,7 @@ import { adventureSaves } from './saves';
 import comicShore from './comic-shore.webp';
 import './platform.css';
 import './comic.css';
+import { GamePaletteContext } from '../ui/gameTheme';
 
 const AndroidUpdates = lazy(() =>
   import('./AndroidUpdates').then((m) => ({ default: m.AndroidUpdates })),
@@ -218,6 +220,9 @@ export function Platform() {
         : undefined,
     [profile, adventure, content, locale],
   );
+
+  // Játékmód: nyitott könyv közben az alsó navigáció lecsúszik, a könyv kitölti a képernyőt.
+  const immersive = Boolean(active) && !settingsOpen && !editing;
 
   function openSettings() {
     if (settingsOpen) return;
@@ -409,124 +414,157 @@ export function Platform() {
 
   return (
     <Language.Provider value={locale}>
-      <div
-        className="platform comic-platform"
-        data-reading-style={readingStyle}
-        data-reading-size={readingSize}
+      <GamePaletteContext.Provider
+        value={readingStyle === 'standard' ? undefined : bookPalettes[readingStyle].theme}
       >
-        <nav className="platform-nav" aria-label={isHu ? 'Fő navigáció' : 'Main navigation'}>
-          {(
-            [
-              ['shelf', 'book', shelfLabel],
-              ['resume', 'play', resumeLabel],
-            ] as const
-          ).map(([key, icon, label]) => (
+        <div
+          className="platform comic-platform"
+          data-immersive={immersive || undefined}
+          data-busy={busy || undefined}
+          data-reading-style={readingStyle}
+          data-reading-size={readingSize}
+        >
+          <nav className="platform-nav" aria-label={isHu ? 'Fő navigáció' : 'Main navigation'}>
+            {(
+              [
+                ['shelf', 'book', shelfLabel],
+                ['resume', 'play', resumeLabel],
+              ] as const
+            ).map(([key, icon, label]) => (
+              <button
+                key={key}
+                type="button"
+                aria-current={!settingsOpen && section === key ? 'page' : undefined}
+                aria-describedby={
+                  key === 'resume' && ongoing.length > 0 ? 'resume-count' : undefined
+                }
+                disabled={busy}
+                onClick={() => navigate(key)}
+              >
+                <ComicIcon name={icon} />
+                <span>{label}</span>
+                {key === 'resume' && ongoing.length > 0 && (
+                  <span className="platform-nav__badge" aria-hidden="true">
+                    {ongoing.length}
+                  </span>
+                )}
+              </button>
+            ))}
             <button
-              key={key}
               type="button"
-              aria-current={!settingsOpen && section === key ? 'page' : undefined}
-              aria-describedby={key === 'resume' && ongoing.length > 0 ? 'resume-count' : undefined}
+              aria-current={settingsOpen ? 'page' : undefined}
               disabled={busy}
-              onClick={() => navigate(key)}
+              onClick={openSettings}
             >
-              <ComicIcon name={icon} />
-              <span>{label}</span>
-              {key === 'resume' && ongoing.length > 0 && (
-                <span className="platform-nav__badge" aria-hidden="true">
-                  {ongoing.length}
-                </span>
-              )}
+              <ComicIcon name="settings" />
+              <span>{settingsLabel}</span>
             </button>
-          ))}
-          <button
-            type="button"
-            aria-current={settingsOpen ? 'page' : undefined}
-            disabled={busy}
-            onClick={openSettings}
-          >
-            <ComicIcon name="settings" />
-            <span>{settingsLabel}</span>
-          </button>
-        </nav>
-        {ongoing.length > 0 && (
-          <span id="resume-count" className="visually-hidden">
-            {isHu
-              ? `${ongoing.length} félbehagyott kaland`
-              : `${ongoing.length} adventure${ongoing.length === 1 ? '' : 's'} in progress`}
-          </span>
-        )}
-        {section === undefined && (
-          <p className="app-shell" role="status">
-            {isHu ? 'Kalandpolc betöltése…' : 'Loading Adventure Shelf…'}
-          </p>
-        )}
-        <Suspense fallback={null}>
-          <SettingsPage
-            visible={settingsOpen}
-            startupView={startupView}
-            onStartupView={setStartupView}
-            shelfLayout={shelfLayout}
-            onShelfLayout={setShelfLayout}
-            shelfLayoutPickerOpen={shelfLayoutPickerOpen}
-            onOpenShelfLayout={() => setShelfLayoutPickerOpen(true)}
-            onCloseShelfLayout={() => setShelfLayoutPickerOpen(false)}
-            onLocale={setLocale}
-            readingStyle={readingStyle}
-            onReadingStyle={setReadingStyle}
-            readingSize={readingSize}
-            onReadingSize={setReadingSize}
-            onCharacters={() => navigate('characters')}
-            onStudio={() => navigate('studio')}
-            onReturn={adventure || bookDetails ? closeSettings : undefined}
-            returningToBook={!!bookDetails}
-            onHelp={showHelp}
-            backup={
-              <BackupPanel
-                ids={adventures.map(({ manifest }) => manifest.id)}
-                onRestore={(profiles) => {
-                  setLibrary(profiles);
-                  setBackupRevision((revision) => revision + 1);
-                }}
-              />
-            }
-            updates={<AndroidUpdates visible={settingsOpen} preserveSaves={preserveBundledSaves} />}
-          />
-        </Suspense>
-        {welcomeOpen && (
-          <WelcomeDialog
-            onClose={() => setWelcomeOpen(false)}
-            onHelp={() => {
-              setWelcomeOpen(false);
-              setHelpView('install');
-            }}
-          />
-        )}
-        {helpView && (
+          </nav>
+          {ongoing.length > 0 && (
+            <span id="resume-count" className="visually-hidden">
+              {isHu
+                ? `${ongoing.length} félbehagyott kaland`
+                : `${ongoing.length} adventure${ongoing.length === 1 ? '' : 's'} in progress`}
+            </span>
+          )}
+          {section === undefined && (
+            <p className="app-shell" role="status">
+              {isHu ? 'Kalandpolc betöltése…' : 'Loading Adventure Shelf…'}
+            </p>
+          )}
           <Suspense fallback={null}>
-            <HelpGuide
-              showInstallation={helpView === 'install'}
-              onClose={() => setHelpView(undefined)}
+            <SettingsPage
+              visible={settingsOpen}
+              startupView={startupView}
+              onStartupView={setStartupView}
+              shelfLayout={shelfLayout}
+              onShelfLayout={setShelfLayout}
+              shelfLayoutPickerOpen={shelfLayoutPickerOpen}
+              onOpenShelfLayout={() => setShelfLayoutPickerOpen(true)}
+              onCloseShelfLayout={() => setShelfLayoutPickerOpen(false)}
+              onLocale={setLocale}
+              readingStyle={readingStyle}
+              onReadingStyle={setReadingStyle}
+              readingSize={readingSize}
+              onReadingSize={setReadingSize}
+              onCharacters={() => navigate('characters')}
+              onStudio={() => navigate('studio')}
+              onReturn={adventure || bookDetails ? closeSettings : undefined}
+              returningToBook={!!bookDetails}
+              onHelp={showHelp}
+              backup={
+                <BackupPanel
+                  ids={adventures.map(({ manifest }) => manifest.id)}
+                  onRestore={(profiles) => {
+                    setLibrary(profiles);
+                    setBackupRevision((revision) => revision + 1);
+                  }}
+                />
+              }
+              updates={
+                <AndroidUpdates visible={settingsOpen} preserveSaves={preserveBundledSaves} />
+              }
             />
           </Suspense>
-        )}
-        {temporaryStorage && (
-          <p role="status" className="app-shell player-storage-notice">
-            {isHu
-              ? 'A böngésző nem tud minden játékadatot tartósan menteni. Az átmeneti adatok az oldal bezárásakor vagy újratöltésekor elveszhetnek.'
-              : 'The browser cannot persist all player data. Temporary data may be lost when you close or reload the page.'}
-          </p>
-        )}
-        {/* Keep the current adventure or editor mounted while Settings is selected. */}
-        <div hidden={settingsOpen}>
-          {adventure && content && repo && adventure.combined && (
+          {welcomeOpen && (
+            <WelcomeDialog
+              onClose={() => setWelcomeOpen(false)}
+              onHelp={() => {
+                setWelcomeOpen(false);
+                setHelpView('install');
+              }}
+            />
+          )}
+          {helpView && (
             <Suspense fallback={null}>
-              <CombinedGame
+              <HelpGuide
+                showInstallation={helpView === 'install'}
+                onClose={() => setHelpView(undefined)}
+              />
+            </Suspense>
+          )}
+          {temporaryStorage && (
+            <p role="status" className="app-shell player-storage-notice">
+              {isHu
+                ? 'A böngésző nem tud minden játékadatot tartósan menteni. Az átmeneti adatok az oldal bezárásakor vagy újratöltésekor elveszhetnek.'
+                : 'The browser cannot persist all player data. Temporary data may be lost when you close or reload the page.'}
+            </p>
+          )}
+          {/* Keep the current adventure or editor mounted while Settings is selected. */}
+          <div hidden={settingsOpen}>
+            {adventure && content && repo && adventure.combined && (
+              <Suspense fallback={null}>
+                <CombinedGame
+                  key={adventure.manifest.id}
+                  adventure={adventure}
+                  locale={locale}
+                  storage={playerStorage}
+                  portableHero={portableHero}
+                  onLibrary={() => navigate('shelf')}
+                  onSettings={openSettings}
+                  bookCover={
+                    activeEntry && (
+                      <BookArt
+                        key={activeEntry.version ?? activeEntry.manifest.id}
+                        entry={activeEntry}
+                        title={localizedLabel(activeEntry.manifest.title, locale)}
+                      />
+                    )
+                  }
+                  bookActions={activeEntry && <OfflineBook entry={activeEntry} />}
+                />
+              </Suspense>
+            )}
+            {adventure && content && repo && !adventure.combined && (
+              <App
                 key={adventure.manifest.id}
-                adventure={adventure}
-                locale={locale}
-                storage={playerStorage}
+                content={content}
+                manifest={adventure.manifest}
+                saveRepository={repo}
+                initialSlot={active?.slot}
                 portableHero={portableHero}
                 onLibrary={() => navigate('shelf')}
+                onSettings={openSettings}
                 bookCover={
                   activeEntry && (
                     <BookArt
@@ -537,151 +575,130 @@ export function Platform() {
                   )
                 }
                 bookActions={activeEntry && <OfflineBook entry={activeEntry} />}
-              />
-            </Suspense>
-          )}
-          {adventure && content && repo && !adventure.combined && (
-            <App
-              key={adventure.manifest.id}
-              content={content}
-              manifest={adventure.manifest}
-              saveRepository={repo}
-              initialSlot={active?.slot}
-              portableHero={portableHero}
-              onLibrary={() => navigate('shelf')}
-              bookCover={
-                activeEntry && (
-                  <BookArt
-                    key={activeEntry.version ?? activeEntry.manifest.id}
-                    entry={activeEntry}
-                    title={localizedLabel(activeEntry.manifest.title, locale)}
-                  />
-                )
-              }
-              bookActions={activeEntry && <OfflineBook entry={activeEntry} />}
-              journalOpen={journalOpen}
-              onJournalChange={setJournalOpen}
-              readingSize={readingSize}
-              onReadingSize={(size) => {
-                playerStorage.setItem(readingSizeKey, size);
-                setReadingSize(readReadingSize());
-              }}
-              resolveIllustration={(nodeId) => {
-                const image = adventure.illustrations[nodeId];
-                if (
-                  !image &&
-                  adventure.manifest.id === 'lantern-keeper' &&
-                  nodeId === content.story.startNodeId
-                ) {
-                  return {
-                    url: comicShore,
-                    alt: isHu
-                      ? 'Lámpás a ködös mólón, a távolban világítótoronnyal.'
-                      : 'A lantern on the misty pier with a lighthouse in the distance.',
-                  };
-                }
-                return (
-                  image && {
-                    url: adventure.images[image.path],
-                    focus: image.focus,
-                    alt:
-                      locale === adventure.manifest.defaultLocale
-                        ? image.alt
-                        : (adventure.translations[`image.${nodeId}.alt`] ?? image.alt),
+                journalOpen={journalOpen}
+                onJournalChange={setJournalOpen}
+                readingSize={readingSize}
+                onReadingSize={(size) => {
+                  playerStorage.setItem(readingSizeKey, size);
+                  setReadingSize(readReadingSize());
+                }}
+                resolveIllustration={(nodeId) => {
+                  const image = adventure.illustrations[nodeId];
+                  if (
+                    !image &&
+                    adventure.manifest.id === 'lantern-keeper' &&
+                    nodeId === content.story.startNodeId
+                  ) {
+                    return {
+                      url: comicShore,
+                      alt: isHu
+                        ? 'Lámpás a ködös mólón, a távolban világítótoronnyal.'
+                        : 'A lantern on the misty pier with a lighthouse in the distance.',
+                    };
                   }
-                );
-              }}
-            />
-          )}
-          {!adventure && !androidBuild && section === 'studio' && editing && (
-            <Suspense fallback={null}>
-              <AdventureEditor
-                key={editing === 'new' ? 'new' : editing.adventure.manifest.id}
-                adventure={editing === 'new' ? undefined : editing.adventure}
-                isBuiltIn={editing !== 'new' && editing.builtIn}
-                onSave={storeAdventure}
-                onClose={() => setEditing(undefined)}
+                  return (
+                    image && {
+                      url: adventure.images[image.path],
+                      focus: image.focus,
+                      alt:
+                        locale === adventure.manifest.defaultLocale
+                          ? image.alt
+                          : (adventure.translations[`image.${nodeId}.alt`] ?? image.alt),
+                    }
+                  );
+                }}
               />
-            </Suspense>
-          )}
-          {!adventure && section === 'characters' && (
-            <div className="comic-library-journal">
+            )}
+            {!adventure && !androidBuild && section === 'studio' && editing && (
               <Suspense fallback={null}>
-                <ProfileLibrary
-                  library={library}
-                  adventures={adventures}
-                  onChange={(next) => {
-                    writeProfiles(next);
-                    setLibrary(next);
-                  }}
+                <AdventureEditor
+                  key={editing === 'new' ? 'new' : editing.adventure.manifest.id}
+                  adventure={editing === 'new' ? undefined : editing.adventure}
+                  isBuiltIn={editing !== 'new' && editing.builtIn}
+                  onSave={storeAdventure}
+                  onClose={() => setEditing(undefined)}
                 />
               </Suspense>
-            </div>
-          )}
-          {!adventure && section === 'resume' && (
-            <ResumeScreen
-              locale={locale}
-              ongoing={ongoing}
-              busy={busy}
-              error={error}
-              onHelp={showHelp}
-              loadPreview={loadResumePreview}
-              onContinue={(entry, slot) => void openAdventure(entry, 'play', slot)}
-              onBrowse={() => navigate('shelf')}
-              suggestion={suggestion}
-              onStart={(entry) => void openAdventure(entry, 'play')}
-            />
-          )}
-          {bookDetails && (
-            <BookDetailsScreen
-              locale={locale}
-              entry={bookDetails}
-              busy={busy}
-              error={error}
-              downloadedBytes={downloadedBytes}
-              onDownload={() => void openAdventure(bookDetails, 'play')}
-              onBack={() => navigate('shelf')}
-            />
-          )}
-          {!adventure && !bookDetails && section === 'shelf' && (
-            <ShelfScreen
-              locale={locale}
-              genres={genres}
-              genre={genre}
-              onGenre={setGenre}
-              genresOpen={genresOpen}
-              onGenresOpen={setGenresOpen}
-              searchOpen={searchOpen}
-              onSearchOpen={setSearchOpen}
-              search={search}
-              onSearch={setSearch}
-              searchInput={searchInput}
-              busy={busy}
-              error={error}
-              ready={ready}
-              visibleAdventures={visibleAdventures}
-              shelfLayout={shelfLayout}
-              onHelp={showHelp}
-              ongoingIds={ongoingIds}
-              onPlay={(entry) => void openAdventure(entry, 'play')}
-            />
-          )}
-          {!adventure && !androidBuild && section === 'studio' && !editing && (
-            <StudioScreen
-              locale={locale}
-              adventures={adventures}
-              ready={ready}
-              busy={busy}
-              notice={notice}
-              error={error}
-              editorStorageError={editorStorageError}
-              onCreate={() => setEditing('new')}
-              onEdit={(entry) => void openAdventure(entry, 'edit')}
-              onImportZip={(file) => void importZip(file)}
-            />
-          )}
+            )}
+            {!adventure && section === 'characters' && (
+              <div className="comic-library-journal">
+                <Suspense fallback={null}>
+                  <ProfileLibrary
+                    library={library}
+                    adventures={adventures}
+                    onChange={(next) => {
+                      writeProfiles(next);
+                      setLibrary(next);
+                    }}
+                  />
+                </Suspense>
+              </div>
+            )}
+            {!adventure && section === 'resume' && (
+              <ResumeScreen
+                locale={locale}
+                ongoing={ongoing}
+                busy={busy}
+                error={error}
+                onHelp={showHelp}
+                loadPreview={loadResumePreview}
+                onContinue={(entry, slot) => void openAdventure(entry, 'play', slot)}
+                onBrowse={() => navigate('shelf')}
+                suggestion={suggestion}
+                onStart={(entry) => void openAdventure(entry, 'play')}
+              />
+            )}
+            {bookDetails && (
+              <BookDetailsScreen
+                locale={locale}
+                entry={bookDetails}
+                busy={busy}
+                error={error}
+                downloadedBytes={downloadedBytes}
+                onDownload={() => void openAdventure(bookDetails, 'play')}
+                onBack={() => navigate('shelf')}
+              />
+            )}
+            {!adventure && !bookDetails && section === 'shelf' && (
+              <ShelfScreen
+                locale={locale}
+                genres={genres}
+                genre={genre}
+                onGenre={setGenre}
+                genresOpen={genresOpen}
+                onGenresOpen={setGenresOpen}
+                searchOpen={searchOpen}
+                onSearchOpen={setSearchOpen}
+                search={search}
+                onSearch={setSearch}
+                searchInput={searchInput}
+                busy={busy}
+                error={error}
+                ready={ready}
+                visibleAdventures={visibleAdventures}
+                shelfLayout={shelfLayout}
+                onHelp={showHelp}
+                ongoingIds={ongoingIds}
+                onPlay={(entry) => void openAdventure(entry, 'play')}
+              />
+            )}
+            {!adventure && !androidBuild && section === 'studio' && !editing && (
+              <StudioScreen
+                locale={locale}
+                adventures={adventures}
+                ready={ready}
+                busy={busy}
+                notice={notice}
+                error={error}
+                editorStorageError={editorStorageError}
+                onCreate={() => setEditing('new')}
+                onEdit={(entry) => void openAdventure(entry, 'edit')}
+                onImportZip={(file) => void importZip(file)}
+              />
+            )}
+          </div>
         </div>
-      </div>
+      </GamePaletteContext.Provider>
     </Language.Provider>
   );
 }

@@ -1,6 +1,12 @@
 import { choose, continueLegacyRun } from './legacySave';
 import { test, expect } from '@playwright/test';
-import { openCharacterCreator, openKalandpolc, openShelfBook, gameMenu } from './openKalandpolc';
+import {
+  openCharacterCreator,
+  openKalandpolc,
+  openShelfBook,
+  gameMenu,
+  navTo,
+} from './openKalandpolc';
 
 test.describe('F9 – Teljes End-to-End tesztek', () => {
   test('F9.1 – Régi mentés betöltése és első döntés', async ({ page }) => {
@@ -45,7 +51,7 @@ test.describe('F9 – Teljes End-to-End tesztek', () => {
 
     // Oldal teljes újratöltése
     await page.reload();
-    await page.getByRole('button', { name: 'Kalandpolc', exact: true }).click();
+    await navTo(page, 'Kalandpolc');
     await page
       .locator('article')
       .filter({ has: page.getByRole('heading', { name: 'Csendes Jel', exact: true }) })
@@ -165,7 +171,7 @@ test('a felfedezési sáv és a térkép mentés után is a bejárt jeleneteket 
 }) => {
   await page.setViewportSize({ width: 320, height: 630 });
   await openKalandpolc(page);
-  await page.getByRole('button', { name: 'Kalandpolc', exact: true }).click();
+  await navTo(page, 'Kalandpolc');
   await page
     .getByRole('article')
     .filter({ hasText: 'A ködlámpás őre' })

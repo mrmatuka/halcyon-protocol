@@ -1,13 +1,28 @@
-import { useEffect, type CSSProperties } from 'react';
+import { createContext, useContext, useEffect, type CSSProperties } from 'react';
 import type { AdventureManifest } from '../platform/adventure';
 
 /**
  * A könyv saját színvilága (manifest.theme) a játékképernyőn – minden könyvtípusnál ugyanígy
  * (klasszikus lapozós, felfedezős, nyomozós, időhurok). A stílus a `.game-skin` osztályra épül.
  */
-export function themeStyle(
-  theme: AdventureManifest['theme'] | undefined,
-): CSSProperties | undefined {
+type Theme = Pick<
+  NonNullable<AdventureManifest['theme']>,
+  'background' | 'surface' | 'accent' | 'text'
+>;
+
+/**
+ * Közös paletta a Beállításokból (Könyvek arculata). Ha meg van adva, minden könyv ezt használja a saját
+ * színei helyett; ha nincs, minden könyv a saját manifest.theme színeiben jelenik meg.
+ */
+export const GamePaletteContext = createContext<Theme | undefined>(undefined);
+
+/** A könyvre ténylegesen érvényes színek: a közös paletta, ha be van kapcsolva, különben a könyv sajátja. */
+export function useBookTheme<T extends Theme | undefined>(own: T): Theme | undefined {
+  const shared = useContext(GamePaletteContext);
+  return shared ?? own;
+}
+
+export function themeStyle(theme: Theme | undefined): CSSProperties | undefined {
   if (!theme) return undefined;
   return {
     '--game-bg': theme.background,

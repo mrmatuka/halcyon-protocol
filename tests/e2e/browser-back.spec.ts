@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { openKalandpolc, openShelfBook } from './openKalandpolc';
+import { openKalandpolc, openShelfBook, navTo } from './openKalandpolc';
 
 test('a böngésző Vissza gombja a könyv adatlapjáról a polcra lép, nem hagyja el az appot', async ({
   page,
@@ -16,7 +16,7 @@ test('az alkalmazáson belüli Vissza után a böngésző előzménye is rendben
   page,
 }) => {
   await openKalandpolc(page);
-  await page.getByRole('button', { name: 'Beállítások', exact: true }).click();
+  await navTo(page, 'Beállítások');
   await expect(page.getByRole('heading', { name: 'Beállítások' }).first()).toBeVisible();
   await page.goBack();
   await expect(page.getByRole('heading', { name: 'Beállítások' })).toBeHidden();

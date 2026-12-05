@@ -88,8 +88,8 @@ export const helpTopics: readonly GuideTopic[] = [
         icon: 'settings',
         title: ['Beállítások', 'Settings'],
         text: [
-          'Az alsó sáv harmadik ikonja a Beállítások fogaskerék. Az Alkalmazás csoportban koppints az Indítási nézet sorra, majd válaszd az Automatikus, Mindig Kalandpolc vagy Mindig Folytatás beállítást. Itt állíthatod át a nyelvet is. A Könyvespolc csoportban a polc elrendezését, az Olvasás csoportban a témát és a betűméretet választhatod ki. A Játék csoportban az Android-appban ki- vagy bekapcsolhatod a rezgést kockadobásnál, és itt nyithatod meg a Karaktereket. Ha játék közben nyitottad meg a Beállításokat, a Vissza a játékhoz az aktuális kalandhoz visz vissza.',
-          'Settings is the third icon in the bottom bar. In App, open the Startup view row, then choose Automatic, Always Adventure Shelf, or Always Continue. You can also change the language there. Use Bookshelf to pick a shelf layout and Reading to set the theme and text size. In the Android app, Game also has a switch for vibration on dice rolls, and Characters is opened there. If you opened Settings while playing, select Return to game to return to the current adventure.',
+          'Az alsó sáv harmadik ikonja a Beállítások fogaskerék. Az Alkalmazás csoportban koppints az Indítási nézet sorra, majd válaszd az Automatikus, Mindig Kalandpolc vagy Mindig Folytatás beállítást. Itt állíthatod át a nyelvet is. A Könyvespolc csoportban a polc elrendezését választhatod ki. Az Olvasás csoport Könyvek arculata sorában minden könyv megtarthatja a saját színeit, vagy mind egy közös palettát kap (Meleg szürke, Éjkék, Réz és tinta, Erdő, Bordó, Pergamen – világos); itt állíthatod a betűméretet is. A Játék csoportban az Android-appban ki- vagy bekapcsolhatod a rezgést kockadobásnál, és itt nyithatod meg a Karaktereket. Amikor megnyitsz egy könyvet, az alsó sáv lecsúszik, és minden játéktípusnál ugyanaz a felső sáv látszik: bal oldalt a vissza gomb, jobb oldalt a Menü. A Menüben éred el a Beállításokat és a Vissza a Kalandpolcra pontot; ekkor az alsó sáv visszaúszik. Ha játék közben nyitottad meg a Beállításokat, a Vissza a játékhoz az aktuális kalandhoz visz vissza.',
+          'Settings is the third icon in the bottom bar. In App, open the Startup view row, then choose Automatic, Always Adventure Shelf, or Always Continue. You can also change the language there. Use Bookshelf to pick a shelf layout. In Reading, Books’ look lets every book keep its own colours or gives them all one shared palette (Warm grey, Midnight blue, Brass and ink, Forest, Burgundy, Parchment – light); text size is set there too. In the Android app, Game also has a switch for vibration on dice rolls, and Characters is opened there. When you open a book, the bottom bar slides away and every game type shows the same top bar: back on the left, Menu on the right. Menu holds Settings and Back to Adventure Shelf, which brings the bottom bar back. If you opened Settings while playing, select Return to game to return to the current adventure.',
         ],
       },
       {
@@ -276,7 +276,7 @@ export const helpTopics: readonly GuideTopic[] = [
         title: ['Karaktergenerátor', 'Character creator'],
         text: [
           'A Beállítások Játék csoportjában nyisd meg a Karakterek nézetet, majd válaszd az Új karakter gombot. Írj be egy nevet és válassz kasztot. Az adottság, a pontok, a portré és a kalandok hozzárendelése a Haladó beállítások alatt nyitható meg. A Véletlen karakter gomb kitölti a nevet, a kasztot, az adottságot, a pontokat és a portrét.',
-          'Open Characters from Settings in the bottom bar and select New character. Enter a name and choose a class. Open Advanced settings for traits, points, portraits, and adventure assignments. Random character fills in the name, class, trait, points, and portrait.',
+          'Open Characters from Settings and select New character. Enter a name and choose a class. Open Advanced settings for traits, points, portraits, and adventure assignments. Random character fills in the name, class, trait, points, and portrait.',
         ],
       },
       {
@@ -308,8 +308,8 @@ export const helpTopics: readonly GuideTopic[] = [
       {
         title: ['Olvasómód és feladványsegítség', 'Reading mode and puzzle help'],
         text: [
-          'A Beállításokban a Betűméret és az Olvasási téma az olvasónézetet állítja. A Napló fejlécében az A− és A+ gombbal gyorsan átállíthatod a betűméretet. A Rejtvénysúgó alatt egyenként nyithatod meg a tippeket és külön a Megoldást. Egyes leletek a jelenetben megvizsgálhatók, és a Naplóban visszaolvashatók. Csatlakoztatott billentyűzettel az 1–9 gombok a megfelelő választást adják meg, egyetlen választásnál az Enter is elég.',
-          'Text size and Reading theme in Settings change the reader. In the Journal header, A− and A+ change the text size quickly. In Puzzle hints, reveal hints one at a time or open Solution separately. Some evidence can be inspected in the scene and reread in the Journal. With a connected keyboard, keys 1-9 pick the matching choice, and Enter is enough when there is only one.',
+          'A Beállításokban a Betűméret az olvasónézetet, a Könyvek arculata a könyvek színeit állítja. A Napló fejlécében az A− és A+ gombbal gyorsan átállíthatod a betűméretet. A Rejtvénysúgó alatt egyenként nyithatod meg a tippeket és külön a Megoldást. Egyes leletek a jelenetben megvizsgálhatók, és a Naplóban visszaolvashatók. Csatlakoztatott billentyűzettel az 1–9 gombok a megfelelő választást adják meg, egyetlen választásnál az Enter is elég.',
+          'In Settings, Text size changes the reader and Books’ look changes the books’ colours. In the Journal header, A− and A+ change the text size quickly. In Puzzle hints, reveal hints one at a time or open Solution separately. Some evidence can be inspected in the scene and reread in the Journal. With a connected keyboard, keys 1-9 pick the matching choice, and Enter is enough when there is only one.',
         ],
       },
       {

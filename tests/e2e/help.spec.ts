@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { openCharacterCreator, openKalandpolc, openShelfBook } from './openKalandpolc';
+import { openCharacterCreator, openKalandpolc, openShelfBook, navTo } from './openKalandpolc';
 
 test('a Súgó mobilon, magyarul és angolul is megnyitható játék közben', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 630 });
@@ -81,12 +81,13 @@ test('a Súgó mobilon, magyarul és angolul is megnyitható játék közben', a
   await page.keyboard.press('Escape');
   await expect(englishHelp).toHaveCount(0);
 
-  await page.getByRole('button', { name: 'Adventure Shelf', exact: true }).click();
+  await navTo(page, 'Adventure Shelf');
   await page
     .getByRole('article')
     .filter({ hasText: 'Silent Signal' })
     .getByRole('button', { name: 'Open adventure' })
     .click();
+  await expect(page.getByRole('heading', { name: 'Silent Signal', level: 1 })).toBeVisible();
   await openCharacterCreator(page, true);
   await page.getByLabel('Name', { exact: true }).fill('Alma');
   await page.getByRole('button', { name: 'Save character' }).click();
@@ -96,11 +97,9 @@ test('a Súgó mobilon, magyarul és angolul is megnyitható játék közben', a
   const scene = page.locator('#scene-heading');
   await expect(scene).toBeVisible();
   const title = await scene.innerText();
-  await expect(page.getByRole('button', { name: 'Settings', exact: true })).toHaveCount(1);
-  await page
-    .getByRole('navigation', { name: 'Main navigation' })
-    .getByRole('button', { name: 'Settings', exact: true })
-    .click();
+  // Játékmódban az alsó sáv rejtve van: a Beállítások a játék Menüjéből nyílik.
+  await expect(page.getByRole('navigation', { name: 'Main navigation' })).toBeHidden();
+  await navTo(page, 'Settings');
   await page.getByRole('button', { name: 'Help', exact: true }).click();
   await englishHelp.getByText('Journal, equipment, and saves', { exact: true }).click();
   await expect(englishHelp.getByText('Saves', { exact: true })).toBeVisible();

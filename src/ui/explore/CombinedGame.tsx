@@ -14,7 +14,7 @@ import type { Hero } from '../../engine/schema';
 import { CombinedProgress } from './CombinedProgress';
 import { ExplorationPlayer } from './ExplorationPlayer';
 import '../game-skin.css';
-import { themeStyle, useGamePageBackground } from '../gameTheme';
+import { themeStyle, useBookTheme, useGamePageBackground } from '../gameTheme';
 import {
   COMBINED_SLOTS,
   deleteCombinedSave,
@@ -33,6 +33,7 @@ interface Props {
   locale: 'hu' | 'en';
   storage: KeyValueStorage;
   onLibrary: () => void;
+  onSettings?: () => void;
   bookCover?: ReactNode;
   bookActions?: ReactNode;
   /** A profilból a könyvhöz igazított hordozható karakter (saját karakter). */
@@ -48,6 +49,7 @@ export function CombinedGame({
   locale,
   storage,
   onLibrary,
+  onSettings,
   portableHero,
   bookCover,
   bookActions,
@@ -74,7 +76,8 @@ export function CombinedGame({
   const begin = (heroId: string, custom?: Hero) =>
     setHost(startBook(loaded.book, initialBookCore(loaded, heroId, custom), newSeed()));
   const heroes = loaded.book.view.heroes;
-  useGamePageBackground(adventure.manifest.theme?.background);
+  const bookTheme = useBookTheme(adventure.manifest.theme);
+  useGamePageBackground(bookTheme?.background);
   const [screen, setScreen] = useState<'menu' | 'hero'>('menu');
   const [savesOpen, setSavesOpen] = useState(false);
   const [saveMessage, setSaveMessage] = useState<string | null>(null);
@@ -108,10 +111,7 @@ export function CombinedGame({
   const auto = saves.find((x) => x.slot === 'auto');
 
   return (
-    <main
-      className="app-shell game-skin combined-game"
-      style={themeStyle(adventure.manifest.theme)}
-    >
+    <main className="app-shell game-skin combined-game" style={themeStyle(bookTheme)}>
       {host ? (
         <>
           <GameToolbar
@@ -138,6 +138,13 @@ export function CombinedGame({
                   setHost(null);
                   setScreen('hero');
                 },
+              },
+              ...(onSettings
+                ? [{ label: hu ? 'Beállítások' : 'Settings', onClick: onSettings }]
+                : []),
+              {
+                label: hu ? 'Vissza a Kalandpolcra' : 'Back to Adventure Shelf',
+                onClick: onLibrary,
               },
             ]}
             menuExtra={<CombinedProgress book={loaded.book} host={host} locale={locale} />}
@@ -187,33 +194,48 @@ export function CombinedGame({
           onBack={() => setScreen('menu')}
         />
       ) : (
-        <BookDetails manifest={adventure.manifest} title={title} cover={bookCover}>
-          <div className="menu-screen__actions">
-            {auto && (
-              <button type="button" className="btn btn--primary" onClick={() => setHost(auto.host)}>
-                {hu ? 'Folytatás' : 'Continue'}
-                {auto.info.title ? ` – ${auto.info.title}` : ''}
-                {auto.info.ended ? (hu ? ' (befejezett)' : ' (finished)') : ''}
+        <>
+          <GameToolbar
+            title={title}
+            backLabel={hu ? 'Vissza a polcra' : 'Back to the shelf'}
+            onBack={onLibrary}
+            menuLabel={hu ? 'Menü' : 'Menu'}
+            menu={
+              onSettings ? [{ label: hu ? 'Beállítások' : 'Settings', onClick: onSettings }] : []
+            }
+          />
+          <BookDetails manifest={adventure.manifest} title={title} cover={bookCover}>
+            <div className="menu-screen__actions">
+              {auto && (
+                <button
+                  type="button"
+                  className="btn btn--primary"
+                  onClick={() => setHost(auto.host)}
+                >
+                  {hu ? 'Folytatás' : 'Continue'}
+                  {auto.info.title ? ` – ${auto.info.title}` : ''}
+                  {auto.info.ended ? (hu ? ' (befejezett)' : ' (finished)') : ''}
+                </button>
+              )}
+              <button
+                type="button"
+                className={auto ? 'btn btn--secondary' : 'btn btn--primary'}
+                onClick={() => setScreen('hero')}
+              >
+                {hu ? 'Új játék' : 'New game'}
               </button>
-            )}
-            <button
-              type="button"
-              className={auto ? 'btn btn--secondary' : 'btn btn--primary'}
-              onClick={() => setScreen('hero')}
-            >
-              {hu ? 'Új játék' : 'New game'}
-            </button>
-            {hasManualSave && (
-              <button type="button" className="btn btn--secondary" onClick={openSaves}>
-                {hu ? 'Betöltés' : 'Load'}
+              {hasManualSave && (
+                <button type="button" className="btn btn--secondary" onClick={openSaves}>
+                  {hu ? 'Betöltés' : 'Load'}
+                </button>
+              )}
+              <button type="button" className="btn btn--secondary" onClick={onLibrary}>
+                {hu ? 'Vissza a Kalandpolcra' : 'Back to Adventure Shelf'}
               </button>
-            )}
-            <button type="button" className="btn btn--secondary" onClick={onLibrary}>
-              {hu ? 'Vissza a Kalandpolcra' : 'Back to Adventure Shelf'}
-            </button>
-          </div>
-          {bookActions}
-        </BookDetails>
+            </div>
+            {bookActions}
+          </BookDetails>
+        </>
       )}
       {savesOpen && (
         <SaveLoadModal

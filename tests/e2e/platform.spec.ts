@@ -5,6 +5,7 @@ import {
   openShelfBook,
   gameMenu,
   openMenu,
+  navTo,
 } from './openKalandpolc';
 
 test('mobilon elérhető a mentés, a karakter kalandonként vagy alapértelmezettként rendelhető hozzá', async ({
@@ -13,7 +14,7 @@ test('mobilon elérhető a mentés, a karakter kalandonként vagy alapértelmeze
   await page.setViewportSize({ width: 320, height: 630 });
   await openKalandpolc(page);
   const openAdventure = async (title: string) => {
-    await page.getByRole('button', { name: 'Kalandpolc', exact: true }).click();
+    await navTo(page, 'Kalandpolc');
     await page
       .getByRole('article')
       .filter({ has: page.getByRole('heading', { name: title, exact: true }) })
@@ -44,7 +45,7 @@ test('mobilon elérhető a mentés, a karakter kalandonként vagy alapértelmeze
   const newGame = page.getByRole('button', { name: 'Új játék', exact: true });
   await newGame.click();
   await expect(page.getByText('Dóra', { exact: true })).toBeVisible();
-  await page.getByRole('button', { name: 'Beállítások', exact: true }).click();
+  await navTo(page, 'Beállítások');
   await page.getByRole('button', { name: 'Karakterek', exact: true }).click();
   await page.getByRole('button', { name: 'Szerkesztés', exact: true }).click();
   await page.getByText('Haladó beállítások', { exact: true }).click();
@@ -101,20 +102,20 @@ test('saját hős, angol nyelvváltás, nehézség és független automentések'
     page
       .locator('article')
       .filter({ has: page.getByRole('heading', { name: title, exact: true }) });
-  await page.getByRole('button', { name: 'Beállítások', exact: true }).click();
+  await navTo(page, 'Beállítások');
   await page.getByRole('button', { name: 'Karakterek', exact: true }).click();
   await page.getByRole('button', { name: 'Új karakter' }).click();
   await page.getByLabel('Név', { exact: true }).fill('Alma');
   await page.getByRole('combobox', { name: 'Kaszt', exact: true }).selectOption('scholar');
   await page.getByRole('button', { name: 'Karakter mentése' }).click();
-  await page.getByRole('button', { name: 'Kalandpolc', exact: true }).click();
+  await navTo(page, 'Kalandpolc');
   await card('Csendes Jel').getByRole('button', { name: 'Kaland megnyitása' }).click();
   await page.getByRole('button', { name: 'Új játék' }).click();
   await page.getByRole('button', { name: 'Kaland indítása' }).click();
   await page.getByRole('button', { name: /főbejáraton/i }).click();
   await expect(page.getByRole('heading', { name: 'Főzsilip', exact: true })).toBeVisible();
 
-  await page.getByRole('button', { name: 'Kalandpolc', exact: true }).click();
+  await navTo(page, 'Kalandpolc');
   await card('A ködlámpás őre').getByRole('button', { name: 'Kaland megnyitása' }).click();
   await page.getByRole('button', { name: 'Új játék' }).click();
   await page.getByLabel('Játékmód').selectOption('2');
@@ -122,7 +123,7 @@ test('saját hős, angol nyelvváltás, nehézség és független automentések'
   await gameMenu(page, 'Napló megnyitása');
   await expect(page.getByTestId('stat-figyelem')).toContainText('8');
   await page.getByRole('button', { name: 'Vissza', exact: true }).click();
-  await page.getByRole('button', { name: 'Beállítások', exact: true }).click();
+  await navTo(page, 'Beállítások');
   await page.getByLabel('Nyelv').selectOption('en');
   await page.getByRole('button', { name: 'Return to game', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'The shore' })).toBeVisible();
@@ -134,14 +135,14 @@ test('saját hős, angol nyelvváltás, nehézség és független automentések'
   await expect(page.getByRole('status')).toContainText(/8 \+ 2/);
 
   await page.reload();
-  await page.getByRole('button', { name: 'Adventure Shelf', exact: true }).click();
+  await navTo(page, 'Adventure Shelf');
   await expect(
     card('Silent Signal').getByRole('button', { name: 'Continue', exact: true }),
   ).toHaveCount(0);
   await card('Silent Signal').getByRole('button', { name: 'Open adventure' }).click();
   await page.getByRole('main').getByRole('button', { name: 'Continue', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Main Airlock' })).toBeVisible();
-  await page.getByRole('button', { name: 'Adventure Shelf', exact: true }).click();
+  await navTo(page, 'Adventure Shelf');
   await card('The Lantern Keeper').getByRole('button', { name: 'Open adventure' }).click();
   await page.getByRole('main').getByRole('button', { name: 'Continue', exact: true }).click();
   await openMenu(page);
@@ -155,7 +156,7 @@ test('a vizuális szerkesztő és a ZIP ugyanazt a hordozható formátumot haszn
   baseURL,
 }) => {
   await openKalandpolc(page);
-  await page.getByRole('button', { name: 'Beállítások', exact: true }).click();
+  await navTo(page, 'Beállítások');
   await page.getByRole('button', { name: 'Történetszerkesztő', exact: true }).click();
   await page.getByRole('button', { name: 'Új kaland szerkesztése' }).click();
   await page.getByLabel('Kalandazonosító').fill('kapu-teszt');
@@ -173,7 +174,7 @@ test('a vizuális szerkesztő és a ZIP ugyanazt a hordozható formátumot haszn
   await page.getByRole('button', { name: 'Mentés a könyvtárba' }).click();
   await expect(page.getByRole('heading', { name: 'A titkos kapu' })).toBeVisible();
   await page.reload();
-  await page.getByRole('button', { name: 'Kalandpolc', exact: true }).click();
+  await navTo(page, 'Kalandpolc');
   await expect(page.getByRole('heading', { name: 'A titkos kapu' })).toBeVisible();
 
   const other = await browser.newContext({ baseURL });
@@ -213,7 +214,7 @@ test('egy közös karakter mindkét kalandot indítja, a hozzárendelés felül�
     page
       .locator('article')
       .filter({ has: page.getByRole('heading', { name: title, exact: true }) });
-  await page.getByRole('button', { name: 'Beállítások', exact: true }).click();
+  await navTo(page, 'Beállítások');
   await page.getByRole('button', { name: 'Karakterek', exact: true }).click();
   await page.getByRole('button', { name: 'Új karakter' }).click();
   await page.getByLabel('Név', { exact: true }).fill('Nara');
@@ -223,7 +224,7 @@ test('egy közös karakter mindkét kalandot indítja, a hozzárendelés felül�
   await expect(page.getByRole('heading', { name: 'Nara' })).toBeVisible();
 
   for (const title of ['Csendes Jel', 'A ködlámpás őre']) {
-    await page.getByRole('button', { name: 'Kalandpolc', exact: true }).click();
+    await navTo(page, 'Kalandpolc');
     await card(title).getByRole('button', { name: 'Kaland megnyitása' }).click();
     await page.getByRole('button', { name: 'Új játék' }).click();
     await expect(page.getByText('Nara', { exact: true })).toBeVisible();
@@ -232,7 +233,7 @@ test('egy közös karakter mindkét kalandot indítja, a hozzárendelés felül�
     await gameMenu(page, 'Napló megnyitása');
     await expect(page.getByRole('region', { name: 'Karakterlap' })).toContainText('Nara');
   }
-  await page.getByRole('button', { name: 'Beállítások', exact: true }).click();
+  await navTo(page, 'Beállítások');
   await page.getByRole('button', { name: 'Karakterek', exact: true }).click();
   await page.getByRole('button', { name: 'Új karakter' }).click();
   await page.getByRole('button', { name: 'Véletlen karakter' }).click();
@@ -240,7 +241,7 @@ test('egy közös karakter mindkét kalandot indítja, a hozzárendelés felül�
   await page.getByRole('button', { name: 'Karakter mentése' }).click();
   await page.getByLabel('Csendes Jel', { exact: false }).selectOption({ label: 'Orin' });
   await page.reload();
-  await page.getByRole('button', { name: 'Kalandpolc', exact: true }).click();
+  await navTo(page, 'Kalandpolc');
   await card('Csendes Jel').getByRole('button', { name: 'Kaland megnyitása' }).click();
   await page.getByRole('main').getByRole('button', { name: 'Folytatás', exact: true }).click();
   await gameMenu(page, 'Napló megnyitása');
@@ -264,7 +265,7 @@ test('üres kezdőállapot, elkülönülő böngészőprofilok és menthető sze
     page
       .locator('article')
       .filter({ has: page.getByRole('heading', { name: title, exact: true }) });
-  await page.getByRole('button', { name: 'Kalandpolc', exact: true }).click();
+  await navTo(page, 'Kalandpolc');
   for (const title of [
     'Csendes Jel',
     'A ködlámpás őre',
@@ -278,7 +279,7 @@ test('üres kezdőállapot, elkülönülő böngészőprofilok és menthető sze
     await expect(heroes.getByRole('button')).toHaveCount(3);
     await expect(heroes.getByRole('button', { pressed: true })).toBeVisible();
     await expect(page.getByRole('button', { name: 'Saját karakter létrehozása' })).toHaveCount(0);
-    await page.getByRole('button', { name: 'Kalandpolc', exact: true }).click();
+    await navTo(page, 'Kalandpolc');
   }
   await card('Csendes Jel').getByRole('button', { name: 'Kaland megnyitása' }).click();
   await openCharacterCreator(page);
@@ -287,10 +288,10 @@ test('üres kezdőállapot, elkülönülő böngészőprofilok és menthető sze
   await openShelfBook(page, 'Csendes Jel');
   await page.getByRole('button', { name: 'Új játék', exact: true }).click();
   await page.getByRole('button', { name: 'Kaland indítása' }).click();
-  await page.getByRole('button', { name: 'Beállítások', exact: true }).click();
+  await navTo(page, 'Beállítások');
   await page.getByLabel('Nyelv').selectOption('en');
   await page.reload();
-  await page.getByRole('button', { name: 'Adventure Shelf', exact: true }).click();
+  await navTo(page, 'Adventure Shelf');
   await expect(page.getByRole('heading', { name: 'Adventure Shelf' })).toBeVisible();
   await card('Silent Signal').getByRole('button', { name: 'Open adventure' }).click();
   await page.getByRole('main').getByRole('button', { name: 'Continue', exact: true }).click();
@@ -333,7 +334,7 @@ test('letiltott localStorage mellett a profil és a mentés átmenetileg működ
   });
   await openKalandpolc(page);
   await expect(page.getByRole('status').filter({ hasText: 'átmeneti adatok' })).toBeVisible();
-  await page.getByRole('button', { name: 'Kalandpolc', exact: true }).click();
+  await navTo(page, 'Kalandpolc');
   const book = page
     .locator('article')
     .filter({ has: page.getByRole('heading', { name: 'Csendes Jel', exact: true }) });
@@ -344,13 +345,13 @@ test('letiltott localStorage mellett a profil és a mentés átmenetileg működ
   await openShelfBook(page, 'Csendes Jel');
   await page.getByRole('button', { name: 'Új játék', exact: true }).click();
   await page.getByRole('button', { name: 'Kaland indítása' }).click();
-  await page.getByRole('button', { name: 'Kalandpolc', exact: true }).click();
+  await navTo(page, 'Kalandpolc');
   await book.getByRole('button', { name: 'Kaland megnyitása' }).click();
   await page.getByRole('main').getByRole('button', { name: 'Folytatás', exact: true }).click();
   await gameMenu(page, 'Napló megnyitása');
   await expect(page.getByRole('region', { name: 'Karakterlap' })).toContainText('Átmeneti');
   await openKalandpolc(page);
-  await page.getByRole('button', { name: 'Kalandpolc', exact: true }).click();
+  await navTo(page, 'Kalandpolc');
   await book.getByRole('button', { name: 'Kaland megnyitása' }).click();
   await expect(page.getByRole('button', { name: 'Saját karakter létrehozása' })).toHaveCount(0);
 });
@@ -372,7 +373,7 @@ test('a mobil polc és olvasó elfér, a karakterlap nyitható, és az arculat n
   await expect(settingsTab.locator('svg')).toBeVisible();
   const bottom = await navigation.boundingBox();
   expect(bottom && Math.round(bottom.y + bottom.height)).toBe(720);
-  await page.getByRole('button', { name: 'Kalandpolc', exact: true }).click();
+  await navTo(page, 'Kalandpolc');
   const shelf = page.getByRole('main');
   const books = shelf.getByRole('article');
   await expect(books).toHaveCount(7);
@@ -409,7 +410,7 @@ test('a mobil polc és olvasó elfér, a karakterlap nyitható, és az arculat n
 
   await inheritedNight.getByRole('button', { name: 'Kaland megnyitása' }).click();
   await expect(page.getByText('Felnőtteknek · kozmikus horror és gyermek eltűnése')).toBeVisible();
-  await shelfTab.click();
+  await navTo(page, 'Kalandpolc');
 
   await expect(page.getByRole('button', { name: 'Sci-fi horror', exact: true })).toHaveCount(0);
   await page.getByRole('button', { name: 'Műfaj', exact: true }).click();
@@ -430,9 +431,9 @@ test('a mobil polc és olvasó elfér, a karakterlap nyitható, és az arculat n
     /manifest\.webmanifest$/,
     'manifest.en.webmanifest',
   );
-  await page.getByRole('button', { name: 'Beállítások', exact: true }).click();
+  await navTo(page, 'Beállítások');
   await page.getByLabel('Nyelv').selectOption('en');
-  await page.getByRole('button', { name: 'Adventure Shelf', exact: true }).click();
+  await navTo(page, 'Adventure Shelf');
   const englishNav = page.getByRole('navigation', { name: 'Main navigation' });
   await expect(englishNav.getByRole('button')).toHaveText([
     'Adventure Shelf',
@@ -486,7 +487,7 @@ test('a mobil polc és olvasó elfér, a karakterlap nyitható, és az arculat n
 test('az Örökölt éjszaka kész hősei és a saját karakter együtt választhatók', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 720 });
   await openKalandpolc(page);
-  await page.getByRole('button', { name: 'Kalandpolc', exact: true }).click();
+  await navTo(page, 'Kalandpolc');
   const book = page.getByRole('article').filter({ hasText: 'Örökölt éjszaka' });
   await book.getByRole('button', { name: 'Kaland megnyitása' }).click();
   const start = page.getByRole('button', { name: 'Új játék', exact: true });
