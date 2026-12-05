@@ -742,9 +742,71 @@
   line-height: 1.15;
 }
 
+.comic-filter-panel {
+  display: grid;
+  gap: 0.55rem;
+  padding-bottom: 0.6rem;
+}
+
+.comic-filter-group {
+  display: grid;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.comic-filters__label {
+  color: var(--p-ink-soft);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+/* Egy-egy szűrősor vízszintesen görgethető, így a panel két sor marad, és a polc látszik alatta. */
+.comic-filter-panel .comic-filters {
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  padding-bottom: 0.15rem;
+}
+
+.comic-filter-panel .comic-filters::-webkit-scrollbar {
+  display: none;
+}
+
+.comic-filter-panel .comic-filters button {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  scroll-snap-align: start;
+}
+
+.comic-filter-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem 0.6rem;
+  margin: 0 0 0.5rem;
+  color: var(--p-ink-soft);
+  font-size: 0.9rem;
+}
+
+.comic-filter-summary button {
+  min-height: 44px;
+  border: 0;
+  background: none;
+  color: var(--p-accent-ink);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
 .comic-filters [aria-pressed='true'],
 .comic-journal-tabs [aria-pressed='true'] {
   background: var(--accent);
+  color: var(--p-on-accent);
 }
 
 .comic-search {
@@ -1788,6 +1850,15 @@ button.book-cover {
 
 .comic-platform .hero-card--selected > * {
   grid-column: 2;
+}
+
+/* Portré nélküli hősnél ne maradjon üres hasáb a kártya bal oldalán. */
+.comic-platform .hero-card--selected:not(:has(> .profile-portrait)) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.comic-platform .hero-card--selected:not(:has(> .profile-portrait)) > * {
+  grid-column: 1;
 }
 
 .comic-platform .hero-card--selected .profile-portrait {

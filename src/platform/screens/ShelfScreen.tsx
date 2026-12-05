@@ -3,6 +3,7 @@ import { ComicIcon } from '../../ui/components/ComicIcon';
 import { brandName } from '../brand';
 import { localizedLabel, type Locale } from '../adventure';
 import type { CatalogEntry } from '../catalog';
+import { bookTypeLabels, type BookType } from '../bookRelease';
 import { Bookshelf } from '../Bookshelf';
 import { PlatformHeading } from '../PlatformHeading';
 import type { readShelfLayout } from '../shelfLayouts';
@@ -12,6 +13,9 @@ type ShelfScreenProps = {
   genres: { hu: string; en?: string }[];
   genre: string;
   onGenre: (genre: string) => void;
+  bookTypes: readonly BookType[];
+  bookType: BookType | '';
+  onBookType: (type: BookType | '') => void;
   genresOpen: boolean;
   onGenresOpen: (open: boolean) => void;
   searchOpen: boolean;
@@ -34,6 +38,8 @@ export function ShelfScreen(p: ShelfScreenProps) {
     locale,
     genres,
     genre,
+    bookTypes,
+    bookType,
     genresOpen,
     searchOpen,
     search,
@@ -59,9 +65,9 @@ export function ShelfScreen(p: ShelfScreenProps) {
             <button
               type="button"
               className="comic-icon-button"
-              aria-label={isHu ? 'Műfaj' : 'Genre'}
+              aria-label={isHu ? 'Szűrés' : 'Filter'}
               aria-expanded={genresOpen}
-              data-filtered={genre ? true : undefined}
+              data-filtered={genre || bookType ? true : undefined}
               onClick={() => p.onGenresOpen(!genresOpen)}
             >
               <ComicIcon name="filter" />
@@ -93,21 +99,50 @@ export function ShelfScreen(p: ShelfScreenProps) {
           </label>
         )}
         {genresOpen && (
-          <div className="comic-filters" role="group" aria-label={isHu ? 'Műfajok' : 'Genres'}>
-            <button type="button" aria-pressed={!genre} onClick={() => p.onGenre('')}>
-              {isHu ? 'Mind' : 'All'}
-            </button>
-            {genres.map((label) => (
-              <button
-                key={label.hu}
-                type="button"
-                aria-pressed={genre === label.hu}
-                onClick={() => p.onGenre(label.hu)}
-              >
-                {localizedLabel(label, locale)}
-              </button>
-            ))}
+          <div className="comic-filter-panel">
+            {bookTypes.length > 1 && (
+              <FilterGroup
+                label={isHu ? 'Játéktípus' : 'Game type'}
+                allLabel={isHu ? 'Minden típus' : 'All types'}
+                value={bookType}
+                options={bookTypes.map((type) => ({
+                  value: type,
+                  label: localizedLabel(bookTypeLabels[type], locale),
+                }))}
+                onChange={(value) => p.onBookType(value as BookType | '')}
+              />
+            )}
+            <FilterGroup
+              label={isHu ? 'Műfaj' : 'Genre'}
+              allLabel={isHu ? 'Minden műfaj' : 'All genres'}
+              value={genre}
+              options={genres.map((label) => ({
+                value: label.hu,
+                label: localizedLabel(label, locale),
+              }))}
+              onChange={p.onGenre}
+            />
           </div>
+        )}
+        {!genresOpen && (genre || bookType) && (
+          <p className="comic-filter-summary">
+            {isHu ? 'Szűrve: ' : 'Filtered: '}
+            {[
+              bookType && localizedLabel(bookTypeLabels[bookType], locale),
+              genre && localizedLabel(genres.find((g) => g.hu === genre) ?? { hu: genre }, locale),
+            ]
+              .filter(Boolean)
+              .join(', ')}
+            <button
+              type="button"
+              onClick={() => {
+                p.onGenre('');
+                p.onBookType('');
+              }}
+            >
+              {isHu ? 'Szűrés törlése' : 'Clear filter'}
+            </button>
+          </p>
         )}
       </PlatformHeading>
       {busy && <p role="status">{isHu ? 'Kaland betöltése…' : 'Loading adventure…'}</p>}
@@ -135,5 +170,42 @@ export function ShelfScreen(p: ShelfScreenProps) {
         <p>{isHu ? 'Nincs találat.' : 'No adventures found.'}</p>
       )}
     </main>
+  );
+}
+
+function FilterGroup({
+  label,
+  allLabel,
+  value,
+  options,
+  onChange,
+}: {
+  label: string;
+  allLabel: string;
+  value: string;
+  options: { value: string; label: string }[];
+  onChange: (value: string) => void;
+}) {
+  return (
+    <div className="comic-filter-group">
+      <span className="comic-filters__label" aria-hidden="true">
+        {label}
+      </span>
+      <div className="comic-filters" role="group" aria-label={label}>
+        <button type="button" aria-pressed={!value} onClick={() => onChange('')}>
+          {allLabel}
+        </button>
+        {options.map((option) => (
+          <button
+            key={option.value}
+            type="button"
+            aria-pressed={value === option.value}
+            onClick={() => onChange(option.value)}
+          >
+            {option.label}
+          </button>
+        ))}
+      </div>
+    </div>
   );
 }

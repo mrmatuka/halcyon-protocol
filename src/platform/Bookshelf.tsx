@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type UIEvent } from 'react';
 import { BookArt } from './BookArt';
 import { ComicIcon } from '../ui/components/ComicIcon';
 import { localizedLabel } from './adventure';
+import { bookTypeLabels } from './bookRelease';
 import { readDiscoveries } from './discoveries';
 import type { CatalogEntry } from './catalog';
 import { useLanguage } from './language';
@@ -125,11 +126,7 @@ function AdventureCard({
         </p>
         {adventure.bookType && adventure.bookType !== 'story' && (
           <p className="book-card__type" data-testid="book-type">
-            {adventure.bookType === 'deduction'
-              ? t('Nyomozás', 'Detective case')
-              : adventure.bookType === 'timeloop'
-                ? t('Időhurok', 'Time loop')
-                : t('Felfedezős kaland', 'Exploration adventure')}
+            {localizedLabel(bookTypeLabels[adventure.bookType], locale)}
           </p>
         )}
         <p>

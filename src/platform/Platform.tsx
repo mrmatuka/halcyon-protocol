@@ -36,6 +36,7 @@ import {
 import { type SlotId } from '../persistence/saveRepository';
 import { localizedContent, localizedLabel, type Adventure, type Locale } from './adventure';
 import type { CatalogEntry } from './catalog';
+import { bookTypes, type BookType } from './bookRelease';
 import { archiveBundledBook } from './bundledBooks';
 import { WelcomeDialog } from './WelcomeDialog';
 import { useAdventureProgress, type AdventureProgress } from './useAdventureProgress';
@@ -139,6 +140,7 @@ export function Platform() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [search, setSearch] = useState('');
   const [genre, setGenre] = useState('');
+  const [bookType, setBookType] = useState<BookType | ''>('');
   const [backupRevision, setBackupRevision] = useState(0);
   const [readingStyle, setReadingStyle] =
     useState<ReturnType<typeof readReadingStyle>>(readReadingStyle);
@@ -196,6 +198,9 @@ export function Platform() {
   const genres = [
     ...new Map(adventures.map(({ manifest }) => [manifest.genre.hu, manifest.genre])).values(),
   ];
+  const presentTypes = bookTypes.filter((type) =>
+    adventures.some((entry) => (entry.bookType ?? 'story') === type),
+  );
   const spotlight =
     adventures.find(({ manifest }) => manifest.id === 'lantern-keeper') ?? adventures[0];
   const ongoing = saved
@@ -218,7 +223,8 @@ export function Platform() {
   const visibleAdventures = [...adventures]
     .sort((a, b) => Number(b === spotlight) - Number(a === spotlight))
     .filter(
-      ({ manifest }) =>
+      ({ manifest, bookType: type = 'story' }) =>
+        (!bookType || type === bookType) &&
         (!genre || manifest.genre.hu === genre) &&
         (!normalizedSearch ||
           [manifest.title, manifest.genre].some((label) =>
@@ -692,6 +698,9 @@ export function Platform() {
                 genres={genres}
                 genre={genre}
                 onGenre={setGenre}
+                bookTypes={presentTypes}
+                bookType={bookType}
+                onBookType={setBookType}
                 genresOpen={genresOpen}
                 onGenresOpen={setGenresOpen}
                 searchOpen={searchOpen}

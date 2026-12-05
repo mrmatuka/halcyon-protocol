@@ -411,6 +411,25 @@ export function App({
       )}
 
       {ui.screen === 'heroSelect' && (
+        <GameToolbar
+          title={title}
+          backLabel={t('Vissza a könyvhöz', 'Back to the book')}
+          onBack={() => dispatch({ type: 'GO_MENU' })}
+          menuLabel={t('Menü', 'Menu')}
+          menu={[
+            ...(onSettings ? [{ label: t('Beállítások', 'Settings'), onClick: onSettings }] : []),
+            ...(onLibrary
+              ? [
+                  {
+                    label: t('Vissza a Kalandpolcra', 'Back to Adventure Shelf'),
+                    onClick: onLibrary,
+                  },
+                ]
+              : []),
+          ]}
+        />
+      )}
+      {ui.screen === 'heroSelect' && (
         <HeroSelectScreen
           heroOptions={heroOptions}
           selectedHero={selectedHero}
