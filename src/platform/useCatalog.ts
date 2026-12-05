@@ -14,12 +14,11 @@ const catalogUrl = import.meta.env.VITE_BOOK_CATALOG_URL as string | undefined;
 const remote = androidBuild && catalogUrl ? remoteBooks(catalogUrl) : undefined;
 const bundledIds = new Set(builtIn.map(({ manifest }) => manifest.id));
 
-/** Built-in, remote and imported books, plus the loading of the stored catalog. */
+/** Built-in, remote and previously imported books, plus the loading of the stored catalog. */
 export function useCatalog() {
   const [imported, setImported] = useState<Adventure[]>([]);
   const [archived, setArchived] = useState<ArchivedBook[]>([]);
   const [remoteCatalog, setRemoteCatalog] = useState<BookCatalog>({ version: 1, books: {} });
-  const [editorStorageError, setEditorStorageError] = useState('');
   const [ready, setReady] = useState(false);
   const adventures = useMemo(
     () => [
@@ -100,9 +99,8 @@ export function useCatalog() {
       .then((entries) => {
         if (active) setImported(entries);
       })
-      .catch((err: unknown) => {
-        if (active) setEditorStorageError(String(err));
-      })
+      // A korábban (a régi szerkesztővel) felvett saját könyvek olvashatatlansága nem akaszthatja meg a polcot.
+      .catch(() => undefined)
       .finally(() => {
         if (active) setReady(true);
       });
@@ -112,5 +110,5 @@ export function useCatalog() {
     };
   }, []);
 
-  return { adventures, progressEntries, ready, editorStorageError, setImported };
+  return { adventures, progressEntries, ready };
 }

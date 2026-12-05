@@ -150,62 +150,6 @@ test('saját hős, angol nyelvváltás, nehézség és független automentések'
   await expect(page.getByText('Alma', { exact: true })).toBeVisible();
 });
 
-test('a vizuális szerkesztő és a ZIP ugyanazt a hordozható formátumot használja', async ({
-  browser,
-  page,
-  baseURL,
-}) => {
-  await openKalandpolc(page);
-  await navTo(page, 'Beállítások');
-  await page.getByRole('button', { name: 'Történetszerkesztő', exact: true }).click();
-  await page.getByRole('button', { name: 'Új kaland szerkesztése' }).click();
-  await page.getByLabel('Kalandazonosító').fill('kapu-teszt');
-  await page.getByLabel('Cím (HU)').fill('A titkos kapu');
-  await page.getByLabel('Jelenetcím').fill('A kapunál');
-  await page.getByLabel('Történetszöveg').fill('A kapu egyetlen érintésre kinyílik.');
-  await page.getByLabel('Jelenetképfájl').setInputFiles('public/icons/icon-192.png');
-  await expect(page.getByLabel('Kép leírása')).toHaveValue('A kapunál');
-  await page.getByRole('button', { name: 'Ellenőrzés' }).click();
-  await expect(page.getByRole('status')).toContainText('érvényes');
-  const downloadPromise = page.waitForEvent('download');
-  await page.getByRole('button', { name: 'ZIP letöltése' }).click();
-  const zipPath = await (await downloadPromise).path();
-  expect(zipPath).toBeTruthy();
-  await page.getByRole('button', { name: 'Mentés a könyvtárba' }).click();
-  await expect(page.getByRole('heading', { name: 'A titkos kapu' })).toBeVisible();
-  await page.reload();
-  await navTo(page, 'Kalandpolc');
-  await expect(page.getByRole('heading', { name: 'A titkos kapu' })).toBeVisible();
-
-  const other = await browser.newContext({ baseURL });
-  try {
-    const imported = await other.newPage();
-    await openKalandpolc(imported);
-    await imported.getByRole('button', { name: 'Beállítások', exact: true }).click();
-    await imported.getByRole('button', { name: 'Történetszerkesztő', exact: true }).click();
-    await imported.getByLabel('ZIP importálása').setInputFiles(zipPath!);
-    await expect(imported.getByText('A kaland bekerült a helyi könyvtárba.')).toBeVisible();
-    await imported.getByRole('button', { name: 'Kalandpolc', exact: true }).click();
-    const card = imported
-      .locator('article')
-      .filter({ has: imported.getByRole('heading', { name: 'A titkos kapu' }) });
-    await card.getByRole('button', { name: 'Kaland megnyitása' }).click();
-    await expect(imported.getByRole('button', { name: 'Új játék' })).toBeVisible();
-    await openCharacterCreator(imported);
-    await imported.getByLabel('Név', { exact: true }).fill('Judit');
-    await imported.getByRole('button', { name: 'Karakter mentése' }).click();
-    await openShelfBook(imported, 'A titkos kapu');
-    await imported.getByRole('button', { name: 'Új játék' }).click();
-    await imported.getByRole('button', { name: 'Kaland indítása' }).click();
-    await expect(imported.getByRole('heading', { name: 'A kapunál' })).toBeVisible();
-    await expect(imported.locator('img[alt="A kapunál"]')).toBeVisible();
-    await imported.getByRole('button', { name: 'Tovább' }).click();
-    await expect(imported.getByRole('heading', { name: 'Befejezés', exact: true })).toBeVisible();
-  } finally {
-    await other.close();
-  }
-});
-
 test('egy közös karakter mindkét kalandot indítja, a hozzárendelés felülírja és a mentés megtartja a hőst', async ({
   page,
 }) => {

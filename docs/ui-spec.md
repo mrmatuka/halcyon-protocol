@@ -39,7 +39,7 @@
 
 ## Könyvespolc, karaktertár és szerkesztő
 
-- A Könyvespolc nézet a kalandok borítóit 2:3 keretben mutatja. Az új borítót álló képként érdemes felvinni. Kép nélküli kalandnak tipográfiai borítója van. A szerkesztés és a ZIP-import a Történetszerkesztő menüben érhető el.
+- A Könyvespolc nézet a kalandok borítóit 2:3 keretben mutatja. Az új borítót álló képként érdemes felvinni. Kép nélküli kalandnak tipográfiai borítója van. Az appban nincs történetszerkesztő, ZIP-import és játékosmentés-export (2026 decemberében kikerült); a könyvek a beépített és a letölthető kiadásokból jönnek.
 - A Karakterek menüben a Felderítő, Tudós, Őrző és Közvetítő kasztból lehet választani. A kaszt fő tulajdonsága 8, a többi 6, egy egyéni adottság egy értékhez +1-et ad. A kézi és véletlen módban egyaránt összesen 4 pont osztható el, tulajdonságonként legfeljebb 10-es végértékig. A portré választható a kaszt képei közül, vagy feltölthető.
 - A karaktergenerátorban az „Összes kaland” beállítás teszi alapértelmezetté a karaktert. Kikapcsolva egyenként választhatók ki a kalandok. A játék az adott kalandhoz rendelt karaktert használja, ennek híján a közös alapértelmezettet. Új látogatónál a karaktertár üres. Új játékhoz saját karaktert kell készíteni. A kalandok korábbi karakteradatai a szabályok kalibrálását és a meglévő mentések betöltését szolgálják.
 - A `characterStatMap` opcionálisan a kaland tulajdonságait közös értékhez rendeli (`agility`, `knowledge`, `resolve`, `presence`). A játékszabály a kaland alapértékéhez adja a közös tulajdonság 7-től vett eltérését. Ismert régi tulajdonságoknak van alapértelmezett megfeleltetésük. A megfeleltetés nélküli érték a kaland alapértékén marad.

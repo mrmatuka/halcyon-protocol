@@ -112,14 +112,6 @@ export const helpTopics: readonly GuideTopic[] = [
             },
           ] as const)
         : []),
-      {
-        webOnly: true,
-        title: ['Történetszerkesztő és játékosmentés', 'Story editor and player data'],
-        text: [
-          'A böngészős változatban a Beállítások Eszközök csoportjában nyithatod meg a Történetszerkesztőt, illetve exportálhatod és importálhatod a játékosadataidat.',
-          'In the browser version, use Tools in Settings to open Story editor or export and import your player data.',
-        ],
-      },
     ],
   },
   {
@@ -377,14 +369,6 @@ export const helpTopics: readonly GuideTopic[] = [
     title: ['Napló, felszerelés és mentések', 'Journal, equipment, and saves'],
     steps: [
       {
-        webOnly: true,
-        title: ['Hordozható mentés', 'Portable backup'],
-        text: [
-          'A Beállításokban nyisd meg a Játékosmentés exportálása és importálása részt. Az előnézetben látszanak a mentések dátumai. Az ütköző helyi mentések alapból megmaradnak. A saját kalandok csomagjait külön ZIP-ben viheted át.',
-          'In Settings, open Export and import player data. The preview shows save dates. Conflicting local saves are kept by default. Transfer your own adventure packages separately as ZIPs.',
-        ],
-      },
-      {
         title: ['Összefoglaló, dosszié és új ág', 'Recap, dossier and forks'],
         text: [
           'A Napló Jegyzetek fülén van az Eddig történt összefoglaló és a Bizonyítékdosszié. A Döntések történetében az Új ág innen az akkori állapotot nyitja meg. Az eredeti menethez kell egy szabad kézi mentéshely. A kaland adatlapján a Befejezésalbum mutatja az elért végeket. A befejezésnél az Összegzés a bejárt jeleneteket, a végső életerőt, a sikeres próbákat és a megtalált befejezéseket mutatja, a még nem megtaláltakat kérdőjellel. Innen új játékot indíthatsz ugyanazzal a hőssel, vagy a Vissza az elágazáshoz gombbal visszatérhetsz az utolsó olyan jelenethez, ahol másképp is dönthettél (ehhez szabad kézi mentéshely kell).',
@@ -411,57 +395,6 @@ export const helpTopics: readonly GuideTopic[] = [
         text: [
           'A mentések és a karakterek az adott böngészőprofilban tárolódnak. Másik eszközön vagy böngészőprofilban külön könyvtárad van. Ha az alkalmazás átmeneti tárhelyet jelez, az adatok újratöltéskor elveszhetnek. A régi mentés a mentéskori karaktert tölti vissza a Naplóba.',
           'Saves and characters are stored in this browser profile. Other devices and browser profiles have separate libraries. If the app reports temporary storage, data can be lost on reload. Loading an existing save restores the character as they were when it was saved.',
-        ],
-      },
-    ],
-  },
-  {
-    webOnly: true,
-    title: [
-      'Kaland szerkesztése, importálása és megosztása',
-      'Editing, importing, and sharing adventures',
-    ],
-    steps: [
-      {
-        title: ['Jelenetkeresés és próbajáték', 'Scene search and playtest'],
-        text: [
-          'A Jelenetek keresése címre és azonosítóra szűr. A Felvonás szűrő és a Gráf megjelenítése segít eligazodni. Az Ide vezető döntések listázza a forrásokat. A Próbajáték innen alatt beállíthatod a hőst, a tárgyakat és az állapotot. A Feltételvizsgáló mutatja az elérhető és zárolt döntéseket.',
-          'Search scenes filters by title and ID. The Chapter filter and Show graph help you navigate. Incoming choices lists the sources. Playtest from here lets you set the hero, items and state. Condition inspector lists available and locked decisions.',
-        ],
-      },
-      {
-        title: ['Történetszerkesztő', 'Story editor'],
-        text: [
-          'Nyisd meg a Beállításokat, majd a Történetszerkesztőt. Válaszd az Új kaland szerkesztése gombot, vagy egy meglévő kaland mellett a Szerkesztést. Beépített kaland másolatához adj új kalandazonosítót.',
-          'Open Settings, then Story editor. Select Create an adventure or choose Edit beside an existing adventure. Use a new Adventure ID to save a copy of a built-in adventure.',
-        ],
-      },
-      {
-        title: ['Adatlap és kinézet', 'Details and theme'],
-        text: [
-          'Itt állíthatod be az azonosítót, a magyar és angol címet, leírást és műfajt, a játékidőt, a nehézséget, a közös tulajdonságok megfeleltetését, a borítót, a színeket és a betűtípust. Válaszd ki a kezdőcsomópontot és a nulla életerőhöz tartozó befejezést.',
-          'Set the ID, Hungarian and English titles, descriptions and genres, play time, difficulty, shared attribute mappings, cover, colors, and typeface. Select the start node and the ending for zero health.',
-        ],
-      },
-      {
-        title: ['Történetgráf', 'Story graph'],
-        text: [
-          'Az Új jelenet és Új befejezés gombok bővítik a gráfot. A listában kattints egy elemre, majd töltsd ki a címet, a történetszöveget és opcionálisan a jelenetképet a leírásával. A Második nyelv szerkesztése kapcsolóval add meg a fordításokat. Befejezésnél válassz Túlélés vagy Halál típust.',
-          'Add nodes with Add scene or Add ending. Select a node in the list, then enter its title, text, and optionally a scene image with a description. Use Edit secondary language to add translations. For an ending, choose Survival or Death.',
-        ],
-      },
-      {
-        title: ['Döntések és próbák szerkesztése', 'Editing choices and checks'],
-        text: [
-          'A Választás hozzáadása után írd be a gomb szövegét. Egyszerű választásnál egy Célt adj meg, próbánál válassz tulajdonságot, majd állítsd be külön a siker és a kudarc útvonalát. A Haladó adatok alatt a JSON megnyitása elérhetővé teszi többek között a tárgyakat, feltételeket és fordításokat. Az Alkalmazás gomb érvényesíti a JSON-módosítást.',
-          'Select Add choice and enter the button text. A simple choice needs one Target. For a check, select an attribute and set separate routes for success and failure. Under Advanced data, Open JSON exposes items, conditions, translations, and more. Select Apply to use the JSON changes.',
-        ],
-      },
-      {
-        title: ['Ellenőrzés, mentés és ZIP', 'Validation, saving, and ZIP'],
-        text: [
-          'Az Ellenőrzés megmutatja a csomaghibákat. A Mentés a könyvtárba vagy a Mentés másolatként után a kaland megjelenik a Kalandpolcon. Megosztáshoz használd a ZIP letöltése gombot. A másik játékos a Történetszerkesztőben a ZIP importálása gombbal adhatja a csomagot a saját polcához. Az AI szerzői útmutató letölthető segítség új csomag készítéséhez.',
-          'Validate reports package errors. Save to library or Save a copy makes the adventure appear on the Adventure Shelf. Use Download ZIP to share it. Another player can use Import ZIP in the Story editor to add the package to their shelf. The downloadable AI authoring guide covers creating new packages.',
         ],
       },
     ],

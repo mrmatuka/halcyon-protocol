@@ -223,21 +223,3 @@ export function localizedContent(adventure: Adventure, locale: Locale): Content 
 export function localizedLabel(label: { hu: string; en?: string }, locale: Locale): string {
   return label[locale] ?? label.hu;
 }
-
-export function adventureFiles(adventure: Adventure): AdventureFiles {
-  return {
-    manifest: { ...adventure.manifest, characterMode: 'both' },
-    heroes: adventure.content.heroes,
-    items: adventure.content.items,
-    nodes: adventure.content.story,
-    translations: adventure.translations,
-    illustrations: Object.entries(adventure.illustrations).map(
-      ([nodeId, { path, alt, focus }]) => ({
-        nodeId,
-        file: path.slice('images/'.length),
-        alt,
-        ...(focus ? { focus } : {}),
-      }),
-    ),
-  };
-}
