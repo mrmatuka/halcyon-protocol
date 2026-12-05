@@ -15,6 +15,24 @@
   --comic-font: Georgia, 'Times New Roman', serif;
   --comic-nav-height: 4.25rem;
   --comic-heading-height: 4.25rem;
+  /* Polc-arculat tokenjei: alapból a saját képregényes színek; közös palettánál lent felülírva. */
+  --p-nav: #331b34;
+  --p-nav-current: #472846;
+  --p-outline: #100a12;
+  --p-glow: #875778;
+  --p-paper-top: #fcf1e0;
+  --p-paper-bottom: #f6e5cb;
+  --p-heading: #f9ead4;
+  --p-card: #fff6e6;
+  --p-line: #d9bfb1;
+  --p-line-strong: #a68b95;
+  --p-ink-soft: #62475a;
+  --p-edge: #684657;
+  --p-accent: #ff9a3c;
+  --p-on-accent: #1c0f1e;
+  --p-accent-ink: #873f1f;
+  --p-accent-soft: #fbdec4;
+  --p-accent-glow: #ffb777;
   background: var(--bg);
   color: var(--text);
   font-family: var(--comic-font);
@@ -51,9 +69,9 @@
   gap: 0;
   min-height: calc(var(--comic-nav-height) + env(safe-area-inset-bottom));
   padding: 0 max(0.25rem, calc((100% - 43rem) / 2)) env(safe-area-inset-bottom);
-  background: #331b34;
-  border-top: 3px solid #100a12;
-  box-shadow: 0 -2px 0 #875778;
+  background: var(--p-nav);
+  border-top: 3px solid var(--p-outline);
+  box-shadow: 0 -2px 0 var(--p-glow);
 }
 
 .comic-platform .platform-nav button {
@@ -80,7 +98,7 @@
 
 .comic-platform .platform-nav button:hover,
 .comic-platform .platform-nav button[aria-current='page'] {
-  background: #472846;
+  background: var(--p-nav-current);
   color: var(--accent);
   border-top-color: var(--accent);
 }
@@ -93,13 +111,13 @@
   );
   color: var(--comic-ink);
   color-scheme: light;
-  background: linear-gradient(160deg, #fcf1e0, #f6e5cb);
+  background: linear-gradient(160deg, var(--p-paper-top), var(--p-paper-bottom));
 }
 
 .settings-content {
-  --settings-line: #dfc7b7;
-  --settings-value: #674d60;
-  --settings-card: #fff8eb;
+  --settings-line: var(--p-line);
+  --settings-value: var(--p-ink-soft);
+  --settings-card: var(--p-card);
   display: grid;
   gap: 1.05rem;
   width: min(100%, 38rem);
@@ -196,13 +214,13 @@
 }
 
 .shelf-picker__option:has(:checked) {
-  border-color: #a74923;
-  background: #fae2c7;
+  border-color: var(--p-accent-ink);
+  background: var(--p-accent-soft);
   font-weight: 700;
 }
 
 .shelf-picker__option:has(:focus-visible) {
-  outline: 2px solid #873f1f;
+  outline: 2px solid var(--p-accent-ink);
   outline-offset: 2px;
 }
 
@@ -222,7 +240,7 @@
 
 .settings-group h2 {
   margin: 0 0 0.45rem 0.1rem;
-  color: #6a4359;
+  color: var(--p-ink-soft);
   font: bold 1rem/1.2 var(--comic-font);
 }
 
@@ -253,7 +271,7 @@
 
 .settings-row:has(:focus-visible),
 .settings-row:focus-visible {
-  outline: 2px solid #873f1f;
+  outline: 2px solid var(--p-accent-ink);
   outline-offset: -2px;
   border-radius: 0.5rem;
 }
@@ -351,7 +369,7 @@
 
 .settings-startup__choice input {
   margin: 0;
-  accent-color: #873f1f;
+  accent-color: var(--p-accent-ink);
 }
 
 .settings-startup__choice small {
@@ -511,7 +529,7 @@
 
 .comic-platform .btn--primary {
   background: var(--accent);
-  color: var(--comic-ink);
+  color: var(--p-on-accent);
 }
 
 .comic-platform .btn--secondary {
@@ -522,7 +540,7 @@
 .comic-platform .btn:hover:not(:disabled) {
   box-shadow:
     0 2px 0 var(--comic-line),
-    inset 0 0 0 2px #ffb777;
+    inset 0 0 0 2px var(--p-accent-glow);
 }
 
 .comic-platform .comic-resume {
@@ -561,6 +579,8 @@
   overflow: hidden;
   border: 3px solid var(--comic-line);
   border-radius: 0.38rem 0.5rem 0.32rem 0.45rem;
+  /* A borítókép fölötti szöveg mindig világos, a választott palettától függetlenül. */
+  color: #f8e6ce;
   background: radial-gradient(ellipse at top, #795075, #341b35);
 }
 
@@ -596,12 +616,12 @@
 
 .comic-resume__caption h2 {
   margin: 0;
-  color: var(--comic-paper);
+  color: #f8e6ce;
   font-size: clamp(1.8rem, 8vw, 3.5rem);
   font-style: italic;
   line-height: 1;
   overflow-wrap: anywhere;
-  text-shadow: 2px 2px var(--comic-line);
+  text-shadow: 2px 2px #21111c;
 }
 
 .comic-resume__grid[data-count='1'] h2 {
@@ -640,7 +660,7 @@
   position: sticky;
   top: env(safe-area-inset-top);
   z-index: 2;
-  background: #f9ead4;
+  background: var(--p-heading);
   color: var(--comic-ink);
 }
 
@@ -651,7 +671,7 @@
   gap: 0.35rem;
   min-height: var(--comic-heading-height);
   padding: 0.45rem clamp(0.65rem, 3vw, 0.9rem);
-  border-bottom: 1px solid #d5b9ab;
+  border-bottom: 1px solid var(--p-line);
 }
 
 .platform-heading__title {
@@ -663,7 +683,7 @@
 
 .platform-heading__title .comic-icon-button {
   flex: none;
-  border: 1px solid #a68b95;
+  border: 1px solid var(--p-line-strong);
   border-radius: 0.65rem;
   background: var(--comic-paper);
   font-size: 1rem;
@@ -683,22 +703,22 @@
 }
 
 .platform-heading__actions .comic-icon-button {
-  border: 1px solid #a68b95;
+  border: 1px solid var(--p-line-strong);
   border-radius: 0.65rem;
   background: var(--comic-paper);
   font-size: 1rem;
 }
 
 .platform-heading__actions .comic-icon-button:is(:hover, [aria-expanded='true'], [data-filtered]) {
-  background: #ffdbc1;
-  border-color: #873f1f;
+  background: var(--p-accent-soft);
+  border-color: var(--p-accent-ink);
 }
 
 .platform-heading__extras:not(:empty) {
   display: grid;
   gap: 0.5rem;
   padding: 0.5rem;
-  border-bottom: 1px solid #d5b9ab;
+  border-bottom: 1px solid var(--p-line);
 }
 
 .comic-filters,
@@ -736,7 +756,7 @@
 }
 
 .comic-platform .comic-search input {
-  background: #fff5e6;
+  background: var(--p-card);
   color: var(--comic-ink);
   border: 2px solid var(--comic-line);
   min-height: 44px;
@@ -774,14 +794,14 @@
   --cover-ratio: 10 / 9;
   isolation: isolate;
   min-width: 0;
-  border: 2px solid #684657;
+  border: 2px solid var(--p-edge);
   border-radius: 0.55rem;
-  background: #fff4e3;
-  box-shadow: 0 2px 0 #684657;
+  background: var(--p-card);
+  box-shadow: 0 2px 0 var(--p-edge);
 }
 
 .book-card:focus-within {
-  border-color: #873f1f;
+  border-color: var(--p-accent-ink);
 }
 
 .book-cover {
@@ -829,7 +849,7 @@ button.book-cover {
 }
 
 .book-cover__status--ongoing {
-  border-top: 4px solid #ff9a3c;
+  border-top: 4px solid var(--p-accent);
 }
 
 .book-cover__status .comic-icon {
@@ -854,7 +874,7 @@ button.book-cover {
   display: grid;
   gap: 0.25rem;
   padding: clamp(0.45rem, 2vw, 0.85rem);
-  border-top: 2px solid #684657;
+  border-top: 2px solid var(--p-edge);
   color: var(--comic-ink);
   overflow-wrap: anywhere;
 }
@@ -875,7 +895,7 @@ button.book-cover {
 
 .book-card__caption p {
   margin: 0;
-  color: #58394e;
+  color: var(--p-ink-soft);
   font-size: clamp(0.78rem, 3.3vw, 0.95rem);
   line-height: 1.25;
 }
@@ -905,7 +925,7 @@ button.book-cover {
 [data-shelf-layout='index'] .book-card__caption {
   align-content: center;
   border-top: 0;
-  border-inline-start: 2px solid #684657;
+  border-inline-start: 2px solid var(--p-edge);
 }
 
 [data-shelf-layout='feature'] {
@@ -1041,9 +1061,9 @@ button.book-cover {
   height: 52px;
   overflow: hidden;
   padding: 0;
-  background: #39223d;
+  background: var(--surface);
   color: var(--comic-paper);
-  border: 2px solid #684657;
+  border: 2px solid var(--p-edge);
   border-radius: 0.35rem;
   cursor: pointer;
 }
@@ -1060,7 +1080,7 @@ button.book-cover {
 }
 
 .book-carousel__thumbs [aria-current='true'] {
-  border-color: #873f1f;
+  border-color: var(--p-accent-ink);
   box-shadow: 0 0 0 2px var(--accent);
 }
 
@@ -1417,8 +1437,8 @@ button.book-cover {
 }
 
 .travelled-graph__controls [aria-pressed='true'] {
-  background: #ff9a3c;
-  color: #1c0f1e;
+  background: var(--p-accent);
+  color: var(--p-on-accent);
 }
 
 .travelled-graph__controls .btn + .btn {
@@ -1816,8 +1836,8 @@ button.book-cover {
   padding: 0 0.3rem;
   place-items: center;
   border-radius: 999px;
-  background: #ff9a3c;
-  color: #1c0f1e;
+  background: var(--p-accent);
+  color: var(--p-on-accent);
   font: 800 0.75rem var(--comic-font);
 }
 
@@ -1852,8 +1872,8 @@ button.book-cover {
     grid-template-rows: repeat(3, minmax(0, 1fr));
     padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom) env(safe-area-inset-left);
     border-top: 0;
-    border-right: 3px solid #100a12;
-    box-shadow: 2px 0 0 #875778;
+    border-right: 3px solid var(--p-outline);
+    box-shadow: 2px 0 0 var(--p-glow);
   }
 
   .comic-platform .platform-nav button {
@@ -1863,7 +1883,7 @@ button.book-cover {
   }
 
   .comic-platform .platform-nav button[aria-current='page'] {
-    border-left-color: #ff9a3c;
+    border-left-color: var(--p-accent);
   }
 
   /* Icon-only rail: the text stays available to assistive technology. */
@@ -1946,7 +1966,7 @@ button.book-cover {
     align-content: start;
     padding: env(safe-area-inset-top) 0 0 env(safe-area-inset-left);
     border-top: 0;
-    border-right: 3px solid #100a12;
+    border-right: 3px solid var(--p-outline);
   }
 
   .comic-platform .scene-card {
@@ -2017,10 +2037,10 @@ button.book-cover {
   position: absolute;
   inset: 0.4rem auto auto 0.4rem;
   padding: 0.15rem 0.5rem;
-  border: 2px solid #100a12;
+  border: 2px solid var(--p-outline);
   border-radius: 0.3rem;
-  background: #ff9a3c;
-  color: #100a12;
+  background: var(--p-accent);
+  color: var(--p-on-accent);
   font: 900 0.78rem var(--comic-font);
   pointer-events: none;
 }
@@ -2036,10 +2056,10 @@ button.book-cover {
   z-index: 1;
   margin: 0;
   padding: 0.15rem 0.5rem;
-  border: 2px solid #100a12;
+  border: 2px solid var(--p-outline);
   border-radius: 0.3rem;
-  background: #ff9a3c;
-  color: #100a12;
+  background: var(--p-accent);
+  color: var(--p-on-accent);
   font: 900 0.78rem var(--comic-font);
 }
 
@@ -2086,7 +2106,7 @@ button.book-cover {
   width: 100%;
   aspect-ratio: 3 / 4;
   object-fit: cover;
-  border: 3px solid #100a12;
+  border: 3px solid var(--p-outline);
   border-radius: 0.4rem;
 }
 
@@ -2099,7 +2119,7 @@ button.book-cover {
 .comic-resume__portrait {
   width: 1.8rem;
   height: 1.8rem;
-  border: 2px solid #100a12;
+  border: 2px solid var(--p-outline);
   border-radius: 50%;
   object-fit: cover;
 }
@@ -2164,4 +2184,39 @@ button.book-cover {
   .comic-platform.platform[data-immersive] .platform-nav {
     transition: none;
   }
+}
+
+/* Közös paletta (Beállítások › Könyvek arculata): a főmenü – polc, Folytatás, Beállítások,
+   alsó sáv – is a választott négy színből épül, így a polc és a könyvek egy arculatot kapnak.
+   Minden árnyalat a négy alapszín keveréke, ezért világos (Pergamen) és sötét paletta is olvasható. */
+.platform.comic-platform[data-shared-palette] {
+  --bg: var(--pal-bg);
+  --surface: var(--pal-surface);
+  --surface-elevated: color-mix(in srgb, var(--pal-text) 12%, var(--pal-surface));
+  --text: var(--pal-text);
+  --text-muted: color-mix(in srgb, var(--pal-text) 70%, var(--pal-bg));
+  --border: color-mix(in srgb, var(--pal-text) 32%, var(--pal-bg));
+  --accent: var(--pal-accent);
+  --accent-strong: var(--pal-accent);
+  --amber: var(--pal-accent);
+  --comic-paper: var(--pal-bg);
+  --comic-ink: var(--pal-text);
+  --comic-line: color-mix(in srgb, var(--pal-text) 75%, var(--pal-bg));
+  --p-nav: color-mix(in srgb, var(--pal-bg) 82%, #000);
+  --p-nav-current: color-mix(in srgb, var(--pal-accent) 18%, var(--p-nav));
+  --p-outline: color-mix(in srgb, var(--pal-bg) 45%, #000);
+  --p-glow: color-mix(in srgb, var(--pal-accent) 45%, var(--pal-bg));
+  --p-paper-top: var(--pal-surface);
+  --p-paper-bottom: var(--pal-bg);
+  --p-heading: var(--pal-surface);
+  --p-card: color-mix(in srgb, var(--pal-text) 5%, var(--pal-surface));
+  --p-line: color-mix(in srgb, var(--pal-text) 20%, var(--pal-surface));
+  --p-line-strong: color-mix(in srgb, var(--pal-text) 40%, var(--pal-surface));
+  --p-ink-soft: color-mix(in srgb, var(--pal-text) 72%, var(--pal-surface));
+  --p-edge: color-mix(in srgb, var(--pal-text) 32%, var(--pal-surface));
+  --p-accent: var(--pal-accent);
+  --p-on-accent: var(--pal-on-accent);
+  --p-accent-ink: var(--pal-accent);
+  --p-accent-soft: color-mix(in srgb, var(--pal-accent) 22%, var(--pal-surface));
+  --p-accent-glow: var(--pal-accent);
 }
